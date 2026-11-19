@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+
+# generated: reproducible from config + seed
+data/worlds/
+runs/
+
+# never commit: real or expert data, model weights
+data/expert/
+.models/
+*.safetensors
+*.gguf
