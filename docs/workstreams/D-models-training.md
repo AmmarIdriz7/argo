@@ -1,5 +1,10 @@
 # Workstream D: models and training
 
+> **Status 21 Nov.** This brief is from 19 Nov. **Built** in a different form: `src/argo/models/` (ranker, LoRA training, weekly retrain with and without replay). Model: Qwen2.5 3B, 4-bit, MLX. All model jobs go through `scripts/guard.py` (see `docs/MEMORY_INCIDENT.md`).
+> All code was built in the night run of 20 to 21 Nov by one builder (Ammar with Claude), see `docs/NIGHT_RUN.md` and `docs/DECISIONS.md`. Results: `docs/STATUS.md`.
+>
+> Nothing below is deleted. It is the history of how we planned.
+
 **Owner:** Anton. **Folder:** `src/argo/models/`. **Branch prefix:** `d/`.
 
 ## Mission

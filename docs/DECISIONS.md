@@ -28,3 +28,49 @@ Short log of choices that affect more than one workstream. New entries at the bo
 ## Log
 
 - **19 Nov.** Repo, contracts and plan created. Roles as on the proposal deck, with Ammar as tech lead for integration.
+- **20 Nov, kickoff (Paul, Anton, Ammar).** The decisions below replace the 19 Nov proposals where they differ. Source: `docs/NIGHT_RUN.md`, A2.
+
+## Decided at the kickoff on 20 Nov
+
+| ID | Topic | Decision | Said by |
+|---|---|---|---|
+| K1 | How much we build | Big. All versions from the proposal, plus the extras. We aim for A+. | all |
+| K2 | The extra (a note moves from notebook to brain) | Simple version only. It must exist and run once. It does not have to work well. | Anton |
+| K3 | Who builds | Ammar builds with Claude in the night and puts it on GitHub. Anton reads it and can branch. Slides, paper and presenting: everyone. | all |
+| K4 | Does Argo sort by itself (notebook or brain)? | Yes. | all |
+| K5 | What a habit is | A preference of the person ("I trust this company"), not a price. It shows only in corrections. The scrubber rule is our silent habit. | Anton, Paul |
+| K6 | Maths | Argo does not calculate. A calculator gives the numbers per ship. | Paul, Anton |
+| K7 | Hidden rules | About 2 of 10 emails, as in Paul's data. Not higher. | Paul |
+| K8 | Emails per week | Keep 43. Add more later only if needed. | Paul |
+| K9 | Exam emails per change | Paul's version 2 has 500 (50 per change plus controls). | Paul |
+| K10 | Final test | One company for now. Ask the professor on Tuesday. | Anton |
+| K11 | Forgetting | Run the brain two times: with replay and without. | Ammar |
+| K12 | Wrong corrections, undo | A limit of the project. We write about it, we do not build it. | Anton, Ammar |
+| K13 | Alarm | One number only: how often the person accepts Argo's suggestion. No dashboard. | Anton |
+| K14 | Model | Small open model on the laptop (Qwen). Cloud only if the laptop is too slow. | Anton, Ammar |
+| K15 | What matters most | "We start and it is bad. With our changes it gets better." | Anton |
+| K16 | Experts | Paul asks for 2 or 3 calls next week to check the pretend data. | Paul |
+| K17 | Tuesday 24 Nov | 1 or 2 slides: what, where we are, next, questions. No video. | Anton, Ammar |
+
+What this changes from 19 Nov: Paul's simulator in `argo-sim/` replaces our own simulator (D3, D4, D7, D8 no longer apply as written; for example the blacklisting is a memo in week 4, and news has a hidden `structured` part). D5 (answer by log-probability over labels) and D6 (small local model with MLX) stay.
+
+## Decided by the lead during the night run, 20 to 21 Nov
+
+Source: `runs/night/STATE.md`. "Lead" means the main Claude session that ran the night.
+
+| ID | Time | Decision | Why |
+|---|---|---|---|
+| N1 | 20 Nov 23:40 | Run on Paul's version 1. | The Drive download was byte-identical to version 1 and had no `DATA.md`. |
+| N2 | 23:40 | Ship table numbers from `ship_evals`, only through a fixed list of allowed fields. | Version 1 has no `voyage_estimates`. |
+| N3 | 23:40 | Our operator wrapper makes the scrubber correction silent: "No. Take {ship}." | Same behaviour as Paul's planned version 2. |
+| N4 | 23:40 | Change exams do not exist in version 1. Use the weekly exam emails split by `rules_applied`, and report n. | |
+| N5 | 23:40 | History `operator_note` is passed to Argo as text. | Paul's README names it as the place where the ballast habit can be found. |
+| N6 | 21 Nov 00:00 | Memory guardrails after the crash (see `docs/MEMORY_INCIDENT.md`). | The laptop froze at 23:44. |
+| N7 | 00:17 | Model: Qwen2.5 3B, 4-bit. Fallback to 1.5B if needed. | It fits time and memory (`results/speed.json`). Licence: qwen-research, named in the report. |
+| N8 | 00:17 | No nickname column in the ship table. | It equals the hidden lexicon and would give the nickname exam away. |
+| N9 | 00:17 | No EU carbon cost column. | `ets_cost_usd` is 0 before the memo, so it gives the date away. |
+| N10 | 00:17 | News and documents are visible when `available_at` is not later than the email's `received_at`. | Same rule for every system. |
+| N11 | 00:17 | Training prompts stay at 1024 tokens or less. Count dropped examples. | Memory rule B1a. |
+| N12 | 01:24 | The guard holds one lock file: only one model job at a time on the laptop. | One model at a time (16 GB). |
+| N13 | 04:45 | V2 adapter = step 364, learning rate 2e-5. | Best on `history/dev` (`runs/brain/CHOICE.json`). |
+| N14 | 04:45 | V3 and V4a run on the base model. Also a second variant on the V2 adapter. | The notebook adapters did not follow notebook lines (obey test under 80%, `runs/brain/CHOICE.json`). The variant keeps V4a vs V4c fair. |

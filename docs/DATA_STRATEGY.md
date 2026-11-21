@@ -1,5 +1,13 @@
 # Data strategy
 
+> **Status 21 Nov.** This page is from 19 Nov, before Paul built the data. Most of it is replaced.
+> - **Replaced:** our own generator, `configs/world.yaml`, the 30-ship fleet, the cached paraphrases in `configs/phrasings/`. Paul's simulator in `argo-sim/` gives the data now (14 ships, then 8 more in week 3, see `argo-sim/README.md`). We never edit `argo-sim/`. Our code reads it through `src/argo/sim/course.py`.
+> - **Still true:** the data is pretend data. Expert calls are still planned (Paul, next week) to check it. The rules for real expert material (`data/expert/` is never committed) still hold.
+> - **New:** `data/paraphrases.json` holds 80 new wordings of operator reasons, written by Claude, to test the router on sentences that are not Paul's templates.
+> - What we found in Paul's data: `docs/FOR_PAUL.md`.
+>
+> Nothing below is deleted. It is the history of how we planned.
+
 We need a world that is realistic enough to be interesting and controlled enough that we know the right answer. So the data is synthetic either way. What changes with expert input is how well the numbers and rules match reality.
 
 ## Three routes, one design

@@ -1,5 +1,10 @@
 # Workstream E: deck and writeup
 
+> **Status 21 Nov.** This brief is from 19 Nov. **Still open** and for everyone. The night plan puts draft text for Tuesday in `docs/tuesday/`. Every number must come from `results/` or `runs/`.
+> All code was built in the night run of 20 to 21 Nov by one builder (Ammar with Claude), see `docs/NIGHT_RUN.md` and `docs/DECISIONS.md`. Results: `docs/STATUS.md`.
+>
+> Nothing below is deleted. It is the history of how we planned.
+
 **Owner:** Ammar. Everyone contributes their section. **Folder:** `docs/writeup/`. **Branch prefix:** `e/`.
 
 ## Mission

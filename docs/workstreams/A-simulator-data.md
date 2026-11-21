@@ -1,5 +1,10 @@
 # Workstream A: simulator and data
 
+> **Status 21 Nov.** This brief is from 19 Nov. **Replaced** by Paul's simulator in `argo-sim/` (we do not build our own world, oracle or `configs/world.yaml`). Our side is now only the data door `src/argo/sim/course.py` and the operator wrapper `src/argo/sim/operator.py`.
+> All code was built in the night run of 20 to 21 Nov by one builder (Ammar with Claude), see `docs/NIGHT_RUN.md` and `docs/DECISIONS.md`. Results: `docs/STATUS.md`.
+>
+> Nothing below is deleted. It is the history of how we planned.
+
 **Owner:** Paul. **Folder:** `src/argo/sim/`, `configs/`. **Branch prefix:** `a/`.
 
 ## Mission

@@ -1,5 +1,12 @@
 # Argo project plan
 
+> **Status 21 Nov.** This plan is from 19 Nov. The night run of 20 to 21 Nov changed a lot.
+> - **Replaced:** workstream A (our own simulator) by Paul's simulator in `argo-sim/`. The split into five builders (A to E) by one builder: Ammar with Claude built all code in one night run (`docs/NIGHT_RUN.md`). The milestones M1 to M3 (23 to 29 Nov) are mostly reached early: almost all systems are built (see `docs/STATUS.md`); finished model runs are in `runs/`, some were still running on the morning of 21 Nov.
+> - **Still true:** the dates (studio Tue 24 Nov, presentation 1 or 3 Dec, writeup 10 Dec), the main question, and the deck and writeup work (E), which is for everyone.
+> - Decisions of the kickoff and of the night: `docs/DECISIONS.md`. Results: `docs/STATUS.md`.
+>
+> Nothing below is deleted. It is the history of how we planned.
+
 As of Thursday 19 November 2026. Tech lead: Ammar. Team: Paul Zeller, Anton Gasenzer, Ammar Idriz.
 
 ## 1. Where we stand

@@ -1,5 +1,10 @@
 # Workstream C: context, memory and router
 
+> **Status 21 Nov.** This brief is from 19 Nov. **Built** in a different form: `src/argo/context/` (notebook, librarian, router, each with a keyword and a model version).
+> All code was built in the night run of 20 to 21 Nov by one builder (Ammar with Claude), see `docs/NIGHT_RUN.md` and `docs/DECISIONS.md`. Results: `docs/STATUS.md`.
+>
+> Nothing below is deleted. It is the history of how we planned.
+
 **Owner:** Ammar. **Folder:** `src/argo/context/`. **Branch prefix:** `c/`.
 
 ## Mission

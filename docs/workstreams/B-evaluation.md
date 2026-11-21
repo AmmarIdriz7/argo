@@ -1,5 +1,10 @@
 # Workstream B: evaluation
 
+> **Status 21 Nov.** This brief is from 19 Nov. **Built** in a different form: `src/argo/eval/` (harness, baselines B0 to B5, metrics, report), `results/`, and the play page `viewer/index.html`. Exam sets are Paul's probe files, not our own.
+> All code was built in the night run of 20 to 21 Nov by one builder (Ammar with Claude), see `docs/NIGHT_RUN.md` and `docs/DECISIONS.md`. Results: `docs/STATUS.md`.
+>
+> Nothing below is deleted. It is the history of how we planned.
+
 **Owner:** Paul. **Folder:** `src/argo/eval/`, `results/`. **Branch prefix:** `b/`.
 
 ## Mission
