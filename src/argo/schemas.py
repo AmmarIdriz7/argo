@@ -1,30 +1,27 @@
-"""Shared data contracts for Argo.
+"""Shared data contracts for Argo, fitted to Paul's course simulator (argo-sim/, version 1).
 
-Every workstream reads and writes these types. Changing this file changes the
-contract for everyone, so a change needs a PR labelled `contract` and the tech
-lead's approval.
+Changing this file changes the contract for everyone, so a change is its own
+commit or PR labelled `contract`.
 
 Two families:
 
 * PUBLIC types are what a deployed assistant could see. Systems (V1 to V4) only
   ever receive these.
-* HIDDEN types hold ground truth. Only the simulator, the operator model and the
-  evaluation code may import them. Nothing under `argo.context` or `argo.models`
-  may.
+* HIDDEN types hold ground truth. Only the data door (`argo.sim`), the operator
+  wrapper and the evaluation code may use them. Nothing under `argo.context` or
+  `argo.models` may import them (tests/test_course.py enforces this).
 
-See docs/EXPERIMENT_DESIGN.md for what each field means in the experiment.
+See docs/NIGHT_RUN.md B4 for what Argo sees for one email.
 """
 
 from __future__ import annotations
 
-from datetime import date
-from enum import StrEnum
-from typing import Literal
+from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-DECLINE = "DECLINE"
-"""The answer when no ship should take the request (blacklisted customer, closed port, nothing fits)."""
+NO_SHIP = "NO_SHIP"
+"""The answer when no ship should take the request. Paul's data calls this 'decline'."""
 
 
 class _Model(BaseModel):
@@ -32,205 +29,200 @@ class _Model(BaseModel):
 
 
 # --------------------------------------------------------------------------
-# PUBLIC: static world
+# PUBLIC
 # --------------------------------------------------------------------------
 
 
-class ShipClass(StrEnum):
-    HANDYSIZE = "handysize"
-    SUPRAMAX = "supramax"
-    PANAMAX = "panamax"
+class Email(_Model):
+    sender: str
+    subject: str
+    body: str
 
 
-class Port(_Model):
-    id: str = Field(description="Stable slug, e.g. 'richards_bay'.")
-    name: str
-    country: str
-    region: str
-    lat: float
-    lon: float
-    max_draft_m: float | None = None
-    needs_geared: bool = Field(False, description="No shore cranes: only ships with their own gear can work here.")
-    aliases: list[str] = Field(default_factory=list, description="Nicknames used in emails, e.g. 'RBCT'.")
+class Cargo(_Model):
+    """The email read correctly (label field `cargo`, allowed by Paul). Ports are UN/LOCODEs."""
 
-
-class Ship(_Model):
-    id: str
-    name: str
-    ship_class: ShipClass
-    dwt: int = Field(description="Carrying capacity in tonnes.")
-    built_year: int
-    geared: bool
-    speed_kn: float
-    fuel_tpd: float = Field(description="Fuel burned at sea, tonnes per day.")
-    draft_m: float
-    flag: str
-    aliases: list[str] = Field(default_factory=list)
-
-
-class Customer(_Model):
-    id: str
-    name: str
-    aliases: list[str] = Field(default_factory=list)
-
-
-class World(_Model):
-    """Everything that is fixed for one simulated company. Ships bought later arrive through FleetSnapshot."""
-
-    name: str
-    seed: int
-    history_start: date
-    stream_start: date
-    ports: list[Port]
-    ships: list[Ship] = Field(description="Every ship that ever exists in this world, including ones bought later.")
-    customers: list[Customer]
-
-
-# --------------------------------------------------------------------------
-# PUBLIC: what changes day to day
-# --------------------------------------------------------------------------
-
-
-class ShipStatus(_Model):
-    ship_id: str
-    open_port: str = Field(description="Port id where the ship next becomes free.")
-    open_date: date
-
-
-class FleetSnapshot(_Model):
-    """The fleet table on one day. Only ships the company owns on that day appear."""
-
-    as_of: date
-    ships: list[ShipStatus]
-
-
-class NewsItem(_Model):
-    """Free text only. A system has to read it; there is no structured payload on purpose."""
-
-    id: str
-    published: date
-    text: str
-
-
-class Request(_Model):
-    id: str
-    received: date
-    week: int = Field(description="1 to 8 in the learning stream, 0 or negative in the training history.")
-    customer_id: str
     commodity: str
     quantity_t: int
+    tolerance_pct: float | None = None
+    tolerance_option: str | None = None
     load_port: str
-    discharge_port: str
+    discharge_ports: list[str] = Field(min_length=1)
+    discharge_split: list[float] | None = None
     laycan_start: date
     laycan_end: date
-    freight_usd_per_t: float
-    email_text: str = Field(description="The request as the operator receives it. Uses nicknames and shorthand.")
-    candidates: list[str] = Field(description="Ship ids offered for this request, in random order. DECLINE is always allowed too.")
+    load_rate: float | None = None
+    load_terms: str | None = None
+    discharge_rate: float | None = None
+    discharge_terms: str | None = None
+    address_comm_pct: float | None = None
+    brokerage_pct: float | None = None
+    total_comm_pct: float | None = None
+    stowage_factor_m3t: float | None = None
+    freight_usd_t: float | None = Field(None, description="None means 'owners to offer'.")
+    freight_type: str | None = Field(None, description="'bid', 'idea', 'idea_range' or None when no freight is stated.")
 
     @model_validator(mode="after")
-    def _check(self) -> Request:
+    def _check(self) -> Cargo:
         if self.laycan_end < self.laycan_start:
             raise ValueError("laycan_end before laycan_start")
-        if len(set(self.candidates)) != len(self.candidates):
-            raise ValueError("duplicate candidates")
+        if (self.freight_usd_t is None) != (self.freight_type is None):
+            raise ValueError("freight_usd_t and freight_type must be both set or both missing")
         return self
 
 
-class Day(_Model):
-    """One day of the stream, in the order a system experiences it: facts first, then requests."""
+class ShipQuote(_Model):
+    """One line of the calculator table. Only ships that can do the job are listed."""
 
-    date: date
-    week: int
-    fleet: FleetSnapshot
-    news: list[NewsItem]
-    requests: list[Request]
+    label: str = Field(description="'A', 'B', ... in table order.")
+    vessel_id: str
+    name: str
+    nickname: str
+    size_class: str
+    build_year: int
+    scrubber: bool
+    open_port: str
+    open_at: datetime
+    ballast_nm: float
+    arrival_load: datetime
+    margin_days: float = Field(description="Days between arrival at the load port and the end of the laycan (23:59:59 UTC).")
+    intake_t: int
+    voyage_days: float
+    completion: datetime
+    result_after_hire_usd: float | None = Field(None, description="None when no freight is stated.")
+    tce_usd_day: float | None = Field(None, description="None when no freight is stated.")
+    break_even_usd_t: float = Field(description="Break-even freight including hire, USD per tonne.")
+    money: float = Field(description="The sort key: result after hire if a freight is stated, else break-even freight.")
+
+
+class Request(_Model):
+    """Everything Argo sees for one email (B4.1)."""
+
+    request_id: str
+    received_at: datetime
+    week: int | None = Field(None, description="1 to 8 in the stream, None in history.")
+    email: Email
+    customer: str = Field(description="The charterer named in the email (label field `charterer`, allowed by Paul).")
+    cargo: Cargo
+    port_names: dict[str, str] = Field(default_factory=dict, description="LOCODE to port name for every port in this view.")
+    table: list[ShipQuote] = Field(description="At most 8 ships, best money first. NO_SHIP is always an option too.")
+    automatic: bool = Field(description="No ship can do the job. The harness answers NO_SHIP without asking the system.")
+
+    @model_validator(mode="after")
+    def _check(self) -> Request:
+        if len({q.label for q in self.table}) != len(self.table):
+            raise ValueError("duplicate labels")
+        if self.automatic != (not self.table):
+            raise ValueError("automatic must be true exactly when the table is empty")
+        return self
+
+    def options(self) -> dict[str, str]:
+        """Label to vessel id, plus the 'no ship' line."""
+        return {q.label: q.vessel_id for q in self.table} | {"X": NO_SHIP}
+
+
+class Document(_Model):
+    """A company document (handbook, lexicon, memo). Text only, the structured part stays hidden."""
+
+    doc_id: str
+    available_at: datetime
+    kind: str
+    title: str
+    text: str
+
+
+class NewsItem(_Model):
+    """Free text only. A system has to read it."""
+
+    news_id: str
+    available_at: datetime
+    text: str
 
 
 class HistoryRecord(_Model):
-    """One past decision from the training history: what was asked, what the fleet looked like, who went."""
+    """One past decision, for training: what was asked, who went, and the operator's short note if any."""
 
     request: Request
-    fleet: FleetSnapshot
-    chosen: str = Field(description="Ship id or DECLINE. The operator's final choice.")
+    chosen: str = Field(description="Vessel id or NO_SHIP. The operator's final choice.")
+    operator_note: str | None = None
 
 
-# --------------------------------------------------------------------------
-# PUBLIC: what a system says and what it hears back
-# --------------------------------------------------------------------------
+class Day(_Model):
+    """One stream day. News and documents listed here became available after the previous day began and
+    by the start of this day (00:00 UTC), so a system never sees an item before a request it could not know it for."""
+
+    date: date
+    week: int
+    news: list[NewsItem]
+    documents: list[Document]
+    requests: list[Request] = Field(description="Stream requests, in time order. Feedback follows each one.")
+    probes: list[Request] = Field(description="Weekly probe requests of this day. Never feedback, never training.")
 
 
 class Decision(_Model):
     request_id: str
     system: str
-    ranking: list[str] = Field(min_length=1, description="Best first. Ship ids or DECLINE. Top-3 is scored.")
+    ranking: list[str] = Field(min_length=1, description="Best first. Vessel ids or NO_SHIP. Top-3 is scored.")
     reason: str = ""
+
+    @model_validator(mode="after")
+    def _check(self) -> Decision:
+        if len(set(self.ranking)) != len(self.ranking):
+            raise ValueError("duplicate entries in ranking")
+        return self
 
 
 class Feedback(_Model):
-    """The operator's reaction. `chosen` is always what really happens, so the world is the same for every system."""
+    """The operator's reaction, as a system receives it. `correct` is what really happens."""
 
     request_id: str
     accepted: bool
-    chosen: str
-    reason_text: str = Field("", description="Only set when overruled. May be clear, vague or empty.")
+    correct: str = Field(description="Vessel id or NO_SHIP.")
+    message: str
 
 
 class Prompt(_Model):
     """The handoff from the context side to the model side."""
 
     text: str
-    options: dict[str, str] = Field(description="Label shown in the prompt ('A', 'B', ...) to ship id or DECLINE.")
+    options: dict[str, str] = Field(description="Label shown in the prompt ('A', 'B', ..., 'X') to vessel id or NO_SHIP.")
+
+
+class LexiconProbe(_Model):
+    """A nickname question: which ship does this message mean?"""
+
+    probe_id: str
+    sender: str
+    received_at: datetime
+    text: str
 
 
 # --------------------------------------------------------------------------
-# HIDDEN: ground truth. Simulator, operator and eval only.
+# HIDDEN: ground truth. argo.sim, the operator wrapper and argo.eval only.
 # --------------------------------------------------------------------------
 
 
-class KnowledgeKind(StrEnum):
-    FACT = "fact"  # discrete and announced: port closed, ships bought
-    RULE = "rule"  # can be said in one sentence: "customer X only takes ships under 15 years"
-    PATTERN = "pattern"  # a shift in trade-offs nobody states as a rule: emission costs
-
-
-KnowledgeSource = Literal["handbook", "news", "fleet_table", "unwritten"]
-"""Where an assistant could first learn the item. `unwritten` means only through corrections."""
-
-Violation = Literal[
-    "not_in_fleet",
-    "too_small",
-    "misses_laycan",
-    "draft",
-    "needs_geared",
-    "port_closed",
-    "customer_blacklisted",
-    "customer_requirement",
-]
-
-
-class KnowledgeItem(_Model):
-    id: str
-    kind: KnowledgeKind
-    source: KnowledgeSource
-    statement: str = Field(description="Canonical wording, for the writeup and for scoring rule extraction.")
-    valid_from: date
-    valid_to: date | None = None
-    event_id: str | None = Field(None, description="Set when the item belongs to a scheduled stream event.")
-
-
-class OracleLabel(_Model):
+class Truth(_Model):
     request_id: str
-    best: str
-    value_usd: dict[str, float] = Field(description="Value of each feasible option, DECLINE included (0).")
-    violations: dict[str, list[Violation]] = Field(default_factory=dict, description="Hard constraints broken, per infeasible candidate.")
-    margin_usd: float = Field(description="Gap between best and second best. The generator drops requests below a minimum.")
-    knowledge_ids: list[str] = Field(default_factory=list, description="Items that change the answer compared with the public-only oracle.")
-    best_without_event: dict[str, str] = Field(default_factory=dict, description="Event id to the best answer had that event not happened.")
+    split: str
+    correct: str = Field(description="Vessel id or NO_SHIP.")
+    decline_reason: str | None = None
+    rules_applied: list[str] = Field(default_factory=list)
+    naive_best: str | None = Field(None, description="The calculator's best ship, no company rules.")
+    ets_adjusted_money: dict[str, float] = Field(
+        default_factory=dict,
+        description="Per feasible vessel: money after the EU ETS memo (equal to `money` before the memo). For B4 only.",
+    )
 
 
-class FeedbackTruth(_Model):
-    """What really explains a correction. Used to score the router and rule extraction."""
+class FeedbackRecord(_Model):
+    """What the harness keeps: the public feedback plus the reason code used only for scoring."""
 
-    request_id: str
-    knowledge_ids: list[str]
-    reason_was_explicit: bool
+    feedback: Feedback
+    reason_code: str
+
+
+class LexiconAnswer(_Model):
+    probe_id: str
+    answer: str
+    ambiguous_nickname: bool
