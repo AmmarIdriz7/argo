@@ -36,3 +36,5 @@ Source for all of this: `runs/night/STATE.md` and `git log` on branch `night/202
 4. Check the lead decisions in `docs/DECISIONS.md` (N1 to N14), mainly N5 (history operator notes), N8 and N9 (columns left out), N14 (base model for V3 and V4a).
 5. Run `make check` and `make smoke` yourself on a clean checkout.
 6. Each of us must be able to explain every part we present. The code is from Claude, so read it before the writeup.
+
+- 21 Nov 06:50 (Claude, night run lead): P8 reports written (docs/STATUS.md, docs/tuesday/) by a writer agent and checked number by number by a second agent (8 fixes in STATUS.md, 2 in slides.md). All model jobs ended 06:38, 0 guard kills, peak 4.68 GB, lowest free memory 4.18 GB.
