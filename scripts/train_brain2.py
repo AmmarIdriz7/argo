@@ -31,7 +31,7 @@ from pathlib import Path  # noqa: E402
 from argo.config import DEFAULT_CONFIG, REPO, load_config  # noqa: E402
 from argo.models.brain import LoraSettings, checkpoint_dir, checkpoints, copy_adapter, train_adapter  # noqa: E402
 from argo.models.train import drop_long, target_label  # noqa: E402
-from argo.models.train2 import CHANGING, augmented2, history_examples2, label_of, obey_cases2, prompt_for  # noqa: E402
+from argo.models.train2 import CHANGING, RANK, augmented2, history_examples2, label_of, obey_cases2, prompt_for  # noqa: E402
 from argo.sim.course import Course, ts  # noqa: E402
 
 GATES = {"R1_dev_sorted_min": 87.1, "R2_dev_shuffled_min": 85.0, "R3_obey_min": 80.0, "R4_fooled_max": 10.0}
@@ -91,6 +91,7 @@ def main() -> int:
     ap.add_argument("--name", required=True)
     ap.add_argument("--shuffle", action="store_true", help="shuffled rows in training prompts (fix 1)")
     ap.add_argument("--notebook", action="store_true", help="real notebook block in training prompts")
+    ap.add_argument("--rank", action="store_true", help="add the calculator's money rank column (1 = best) to every row")
     ap.add_argument("--augment", type=int, default=0, help="made-up line examples, new mix (fix 2)")
     ap.add_argument("--oversample-fake", type=int, default=1, help="repeat each made-up example this many times")
     ap.add_argument("--lr", type=float, default=None)
@@ -100,6 +101,7 @@ def main() -> int:
     ap.add_argument("--config", default=str(DEFAULT_CONFIG))
     a = ap.parse_args()
 
+    RANK["on"] = a.rank
     cfg = load_config(a.config)
     brain, seed = cfg.get("brain", {}), cfg["seeds"]["global"]
     course = Course.from_config(cfg)
@@ -125,7 +127,7 @@ def main() -> int:
     labels: dict[str, int] = {}
     for ex in kept:
         labels[ex.label] = labels.get(ex.label, 0) + 1
-    stats = {"name": a.name, "shuffle": a.shuffle, "notebook": a.notebook, "augment": a.augment,
+    stats = {"name": a.name, "rank": a.rank, "shuffle": a.shuffle, "notebook": a.notebook, "augment": a.augment,
              "oversample_fake": a.oversample_fake, "examples": len(examples), "kept": len(kept),
              "dropped_for_length": dropped, "dropped_pct": round(100 * dropped / max(1, len(examples)), 2),
              "longest_tokens": longest, "labels": dict(sorted(labels.items()))}  # fmt: skip

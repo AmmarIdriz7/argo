@@ -55,9 +55,12 @@ def view(request: Request, shuffle_key: str | None) -> tuple[Request, bool]:
     return shuffled(request, shuffle_key), False
 
 
+RANK = {"on": False}  # set by scripts/train_brain2.py --rank: add the money rank column to every prompt
+
+
 def prompt_for(request: Request, handbook: str, lines: Sequence[str], shuffle_key: str | None) -> tuple[Prompt, Request]:
     shown, is_sorted = view(request, shuffle_key)
-    return build_prompt(shown, handbook, lines, sorted_rows=is_sorted), shown
+    return build_prompt(shown, handbook, lines, sorted_rows=is_sorted, rank_column=RANK["on"]), shown
 
 
 def history_examples2(records: Sequence[HistoryRecord], handbook: str, shuffle_key: str | None,

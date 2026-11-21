@@ -73,3 +73,18 @@ def test_distractor_uses_invented_names_and_keeps_answer():
 def test_mix_shares():
     assert len(NEW_MIX) == 20
     assert NEW_MIX.count("refused_ship") == 5 and NEW_MIX.count("distractor") == 6
+
+
+def test_rank_column_survives_shuffle():
+    from argo.models.prompt import money_ranks
+
+    r = req(3)
+    r = r.model_copy(update={"table": [q.model_copy(update={"money": m}) for q, m in zip(r.table, [300.0, 200.0, 100.0], strict=True)]})
+    assert money_ranks(r) == {"V0": 1, "V1": 2, "V2": 3}  # freight stated: higher is better
+    s = shuffled(r, "k1")
+    assert money_ranks(s) == {"V0": 1, "V1": 2, "V2": 3}
+    text = build_prompt(s, "hb", sorted_rows=False, rank_column=True).text
+    assert "money rank (1 = best)" in text
+    row_v0 = next(line for line in text.splitlines() if line.split(" | ")[1:2] == ["Ship 0"])
+    assert row_v0.endswith(" | 1")
+    assert "money rank" not in build_prompt(r, "hb").text

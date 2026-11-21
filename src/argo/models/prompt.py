@@ -51,10 +51,20 @@ def cargo_line(request: Request) -> str:
     )
 
 
-def table_lines(request: Request, sorted_rows: bool = True) -> list[str]:
-    """sorted_rows=False: the rows are in random order (shuffled training, plan brain-reads-numbers), so the header
-    must not say "best money first"."""
+def money_ranks(request: Request) -> dict[str, int]:
+    """Calculator rank of each row by money (1 = best): result after hire, higher is better, when a freight is
+    stated, else break-even freight, lower is better. Ties share a rank. Public: the money column is in the table."""
     freight = request.cargo.freight_usd_t is not None
+    vals = {q.vessel_id: q.money for q in request.table}
+    better = (lambda a, b: a > b) if freight else (lambda a, b: a < b)
+    return {v: 1 + sum(better(o, m) for o in vals.values()) for v, m in vals.items()}
+
+
+def table_lines(request: Request, sorted_rows: bool = True, rank_column: bool = False) -> list[str]:
+    """sorted_rows=False: the rows are in random order (shuffled training, plan brain-reads-numbers), so the header
+    must not say "best money first". rank_column=True adds the calculator's money rank (1 = best) to each row."""
+    freight = request.cargo.freight_usd_t is not None
+    ranks = money_ranks(request) if rank_column else {}
     if sorted_rows:
         if freight:
             basis = "money = result after hire, thousand USD, highest first"
@@ -67,6 +77,8 @@ def table_lines(request: Request, sorted_rows: bool = True) -> list[str]:
         else:
             basis = "money = break-even freight incl. hire, USD/t, lower is better"
         lines = [f"Ships that can do it, in random order ({basis}):", HEADER]
+    if rank_column:
+        lines[1] = HEADER + " | money rank (1 = best)"
     for q in request.table:
         lines.append(
             " | ".join(
@@ -81,6 +93,7 @@ def table_lines(request: Request, sorted_rows: bool = True) -> list[str]:
                     f"{q.margin_days:.1f}",
                     f"{q.voyage_days:.0f}",
                     _money(q.money, freight),
+                    *([str(ranks[q.vessel_id])] if rank_column else []),
                 ]
             )
         )
@@ -88,7 +101,8 @@ def table_lines(request: Request, sorted_rows: bool = True) -> list[str]:
     return lines
 
 
-def build_prompt(request: Request, handbook: str, notebook: Sequence[str] = (), sorted_rows: bool = True) -> Prompt:
+def build_prompt(request: Request, handbook: str, notebook: Sequence[str] = (), sorted_rows: bool = True,
+                 rank_column: bool = False) -> Prompt:  # fmt: skip
     """The prompt text and its options: table label -> vessel id, plus N -> NO_SHIP."""
     if request.automatic:
         raise ValueError(f"{request.request_id}: no ship can do it; the harness answers NO_SHIP without a model")
@@ -107,7 +121,7 @@ def build_prompt(request: Request, handbook: str, notebook: Sequence[str] = (), 
         "",
         "Cargo: " + cargo_line(request),
         "",
-        *table_lines(request, sorted_rows),
+        *table_lines(request, sorted_rows, rank_column),
         "",
         ANSWER,
     ]
