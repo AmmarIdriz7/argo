@@ -1,0 +1,22 @@
+# Settings of the night run (docs/NIGHT_RUN.md). The hash of this file goes into every result.
+data:
+  sim_dir: argo-sim            # Paul's delivery, read only, relative to the repo root
+  version: course-1.0          # must match argo-sim/data/manifest.json "version"
+  verify_hashes: true
+table:
+  max_rows: 8                  # at most 8 feasible ships, sorted by money (B4.1)
+  handbook_at: "2026-03-31T00:00:00Z"   # documents available at this time form the handbook
+seeds:
+  global: 20261120
+  bootstrap: 1
+  replay: 2
+memory:                        # B1a memory guardrails, 16 GB laptop
+  mlx_memory_gb: 7.0           # mx.set_memory_limit inside every model process
+  mlx_wired_gb: 6.0            # mx.set_wired_limit
+  mlx_cache_gb: 1.0            # mx.set_cache_limit
+  guard_max_gb: 8.0            # scripts/guard.py kills the job above this
+  guard_min_free_gb: 1.5       # ... or when the Mac has less free memory than this
+  lora_batch_size: 1
+  lora_max_seq_length: 1024
+  lora_num_layers: 8
+  max_helper_agents_with_model: 2
