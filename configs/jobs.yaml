@@ -30,3 +30,5 @@ jobs:
   # B6 jobs 6-7 (lead, 05:00): V4c and V4c-move. Notebook adapter missing -> they start from the V2 adapter (model_desc says so).
   - {id: v4c-full, system: V4c, tier: full}
   - {id: v4c-move-full, system: V4c-move, tier: full}
+  # B6 job 9 (stretch, lead 05:05): shuffled table rows. Dev: V2-shuffled always takes label A; calc-best only at chance (47.6%, n=166)
+  - {id: v2-shuffled-full, system: V2-shuffled, tier: full}

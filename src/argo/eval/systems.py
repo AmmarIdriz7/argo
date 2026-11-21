@@ -107,7 +107,7 @@ class B5Truth(Baseline):
 
 
 BASELINES = {cls.name: cls for cls in (B0Random, B1NoShip, B2Cheapest, B3FirstLine, B4WrittenRules, B5Truth)}
-SYSTEMS = (*BASELINES, "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move")
+SYSTEMS = (*BASELINES, "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move", "V1-shuffled", "V2-shuffled")
 
 
 def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=None):
@@ -129,6 +129,15 @@ def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=N
         return cls(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note)
     if name in ("V4c", "V4c-move"):
         return make_v4c_system(name, cfg, model=model, ranker=ranker)
+    if name in ("V1-shuffled", "V2-shuffled"):  # B6 job 9: rows in a seeded random order (system_v2_shuffled)
+        from argo.models.system_v2_shuffled import V1ShuffledSystem, V2ShuffledSystem
+
+        if name == "V1-shuffled":
+            from argo.models.system_v1 import V1_MODEL
+
+            return V1ShuffledSystem(ranker=ranker, model=model or V1_MODEL, seed=cfg["seeds"]["global"])
+        base = make_brain_system("V2", cfg, model=model, ranker=ranker)
+        return V2ShuffledSystem(ranker=ranker, model=base.model, adapter=base.adapter, seed=cfg["seeds"]["global"])
     raise ValueError(f"unknown system {name!r}; known: {', '.join(SYSTEMS)}")
 
 
