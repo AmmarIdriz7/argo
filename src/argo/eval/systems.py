@@ -107,7 +107,7 @@ class B5Truth(Baseline):
 
 
 BASELINES = {cls.name: cls for cls in (B0Random, B1NoShip, B2Cheapest, B3FirstLine, B4WrittenRules, B5Truth)}
-SYSTEMS = (*BASELINES, "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move", "V1-shuffled", "V2-shuffled")
+SYSTEMS = (*BASELINES, "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move", "V1-shuffled", "V2-shuffled", "V3-filter", "V4a-filter")
 
 
 def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=None):
@@ -126,6 +126,14 @@ def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=N
 
         adapter, note = notebook_adapter(cfg, REPO)
         cls = V3System if name == "V3" else V4aSystem
+        return cls(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note)
+    if name in ("V3-filter", "V4a-filter"):  # extra after the results: notebook as a filter (system_filter)
+        from argo.config import REPO
+        from argo.models.system_filter import V3FilterSystem, V4aFilterSystem
+        from argo.models.system_notebook import NOTEBOOK_MODEL, notebook_adapter
+
+        adapter, note = notebook_adapter(cfg, REPO)
+        cls = V3FilterSystem if name == "V3-filter" else V4aFilterSystem
         return cls(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note)
     if name in ("V4c", "V4c-move"):
         return make_v4c_system(name, cfg, model=model, ranker=ranker)

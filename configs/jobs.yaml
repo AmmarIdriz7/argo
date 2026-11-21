@@ -32,3 +32,6 @@ jobs:
   - {id: v4c-move-full, system: V4c-move, tier: full}
   # B6 job 9 (stretch, lead 05:05): shuffled table rows. Dev: V2-shuffled always takes label A; calc-best only at chance (47.6%, n=166)
   - {id: v2-shuffled-full, system: V2-shuffled, tier: full}
+  # EXTRA (lead 06:35, built after seeing the results, not in the plan): notebook applied as a code filter, V2 adapter
+  - {id: v4a-filter-full, cmd: [scripts/run.py, --system, V4a-filter, --tier, full, --run-id, v4a-filter-full, --config, configs/night_nb_v2.yaml]}
+  - {id: v3-filter-full, cmd: [scripts/run.py, --system, V3-filter, --tier, full, --run-id, v3-filter-full, --config, configs/night_nb_v2.yaml]}
