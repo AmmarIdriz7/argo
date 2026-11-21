@@ -1,0 +1,92 @@
+# Plan: a brain that reads the numbers and its notebook
+
+Branch `d/brain-reads-numbers` (from `night/2026-11-20`). Status: **plan only, nothing built yet.**
+Written 21 Nov 2026 after the night run. Numbers from `docs/STATUS.md` and the files it names.
+
+## Why
+
+- V2 (trained brain) gets 78.1% on the stream (n=343). That is exactly the calculator (B3).
+- It only learned "always take line A". With shuffled rows it falls to 26.2% on the stream (`runs/v2-shuffled-full`) and still picks label A every time.
+- The brain ignores its notebook: obey test at most 23.3% (n=30, goal 80%, `results/brain_choice.json`).
+- The notebook content itself is good: used as a code filter it reaches 92.4% (extra, `runs/v4a-filter-full`). The ceiling B4 is 93.3%.
+
+So the gap of 15 points is the brain, not the notebook. Two causes, one fix each.
+
+## Cause 1 and fix 1: the position gives the answer away
+
+In training, line A is the right answer in most emails (labels in the last notebook training: A 875, N 448, B 91, C 8, D 2, E 3; `runs/brain/nb-aug3.out`). The cheapest rule that fits is "take A". The model never had to read the money column.
+
+**Fix: shuffle the ship rows in the training prompts.** Each training email gets its rows in a random order (seeded by request id and epoch), relabelled A to H, N stays last. Now the position says nothing, and the model must read the money column and the other columns.
+
+- Reuse `shuffle_table()` from `src/argo/models/system_v2_shuffled.py`.
+- Add a `shuffle_rows` option to `history_examples()` and `make_example()` in `src/argo/models/train.py`, and a `--shuffle-rows` flag to `scripts/train_v2.py`.
+- The header "best money first" must go when the rows are shuffled (say "ships that can do the job" instead), else the prompt lies.
+- Test time: run the new brain on the normal sorted table **and** on the shuffled table. A brain that reads the numbers scores about the same on both.
+
+## Cause 2 and fix 2: the made-up notebook lines almost always point to "no ship"
+
+`fake_line()` in `src/argo/models/train.py` has 5 kinds. Three of them (closed load port, closed discharge port, blocked customer) make the answer N. Only `refused_ship` moves the answer to another ship. The model never learned "a note can make line B right". And with the rows sorted, a note that moves the answer away from A is rare anyway.
+
+**Fix: a new mix of made-up lines.**
+
+| Kind | Effect | Share |
+|---|---|---|
+| refused ship (named) | answer moves to the next ship | 25% |
+| age limit ("only ships of N years or younger") | rows too old are out, answer moves | 15% |
+| no scrubber ships for this customer | rows with scrubber are out | 15% |
+| closed port / blocked customer | answer N | 15% |
+| distractor (note about another port, customer or ship) | answer stays | 30% |
+
+- Use **only invented names** for ports, customers and ships in made-up lines (e.g. "Port Velmora", "Kestrel Trading"), plus the real ship rows of the email. Then we do not need `brain.fake_exclude`, which was written from knowledge of the future changes (a weak point named in `docs/STATUS.md`). Remove it.
+- Ship facts for the age and scrubber lines come from the table row (build year, scrubber), as in the filter extra.
+- Combine with fix 1: shuffled rows **and** the new notebook lines in the same training.
+
+## How we check (all on history, never on the stream)
+
+dev has no real changes, so the obey test is the fair measure for the notebook. The stream is only for the final run.
+
+Extend `scripts/obey_test.py`:
+- report the obey rate per kind (moves to another ship / moves to N),
+- add a **false-obey rate**: share of distractor lines where the answer changes (should stay low),
+- use 60 dev emails instead of 30 (n=30 is weak), with invented names only.
+
+**Gates:**
+
+| Gate | Check | Bar |
+|---|---|---|
+| R1 | dev top-1, sorted table | at least 87.1% (B3 dev 89.1% minus 2) |
+| R2 | dev top-1, shuffled table | at least 85% (today V2-shuffled: 56.3%) |
+| R3 | obey rate, made-up lines | at least 80% |
+| R4 | false-obey on distractors | at most 10% |
+
+Only when R1 to R4 pass: one full stream run each for the new brain without notebook (V2s) and with the notebook (V4a-s, keyword librarian and router as now). Name them as new runs in the report and count them (tuning discipline, `docs/STATUS.md` section 11).
+
+## Order of tries (at most 4, stop when the gates pass)
+
+1. Shuffle only, plain prompt (fix 1). Checks R1 and R2. Tells us if the 3B can read the numbers at all.
+2. Shuffle plus new notebook mix (fix 1 + 2), lr 2e-5, 2 epochs. Checks R1 to R4.
+3. Same with lr 5e-5 (the night saw more obeying at higher lr, but lower dev).
+4. Same with notebook examples oversampled ×2.
+
+If try 1 fails R2: the 3B cannot read the table well. Then stop and decide about a bigger model (see the Colab check).
+If tries 2 to 4 fail R3: write down the best numbers and stop. Do not keep tuning.
+
+## Time and memory on the laptop (from the night)
+
+- One training run: about 15 to 25 minutes (V2 took 15.5 min; the notebook run with 1,427 examples took 23 min).
+- dev check: about 1 to 2 minutes. Obey test (60 emails): about 1 minute.
+- All 4 tries: about 2 hours. Plus 2 full stream runs: about 10 minutes.
+- Memory: training peaked at 4.2 GB, inference at 3.9 GB. Same rules as the night (`docs/NIGHT_RUN.md` B1a): every model job through `scripts/guard.py`, LoRA only via `scripts/mlx_lora.py` (batch 1, max-seq-length 1024, 8 layers), one model job at a time, `caffeinate -dimsu` started and checked with `pgrep -fl "caffeinate -dimsu"`.
+- Shuffling does not make prompts longer. The new notebook lines are short; check that no more than 2% of examples are dropped for length.
+
+## Files
+
+- change: `src/argo/models/train.py`, `scripts/train_v2.py`, `scripts/obey_test.py`, `src/argo/models/prompt.py` (header text when shuffled), `configs/night.yaml` (new `brain2:` section, old one stays)
+- new: `tests/test_train_shuffle.py` (rows permuted deterministically, labels map back, N last, header text), tests for the new fake kinds (invented names only, effect is right)
+- results: `runs/brain2/...`, a `results/brain2_choice.json`, a short section in `docs/STATUS.md`
+
+## Not in this plan
+
+- No change to the filter extra, the router or the librarian.
+- No bigger model on the laptop (7B training would likely break the 5 GB rule). That is the Colab question.
+- No new stream runs before the gates pass.
