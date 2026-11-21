@@ -90,3 +90,26 @@ If tries 2 to 4 fail R3: write down the best numbers and stop. Do not keep tunin
 - No change to the filter extra, the router or the librarian.
 - No bigger model on the laptop (7B training would likely break the 5 GB rule). That is the Colab question.
 - No new stream runs before the gates pass.
+
+## Results
+
+### Try 1 (21 Nov, 11:04-11:31): shuffled rows, plain prompt. Failed R1 and R2, stop rule applies.
+
+Source: `results/brain2_try1_gates.json`, `runs/brain2/try1.out`. dev, n=238. Training 727 examples, 0 dropped, peak 4.2 GB, no guard kill.
+
+| Checkpoint | dev sorted | picks A (sorted) | dev shuffled | picks A (shuffled) |
+|---|---:|---:|---:|---:|
+| V2 (night, for comparison) | 89.1 | 100 | 56.3 | 100 |
+| step 363 | 57.1 | 45.8 | 66.8 | 34.3 |
+| step 726 | 47.1 | 25.9 | 65.1 | 25.9 |
+| step 1089 | 71.8 | 69.9 | 67.2 | 47.0 |
+| step 1454 (chosen) | 71.0 | 63.3 | 73.1 | 36.1 |
+
+What it means, in simple words:
+- The position trick is gone: on shuffled tables the new brain does better than V2 (73.1 vs 56.3).
+- But it cannot read the money column well enough: on the normal sorted table it falls from 89.1 to 71.0. Comparing numbers like "127k" against "119k" in a table is hard for a 3B model.
+- By the stop rule, tries 2 to 4 are not run. Next step is a decision (below).
+
+Ideas for the decision (not done):
+- **Give the rank as a column.** Add "money rank" (1 = best) to each row. The calculator already knows the rank, so this hides nothing. The brain then does not need to compare numbers; it must only learn to leave rank 1 when a note says so. With shuffled rows it must read the column, not the position. About 25 minutes on the laptop.
+- **Bigger model** (7B), see the Colab check.
