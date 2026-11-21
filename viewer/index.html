@@ -41,8 +41,8 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .tag.a { background: var(--a); } .tag.b { background: var(--b); } .tag.ok { background: var(--ok); } .tag.bad { background: var(--bad); }
 .tag.grey { background: var(--mark); }
 tr.right td { background: color-mix(in srgb, var(--ok) 14%, transparent); }
-.who { border-left: 4px solid var(--a); }
-.who.b { border-left-color: var(--b); }
+.who { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a) 40%, transparent); }
+.who.b { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--b) 40%, transparent); }
 .big { font-size: 18px; font-weight: 600; }
 .reply { background: var(--soft); border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
 ul.nb { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
