@@ -1,0 +1,115 @@
+{
+  "_about": "Written by Claude (Opus 5.5) during the night run of 20/21 Nov 2026, AFTER the keyword router was written and without changing the router afterwards. Five new wordings per reason code that Paul's operator (argo-sim/operator_sim.py) can produce, plus the version-1 silent scrubber message of our wrapper. Placeholders: {good} the right ship, {bad} the proposed ship, {charterer}, {year} build year of the proposed ship, {diff} a money difference. Used only by scripts/score_context.py to test the routers on wordings they were not fitted to. The reason-to-bin truth is NOT in this file; it lives in scripts/score_context.py.",
+  "port_closed": [
+    "Can't quote this, the discharge port is shut at the moment.",
+    "That port is off limits right now, nobody is calling there. Pass.",
+    "We are not sending anything there while the port is down. Decline it.",
+    "Port is not working for us at the moment, so no offer on this one.",
+    "Leave it. Operations at that port are suspended until further notice."
+  ],
+  "charterer_blacklisted": [
+    "{charterer} is off our list, finance stopped them. Pass.",
+    "No business with {charterer} for now, they still owe us money. Decline.",
+    "We stopped quoting {charterer}, check the latest memo.",
+    "{charterer} is blocked on our side. Say no politely.",
+    "Not for {charterer}, management cut them off last month."
+  ],
+  "no_feasible_ship": [
+    "Nobody in the fleet can be there on time or take that much. Decline.",
+    "We have no ship that fits these dates or this size. Pass.",
+    "Every ship of ours is either too late or too small for this. No offer.",
+    "Fleet is fully out of position for this cargo, decline.",
+    "No vessel of ours gets there before cancelling with enough room. Say no."
+  ],
+  "no_ship_allowed_by_customer_rules": [
+    "None of our ships works for them on this one. Decline.",
+    "There's nothing suitable for this charterer here. Pass.",
+    "We cannot put anything of ours on this for them. Decline politely.",
+    "Not one of ours qualifies for this customer and trade. No offer.",
+    "Doesn't work for us with any ship, leave it."
+  ],
+  "should_offer": [
+    "Why decline? {good} can do it.",
+    "Offer it, {good} fits fine.",
+    "Don't pass on this one, put {good} on it.",
+    "We have {good} for this, quote it.",
+    "This is doable. Go with {good}."
+  ],
+  "vessel_sold": [
+    "{bad} left the fleet, she has new owners. Use {good}.",
+    "We no longer own {bad}. Put {good} on it.",
+    "{bad} was handed over to her buyers, offer {good}.",
+    "Forget {bad}, she isn't ours since the sale. {good}.",
+    "{bad} belongs to someone else now. Go with {good}."
+  ],
+  "unknown_vessel": [
+    "I don't know that ship, it's not in our fleet. Use {good}.",
+    "That vessel isn't one of ours. Take {good}.",
+    "No such ship on our list. {good} please.",
+    "We don't operate that one. Offer {good}.",
+    "Wrong ship name, that's not ours. {good} instead."
+  ],
+  "misses_cancelling": [
+    "{bad} arrives after the window closes. {good} instead.",
+    "{bad} is late for these dates, go with {good}.",
+    "{bad} won't be there before the cancelling date. Take {good}.",
+    "Timing doesn't work for {bad}, {good} gets there in time.",
+    "{bad} opens too late to make it. {good}."
+  ],
+  "intake": [
+    "{bad} can't take the full quantity. {good} instead.",
+    "Not enough room on {bad} for this parcel. Use {good}.",
+    "{bad} is too small for this cargo, take {good}.",
+    "{bad} would short-ship the cargo at that draft. {good}.",
+    "The quantity doesn't fit on {bad}. Go with {good}."
+  ],
+  "house_max_ballast": [
+    "{bad} is way out of position. Take {good}.",
+    "Too long an empty run for {bad}, use {good}.",
+    "{bad} is miles away, we don't send ships that far empty. {good}.",
+    "Not {bad}, she is on the wrong side of the map. {good} instead.",
+    "{bad} would have to sail empty for ages. {good}."
+  ],
+  "customer_max_age_15": [
+    "{charterer} wants ships under 15 years, {bad} is a {year} build. {good}.",
+    "{bad} is too old for {charterer}. Use {good}.",
+    "{charterer} has an age limit and {bad} ({year}) is over it. {good} instead.",
+    "For {charterer} the ship must be 15 years or newer, so not {bad}. {good}.",
+    "{charterer} won't charter a {year} ship like {bad}. Go with {good}."
+  ],
+  "customer_refuses_ship": [
+    "{charterer} won't have {bad} after the claims last year. {good}.",
+    "{charterer} does not want {bad} again, bad history. Use {good}.",
+    "Not {bad} with {charterer}, they had a dispute with her. {good} instead.",
+    "{charterer} turned {bad} down before, they had damage on cargo. {good}.",
+    "{bad} is a no-go for {charterer}. Take {good}."
+  ],
+  "customer_no_scrubber": [
+    "{charterer} won't take scrubber-fitted ships now. {good} instead.",
+    "No scrubber ships for {charterer}, their receivers forbid open-loop washwater. {good}.",
+    "{bad} has a scrubber and {charterer} says no to those. Use {good}.",
+    "{charterer} stopped accepting ships with scrubbers. Go with {good}.",
+    "For {charterer} it has to be a ship without a scrubber, so {good}."
+  ],
+  "customer_no_scrubber_silent": [
+    "No. {good}.",
+    "Take {good} instead.",
+    "Not this one, {good}.",
+    "Use {good}.",
+    "No, go with {good}."
+  ],
+  "better_economics": [
+    "{good} earns about USD {diff} more on this voyage. Go with {good}.",
+    "{good} gives a better voyage result. Use her.",
+    "{good} makes more money on this one, pick {good}.",
+    "Numbers favour {good}, she is clearly the better earner here.",
+    "{good} is the more profitable ship. Take {good}."
+  ],
+  "better_economics_ets": [
+    "With the carbon allowances counted, {good} comes out ahead. {good}.",
+    "Once you deduct emissions, {good} pays better. Use {good}.",
+    "{good} wins after the EU allowance charge. Go with {good}.",
+    "Include the CO2 charge and {good} is about USD {diff} better. {good}.",
+    "{bad} burns more on the EU legs, {good} is better net. {good}."
+  ]
+}

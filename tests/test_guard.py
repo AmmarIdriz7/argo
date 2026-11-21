@@ -27,7 +27,7 @@ GROW = "import time\nx=[]\nfor _ in range(400):\n    x.append(bytearray(10*1024*
 def test_guard_kills_growing_job(tmp_path):
     log = tmp_path / "guard.log"
     cmd = [sys.executable, str(GUARD), "--name", "grow", "--max-gb", "0.3", "--min-free-gb", "0",
-           "--interval", "0.1", "--log", str(log), "--", sys.executable, "-c", GROW]  # fmt: skip
+           "--interval", "0.1", "--log", str(log), "--lock", str(tmp_path / "m.lock"), "--", sys.executable, "-c", GROW]  # fmt: skip
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
     assert proc.returncode == guard.KILLED
     last = json.loads(log.read_text().splitlines()[-1])
@@ -44,7 +44,7 @@ def test_guard_sees_gpu_memory(tmp_path):
     """MLX arrays live in GPU memory that RSS does not show. The guard must still kill the job."""
     log = tmp_path / "guard.log"
     cmd = [sys.executable, str(GUARD), "--name", "mlx-grow", "--max-gb", "0.8", "--min-free-gb", "0",
-           "--interval", "0.1", "--log", str(log), "--", sys.executable, "-c", MLX_GROW]  # fmt: skip
+           "--interval", "0.1", "--log", str(log), "--lock", str(tmp_path / "m.lock"), "--", sys.executable, "-c", MLX_GROW]  # fmt: skip
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
     assert proc.returncode == guard.KILLED, proc.stderr
     assert json.loads(log.read_text().splitlines()[-1])["peak_gb"] > 0.8
@@ -53,7 +53,17 @@ def test_guard_sees_gpu_memory(tmp_path):
 def test_guard_passes_small_job(tmp_path):
     log = tmp_path / "guard.log"
     cmd = [sys.executable, str(GUARD), "--max-gb", "2", "--min-free-gb", "0", "--interval", "0.1",
-           "--log", str(log), "--", sys.executable, "-c", "print('hi')"]  # fmt: skip
+           "--log", str(log), "--lock", str(tmp_path / "m.lock"), "--", sys.executable, "-c", "print('hi')"]  # fmt: skip
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
     assert proc.returncode == 0
     assert json.loads(log.read_text().splitlines()[-1])["event"] == "end"
+
+
+def test_lock_runs_jobs_one_after_another(tmp_path):
+    """Two guarded jobs with the same lock never overlap."""
+    log, lock, out = tmp_path / "guard.log", tmp_path / "m.lock", tmp_path / "order.txt"
+    code = f"import time; open({str(out)!r},'a').write('s'); time.sleep(0.6); open({str(out)!r},'a').write('e')"
+    base = [sys.executable, str(GUARD), "--min-free-gb", "0", "--interval", "0.1", "--log", str(log), "--lock", str(lock), "--"]
+    procs = [subprocess.Popen([*base, sys.executable, "-c", code]) for _ in range(2)]
+    assert [p.wait(timeout=60) for p in procs] == [0, 0]
+    assert out.read_text() == "sese"

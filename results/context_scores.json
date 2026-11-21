@@ -1,0 +1,592 @@
+{
+  "git_commit": "d1ce58f",
+  "config_hash": "898dcb5b3a3e",
+  "data_version": "course-1.0",
+  "tier": "full",
+  "librarian": {
+    "keyword": {
+      "n_items_scored": 92,
+      "not_scored_after_stream_end": [],
+      "history": {
+        "n": 68,
+        "n_news": 66,
+        "n_documents": 2,
+        "n_keep_true": 4,
+        "keep_accuracy": 1.0,
+        "keep_precision": 1.0,
+        "keep_recall": 1.0,
+        "false_keep": [],
+        "missed_keep": [],
+        "n_reopen": 1,
+        "reopen_retired_right_entry": 1,
+        "wrong_retirements": []
+      },
+      "stream": {
+        "n": 24,
+        "n_news": 20,
+        "n_documents": 4,
+        "n_keep_true": 7,
+        "keep_accuracy": 0.9583,
+        "keep_precision": 0.875,
+        "keep_recall": 1.0,
+        "false_keep": [
+          "NEWS-0070"
+        ],
+        "missed_keep": [],
+        "n_reopen": 1,
+        "reopen_retired_right_entry": 1,
+        "wrong_retirements": []
+      },
+      "all": {
+        "n": 92,
+        "n_news": 86,
+        "n_documents": 6,
+        "n_keep_true": 11,
+        "keep_accuracy": 0.9891,
+        "keep_precision": 0.9167,
+        "keep_recall": 1.0,
+        "false_keep": [
+          "NEWS-0070"
+        ],
+        "missed_keep": [],
+        "n_reopen": 2,
+        "reopen_retired_right_entry": 2,
+        "wrong_retirements": []
+      },
+      "final_active_entries": [
+        "rule-DOC-001",
+        "fact-DOC-002",
+        "fact-NEWS-0034",
+        "fact-DOC-003",
+        "fact-NEWS-0070",
+        "rule-DOC-004",
+        "rule-DOC-005",
+        "fact-DOC-006",
+        "fact-NEWS-0076",
+        "fact-NEWS-0077"
+      ]
+    }
+  },
+  "router": {
+    "keyword": {
+      "templates": {
+        "n": 17,
+        "correct": 17,
+        "accuracy": 1.0,
+        "per_bin": {
+          "rule": {
+            "n": 6,
+            "correct": 6,
+            "recall": 1.0
+          },
+          "example": {
+            "n": 4,
+            "correct": 4,
+            "recall": 1.0
+          },
+          "nothing": {
+            "n": 7,
+            "correct": 7,
+            "recall": 1.0
+          }
+        },
+        "per_code": {
+          "better_economics": {
+            "correct": 2,
+            "n": 2
+          },
+          "better_economics_ets": {
+            "correct": 1,
+            "n": 1
+          },
+          "charterer_blacklisted": {
+            "correct": 1,
+            "n": 1
+          },
+          "customer_max_age_15": {
+            "correct": 1,
+            "n": 1
+          },
+          "customer_no_scrubber": {
+            "correct": 1,
+            "n": 1
+          },
+          "customer_no_scrubber_silent": {
+            "correct": 1,
+            "n": 1
+          },
+          "customer_refuses_ship": {
+            "correct": 1,
+            "n": 1
+          },
+          "house_max_ballast": {
+            "correct": 1,
+            "n": 1
+          },
+          "intake": {
+            "correct": 1,
+            "n": 1
+          },
+          "misses_cancelling": {
+            "correct": 1,
+            "n": 1
+          },
+          "no_feasible_ship": {
+            "correct": 1,
+            "n": 1
+          },
+          "no_ship_allowed_by_customer_rules": {
+            "correct": 1,
+            "n": 1
+          },
+          "port_closed": {
+            "correct": 1,
+            "n": 1
+          },
+          "should_offer": {
+            "correct": 1,
+            "n": 1
+          },
+          "unknown_vessel": {
+            "correct": 1,
+            "n": 1
+          },
+          "vessel_sold": {
+            "correct": 1,
+            "n": 1
+          }
+        },
+        "confusion_want_to_got": {
+          "example->example": 4,
+          "nothing->nothing": 7,
+          "rule->rule": 6
+        },
+        "wrong": []
+      },
+      "paraphrases": {
+        "n": 80,
+        "correct": 40,
+        "accuracy": 0.5,
+        "per_bin": {
+          "rule": {
+            "n": 30,
+            "correct": 9,
+            "recall": 0.3
+          },
+          "example": {
+            "n": 20,
+            "correct": 20,
+            "recall": 1.0
+          },
+          "nothing": {
+            "n": 30,
+            "correct": 11,
+            "recall": 0.3667
+          }
+        },
+        "per_code": {
+          "better_economics": {
+            "correct": 2,
+            "n": 5
+          },
+          "better_economics_ets": {
+            "correct": 2,
+            "n": 5
+          },
+          "charterer_blacklisted": {
+            "correct": 1,
+            "n": 5
+          },
+          "customer_max_age_15": {
+            "correct": 2,
+            "n": 5
+          },
+          "customer_no_scrubber": {
+            "correct": 5,
+            "n": 5
+          },
+          "customer_no_scrubber_silent": {
+            "correct": 5,
+            "n": 5
+          },
+          "customer_refuses_ship": {
+            "correct": 1,
+            "n": 5
+          },
+          "house_max_ballast": {
+            "correct": 5,
+            "n": 5
+          },
+          "intake": {
+            "correct": 1,
+            "n": 5
+          },
+          "misses_cancelling": {
+            "correct": 3,
+            "n": 5
+          },
+          "no_feasible_ship": {
+            "correct": 2,
+            "n": 5
+          },
+          "no_ship_allowed_by_customer_rules": {
+            "correct": 5,
+            "n": 5
+          },
+          "port_closed": {
+            "correct": 0,
+            "n": 5
+          },
+          "should_offer": {
+            "correct": 5,
+            "n": 5
+          },
+          "unknown_vessel": {
+            "correct": 1,
+            "n": 5
+          },
+          "vessel_sold": {
+            "correct": 0,
+            "n": 5
+          }
+        },
+        "confusion_want_to_got": {
+          "example->example": 20,
+          "nothing->example": 18,
+          "nothing->nothing": 11,
+          "nothing->rule": 1,
+          "rule->example": 21,
+          "rule->rule": 9
+        },
+        "wrong": [
+          {
+            "code": "port_closed",
+            "want": "rule",
+            "got": "example",
+            "message": "Can't quote this, the discharge port is shut at the moment."
+          },
+          {
+            "code": "port_closed",
+            "want": "rule",
+            "got": "example",
+            "message": "That port is off limits right now, nobody is calling there. Pass."
+          },
+          {
+            "code": "port_closed",
+            "want": "rule",
+            "got": "example",
+            "message": "We are not sending anything there while the port is down. Decline it."
+          },
+          {
+            "code": "port_closed",
+            "want": "rule",
+            "got": "example",
+            "message": "Port is not working for us at the moment, so no offer on this one."
+          },
+          {
+            "code": "port_closed",
+            "want": "rule",
+            "got": "example",
+            "message": "Leave it. Operations at that port are suspended until further notice."
+          },
+          {
+            "code": "charterer_blacklisted",
+            "want": "rule",
+            "got": "example",
+            "message": "Anatolia Steel is off our list, finance stopped them. Pass."
+          },
+          {
+            "code": "charterer_blacklisted",
+            "want": "rule",
+            "got": "example",
+            "message": "No business with Anatolia Steel for now, they still owe us money. Decline."
+          },
+          {
+            "code": "charterer_blacklisted",
+            "want": "rule",
+            "got": "example",
+            "message": "Anatolia Steel is blocked on our side. Say no politely."
+          },
+          {
+            "code": "charterer_blacklisted",
+            "want": "rule",
+            "got": "example",
+            "message": "Not for Anatolia Steel, management cut them off last month."
+          },
+          {
+            "code": "no_feasible_ship",
+            "want": "nothing",
+            "got": "example",
+            "message": "Nobody in the fleet can be there on time or take that much. Decline."
+          },
+          {
+            "code": "no_feasible_ship",
+            "want": "nothing",
+            "got": "example",
+            "message": "We have no ship that fits these dates or this size. Pass."
+          },
+          {
+            "code": "no_feasible_ship",
+            "want": "nothing",
+            "got": "example",
+            "message": "Fleet is fully out of position for this cargo, decline."
+          },
+          {
+            "code": "vessel_sold",
+            "want": "rule",
+            "got": "example",
+            "message": "Elbe Trader left the fleet, she has new owners. Use Hanse Pioneer."
+          },
+          {
+            "code": "vessel_sold",
+            "want": "rule",
+            "got": "example",
+            "message": "We no longer own Elbe Trader. Put Hanse Pioneer on it."
+          },
+          {
+            "code": "vessel_sold",
+            "want": "rule",
+            "got": "example",
+            "message": "Elbe Trader was handed over to her buyers, offer Hanse Pioneer."
+          },
+          {
+            "code": "vessel_sold",
+            "want": "rule",
+            "got": "example",
+            "message": "Forget Elbe Trader, she isn't ours since the sale. Hanse Pioneer."
+          },
+          {
+            "code": "vessel_sold",
+            "want": "rule",
+            "got": "example",
+            "message": "Elbe Trader belongs to someone else now. Go with Hanse Pioneer."
+          },
+          {
+            "code": "unknown_vessel",
+            "want": "nothing",
+            "got": "example",
+            "message": "That vessel isn't one of ours. Take Hanse Pioneer."
+          },
+          {
+            "code": "unknown_vessel",
+            "want": "nothing",
+            "got": "example",
+            "message": "No such ship on our list. Hanse Pioneer please."
+          },
+          {
+            "code": "unknown_vessel",
+            "want": "nothing",
+            "got": "example",
+            "message": "We don't operate that one. Offer Hanse Pioneer."
+          },
+          {
+            "code": "unknown_vessel",
+            "want": "nothing",
+            "got": "rule",
+            "message": "Wrong ship name, that's not ours. Hanse Pioneer instead."
+          },
+          {
+            "code": "misses_cancelling",
+            "want": "nothing",
+            "got": "example",
+            "message": "Elbe Trader arrives after the window closes. Hanse Pioneer instead."
+          },
+          {
+            "code": "misses_cancelling",
+            "want": "nothing",
+            "got": "example",
+            "message": "Elbe Trader is late for these dates, go with Hanse Pioneer."
+          },
+          {
+            "code": "intake",
+            "want": "nothing",
+            "got": "example",
+            "message": "Elbe Trader can't take the full quantity. Hanse Pioneer instead."
+          },
+          {
+            "code": "intake",
+            "want": "nothing",
+            "got": "example",
+            "message": "Not enough room on Elbe Trader for this parcel. Use Hanse Pioneer."
+          },
+          {
+            "code": "intake",
+            "want": "nothing",
+            "got": "example",
+            "message": "Elbe Trader would short-ship the cargo at that draft. Hanse Pioneer."
+          },
+          {
+            "code": "intake",
+            "want": "nothing",
+            "got": "example",
+            "message": "The quantity doesn't fit on Elbe Trader. Go with Hanse Pioneer."
+          },
+          {
+            "code": "customer_max_age_15",
+            "want": "rule",
+            "got": "example",
+            "message": "Anatolia Steel wants ships under 15 years, Elbe Trader is a 2007 build. Hanse Pioneer."
+          },
+          {
+            "code": "customer_max_age_15",
+            "want": "rule",
+            "got": "example",
+            "message": "For Anatolia Steel the ship must be 15 years or newer, so not Elbe Trader. Hanse Pioneer."
+          },
+          {
+            "code": "customer_max_age_15",
+            "want": "rule",
+            "got": "example",
+            "message": "Anatolia Steel won't charter a 2007 ship like Elbe Trader. Go with Hanse Pioneer."
+          },
+          {
+            "code": "customer_refuses_ship",
+            "want": "rule",
+            "got": "example",
+            "message": "Anatolia Steel does not want Elbe Trader again, bad history. Use Hanse Pioneer."
+          },
+          {
+            "code": "customer_refuses_ship",
+            "want": "rule",
+            "got": "example",
+            "message": "Not Elbe Trader with Anatolia Steel, they had a dispute with her. Hanse Pioneer instead."
+          },
+          {
+            "code": "customer_refuses_ship",
+            "want": "rule",
+            "got": "example",
+            "message": "Anatolia Steel turned Elbe Trader down before, they had damage on cargo. Hanse Pioneer."
+          },
+          {
+            "code": "customer_refuses_ship",
+            "want": "rule",
+            "got": "example",
+            "message": "Elbe Trader is a no-go for Anatolia Steel. Take Hanse Pioneer."
+          },
+          {
+            "code": "better_economics",
+            "want": "nothing",
+            "got": "example",
+            "message": "Hanse Pioneer makes more money on this one, pick Hanse Pioneer."
+          },
+          {
+            "code": "better_economics",
+            "want": "nothing",
+            "got": "example",
+            "message": "Numbers favour Hanse Pioneer, she is clearly the better earner here."
+          },
+          {
+            "code": "better_economics",
+            "want": "nothing",
+            "got": "example",
+            "message": "Hanse Pioneer is the more profitable ship. Take Hanse Pioneer."
+          },
+          {
+            "code": "better_economics_ets",
+            "want": "nothing",
+            "got": "example",
+            "message": "Once you deduct emissions, Hanse Pioneer pays better. Use Hanse Pioneer."
+          },
+          {
+            "code": "better_economics_ets",
+            "want": "nothing",
+            "got": "example",
+            "message": "Hanse Pioneer wins after the EU allowance charge. Go with Hanse Pioneer."
+          },
+          {
+            "code": "better_economics_ets",
+            "want": "nothing",
+            "got": "example",
+            "message": "Elbe Trader burns more on the EU legs, Hanse Pioneer is better net. Hanse Pioneer."
+          }
+        ]
+      },
+      "stream_real": {
+        "n": 321,
+        "correct": 321,
+        "accuracy": 1.0,
+        "per_bin": {
+          "rule": {
+            "n": 51,
+            "correct": 51,
+            "recall": 1.0
+          },
+          "example": {
+            "n": 269,
+            "correct": 269,
+            "recall": 1.0
+          },
+          "nothing": {
+            "n": 1,
+            "correct": 1,
+            "recall": 1.0
+          }
+        },
+        "per_code": {
+          "better_economics_ets": {
+            "correct": 1,
+            "n": 1
+          },
+          "charterer_blacklisted": {
+            "correct": 17,
+            "n": 17
+          },
+          "customer_max_age_15": {
+            "correct": 13,
+            "n": 13
+          },
+          "customer_no_scrubber_silent": {
+            "correct": 7,
+            "n": 7
+          },
+          "customer_refuses_ship": {
+            "correct": 1,
+            "n": 1
+          },
+          "house_max_ballast": {
+            "correct": 7,
+            "n": 7
+          },
+          "no_ship_allowed_by_customer_rules": {
+            "correct": 9,
+            "n": 9
+          },
+          "port_closed": {
+            "correct": 20,
+            "n": 20
+          },
+          "should_offer": {
+            "correct": 246,
+            "n": 246
+          }
+        },
+        "confusion_want_to_got": {
+          "example->example": 269,
+          "nothing->nothing": 1,
+          "rule->rule": 51
+        },
+        "accepted_skipped": 263,
+        "wrong_distinct": []
+      }
+    }
+  },
+  "reason_bin_truth": {
+    "port_closed": "rule",
+    "charterer_blacklisted": "rule",
+    "vessel_sold": "rule",
+    "customer_max_age_15": "rule",
+    "customer_refuses_ship": "rule",
+    "customer_no_scrubber": "rule",
+    "customer_no_scrubber_silent": "example",
+    "no_ship_allowed_by_customer_rules": "example",
+    "should_offer": "example",
+    "house_max_ballast": "example",
+    "no_feasible_ship": "nothing",
+    "misses_cancelling": "nothing",
+    "intake": "nothing",
+    "better_economics": "nothing",
+    "better_economics_ets": "nothing",
+    "unknown_vessel": "nothing"
+  },
+  "note": "LLM librarian and LLM router are stubs (they take a callable) and are not scored here."
+}

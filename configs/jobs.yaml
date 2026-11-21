@@ -1,0 +1,15 @@
+# Night job list for scripts/queue.py (docs/NIGHT_RUN.md B6). Run in this order, one at a time, each through
+# scripts/guard.py. A job is skipped when runs/<id>/scores.json or runs/<id>/done.json exists.
+# Append new jobs at the end; the queue reads this file again after every job.
+jobs:
+  # systems without a model (seconds each)
+  - {id: b0-full, system: B0, tier: full}
+  - {id: b1-full, system: B1, tier: full}
+  - {id: b2-full, system: B2, tier: full}
+  - {id: b3-full, system: B3, tier: full}
+  - {id: b4-full, system: B4, tier: full}
+  - {id: b5-full, system: B5, tier: full}
+  - {id: b3-dev, system: B3, tier: dev}
+  # B6 job 1: V1 on dev (prompt checks), then on the stream and exams
+  - {id: v1-dev, system: V1, tier: dev, model: mlx-community/Qwen2.5-3B-Instruct-4bit}
+  - {id: v1-full, system: V1, tier: full, model: mlx-community/Qwen2.5-3B-Instruct-4bit}

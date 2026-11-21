@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+import fcntl
 import json
 import os
 import signal
@@ -29,6 +30,7 @@ import psutil
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_LOG = ROOT / "runs" / "night" / "guard.log"
+DEFAULT_LOCK = ROOT / "runs" / "night" / "model.lock"
 KILLED = 137
 GB = 1024**3
 
@@ -108,7 +110,19 @@ def log_line(path: Path, record: dict) -> None:
         f.write(json.dumps(record) + "\n")
 
 
-def run(cmd: list[str], name: str, max_gb: float, min_free_gb: float, interval: float, log: Path) -> int:
+def run(cmd: list[str], name: str, max_gb: float, min_free_gb: float, interval: float, log: Path,
+        lock: Path | None = DEFAULT_LOCK) -> int:  # fmt: skip
+    """Run cmd under the guard. With a lock file, only one guarded job runs at a time on the laptop
+    (B1 rule 10): a second job waits here until the first one ends."""
+    if lock is not None:
+        lock.parent.mkdir(parents=True, exist_ok=True)
+        handle = lock.open("w")
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            log_line(log, {"event": "waiting", "name": name})
+            print(f"[guard] {name} waits for the running model job to end", file=sys.stderr)
+            fcntl.flock(handle, fcntl.LOCK_EX)
     log_line(log, {"event": "start", "name": name, "cmd": cmd, "max_gb": max_gb, "min_free_gb": min_free_gb})
     child = subprocess.Popen(cmd, start_new_session=True)
     proc = psutil.Process(child.pid)
@@ -140,12 +154,14 @@ def main() -> None:
     ap.add_argument("--min-free-gb", type=float, default=1.5)
     ap.add_argument("--interval", type=float, default=2.0)
     ap.add_argument("--log", type=Path, default=DEFAULT_LOG)
+    ap.add_argument("--lock", type=Path, default=DEFAULT_LOCK, help="one guarded job at a time")
+    ap.add_argument("--no-lock", action="store_true")
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     cmd = a.cmd[1:] if a.cmd[:1] == ["--"] else a.cmd
     if not cmd:
         ap.error("no command given after --")
-    sys.exit(run(cmd, a.name, a.max_gb, a.min_free_gb, a.interval, a.log))
+    sys.exit(run(cmd, a.name, a.max_gb, a.min_free_gb, a.interval, a.log, None if a.no_lock else a.lock))
 
 
 if __name__ == "__main__":

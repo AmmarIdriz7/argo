@@ -6,7 +6,9 @@ Rules kept here (docs/NIGHT_RUN.md B4.1, P1, version-1 fallback):
 * table numbers come from the label's `ship_evals` through the fixed allow-list `QUOTE_FIELDS` only;
 * only feasible ships are listed, at most `max_rows`, best money first;
 * ship facts only for ships owned at the request time;
-* documents and news as text only, visible when `available_at <= t`.
+* documents and news as text only, visible when `available_at <= t`;
+* the ship nickname is not shown (lead decision): it equals the hidden structured lexicon and would give the
+  nickname exam away. `ShipQuote.nickname` is a required str in the contract, so it is always "".
 
 The B4.1 column "EU carbon cost" is left out in version 1: its only source is `ets_cost_usd`, which is 0 before
 the ETS memo and so gives the change date away (B4.1, last check). The money columns do not depend on ETS
@@ -96,8 +98,12 @@ class Course:
 
     @classmethod
     def from_config(cls, cfg: dict) -> Course:
-        return cls(REPO / cfg["data"]["sim_dir"], cfg["table"]["max_rows"], cfg["data"]["verify_hashes"],
-                   cfg["table"]["handbook_at"])  # fmt: skip
+        course = cls(REPO / cfg["data"]["sim_dir"], cfg["table"]["max_rows"], cfg["data"]["verify_hashes"],
+                     cfg["table"]["handbook_at"])  # fmt: skip
+        if cfg["data"]["version"] != course.manifest["version"]:
+            raise ValueError(f"config data.version {cfg['data']['version']!r} but manifest has "
+                             f"{course.manifest['version']!r}")  # fmt: skip
+        return course
 
     # ------------------------------------------------------------------ checks
     def verify(self) -> None:
@@ -134,7 +140,7 @@ class Course:
             v, pos = self.vessels[vid], r["fleet_positions"][vid]
             arrival = ts(e["arrival_load"])
             rows.append(dict(
-                vessel_id=vid, name=v["name"], nickname=v["nickname"], size_class=v["size_class"],
+                vessel_id=vid, name=v["name"], nickname="", size_class=v["size_class"],
                 build_year=v["build_year"], scrubber=v["scrubber"], open_port=pos["open_port"], open_at=ts(pos["open_at"]),
                 ballast_nm=e["ballast_nm"], arrival_load=arrival,
                 margin_days=round((cancelling - arrival).total_seconds() / 86400, 1),
@@ -212,16 +218,22 @@ class Course:
         return ts(self.manifest["periods"]["stream"][0])
 
     def days(self) -> list[Day]:
-        """Every calendar day of the stream, in order. A day carries the items with previous day 00:00 < available_at
-        <= this day 00:00 (items before the stream start are in `before_stream`)."""
+        """Every calendar day of the stream, in order. A day carries the news and documents with
+        day 00:00 <= available_at < next day 00:00 (items before the stream start are in `before_stream`).
+
+        Visibility rule (lead decision, same as B4's news_at): an item is visible to an email when
+        available_at <= received_at. A day's items are therefore not all visible at 00:00; the harness releases
+        each item just before the first email at or after its available_at (see `visible_at`)."""
         start, end = self.stream_start, ts(self.manifest["periods"]["stream"][1])
         stream = self.requests("stream")
         probes = self.requests("weekly")
+        far = ts("2100-01-01T00:00:00Z")
+        all_news, all_docs = self.news_at(far), self.documents_at(far)
         out, d = [], start
         while d < end:
-            prev = d - timedelta(days=1)
-            news = [n for n in self.news_at(d) if n.available_at > prev and n.available_at >= start]
-            docs = [x for x in self.documents_at(d) if x.available_at > prev and x.available_at >= start]
+            nxt = d + timedelta(days=1)
+            news = [n for n in all_news if d <= n.available_at < nxt]
+            docs = [x for x in all_docs if d <= x.available_at < nxt]
             reqs = [q for q in stream if q.received_at.date() == d.date()]
             prb = [q for q in probes if q.received_at.date() == d.date()]
             week = (d - start).days // 7 + 1
@@ -229,8 +241,13 @@ class Course:
                 if q.week != week:
                     raise ValueError(f"{q.request_id}: week {q.week} but day {d.date()} is week {week}")
             out.append(Day(date=d.date(), week=week, news=news, documents=docs, requests=reqs, probes=prb))
-            d += timedelta(days=1)
+            d = nxt
         return out
+
+    @staticmethod
+    def visible_at(day: Day, at: datetime) -> tuple[list[NewsItem], list[Document]]:
+        """The items of `day` that an email received at `at` may see (available_at <= at)."""
+        return [n for n in day.news if n.available_at <= at], [x for x in day.documents if x.available_at <= at]
 
     def before_stream(self) -> tuple[list[Document], list[NewsItem]]:
         """Documents and news published before the stream starts, for System.start."""

@@ -5,7 +5,8 @@ from __future__ import annotations
 import ast
 import json
 import re
-from datetime import UTC, datetime
+import subprocess
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -181,7 +182,7 @@ def test_days_cover_the_stream_in_order(course, views):
     assert len(seen) == len(set(seen))
     for d in days:
         start = datetime.combine(d.date, datetime.min.time(), UTC)
-        assert all(n.available_at <= start for n in d.news + d.documents)
+        assert all(start <= n.available_at < start + timedelta(days=1) for n in d.news + d.documents)
         assert all(r.received_at >= start for r in d.requests)
     assert {x.doc_id for x in docs} == {"DOC-001", "DOC-002"}
 
@@ -246,3 +247,67 @@ def test_argo_sim_is_untouched():
     """No __pycache__ or other new file inside Paul's folder after loading his operator."""
     OperatorDoor()
     assert not list(SIM_DIR.rglob("__pycache__"))
+
+
+def test_items_are_visible_by_received_at(course):
+    """Lead decision: an item is visible to an email when available_at <= received_at (as B4's news_at)."""
+    day = next(d for d in course.days() if str(d.date) == "2026-10-06")
+    assert [n.news_id for n in day.news] == ["NEWS-0068"]  # 07:00, so on this day, not the next
+    early = datetime(2026, 10, 6, 6, 59, tzinfo=UTC)
+    late = datetime(2026, 10, 6, 7, 0, tzinfo=UTC)
+    assert course.visible_at(day, early) == ([], [])
+    assert [n.news_id for n in course.visible_at(day, late)[0]] == ["NEWS-0068"]
+    alex = next(d for d in course.days() if str(d.date) == "2026-10-02")
+    assert [n.news_id for n in alex.news] == ["NEWS-0067"]  # Alexandria closes at 00:00
+    docs = {x.doc_id: str(d.date) for d in course.days() for x in d.documents}
+    assert docs == {"DOC-003": "2026-10-15", "DOC-004": "2026-10-22", "DOC-005": "2026-10-29", "DOC-006": "2026-11-05"}
+
+
+def test_nickname_is_not_in_the_table(views):
+    assert all(q.nickname == "" for vs in views.values() for r in vs for q in r.table)
+
+
+def test_config_version_must_match_manifest():
+    cfg = load_config()
+    cfg["data"] = cfg["data"] | {"version": "course-9.9", "verify_hashes": False}
+    with pytest.raises(ValueError, match="data.version"):
+        Course.from_config(cfg)
+
+
+def test_table_money_equals_pauls_ship_evals(course, views):
+    """Value level: each table row's money is Paul's result_after_hire_usd (freight) or break_even_with_hire
+    (no freight), read straight from his label files, and no row carries an ETS number."""
+    labels = {}
+    for stem in PAUL.values():
+        for line in (SIM_DIR / "data" / f"{stem}_labels.jsonl").read_text().splitlines():
+            lab = json.loads(line)
+            labels[lab["request_id"]] = lab
+    rows = 0
+    for vs in views.values():
+        for r in vs:
+            evals = {e["vessel_id"]: e for e in labels[r.request_id]["ship_evals"]}
+            for q in r.table:
+                e = evals[q.vessel_id]
+                assert e["status"] == "feasible"
+                want = e["result_after_hire_usd"] if r.cargo.freight_usd_t is not None else e["break_even_with_hire"]
+                assert q.money == want
+                assert q.break_even_usd_t == e["break_even_with_hire"]
+                assert q.result_after_hire_usd == e["result_after_hire_usd"]
+                assert not any("ets" in k.lower() for k in q.model_dump())
+                rows += 1
+    assert rows > 5000
+
+
+def test_hand_checked_money():
+    """REQ-01475 by hand from stream_labels.jsonl: AB-07 result_after_hire_usd 126692.31 (freight stated)."""
+    r = Course().request("REQ-01475")
+    assert r.table[0].vessel_id == "AB-07" and r.table[0].money == 126692.31
+
+
+def test_argo_sim_is_byte_identical_to_git():
+    """Paul's folder: no change against HEAD and no untracked file."""
+    diff = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "argo-sim"], cwd=REPO)
+    assert diff.returncode == 0, "argo-sim/ differs from HEAD"
+    untracked = subprocess.run(["git", "ls-files", "--others", "--", "argo-sim"], cwd=REPO, capture_output=True,
+                               text=True, check=True)  # fmt: skip
+    assert untracked.stdout.strip() == "", untracked.stdout
