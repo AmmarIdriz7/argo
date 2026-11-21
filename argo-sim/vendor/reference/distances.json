@@ -1,0 +1,9202 @@
+{
+ "source": "Argo v6 SeaRoute routing (argo-desk-prototype-v6/dist/sea.js), port approaches included. Planning distances, not navigational.",
+ "eca_areas_modelled": [
+  "North Sea",
+  "Mediterranean"
+ ],
+ "built": "2026-11-20",
+ "pairs": {
+  "DEHAM>NLRTM": {
+   "nm": 312,
+   "eca_nm": 312,
+   "passages": []
+  },
+  "DEHAM>NLAMS": {
+   "nm": 282,
+   "eca_nm": 282,
+   "passages": []
+  },
+  "DEHAM>BEANR": {
+   "nm": 375,
+   "eca_nm": 375,
+   "passages": []
+  },
+  "DEHAM>BEGNE": {
+   "nm": 361,
+   "eca_nm": 361,
+   "passages": []
+  },
+  "DEHAM>FRURO": {
+   "nm": 568,
+   "eca_nm": 568,
+   "passages": []
+  },
+  "DEHAM>GBIMM": {
+   "nm": 375,
+   "eca_nm": 375,
+   "passages": []
+  },
+  "DEHAM>PLGDN": {
+   "nm": 802,
+   "eca_nm": 802,
+   "passages": []
+  },
+  "DEHAM>LTKLJ": {
+   "nm": 827,
+   "eca_nm": 827,
+   "passages": []
+  },
+  "DEHAM>PLSZZ": {
+   "nm": 670,
+   "eca_nm": 670,
+   "passages": []
+  },
+  "DEHAM>LVRIX": {
+   "nm": 983,
+   "eca_nm": 983,
+   "passages": []
+  },
+  "DEHAM>ESBIO": {
+   "nm": 1032,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "DEHAM>ESTAR": {
+   "nm": 2143,
+   "eca_nm": 1181,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>ESCRS": {
+   "nm": 1838,
+   "eca_nm": 876,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>ESVLC": {
+   "nm": 2045,
+   "eca_nm": 1083,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>ESCAR": {
+   "nm": 1894,
+   "eca_nm": 932,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>ITRAN": {
+   "nm": 3306,
+   "eca_nm": 2344,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>TRALI": {
+   "nm": 3293,
+   "eca_nm": 2331,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>TRISK": {
+   "nm": 3691,
+   "eca_nm": 2729,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>TRNEM": {
+   "nm": 3272,
+   "eca_nm": 2310,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>TRDRC": {
+   "nm": 3478,
+   "eca_nm": 2516,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "DEHAM>TRMER": {
+   "nm": 3626,
+   "eca_nm": 2664,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>EGALY": {
+   "nm": 3455,
+   "eca_nm": 2493,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>EGDAM": {
+   "nm": 3565,
+   "eca_nm": 2603,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>DZALG": {
+   "nm": 2089,
+   "eca_nm": 1127,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>DZORN": {
+   "nm": 1909,
+   "eca_nm": 947,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>TNSFA": {
+   "nm": 2705,
+   "eca_nm": 1743,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>TNRAD": {
+   "nm": 2456,
+   "eca_nm": 1494,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DEHAM>ROCND": {
+   "nm": 3640,
+   "eca_nm": 2475,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "DEHAM>MACAS": {
+   "nm": 1664,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "DEHAM>MAJFL": {
+   "nm": 1677,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "DEHAM>NGONN": {
+   "nm": 4740,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "DEHAM>NGAPP": {
+   "nm": 4520,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "DEHAM>GHTEM": {
+   "nm": 4328,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "DEHAM>CIABJ": {
+   "nm": 4072,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "DEHAM>SNDKR": {
+   "nm": 2881,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "DEHAM>BRSSZ": {
+   "nm": 5753,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "DEHAM>BRPNG": {
+   "nm": 5883,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "DEHAM>BRRIG": {
+   "nm": 6238,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "NLRTM>DEHAM": {
+   "nm": 312,
+   "eca_nm": 312,
+   "passages": []
+  },
+  "NLRTM>NLAMS": {
+   "nm": 84,
+   "eca_nm": 84,
+   "passages": []
+  },
+  "NLRTM>BEANR": {
+   "nm": 109,
+   "eca_nm": 109,
+   "passages": []
+  },
+  "NLRTM>BEGNE": {
+   "nm": 95,
+   "eca_nm": 95,
+   "passages": []
+  },
+  "NLRTM>FRURO": {
+   "nm": 314,
+   "eca_nm": 314,
+   "passages": []
+  },
+  "NLRTM>GBIMM": {
+   "nm": 201,
+   "eca_nm": 201,
+   "passages": []
+  },
+  "NLRTM>PLGDN": {
+   "nm": 902,
+   "eca_nm": 902,
+   "passages": []
+  },
+  "NLRTM>LTKLJ": {
+   "nm": 927,
+   "eca_nm": 927,
+   "passages": []
+  },
+  "NLRTM>PLSZZ": {
+   "nm": 769,
+   "eca_nm": 769,
+   "passages": []
+  },
+  "NLRTM>LVRIX": {
+   "nm": 1082,
+   "eca_nm": 1082,
+   "passages": []
+  },
+  "NLRTM>ESBIO": {
+   "nm": 778,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NLRTM>ESTAR": {
+   "nm": 1889,
+   "eca_nm": 927,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>ESCRS": {
+   "nm": 1584,
+   "eca_nm": 622,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>ESVLC": {
+   "nm": 1791,
+   "eca_nm": 829,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>ESCAR": {
+   "nm": 1639,
+   "eca_nm": 678,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>ITRAN": {
+   "nm": 3052,
+   "eca_nm": 2090,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>TRALI": {
+   "nm": 3039,
+   "eca_nm": 2077,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>TRISK": {
+   "nm": 3437,
+   "eca_nm": 2475,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>TRNEM": {
+   "nm": 3017,
+   "eca_nm": 2055,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>TRDRC": {
+   "nm": 3223,
+   "eca_nm": 2261,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "NLRTM>TRMER": {
+   "nm": 3372,
+   "eca_nm": 2410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>EGALY": {
+   "nm": 3201,
+   "eca_nm": 2239,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>EGDAM": {
+   "nm": 3310,
+   "eca_nm": 2349,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>DZALG": {
+   "nm": 1834,
+   "eca_nm": 873,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>DZORN": {
+   "nm": 1655,
+   "eca_nm": 693,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>TNSFA": {
+   "nm": 2451,
+   "eca_nm": 1489,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>TNRAD": {
+   "nm": 2201,
+   "eca_nm": 1240,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLRTM>ROCND": {
+   "nm": 3386,
+   "eca_nm": 2221,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "NLRTM>MACAS": {
+   "nm": 1410,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NLRTM>MAJFL": {
+   "nm": 1423,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NLRTM>NGONN": {
+   "nm": 4486,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NLRTM>NGAPP": {
+   "nm": 4266,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NLRTM>GHTEM": {
+   "nm": 4074,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NLRTM>CIABJ": {
+   "nm": 3818,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NLRTM>SNDKR": {
+   "nm": 2627,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NLRTM>BRSSZ": {
+   "nm": 5499,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NLRTM>BRPNG": {
+   "nm": 5629,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NLRTM>BRRIG": {
+   "nm": 5984,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NLAMS>DEHAM": {
+   "nm": 282,
+   "eca_nm": 282,
+   "passages": []
+  },
+  "NLAMS>NLRTM": {
+   "nm": 84,
+   "eca_nm": 84,
+   "passages": []
+  },
+  "NLAMS>BEANR": {
+   "nm": 147,
+   "eca_nm": 147,
+   "passages": []
+  },
+  "NLAMS>BEGNE": {
+   "nm": 133,
+   "eca_nm": 133,
+   "passages": []
+  },
+  "NLAMS>FRURO": {
+   "nm": 348,
+   "eca_nm": 348,
+   "passages": []
+  },
+  "NLAMS>GBIMM": {
+   "nm": 209,
+   "eca_nm": 209,
+   "passages": []
+  },
+  "NLAMS>PLGDN": {
+   "nm": 872,
+   "eca_nm": 872,
+   "passages": []
+  },
+  "NLAMS>LTKLJ": {
+   "nm": 896,
+   "eca_nm": 896,
+   "passages": []
+  },
+  "NLAMS>PLSZZ": {
+   "nm": 739,
+   "eca_nm": 739,
+   "passages": []
+  },
+  "NLAMS>LVRIX": {
+   "nm": 1052,
+   "eca_nm": 1052,
+   "passages": []
+  },
+  "NLAMS>ESBIO": {
+   "nm": 812,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "NLAMS>ESTAR": {
+   "nm": 1923,
+   "eca_nm": 961,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>ESCRS": {
+   "nm": 1618,
+   "eca_nm": 656,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>ESVLC": {
+   "nm": 1825,
+   "eca_nm": 863,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>ESCAR": {
+   "nm": 1673,
+   "eca_nm": 711,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>ITRAN": {
+   "nm": 3086,
+   "eca_nm": 2124,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>TRALI": {
+   "nm": 3073,
+   "eca_nm": 2111,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>TRISK": {
+   "nm": 3471,
+   "eca_nm": 2509,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>TRNEM": {
+   "nm": 3051,
+   "eca_nm": 2089,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>TRDRC": {
+   "nm": 3257,
+   "eca_nm": 2295,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "NLAMS>TRMER": {
+   "nm": 3405,
+   "eca_nm": 2444,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>EGALY": {
+   "nm": 3235,
+   "eca_nm": 2273,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>EGDAM": {
+   "nm": 3344,
+   "eca_nm": 2382,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>DZALG": {
+   "nm": 1868,
+   "eca_nm": 907,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>DZORN": {
+   "nm": 1689,
+   "eca_nm": 727,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>TNSFA": {
+   "nm": 2485,
+   "eca_nm": 1523,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>TNRAD": {
+   "nm": 2235,
+   "eca_nm": 1273,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NLAMS>ROCND": {
+   "nm": 3420,
+   "eca_nm": 2255,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "NLAMS>MACAS": {
+   "nm": 1444,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "NLAMS>MAJFL": {
+   "nm": 1457,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "NLAMS>NGONN": {
+   "nm": 4520,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "NLAMS>NGAPP": {
+   "nm": 4300,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "NLAMS>GHTEM": {
+   "nm": 4108,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "NLAMS>CIABJ": {
+   "nm": 3852,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "NLAMS>SNDKR": {
+   "nm": 2661,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "NLAMS>BRSSZ": {
+   "nm": 5533,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "NLAMS>BRPNG": {
+   "nm": 5663,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "NLAMS>BRRIG": {
+   "nm": 6018,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "BEANR>DEHAM": {
+   "nm": 375,
+   "eca_nm": 375,
+   "passages": []
+  },
+  "BEANR>NLRTM": {
+   "nm": 109,
+   "eca_nm": 109,
+   "passages": []
+  },
+  "BEANR>NLAMS": {
+   "nm": 147,
+   "eca_nm": 147,
+   "passages": []
+  },
+  "BEANR>BEGNE": {
+   "nm": 48,
+   "eca_nm": 48,
+   "passages": []
+  },
+  "BEANR>FRURO": {
+   "nm": 306,
+   "eca_nm": 306,
+   "passages": []
+  },
+  "BEANR>GBIMM": {
+   "nm": 238,
+   "eca_nm": 238,
+   "passages": []
+  },
+  "BEANR>PLGDN": {
+   "nm": 965,
+   "eca_nm": 965,
+   "passages": []
+  },
+  "BEANR>LTKLJ": {
+   "nm": 990,
+   "eca_nm": 990,
+   "passages": []
+  },
+  "BEANR>PLSZZ": {
+   "nm": 832,
+   "eca_nm": 832,
+   "passages": []
+  },
+  "BEANR>LVRIX": {
+   "nm": 1145,
+   "eca_nm": 1145,
+   "passages": []
+  },
+  "BEANR>ESBIO": {
+   "nm": 770,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BEANR>ESTAR": {
+   "nm": 1881,
+   "eca_nm": 919,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>ESCRS": {
+   "nm": 1576,
+   "eca_nm": 614,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>ESVLC": {
+   "nm": 1783,
+   "eca_nm": 821,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>ESCAR": {
+   "nm": 1632,
+   "eca_nm": 670,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>ITRAN": {
+   "nm": 3044,
+   "eca_nm": 2082,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>TRALI": {
+   "nm": 3031,
+   "eca_nm": 2069,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>TRISK": {
+   "nm": 3429,
+   "eca_nm": 2468,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>TRNEM": {
+   "nm": 3010,
+   "eca_nm": 2048,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>TRDRC": {
+   "nm": 3216,
+   "eca_nm": 2254,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "BEANR>TRMER": {
+   "nm": 3364,
+   "eca_nm": 2402,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>EGALY": {
+   "nm": 3193,
+   "eca_nm": 2231,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>EGDAM": {
+   "nm": 3303,
+   "eca_nm": 2341,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>DZALG": {
+   "nm": 1827,
+   "eca_nm": 865,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>DZORN": {
+   "nm": 1647,
+   "eca_nm": 685,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>TNSFA": {
+   "nm": 2443,
+   "eca_nm": 1482,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>TNRAD": {
+   "nm": 2194,
+   "eca_nm": 1232,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEANR>ROCND": {
+   "nm": 3379,
+   "eca_nm": 2213,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "BEANR>MACAS": {
+   "nm": 1402,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BEANR>MAJFL": {
+   "nm": 1415,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BEANR>NGONN": {
+   "nm": 4478,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BEANR>NGAPP": {
+   "nm": 4259,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BEANR>GHTEM": {
+   "nm": 4066,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BEANR>CIABJ": {
+   "nm": 3810,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BEANR>SNDKR": {
+   "nm": 2619,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BEANR>BRSSZ": {
+   "nm": 5491,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BEANR>BRPNG": {
+   "nm": 5622,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BEANR>BRRIG": {
+   "nm": 5976,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BEGNE>DEHAM": {
+   "nm": 361,
+   "eca_nm": 361,
+   "passages": []
+  },
+  "BEGNE>NLRTM": {
+   "nm": 95,
+   "eca_nm": 95,
+   "passages": []
+  },
+  "BEGNE>NLAMS": {
+   "nm": 133,
+   "eca_nm": 133,
+   "passages": []
+  },
+  "BEGNE>BEANR": {
+   "nm": 48,
+   "eca_nm": 48,
+   "passages": []
+  },
+  "BEGNE>FRURO": {
+   "nm": 292,
+   "eca_nm": 292,
+   "passages": []
+  },
+  "BEGNE>GBIMM": {
+   "nm": 224,
+   "eca_nm": 224,
+   "passages": []
+  },
+  "BEGNE>PLGDN": {
+   "nm": 950,
+   "eca_nm": 950,
+   "passages": []
+  },
+  "BEGNE>LTKLJ": {
+   "nm": 975,
+   "eca_nm": 975,
+   "passages": []
+  },
+  "BEGNE>PLSZZ": {
+   "nm": 818,
+   "eca_nm": 818,
+   "passages": []
+  },
+  "BEGNE>LVRIX": {
+   "nm": 1131,
+   "eca_nm": 1131,
+   "passages": []
+  },
+  "BEGNE>ESBIO": {
+   "nm": 756,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BEGNE>ESTAR": {
+   "nm": 1867,
+   "eca_nm": 905,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>ESCRS": {
+   "nm": 1562,
+   "eca_nm": 600,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>ESVLC": {
+   "nm": 1769,
+   "eca_nm": 807,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>ESCAR": {
+   "nm": 1617,
+   "eca_nm": 655,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>ITRAN": {
+   "nm": 3030,
+   "eca_nm": 2068,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>TRALI": {
+   "nm": 3017,
+   "eca_nm": 2055,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>TRISK": {
+   "nm": 3415,
+   "eca_nm": 2453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>TRNEM": {
+   "nm": 2995,
+   "eca_nm": 2033,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>TRDRC": {
+   "nm": 3201,
+   "eca_nm": 2239,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "BEGNE>TRMER": {
+   "nm": 3349,
+   "eca_nm": 2388,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>EGALY": {
+   "nm": 3179,
+   "eca_nm": 2217,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>EGDAM": {
+   "nm": 3288,
+   "eca_nm": 2326,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>DZALG": {
+   "nm": 1812,
+   "eca_nm": 851,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>DZORN": {
+   "nm": 1633,
+   "eca_nm": 671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>TNSFA": {
+   "nm": 2429,
+   "eca_nm": 1467,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>TNRAD": {
+   "nm": 2179,
+   "eca_nm": 1218,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BEGNE>ROCND": {
+   "nm": 3364,
+   "eca_nm": 2199,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "BEGNE>MACAS": {
+   "nm": 1388,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BEGNE>MAJFL": {
+   "nm": 1401,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BEGNE>NGONN": {
+   "nm": 4464,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BEGNE>NGAPP": {
+   "nm": 4244,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BEGNE>GHTEM": {
+   "nm": 4052,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BEGNE>CIABJ": {
+   "nm": 3796,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BEGNE>SNDKR": {
+   "nm": 2605,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BEGNE>BRSSZ": {
+   "nm": 5477,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BEGNE>BRPNG": {
+   "nm": 5607,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BEGNE>BRRIG": {
+   "nm": 5962,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "FRURO>DEHAM": {
+   "nm": 568,
+   "eca_nm": 568,
+   "passages": []
+  },
+  "FRURO>NLRTM": {
+   "nm": 314,
+   "eca_nm": 314,
+   "passages": []
+  },
+  "FRURO>NLAMS": {
+   "nm": 348,
+   "eca_nm": 348,
+   "passages": []
+  },
+  "FRURO>BEANR": {
+   "nm": 306,
+   "eca_nm": 306,
+   "passages": []
+  },
+  "FRURO>BEGNE": {
+   "nm": 292,
+   "eca_nm": 292,
+   "passages": []
+  },
+  "FRURO>GBIMM": {
+   "nm": 391,
+   "eca_nm": 391,
+   "passages": []
+  },
+  "FRURO>PLGDN": {
+   "nm": 1158,
+   "eca_nm": 1158,
+   "passages": []
+  },
+  "FRURO>LTKLJ": {
+   "nm": 1183,
+   "eca_nm": 1183,
+   "passages": []
+  },
+  "FRURO>PLSZZ": {
+   "nm": 1025,
+   "eca_nm": 1025,
+   "passages": []
+  },
+  "FRURO>LVRIX": {
+   "nm": 1338,
+   "eca_nm": 1338,
+   "passages": []
+  },
+  "FRURO>ESBIO": {
+   "nm": 645,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "FRURO>ESTAR": {
+   "nm": 1756,
+   "eca_nm": 794,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>ESCRS": {
+   "nm": 1451,
+   "eca_nm": 489,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>ESVLC": {
+   "nm": 1658,
+   "eca_nm": 696,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>ESCAR": {
+   "nm": 1506,
+   "eca_nm": 544,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>ITRAN": {
+   "nm": 2919,
+   "eca_nm": 1957,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>TRALI": {
+   "nm": 2905,
+   "eca_nm": 1944,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>TRISK": {
+   "nm": 3304,
+   "eca_nm": 2342,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>TRNEM": {
+   "nm": 2884,
+   "eca_nm": 1922,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>TRDRC": {
+   "nm": 3090,
+   "eca_nm": 2128,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "FRURO>TRMER": {
+   "nm": 3238,
+   "eca_nm": 2276,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>EGALY": {
+   "nm": 3068,
+   "eca_nm": 2106,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>EGDAM": {
+   "nm": 3177,
+   "eca_nm": 2215,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>DZALG": {
+   "nm": 1701,
+   "eca_nm": 739,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>DZORN": {
+   "nm": 1522,
+   "eca_nm": 560,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>TNSFA": {
+   "nm": 2318,
+   "eca_nm": 1356,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>TNRAD": {
+   "nm": 2068,
+   "eca_nm": 1106,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "FRURO>ROCND": {
+   "nm": 3253,
+   "eca_nm": 2087,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "FRURO>MACAS": {
+   "nm": 1277,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "FRURO>MAJFL": {
+   "nm": 1290,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "FRURO>NGONN": {
+   "nm": 4352,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "FRURO>NGAPP": {
+   "nm": 4133,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "FRURO>GHTEM": {
+   "nm": 3941,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "FRURO>CIABJ": {
+   "nm": 3685,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "FRURO>SNDKR": {
+   "nm": 2494,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "FRURO>BRSSZ": {
+   "nm": 5365,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "FRURO>BRPNG": {
+   "nm": 5496,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "FRURO>BRRIG": {
+   "nm": 5851,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "GBIMM>DEHAM": {
+   "nm": 375,
+   "eca_nm": 375,
+   "passages": []
+  },
+  "GBIMM>NLRTM": {
+   "nm": 201,
+   "eca_nm": 201,
+   "passages": []
+  },
+  "GBIMM>NLAMS": {
+   "nm": 209,
+   "eca_nm": 209,
+   "passages": []
+  },
+  "GBIMM>BEANR": {
+   "nm": 238,
+   "eca_nm": 238,
+   "passages": []
+  },
+  "GBIMM>BEGNE": {
+   "nm": 224,
+   "eca_nm": 224,
+   "passages": []
+  },
+  "GBIMM>FRURO": {
+   "nm": 391,
+   "eca_nm": 391,
+   "passages": []
+  },
+  "GBIMM>PLGDN": {
+   "nm": 905,
+   "eca_nm": 905,
+   "passages": []
+  },
+  "GBIMM>LTKLJ": {
+   "nm": 930,
+   "eca_nm": 930,
+   "passages": []
+  },
+  "GBIMM>PLSZZ": {
+   "nm": 773,
+   "eca_nm": 773,
+   "passages": []
+  },
+  "GBIMM>LVRIX": {
+   "nm": 1086,
+   "eca_nm": 1086,
+   "passages": []
+  },
+  "GBIMM>ESBIO": {
+   "nm": 854,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "GBIMM>ESTAR": {
+   "nm": 1965,
+   "eca_nm": 1003,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>ESCRS": {
+   "nm": 1660,
+   "eca_nm": 699,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>ESVLC": {
+   "nm": 1867,
+   "eca_nm": 906,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>ESCAR": {
+   "nm": 1716,
+   "eca_nm": 754,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>ITRAN": {
+   "nm": 3128,
+   "eca_nm": 2167,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>TRALI": {
+   "nm": 3115,
+   "eca_nm": 2153,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>TRISK": {
+   "nm": 3513,
+   "eca_nm": 2552,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>TRNEM": {
+   "nm": 3094,
+   "eca_nm": 2132,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>TRDRC": {
+   "nm": 3300,
+   "eca_nm": 2338,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "GBIMM>TRMER": {
+   "nm": 3448,
+   "eca_nm": 2486,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>EGALY": {
+   "nm": 3277,
+   "eca_nm": 2315,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>EGDAM": {
+   "nm": 3387,
+   "eca_nm": 2425,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>DZALG": {
+   "nm": 1911,
+   "eca_nm": 949,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>DZORN": {
+   "nm": 1731,
+   "eca_nm": 770,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>TNSFA": {
+   "nm": 2528,
+   "eca_nm": 1566,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>TNRAD": {
+   "nm": 2278,
+   "eca_nm": 1316,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GBIMM>ROCND": {
+   "nm": 3463,
+   "eca_nm": 2297,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "GBIMM>MACAS": {
+   "nm": 1486,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "GBIMM>MAJFL": {
+   "nm": 1499,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "GBIMM>NGONN": {
+   "nm": 4562,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "GBIMM>NGAPP": {
+   "nm": 4343,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "GBIMM>GHTEM": {
+   "nm": 4151,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "GBIMM>CIABJ": {
+   "nm": 3894,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "GBIMM>SNDKR": {
+   "nm": 2703,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "GBIMM>BRSSZ": {
+   "nm": 5575,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "GBIMM>BRPNG": {
+   "nm": 5706,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "GBIMM>BRRIG": {
+   "nm": 6060,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "PLGDN>DEHAM": {
+   "nm": 802,
+   "eca_nm": 802,
+   "passages": []
+  },
+  "PLGDN>NLRTM": {
+   "nm": 902,
+   "eca_nm": 902,
+   "passages": []
+  },
+  "PLGDN>NLAMS": {
+   "nm": 872,
+   "eca_nm": 872,
+   "passages": []
+  },
+  "PLGDN>BEANR": {
+   "nm": 965,
+   "eca_nm": 965,
+   "passages": []
+  },
+  "PLGDN>BEGNE": {
+   "nm": 950,
+   "eca_nm": 950,
+   "passages": []
+  },
+  "PLGDN>FRURO": {
+   "nm": 1158,
+   "eca_nm": 1158,
+   "passages": []
+  },
+  "PLGDN>GBIMM": {
+   "nm": 905,
+   "eca_nm": 905,
+   "passages": []
+  },
+  "PLGDN>LTKLJ": {
+   "nm": 139,
+   "eca_nm": 139,
+   "passages": []
+  },
+  "PLGDN>PLSZZ": {
+   "nm": 271,
+   "eca_nm": 271,
+   "passages": []
+  },
+  "PLGDN>LVRIX": {
+   "nm": 360,
+   "eca_nm": 360,
+   "passages": []
+  },
+  "PLGDN>ESBIO": {
+   "nm": 1621,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "PLGDN>ESTAR": {
+   "nm": 2733,
+   "eca_nm": 1771,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>ESCRS": {
+   "nm": 2428,
+   "eca_nm": 1466,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>ESVLC": {
+   "nm": 2635,
+   "eca_nm": 1673,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>ESCAR": {
+   "nm": 2483,
+   "eca_nm": 1521,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>ITRAN": {
+   "nm": 3896,
+   "eca_nm": 2934,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>TRALI": {
+   "nm": 3882,
+   "eca_nm": 2921,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>TRISK": {
+   "nm": 4281,
+   "eca_nm": 3319,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>TRNEM": {
+   "nm": 3861,
+   "eca_nm": 2899,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>TRDRC": {
+   "nm": 4067,
+   "eca_nm": 3105,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "PLGDN>TRMER": {
+   "nm": 4215,
+   "eca_nm": 3253,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>EGALY": {
+   "nm": 4045,
+   "eca_nm": 3083,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>EGDAM": {
+   "nm": 4154,
+   "eca_nm": 3192,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>DZALG": {
+   "nm": 2678,
+   "eca_nm": 1716,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>DZORN": {
+   "nm": 2499,
+   "eca_nm": 1537,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>TNSFA": {
+   "nm": 3295,
+   "eca_nm": 2333,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>TNRAD": {
+   "nm": 3045,
+   "eca_nm": 2083,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLGDN>ROCND": {
+   "nm": 4230,
+   "eca_nm": 3064,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "PLGDN>MACAS": {
+   "nm": 2254,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "PLGDN>MAJFL": {
+   "nm": 2267,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "PLGDN>NGONN": {
+   "nm": 5329,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "PLGDN>NGAPP": {
+   "nm": 5110,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "PLGDN>GHTEM": {
+   "nm": 4918,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "PLGDN>CIABJ": {
+   "nm": 4662,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "PLGDN>SNDKR": {
+   "nm": 3471,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "PLGDN>BRSSZ": {
+   "nm": 6342,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "PLGDN>BRPNG": {
+   "nm": 6473,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "PLGDN>BRRIG": {
+   "nm": 6828,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "LTKLJ>DEHAM": {
+   "nm": 827,
+   "eca_nm": 827,
+   "passages": []
+  },
+  "LTKLJ>NLRTM": {
+   "nm": 927,
+   "eca_nm": 927,
+   "passages": []
+  },
+  "LTKLJ>NLAMS": {
+   "nm": 896,
+   "eca_nm": 896,
+   "passages": []
+  },
+  "LTKLJ>BEANR": {
+   "nm": 990,
+   "eca_nm": 990,
+   "passages": []
+  },
+  "LTKLJ>BEGNE": {
+   "nm": 975,
+   "eca_nm": 975,
+   "passages": []
+  },
+  "LTKLJ>FRURO": {
+   "nm": 1183,
+   "eca_nm": 1183,
+   "passages": []
+  },
+  "LTKLJ>GBIMM": {
+   "nm": 930,
+   "eca_nm": 930,
+   "passages": []
+  },
+  "LTKLJ>PLGDN": {
+   "nm": 139,
+   "eca_nm": 139,
+   "passages": []
+  },
+  "LTKLJ>PLSZZ": {
+   "nm": 316,
+   "eca_nm": 316,
+   "passages": []
+  },
+  "LTKLJ>LVRIX": {
+   "nm": 277,
+   "eca_nm": 277,
+   "passages": []
+  },
+  "LTKLJ>ESBIO": {
+   "nm": 1646,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "LTKLJ>ESTAR": {
+   "nm": 2758,
+   "eca_nm": 1796,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>ESCRS": {
+   "nm": 2453,
+   "eca_nm": 1491,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>ESVLC": {
+   "nm": 2660,
+   "eca_nm": 1698,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>ESCAR": {
+   "nm": 2508,
+   "eca_nm": 1546,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>ITRAN": {
+   "nm": 3921,
+   "eca_nm": 2959,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>TRALI": {
+   "nm": 3907,
+   "eca_nm": 2945,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>TRISK": {
+   "nm": 4306,
+   "eca_nm": 3344,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>TRNEM": {
+   "nm": 3886,
+   "eca_nm": 2924,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>TRDRC": {
+   "nm": 4092,
+   "eca_nm": 3130,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "LTKLJ>TRMER": {
+   "nm": 4240,
+   "eca_nm": 3278,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>EGALY": {
+   "nm": 4070,
+   "eca_nm": 3108,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>EGDAM": {
+   "nm": 4179,
+   "eca_nm": 3217,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>DZALG": {
+   "nm": 2703,
+   "eca_nm": 1741,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>DZORN": {
+   "nm": 2524,
+   "eca_nm": 1562,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>TNSFA": {
+   "nm": 3320,
+   "eca_nm": 2358,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>TNRAD": {
+   "nm": 3070,
+   "eca_nm": 2108,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LTKLJ>ROCND": {
+   "nm": 4255,
+   "eca_nm": 3089,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "LTKLJ>MACAS": {
+   "nm": 2278,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "LTKLJ>MAJFL": {
+   "nm": 2291,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "LTKLJ>NGONN": {
+   "nm": 5354,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "LTKLJ>NGAPP": {
+   "nm": 5135,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "LTKLJ>GHTEM": {
+   "nm": 4943,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "LTKLJ>CIABJ": {
+   "nm": 4687,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "LTKLJ>SNDKR": {
+   "nm": 3496,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "LTKLJ>BRSSZ": {
+   "nm": 6367,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "LTKLJ>BRPNG": {
+   "nm": 6498,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "LTKLJ>BRRIG": {
+   "nm": 6853,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "PLSZZ>DEHAM": {
+   "nm": 670,
+   "eca_nm": 670,
+   "passages": []
+  },
+  "PLSZZ>NLRTM": {
+   "nm": 769,
+   "eca_nm": 769,
+   "passages": []
+  },
+  "PLSZZ>NLAMS": {
+   "nm": 739,
+   "eca_nm": 739,
+   "passages": []
+  },
+  "PLSZZ>BEANR": {
+   "nm": 832,
+   "eca_nm": 832,
+   "passages": []
+  },
+  "PLSZZ>BEGNE": {
+   "nm": 818,
+   "eca_nm": 818,
+   "passages": []
+  },
+  "PLSZZ>FRURO": {
+   "nm": 1025,
+   "eca_nm": 1025,
+   "passages": []
+  },
+  "PLSZZ>GBIMM": {
+   "nm": 773,
+   "eca_nm": 773,
+   "passages": []
+  },
+  "PLSZZ>PLGDN": {
+   "nm": 271,
+   "eca_nm": 271,
+   "passages": []
+  },
+  "PLSZZ>LTKLJ": {
+   "nm": 316,
+   "eca_nm": 316,
+   "passages": []
+  },
+  "PLSZZ>LVRIX": {
+   "nm": 493,
+   "eca_nm": 493,
+   "passages": []
+  },
+  "PLSZZ>ESBIO": {
+   "nm": 1489,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "PLSZZ>ESTAR": {
+   "nm": 2600,
+   "eca_nm": 1638,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>ESCRS": {
+   "nm": 2295,
+   "eca_nm": 1333,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>ESVLC": {
+   "nm": 2502,
+   "eca_nm": 1540,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>ESCAR": {
+   "nm": 2350,
+   "eca_nm": 1388,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>ITRAN": {
+   "nm": 3763,
+   "eca_nm": 2801,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>TRALI": {
+   "nm": 3750,
+   "eca_nm": 2788,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>TRISK": {
+   "nm": 4148,
+   "eca_nm": 3186,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>TRNEM": {
+   "nm": 3728,
+   "eca_nm": 2766,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>TRDRC": {
+   "nm": 3934,
+   "eca_nm": 2972,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "PLSZZ>TRMER": {
+   "nm": 4083,
+   "eca_nm": 3121,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>EGALY": {
+   "nm": 3912,
+   "eca_nm": 2950,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>EGDAM": {
+   "nm": 4021,
+   "eca_nm": 3060,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>DZALG": {
+   "nm": 2545,
+   "eca_nm": 1584,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>DZORN": {
+   "nm": 2366,
+   "eca_nm": 1404,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>TNSFA": {
+   "nm": 3162,
+   "eca_nm": 2200,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>TNRAD": {
+   "nm": 2912,
+   "eca_nm": 1951,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "PLSZZ>ROCND": {
+   "nm": 4097,
+   "eca_nm": 2932,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "PLSZZ>MACAS": {
+   "nm": 2121,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "PLSZZ>MAJFL": {
+   "nm": 2134,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "PLSZZ>NGONN": {
+   "nm": 5197,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "PLSZZ>NGAPP": {
+   "nm": 4977,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "PLSZZ>GHTEM": {
+   "nm": 4785,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "PLSZZ>CIABJ": {
+   "nm": 4529,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "PLSZZ>SNDKR": {
+   "nm": 3338,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "PLSZZ>BRSSZ": {
+   "nm": 6210,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "PLSZZ>BRPNG": {
+   "nm": 6340,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "PLSZZ>BRRIG": {
+   "nm": 6695,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "LVRIX>DEHAM": {
+   "nm": 983,
+   "eca_nm": 983,
+   "passages": []
+  },
+  "LVRIX>NLRTM": {
+   "nm": 1082,
+   "eca_nm": 1082,
+   "passages": []
+  },
+  "LVRIX>NLAMS": {
+   "nm": 1052,
+   "eca_nm": 1052,
+   "passages": []
+  },
+  "LVRIX>BEANR": {
+   "nm": 1145,
+   "eca_nm": 1145,
+   "passages": []
+  },
+  "LVRIX>BEGNE": {
+   "nm": 1131,
+   "eca_nm": 1131,
+   "passages": []
+  },
+  "LVRIX>FRURO": {
+   "nm": 1338,
+   "eca_nm": 1338,
+   "passages": []
+  },
+  "LVRIX>GBIMM": {
+   "nm": 1086,
+   "eca_nm": 1086,
+   "passages": []
+  },
+  "LVRIX>PLGDN": {
+   "nm": 360,
+   "eca_nm": 360,
+   "passages": []
+  },
+  "LVRIX>LTKLJ": {
+   "nm": 277,
+   "eca_nm": 277,
+   "passages": []
+  },
+  "LVRIX>PLSZZ": {
+   "nm": 493,
+   "eca_nm": 493,
+   "passages": []
+  },
+  "LVRIX>ESBIO": {
+   "nm": 1802,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "LVRIX>ESTAR": {
+   "nm": 2913,
+   "eca_nm": 1951,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>ESCRS": {
+   "nm": 2608,
+   "eca_nm": 1646,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>ESVLC": {
+   "nm": 2815,
+   "eca_nm": 1853,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>ESCAR": {
+   "nm": 2663,
+   "eca_nm": 1701,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>ITRAN": {
+   "nm": 4076,
+   "eca_nm": 3114,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>TRALI": {
+   "nm": 4063,
+   "eca_nm": 3101,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>TRISK": {
+   "nm": 4461,
+   "eca_nm": 3499,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>TRNEM": {
+   "nm": 4041,
+   "eca_nm": 3079,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>TRDRC": {
+   "nm": 4247,
+   "eca_nm": 3285,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "LVRIX>TRMER": {
+   "nm": 4395,
+   "eca_nm": 3434,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>EGALY": {
+   "nm": 4225,
+   "eca_nm": 3263,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>EGDAM": {
+   "nm": 4334,
+   "eca_nm": 3372,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>DZALG": {
+   "nm": 2858,
+   "eca_nm": 1897,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>DZORN": {
+   "nm": 2679,
+   "eca_nm": 1717,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>TNSFA": {
+   "nm": 3475,
+   "eca_nm": 2513,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>TNRAD": {
+   "nm": 3225,
+   "eca_nm": 2263,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "LVRIX>ROCND": {
+   "nm": 4410,
+   "eca_nm": 3245,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "LVRIX>MACAS": {
+   "nm": 2434,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "LVRIX>MAJFL": {
+   "nm": 2447,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "LVRIX>NGONN": {
+   "nm": 5510,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "LVRIX>NGAPP": {
+   "nm": 5290,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "LVRIX>GHTEM": {
+   "nm": 5098,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "LVRIX>CIABJ": {
+   "nm": 4842,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "LVRIX>SNDKR": {
+   "nm": 3651,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "LVRIX>BRSSZ": {
+   "nm": 6523,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "LVRIX>BRPNG": {
+   "nm": 6653,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "LVRIX>BRRIG": {
+   "nm": 7008,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "ESBIO>DEHAM": {
+   "nm": 1032,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "ESBIO>NLRTM": {
+   "nm": 778,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "ESBIO>NLAMS": {
+   "nm": 812,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "ESBIO>BEANR": {
+   "nm": 770,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "ESBIO>BEGNE": {
+   "nm": 756,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "ESBIO>FRURO": {
+   "nm": 645,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "ESBIO>GBIMM": {
+   "nm": 854,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "ESBIO>PLGDN": {
+   "nm": 1621,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "ESBIO>LTKLJ": {
+   "nm": 1646,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "ESBIO>PLSZZ": {
+   "nm": 1489,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "ESBIO>LVRIX": {
+   "nm": 1802,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "ESBIO>ESTAR": {
+   "nm": 1400,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>ESCRS": {
+   "nm": 1096,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>ESVLC": {
+   "nm": 1303,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>ESCAR": {
+   "nm": 1151,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>ITRAN": {
+   "nm": 2564,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>TRALI": {
+   "nm": 2550,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>TRISK": {
+   "nm": 2949,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>TRNEM": {
+   "nm": 2529,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>TRDRC": {
+   "nm": 2735,
+   "eca_nm": 1842,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "ESBIO>TRMER": {
+   "nm": 2883,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>EGALY": {
+   "nm": 2712,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>EGDAM": {
+   "nm": 2822,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>DZALG": {
+   "nm": 1346,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>DZORN": {
+   "nm": 1167,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>TNSFA": {
+   "nm": 1963,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>TNRAD": {
+   "nm": 1713,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESBIO>ROCND": {
+   "nm": 2898,
+   "eca_nm": 1801,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "ESBIO>MACAS": {
+   "nm": 921,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "ESBIO>MAJFL": {
+   "nm": 934,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "ESBIO>NGONN": {
+   "nm": 4007,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "ESBIO>NGAPP": {
+   "nm": 3788,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "ESBIO>GHTEM": {
+   "nm": 3596,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "ESBIO>CIABJ": {
+   "nm": 3340,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "ESBIO>SNDKR": {
+   "nm": 2149,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "ESBIO>BRSSZ": {
+   "nm": 5025,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "ESBIO>BRPNG": {
+   "nm": 5156,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "ESBIO>BRRIG": {
+   "nm": 5511,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "ESTAR>DEHAM": {
+   "nm": 2143,
+   "eca_nm": 1181,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>NLRTM": {
+   "nm": 1889,
+   "eca_nm": 927,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>NLAMS": {
+   "nm": 1923,
+   "eca_nm": 961,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>BEANR": {
+   "nm": 1881,
+   "eca_nm": 919,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>BEGNE": {
+   "nm": 1867,
+   "eca_nm": 905,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>FRURO": {
+   "nm": 1756,
+   "eca_nm": 794,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>GBIMM": {
+   "nm": 1965,
+   "eca_nm": 1003,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>PLGDN": {
+   "nm": 2733,
+   "eca_nm": 1771,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>LTKLJ": {
+   "nm": 2758,
+   "eca_nm": 1796,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>PLSZZ": {
+   "nm": 2600,
+   "eca_nm": 1638,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>LVRIX": {
+   "nm": 2913,
+   "eca_nm": 1951,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>ESBIO": {
+   "nm": 1400,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>ESCRS": {
+   "nm": 353,
+   "eca_nm": 353,
+   "passages": []
+  },
+  "ESTAR>ESVLC": {
+   "nm": 131,
+   "eca_nm": 131,
+   "passages": []
+  },
+  "ESTAR>ESCAR": {
+   "nm": 268,
+   "eca_nm": 268,
+   "passages": []
+  },
+  "ESTAR>ITRAN": {
+   "nm": 1361,
+   "eca_nm": 1361,
+   "passages": []
+  },
+  "ESTAR>TRALI": {
+   "nm": 1348,
+   "eca_nm": 1348,
+   "passages": []
+  },
+  "ESTAR>TRISK": {
+   "nm": 1759,
+   "eca_nm": 1759,
+   "passages": []
+  },
+  "ESTAR>TRNEM": {
+   "nm": 1327,
+   "eca_nm": 1327,
+   "passages": []
+  },
+  "ESTAR>TRDRC": {
+   "nm": 1533,
+   "eca_nm": 1533,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "ESTAR>TRMER": {
+   "nm": 1694,
+   "eca_nm": 1694,
+   "passages": []
+  },
+  "ESTAR>EGALY": {
+   "nm": 1525,
+   "eca_nm": 1525,
+   "passages": []
+  },
+  "ESTAR>EGDAM": {
+   "nm": 1633,
+   "eca_nm": 1633,
+   "passages": []
+  },
+  "ESTAR>DZALG": {
+   "nm": 300,
+   "eca_nm": 300,
+   "passages": []
+  },
+  "ESTAR>DZORN": {
+   "nm": 337,
+   "eca_nm": 337,
+   "passages": []
+  },
+  "ESTAR>TNSFA": {
+   "nm": 775,
+   "eca_nm": 775,
+   "passages": []
+  },
+  "ESTAR>TNRAD": {
+   "nm": 538,
+   "eca_nm": 538,
+   "passages": []
+  },
+  "ESTAR>ROCND": {
+   "nm": 1695,
+   "eca_nm": 1492,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "ESTAR>MACAS": {
+   "nm": 702,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>MAJFL": {
+   "nm": 757,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>NGONN": {
+   "nm": 3895,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>NGAPP": {
+   "nm": 3676,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>GHTEM": {
+   "nm": 3484,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>CIABJ": {
+   "nm": 3228,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>SNDKR": {
+   "nm": 2037,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>BRSSZ": {
+   "nm": 4971,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>BRPNG": {
+   "nm": 5101,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESTAR>BRRIG": {
+   "nm": 5456,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>DEHAM": {
+   "nm": 1838,
+   "eca_nm": 876,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>NLRTM": {
+   "nm": 1584,
+   "eca_nm": 622,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>NLAMS": {
+   "nm": 1618,
+   "eca_nm": 656,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>BEANR": {
+   "nm": 1576,
+   "eca_nm": 614,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>BEGNE": {
+   "nm": 1562,
+   "eca_nm": 600,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>FRURO": {
+   "nm": 1451,
+   "eca_nm": 489,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>GBIMM": {
+   "nm": 1660,
+   "eca_nm": 699,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>PLGDN": {
+   "nm": 2428,
+   "eca_nm": 1466,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>LTKLJ": {
+   "nm": 2453,
+   "eca_nm": 1491,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>PLSZZ": {
+   "nm": 2295,
+   "eca_nm": 1333,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>LVRIX": {
+   "nm": 2608,
+   "eca_nm": 1646,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>ESBIO": {
+   "nm": 1096,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>ESTAR": {
+   "nm": 353,
+   "eca_nm": 353,
+   "passages": []
+  },
+  "ESCRS>ESVLC": {
+   "nm": 255,
+   "eca_nm": 255,
+   "passages": []
+  },
+  "ESCRS>ESCAR": {
+   "nm": 104,
+   "eca_nm": 104,
+   "passages": []
+  },
+  "ESCRS>ITRAN": {
+   "nm": 1524,
+   "eca_nm": 1524,
+   "passages": []
+  },
+  "ESCRS>TRALI": {
+   "nm": 1510,
+   "eca_nm": 1510,
+   "passages": []
+  },
+  "ESCRS>TRISK": {
+   "nm": 1909,
+   "eca_nm": 1909,
+   "passages": []
+  },
+  "ESCRS>TRNEM": {
+   "nm": 1489,
+   "eca_nm": 1489,
+   "passages": []
+  },
+  "ESCRS>TRDRC": {
+   "nm": 1695,
+   "eca_nm": 1695,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "ESCRS>TRMER": {
+   "nm": 1843,
+   "eca_nm": 1843,
+   "passages": []
+  },
+  "ESCRS>EGALY": {
+   "nm": 1673,
+   "eca_nm": 1673,
+   "passages": []
+  },
+  "ESCRS>EGDAM": {
+   "nm": 1782,
+   "eca_nm": 1782,
+   "passages": []
+  },
+  "ESCRS>DZALG": {
+   "nm": 306,
+   "eca_nm": 306,
+   "passages": []
+  },
+  "ESCRS>DZORN": {
+   "nm": 130,
+   "eca_nm": 130,
+   "passages": []
+  },
+  "ESCRS>TNSFA": {
+   "nm": 923,
+   "eca_nm": 923,
+   "passages": []
+  },
+  "ESCRS>TNRAD": {
+   "nm": 673,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "ESCRS>ROCND": {
+   "nm": 1858,
+   "eca_nm": 1654,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "ESCRS>MACAS": {
+   "nm": 397,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>MAJFL": {
+   "nm": 452,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>NGONN": {
+   "nm": 3591,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>NGAPP": {
+   "nm": 3371,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>GHTEM": {
+   "nm": 3179,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>CIABJ": {
+   "nm": 2923,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>SNDKR": {
+   "nm": 1732,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>BRSSZ": {
+   "nm": 4666,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>BRPNG": {
+   "nm": 4796,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCRS>BRRIG": {
+   "nm": 5151,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>DEHAM": {
+   "nm": 2045,
+   "eca_nm": 1083,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>NLRTM": {
+   "nm": 1791,
+   "eca_nm": 829,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>NLAMS": {
+   "nm": 1825,
+   "eca_nm": 863,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>BEANR": {
+   "nm": 1783,
+   "eca_nm": 821,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>BEGNE": {
+   "nm": 1769,
+   "eca_nm": 807,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>FRURO": {
+   "nm": 1658,
+   "eca_nm": 696,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>GBIMM": {
+   "nm": 1867,
+   "eca_nm": 906,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>PLGDN": {
+   "nm": 2635,
+   "eca_nm": 1673,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>LTKLJ": {
+   "nm": 2660,
+   "eca_nm": 1698,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>PLSZZ": {
+   "nm": 2502,
+   "eca_nm": 1540,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>LVRIX": {
+   "nm": 2815,
+   "eca_nm": 1853,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>ESBIO": {
+   "nm": 1303,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>ESTAR": {
+   "nm": 131,
+   "eca_nm": 131,
+   "passages": []
+  },
+  "ESVLC>ESCRS": {
+   "nm": 255,
+   "eca_nm": 255,
+   "passages": []
+  },
+  "ESVLC>ESCAR": {
+   "nm": 170,
+   "eca_nm": 170,
+   "passages": []
+  },
+  "ESVLC>ITRAN": {
+   "nm": 1403,
+   "eca_nm": 1403,
+   "passages": []
+  },
+  "ESVLC>TRALI": {
+   "nm": 1390,
+   "eca_nm": 1390,
+   "passages": []
+  },
+  "ESVLC>TRISK": {
+   "nm": 1798,
+   "eca_nm": 1798,
+   "passages": []
+  },
+  "ESVLC>TRNEM": {
+   "nm": 1368,
+   "eca_nm": 1368,
+   "passages": []
+  },
+  "ESVLC>TRDRC": {
+   "nm": 1574,
+   "eca_nm": 1574,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "ESVLC>TRMER": {
+   "nm": 1732,
+   "eca_nm": 1732,
+   "passages": []
+  },
+  "ESVLC>EGALY": {
+   "nm": 1562,
+   "eca_nm": 1562,
+   "passages": []
+  },
+  "ESVLC>EGDAM": {
+   "nm": 1671,
+   "eca_nm": 1671,
+   "passages": []
+  },
+  "ESVLC>DZALG": {
+   "nm": 239,
+   "eca_nm": 239,
+   "passages": []
+  },
+  "ESVLC>DZORN": {
+   "nm": 242,
+   "eca_nm": 242,
+   "passages": []
+  },
+  "ESVLC>TNSFA": {
+   "nm": 812,
+   "eca_nm": 812,
+   "passages": []
+  },
+  "ESVLC>TNRAD": {
+   "nm": 569,
+   "eca_nm": 569,
+   "passages": []
+  },
+  "ESVLC>ROCND": {
+   "nm": 1737,
+   "eca_nm": 1534,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "ESVLC>MACAS": {
+   "nm": 604,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>MAJFL": {
+   "nm": 659,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>NGONN": {
+   "nm": 3798,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>NGAPP": {
+   "nm": 3578,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>GHTEM": {
+   "nm": 3386,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>CIABJ": {
+   "nm": 3130,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>SNDKR": {
+   "nm": 1939,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>BRSSZ": {
+   "nm": 4873,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>BRPNG": {
+   "nm": 5003,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESVLC>BRRIG": {
+   "nm": 5358,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>DEHAM": {
+   "nm": 1894,
+   "eca_nm": 932,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>NLRTM": {
+   "nm": 1639,
+   "eca_nm": 678,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>NLAMS": {
+   "nm": 1673,
+   "eca_nm": 711,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>BEANR": {
+   "nm": 1632,
+   "eca_nm": 670,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>BEGNE": {
+   "nm": 1617,
+   "eca_nm": 655,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>FRURO": {
+   "nm": 1506,
+   "eca_nm": 544,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>GBIMM": {
+   "nm": 1716,
+   "eca_nm": 754,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>PLGDN": {
+   "nm": 2483,
+   "eca_nm": 1521,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>LTKLJ": {
+   "nm": 2508,
+   "eca_nm": 1546,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>PLSZZ": {
+   "nm": 2350,
+   "eca_nm": 1388,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>LVRIX": {
+   "nm": 2663,
+   "eca_nm": 1701,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>ESBIO": {
+   "nm": 1151,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>ESTAR": {
+   "nm": 268,
+   "eca_nm": 268,
+   "passages": []
+  },
+  "ESCAR>ESCRS": {
+   "nm": 104,
+   "eca_nm": 104,
+   "passages": []
+  },
+  "ESCAR>ESVLC": {
+   "nm": 170,
+   "eca_nm": 170,
+   "passages": []
+  },
+  "ESCAR>ITRAN": {
+   "nm": 1454,
+   "eca_nm": 1454,
+   "passages": []
+  },
+  "ESCAR>TRALI": {
+   "nm": 1440,
+   "eca_nm": 1440,
+   "passages": []
+  },
+  "ESCAR>TRISK": {
+   "nm": 1842,
+   "eca_nm": 1842,
+   "passages": []
+  },
+  "ESCAR>TRNEM": {
+   "nm": 1419,
+   "eca_nm": 1419,
+   "passages": []
+  },
+  "ESCAR>TRDRC": {
+   "nm": 1625,
+   "eca_nm": 1625,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "ESCAR>TRMER": {
+   "nm": 1776,
+   "eca_nm": 1776,
+   "passages": []
+  },
+  "ESCAR>EGALY": {
+   "nm": 1606,
+   "eca_nm": 1606,
+   "passages": []
+  },
+  "ESCAR>EGDAM": {
+   "nm": 1715,
+   "eca_nm": 1715,
+   "passages": []
+  },
+  "ESCAR>DZALG": {
+   "nm": 239,
+   "eca_nm": 239,
+   "passages": []
+  },
+  "ESCAR>DZORN": {
+   "nm": 174,
+   "eca_nm": 174,
+   "passages": []
+  },
+  "ESCAR>TNSFA": {
+   "nm": 856,
+   "eca_nm": 856,
+   "passages": []
+  },
+  "ESCAR>TNRAD": {
+   "nm": 606,
+   "eca_nm": 606,
+   "passages": []
+  },
+  "ESCAR>ROCND": {
+   "nm": 1788,
+   "eca_nm": 1584,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "ESCAR>MACAS": {
+   "nm": 453,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>MAJFL": {
+   "nm": 507,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>NGONN": {
+   "nm": 3646,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>NGAPP": {
+   "nm": 3427,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>GHTEM": {
+   "nm": 3234,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>CIABJ": {
+   "nm": 2978,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>SNDKR": {
+   "nm": 1787,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>BRSSZ": {
+   "nm": 4721,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>BRPNG": {
+   "nm": 4852,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ESCAR>BRRIG": {
+   "nm": 5206,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>DEHAM": {
+   "nm": 3306,
+   "eca_nm": 2344,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>NLRTM": {
+   "nm": 3052,
+   "eca_nm": 2090,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>NLAMS": {
+   "nm": 3086,
+   "eca_nm": 2124,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>BEANR": {
+   "nm": 3044,
+   "eca_nm": 2082,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>BEGNE": {
+   "nm": 3030,
+   "eca_nm": 2068,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>FRURO": {
+   "nm": 2919,
+   "eca_nm": 1957,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>GBIMM": {
+   "nm": 3128,
+   "eca_nm": 2167,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>PLGDN": {
+   "nm": 3896,
+   "eca_nm": 2934,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>LTKLJ": {
+   "nm": 3921,
+   "eca_nm": 2959,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>PLSZZ": {
+   "nm": 3763,
+   "eca_nm": 2801,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>LVRIX": {
+   "nm": 4076,
+   "eca_nm": 3114,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>ESBIO": {
+   "nm": 2564,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>ESTAR": {
+   "nm": 1361,
+   "eca_nm": 1361,
+   "passages": []
+  },
+  "ITRAN>ESCRS": {
+   "nm": 1524,
+   "eca_nm": 1524,
+   "passages": []
+  },
+  "ITRAN>ESVLC": {
+   "nm": 1403,
+   "eca_nm": 1403,
+   "passages": []
+  },
+  "ITRAN>ESCAR": {
+   "nm": 1454,
+   "eca_nm": 1454,
+   "passages": []
+  },
+  "ITRAN>TRALI": {
+   "nm": 889,
+   "eca_nm": 889,
+   "passages": []
+  },
+  "ITRAN>TRISK": {
+   "nm": 1335,
+   "eca_nm": 1335,
+   "passages": []
+  },
+  "ITRAN>TRNEM": {
+   "nm": 868,
+   "eca_nm": 868,
+   "passages": []
+  },
+  "ITRAN>TRDRC": {
+   "nm": 1074,
+   "eca_nm": 1074,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "ITRAN>TRMER": {
+   "nm": 1269,
+   "eca_nm": 1269,
+   "passages": []
+  },
+  "ITRAN>EGALY": {
+   "nm": 1193,
+   "eca_nm": 1193,
+   "passages": []
+  },
+  "ITRAN>EGDAM": {
+   "nm": 1275,
+   "eca_nm": 1275,
+   "passages": []
+  },
+  "ITRAN>DZALG": {
+   "nm": 1271,
+   "eca_nm": 1271,
+   "passages": []
+  },
+  "ITRAN>DZORN": {
+   "nm": 1461,
+   "eca_nm": 1461,
+   "passages": []
+  },
+  "ITRAN>TNSFA": {
+   "nm": 988,
+   "eca_nm": 988,
+   "passages": []
+  },
+  "ITRAN>TNRAD": {
+   "nm": 934,
+   "eca_nm": 934,
+   "passages": []
+  },
+  "ITRAN>ROCND": {
+   "nm": 1237,
+   "eca_nm": 1033,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "ITRAN>MACAS": {
+   "nm": 1865,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>MAJFL": {
+   "nm": 1920,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>NGONN": {
+   "nm": 5059,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>NGAPP": {
+   "nm": 4839,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>GHTEM": {
+   "nm": 4647,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>CIABJ": {
+   "nm": 4391,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>SNDKR": {
+   "nm": 3200,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>BRSSZ": {
+   "nm": 6134,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>BRPNG": {
+   "nm": 6264,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ITRAN>BRRIG": {
+   "nm": 6619,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>DEHAM": {
+   "nm": 3293,
+   "eca_nm": 2331,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>NLRTM": {
+   "nm": 3039,
+   "eca_nm": 2077,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>NLAMS": {
+   "nm": 3073,
+   "eca_nm": 2111,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>BEANR": {
+   "nm": 3031,
+   "eca_nm": 2069,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>BEGNE": {
+   "nm": 3017,
+   "eca_nm": 2055,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>FRURO": {
+   "nm": 2905,
+   "eca_nm": 1944,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>GBIMM": {
+   "nm": 3115,
+   "eca_nm": 2153,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>PLGDN": {
+   "nm": 3882,
+   "eca_nm": 2921,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>LTKLJ": {
+   "nm": 3907,
+   "eca_nm": 2945,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>PLSZZ": {
+   "nm": 3750,
+   "eca_nm": 2788,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>LVRIX": {
+   "nm": 4063,
+   "eca_nm": 3101,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>ESBIO": {
+   "nm": 2550,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>ESTAR": {
+   "nm": 1348,
+   "eca_nm": 1348,
+   "passages": []
+  },
+  "TRALI>ESCRS": {
+   "nm": 1510,
+   "eca_nm": 1510,
+   "passages": []
+  },
+  "TRALI>ESVLC": {
+   "nm": 1390,
+   "eca_nm": 1390,
+   "passages": []
+  },
+  "TRALI>ESCAR": {
+   "nm": 1440,
+   "eca_nm": 1440,
+   "passages": []
+  },
+  "TRALI>ITRAN": {
+   "nm": 889,
+   "eca_nm": 889,
+   "passages": []
+  },
+  "TRALI>TRISK": {
+   "nm": 658,
+   "eca_nm": 658,
+   "passages": []
+  },
+  "TRALI>TRNEM": {
+   "nm": 58,
+   "eca_nm": 58,
+   "passages": []
+  },
+  "TRALI>TRDRC": {
+   "nm": 287,
+   "eca_nm": 287,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRALI>TRMER": {
+   "nm": 593,
+   "eca_nm": 593,
+   "passages": []
+  },
+  "TRALI>EGALY": {
+   "nm": 556,
+   "eca_nm": 556,
+   "passages": []
+  },
+  "TRALI>EGDAM": {
+   "nm": 614,
+   "eca_nm": 614,
+   "passages": []
+  },
+  "TRALI>DZALG": {
+   "nm": 1257,
+   "eca_nm": 1257,
+   "passages": []
+  },
+  "TRALI>DZORN": {
+   "nm": 1448,
+   "eca_nm": 1448,
+   "passages": []
+  },
+  "TRALI>TNSFA": {
+   "nm": 946,
+   "eca_nm": 946,
+   "passages": []
+  },
+  "TRALI>TNRAD": {
+   "nm": 916,
+   "eca_nm": 916,
+   "passages": []
+  },
+  "TRALI>ROCND": {
+   "nm": 450,
+   "eca_nm": 247,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "TRALI>MACAS": {
+   "nm": 1852,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>MAJFL": {
+   "nm": 1907,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>NGONN": {
+   "nm": 5045,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>NGAPP": {
+   "nm": 4826,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>GHTEM": {
+   "nm": 4634,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>CIABJ": {
+   "nm": 4378,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>SNDKR": {
+   "nm": 3186,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>BRSSZ": {
+   "nm": 6120,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>BRPNG": {
+   "nm": 6251,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRALI>BRRIG": {
+   "nm": 6606,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>DEHAM": {
+   "nm": 3691,
+   "eca_nm": 2729,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>NLRTM": {
+   "nm": 3437,
+   "eca_nm": 2475,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>NLAMS": {
+   "nm": 3471,
+   "eca_nm": 2509,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>BEANR": {
+   "nm": 3429,
+   "eca_nm": 2468,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>BEGNE": {
+   "nm": 3415,
+   "eca_nm": 2453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>FRURO": {
+   "nm": 3304,
+   "eca_nm": 2342,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>GBIMM": {
+   "nm": 3513,
+   "eca_nm": 2552,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>PLGDN": {
+   "nm": 4281,
+   "eca_nm": 3319,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>LTKLJ": {
+   "nm": 4306,
+   "eca_nm": 3344,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>PLSZZ": {
+   "nm": 4148,
+   "eca_nm": 3186,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>LVRIX": {
+   "nm": 4461,
+   "eca_nm": 3499,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>ESBIO": {
+   "nm": 2949,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>ESTAR": {
+   "nm": 1759,
+   "eca_nm": 1759,
+   "passages": []
+  },
+  "TRISK>ESCRS": {
+   "nm": 1909,
+   "eca_nm": 1909,
+   "passages": []
+  },
+  "TRISK>ESVLC": {
+   "nm": 1798,
+   "eca_nm": 1798,
+   "passages": []
+  },
+  "TRISK>ESCAR": {
+   "nm": 1842,
+   "eca_nm": 1842,
+   "passages": []
+  },
+  "TRISK>ITRAN": {
+   "nm": 1335,
+   "eca_nm": 1335,
+   "passages": []
+  },
+  "TRISK>TRALI": {
+   "nm": 658,
+   "eca_nm": 658,
+   "passages": []
+  },
+  "TRISK>TRNEM": {
+   "nm": 637,
+   "eca_nm": 637,
+   "passages": []
+  },
+  "TRISK>TRDRC": {
+   "nm": 875,
+   "eca_nm": 875,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRISK>TRMER": {
+   "nm": 105,
+   "eca_nm": 105,
+   "passages": []
+  },
+  "TRISK>EGALY": {
+   "nm": 500,
+   "eca_nm": 500,
+   "passages": []
+  },
+  "TRISK>EGDAM": {
+   "nm": 398,
+   "eca_nm": 398,
+   "passages": []
+  },
+  "TRISK>DZALG": {
+   "nm": 1656,
+   "eca_nm": 1656,
+   "passages": []
+  },
+  "TRISK>DZORN": {
+   "nm": 1846,
+   "eca_nm": 1846,
+   "passages": []
+  },
+  "TRISK>TNSFA": {
+   "nm": 1329,
+   "eca_nm": 1329,
+   "passages": []
+  },
+  "TRISK>TNRAD": {
+   "nm": 1302,
+   "eca_nm": 1302,
+   "passages": []
+  },
+  "TRISK>ROCND": {
+   "nm": 1037,
+   "eca_nm": 834,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "TRISK>MACAS": {
+   "nm": 2250,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>MAJFL": {
+   "nm": 2305,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>NGONN": {
+   "nm": 5444,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>NGAPP": {
+   "nm": 5224,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>GHTEM": {
+   "nm": 5032,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>CIABJ": {
+   "nm": 4776,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>SNDKR": {
+   "nm": 3585,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>BRSSZ": {
+   "nm": 6519,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>BRPNG": {
+   "nm": 6649,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRISK>BRRIG": {
+   "nm": 7004,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>DEHAM": {
+   "nm": 3272,
+   "eca_nm": 2310,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>NLRTM": {
+   "nm": 3017,
+   "eca_nm": 2055,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>NLAMS": {
+   "nm": 3051,
+   "eca_nm": 2089,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>BEANR": {
+   "nm": 3010,
+   "eca_nm": 2048,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>BEGNE": {
+   "nm": 2995,
+   "eca_nm": 2033,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>FRURO": {
+   "nm": 2884,
+   "eca_nm": 1922,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>GBIMM": {
+   "nm": 3094,
+   "eca_nm": 2132,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>PLGDN": {
+   "nm": 3861,
+   "eca_nm": 2899,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>LTKLJ": {
+   "nm": 3886,
+   "eca_nm": 2924,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>PLSZZ": {
+   "nm": 3728,
+   "eca_nm": 2766,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>LVRIX": {
+   "nm": 4041,
+   "eca_nm": 3079,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>ESBIO": {
+   "nm": 2529,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>ESTAR": {
+   "nm": 1327,
+   "eca_nm": 1327,
+   "passages": []
+  },
+  "TRNEM>ESCRS": {
+   "nm": 1489,
+   "eca_nm": 1489,
+   "passages": []
+  },
+  "TRNEM>ESVLC": {
+   "nm": 1368,
+   "eca_nm": 1368,
+   "passages": []
+  },
+  "TRNEM>ESCAR": {
+   "nm": 1419,
+   "eca_nm": 1419,
+   "passages": []
+  },
+  "TRNEM>ITRAN": {
+   "nm": 868,
+   "eca_nm": 868,
+   "passages": []
+  },
+  "TRNEM>TRALI": {
+   "nm": 58,
+   "eca_nm": 58,
+   "passages": []
+  },
+  "TRNEM>TRISK": {
+   "nm": 637,
+   "eca_nm": 637,
+   "passages": []
+  },
+  "TRNEM>TRDRC": {
+   "nm": 296,
+   "eca_nm": 296,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRNEM>TRMER": {
+   "nm": 571,
+   "eca_nm": 571,
+   "passages": []
+  },
+  "TRNEM>EGALY": {
+   "nm": 535,
+   "eca_nm": 535,
+   "passages": []
+  },
+  "TRNEM>EGDAM": {
+   "nm": 593,
+   "eca_nm": 593,
+   "passages": []
+  },
+  "TRNEM>DZALG": {
+   "nm": 1236,
+   "eca_nm": 1236,
+   "passages": []
+  },
+  "TRNEM>DZORN": {
+   "nm": 1427,
+   "eca_nm": 1427,
+   "passages": []
+  },
+  "TRNEM>TNSFA": {
+   "nm": 924,
+   "eca_nm": 924,
+   "passages": []
+  },
+  "TRNEM>TNRAD": {
+   "nm": 895,
+   "eca_nm": 895,
+   "passages": []
+  },
+  "TRNEM>ROCND": {
+   "nm": 459,
+   "eca_nm": 255,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "TRNEM>MACAS": {
+   "nm": 1831,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>MAJFL": {
+   "nm": 1885,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>NGONN": {
+   "nm": 5024,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>NGAPP": {
+   "nm": 4805,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>GHTEM": {
+   "nm": 4612,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>CIABJ": {
+   "nm": 4356,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>SNDKR": {
+   "nm": 3165,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>BRSSZ": {
+   "nm": 6099,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>BRPNG": {
+   "nm": 6230,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRNEM>BRRIG": {
+   "nm": 6584,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRDRC>DEHAM": {
+   "nm": 3478,
+   "eca_nm": 2516,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>NLRTM": {
+   "nm": 3223,
+   "eca_nm": 2261,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>NLAMS": {
+   "nm": 3257,
+   "eca_nm": 2295,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>BEANR": {
+   "nm": 3216,
+   "eca_nm": 2254,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>BEGNE": {
+   "nm": 3201,
+   "eca_nm": 2239,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>FRURO": {
+   "nm": 3090,
+   "eca_nm": 2128,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>GBIMM": {
+   "nm": 3300,
+   "eca_nm": 2338,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>PLGDN": {
+   "nm": 4067,
+   "eca_nm": 3105,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>LTKLJ": {
+   "nm": 4092,
+   "eca_nm": 3130,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>PLSZZ": {
+   "nm": 3934,
+   "eca_nm": 2972,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>LVRIX": {
+   "nm": 4247,
+   "eca_nm": 3285,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>ESBIO": {
+   "nm": 2735,
+   "eca_nm": 1842,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>ESTAR": {
+   "nm": 1533,
+   "eca_nm": 1533,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>ESCRS": {
+   "nm": 1695,
+   "eca_nm": 1695,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>ESVLC": {
+   "nm": 1574,
+   "eca_nm": 1574,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>ESCAR": {
+   "nm": 1625,
+   "eca_nm": 1625,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>ITRAN": {
+   "nm": 1074,
+   "eca_nm": 1074,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>TRALI": {
+   "nm": 287,
+   "eca_nm": 287,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>TRISK": {
+   "nm": 875,
+   "eca_nm": 875,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>TRNEM": {
+   "nm": 296,
+   "eca_nm": 296,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>TRMER": {
+   "nm": 809,
+   "eca_nm": 809,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>EGALY": {
+   "nm": 772,
+   "eca_nm": 772,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>EGDAM": {
+   "nm": 831,
+   "eca_nm": 831,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>DZALG": {
+   "nm": 1442,
+   "eca_nm": 1442,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>DZORN": {
+   "nm": 1633,
+   "eca_nm": 1633,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>TNSFA": {
+   "nm": 1131,
+   "eca_nm": 1131,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>TNRAD": {
+   "nm": 1102,
+   "eca_nm": 1102,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRDRC>ROCND": {
+   "nm": 257,
+   "eca_nm": 54,
+   "passages": [
+    "bosporus"
+   ]
+  },
+  "TRDRC>MACAS": {
+   "nm": 2037,
+   "eca_nm": 1842,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>MAJFL": {
+   "nm": 2091,
+   "eca_nm": 1842,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>NGONN": {
+   "nm": 5230,
+   "eca_nm": 1842,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>NGAPP": {
+   "nm": 5011,
+   "eca_nm": 1842,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>GHTEM": {
+   "nm": 4818,
+   "eca_nm": 1842,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>CIABJ": {
+   "nm": 4562,
+   "eca_nm": 1842,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>SNDKR": {
+   "nm": 3371,
+   "eca_nm": 1842,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>BRSSZ": {
+   "nm": 6305,
+   "eca_nm": 1842,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>BRPNG": {
+   "nm": 6436,
+   "eca_nm": 1842,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRDRC>BRRIG": {
+   "nm": 6790,
+   "eca_nm": 1842,
+   "passages": [
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "TRMER>DEHAM": {
+   "nm": 3626,
+   "eca_nm": 2664,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>NLRTM": {
+   "nm": 3372,
+   "eca_nm": 2410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>NLAMS": {
+   "nm": 3405,
+   "eca_nm": 2444,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>BEANR": {
+   "nm": 3364,
+   "eca_nm": 2402,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>BEGNE": {
+   "nm": 3349,
+   "eca_nm": 2388,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>FRURO": {
+   "nm": 3238,
+   "eca_nm": 2276,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>GBIMM": {
+   "nm": 3448,
+   "eca_nm": 2486,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>PLGDN": {
+   "nm": 4215,
+   "eca_nm": 3253,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>LTKLJ": {
+   "nm": 4240,
+   "eca_nm": 3278,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>PLSZZ": {
+   "nm": 4083,
+   "eca_nm": 3121,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>LVRIX": {
+   "nm": 4395,
+   "eca_nm": 3434,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>ESBIO": {
+   "nm": 2883,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>ESTAR": {
+   "nm": 1694,
+   "eca_nm": 1694,
+   "passages": []
+  },
+  "TRMER>ESCRS": {
+   "nm": 1843,
+   "eca_nm": 1843,
+   "passages": []
+  },
+  "TRMER>ESVLC": {
+   "nm": 1732,
+   "eca_nm": 1732,
+   "passages": []
+  },
+  "TRMER>ESCAR": {
+   "nm": 1776,
+   "eca_nm": 1776,
+   "passages": []
+  },
+  "TRMER>ITRAN": {
+   "nm": 1269,
+   "eca_nm": 1269,
+   "passages": []
+  },
+  "TRMER>TRALI": {
+   "nm": 593,
+   "eca_nm": 593,
+   "passages": []
+  },
+  "TRMER>TRISK": {
+   "nm": 105,
+   "eca_nm": 105,
+   "passages": []
+  },
+  "TRMER>TRNEM": {
+   "nm": 571,
+   "eca_nm": 571,
+   "passages": []
+  },
+  "TRMER>TRDRC": {
+   "nm": 809,
+   "eca_nm": 809,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TRMER>EGALY": {
+   "nm": 434,
+   "eca_nm": 434,
+   "passages": []
+  },
+  "TRMER>EGDAM": {
+   "nm": 376,
+   "eca_nm": 376,
+   "passages": []
+  },
+  "TRMER>DZALG": {
+   "nm": 1590,
+   "eca_nm": 1590,
+   "passages": []
+  },
+  "TRMER>DZORN": {
+   "nm": 1781,
+   "eca_nm": 1781,
+   "passages": []
+  },
+  "TRMER>TNSFA": {
+   "nm": 1264,
+   "eca_nm": 1264,
+   "passages": []
+  },
+  "TRMER>TNRAD": {
+   "nm": 1237,
+   "eca_nm": 1237,
+   "passages": []
+  },
+  "TRMER>ROCND": {
+   "nm": 972,
+   "eca_nm": 768,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "TRMER>MACAS": {
+   "nm": 2185,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>MAJFL": {
+   "nm": 2240,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>NGONN": {
+   "nm": 5378,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>NGAPP": {
+   "nm": 5159,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>GHTEM": {
+   "nm": 4967,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>CIABJ": {
+   "nm": 4711,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>SNDKR": {
+   "nm": 3519,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>BRSSZ": {
+   "nm": 6453,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>BRPNG": {
+   "nm": 6584,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TRMER>BRRIG": {
+   "nm": 6939,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>DEHAM": {
+   "nm": 3455,
+   "eca_nm": 2493,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>NLRTM": {
+   "nm": 3201,
+   "eca_nm": 2239,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>NLAMS": {
+   "nm": 3235,
+   "eca_nm": 2273,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>BEANR": {
+   "nm": 3193,
+   "eca_nm": 2231,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>BEGNE": {
+   "nm": 3179,
+   "eca_nm": 2217,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>FRURO": {
+   "nm": 3068,
+   "eca_nm": 2106,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>GBIMM": {
+   "nm": 3277,
+   "eca_nm": 2315,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>PLGDN": {
+   "nm": 4045,
+   "eca_nm": 3083,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>LTKLJ": {
+   "nm": 4070,
+   "eca_nm": 3108,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>PLSZZ": {
+   "nm": 3912,
+   "eca_nm": 2950,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>LVRIX": {
+   "nm": 4225,
+   "eca_nm": 3263,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>ESBIO": {
+   "nm": 2712,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>ESTAR": {
+   "nm": 1525,
+   "eca_nm": 1525,
+   "passages": []
+  },
+  "EGALY>ESCRS": {
+   "nm": 1673,
+   "eca_nm": 1673,
+   "passages": []
+  },
+  "EGALY>ESVLC": {
+   "nm": 1562,
+   "eca_nm": 1562,
+   "passages": []
+  },
+  "EGALY>ESCAR": {
+   "nm": 1606,
+   "eca_nm": 1606,
+   "passages": []
+  },
+  "EGALY>ITRAN": {
+   "nm": 1193,
+   "eca_nm": 1193,
+   "passages": []
+  },
+  "EGALY>TRALI": {
+   "nm": 556,
+   "eca_nm": 556,
+   "passages": []
+  },
+  "EGALY>TRISK": {
+   "nm": 500,
+   "eca_nm": 500,
+   "passages": []
+  },
+  "EGALY>TRNEM": {
+   "nm": 535,
+   "eca_nm": 535,
+   "passages": []
+  },
+  "EGALY>TRDRC": {
+   "nm": 772,
+   "eca_nm": 772,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "EGALY>TRMER": {
+   "nm": 434,
+   "eca_nm": 434,
+   "passages": []
+  },
+  "EGALY>EGDAM": {
+   "nm": 174,
+   "eca_nm": 174,
+   "passages": []
+  },
+  "EGALY>DZALG": {
+   "nm": 1420,
+   "eca_nm": 1420,
+   "passages": []
+  },
+  "EGALY>DZORN": {
+   "nm": 1610,
+   "eca_nm": 1610,
+   "passages": []
+  },
+  "EGALY>TNSFA": {
+   "nm": 1044,
+   "eca_nm": 1044,
+   "passages": []
+  },
+  "EGALY>TNRAD": {
+   "nm": 1065,
+   "eca_nm": 1065,
+   "passages": []
+  },
+  "EGALY>ROCND": {
+   "nm": 935,
+   "eca_nm": 732,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "EGALY>MACAS": {
+   "nm": 2014,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>MAJFL": {
+   "nm": 2069,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>NGONN": {
+   "nm": 5207,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>NGAPP": {
+   "nm": 4988,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>GHTEM": {
+   "nm": 4796,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>CIABJ": {
+   "nm": 4540,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>SNDKR": {
+   "nm": 3349,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>BRSSZ": {
+   "nm": 6283,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>BRPNG": {
+   "nm": 6413,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGALY>BRRIG": {
+   "nm": 6768,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>DEHAM": {
+   "nm": 3565,
+   "eca_nm": 2603,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>NLRTM": {
+   "nm": 3310,
+   "eca_nm": 2349,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>NLAMS": {
+   "nm": 3344,
+   "eca_nm": 2382,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>BEANR": {
+   "nm": 3303,
+   "eca_nm": 2341,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>BEGNE": {
+   "nm": 3288,
+   "eca_nm": 2326,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>FRURO": {
+   "nm": 3177,
+   "eca_nm": 2215,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>GBIMM": {
+   "nm": 3387,
+   "eca_nm": 2425,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>PLGDN": {
+   "nm": 4154,
+   "eca_nm": 3192,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>LTKLJ": {
+   "nm": 4179,
+   "eca_nm": 3217,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>PLSZZ": {
+   "nm": 4021,
+   "eca_nm": 3060,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>LVRIX": {
+   "nm": 4334,
+   "eca_nm": 3372,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>ESBIO": {
+   "nm": 2822,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>ESTAR": {
+   "nm": 1633,
+   "eca_nm": 1633,
+   "passages": []
+  },
+  "EGDAM>ESCRS": {
+   "nm": 1782,
+   "eca_nm": 1782,
+   "passages": []
+  },
+  "EGDAM>ESVLC": {
+   "nm": 1671,
+   "eca_nm": 1671,
+   "passages": []
+  },
+  "EGDAM>ESCAR": {
+   "nm": 1715,
+   "eca_nm": 1715,
+   "passages": []
+  },
+  "EGDAM>ITRAN": {
+   "nm": 1275,
+   "eca_nm": 1275,
+   "passages": []
+  },
+  "EGDAM>TRALI": {
+   "nm": 614,
+   "eca_nm": 614,
+   "passages": []
+  },
+  "EGDAM>TRISK": {
+   "nm": 398,
+   "eca_nm": 398,
+   "passages": []
+  },
+  "EGDAM>TRNEM": {
+   "nm": 593,
+   "eca_nm": 593,
+   "passages": []
+  },
+  "EGDAM>TRDRC": {
+   "nm": 831,
+   "eca_nm": 831,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "EGDAM>TRMER": {
+   "nm": 376,
+   "eca_nm": 376,
+   "passages": []
+  },
+  "EGDAM>EGALY": {
+   "nm": 174,
+   "eca_nm": 174,
+   "passages": []
+  },
+  "EGDAM>DZALG": {
+   "nm": 1529,
+   "eca_nm": 1529,
+   "passages": []
+  },
+  "EGDAM>DZORN": {
+   "nm": 1720,
+   "eca_nm": 1720,
+   "passages": []
+  },
+  "EGDAM>TNSFA": {
+   "nm": 1175,
+   "eca_nm": 1175,
+   "passages": []
+  },
+  "EGDAM>TNRAD": {
+   "nm": 1175,
+   "eca_nm": 1175,
+   "passages": []
+  },
+  "EGDAM>ROCND": {
+   "nm": 993,
+   "eca_nm": 790,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "EGDAM>MACAS": {
+   "nm": 2124,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>MAJFL": {
+   "nm": 2178,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>NGONN": {
+   "nm": 5317,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>NGAPP": {
+   "nm": 5098,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>GHTEM": {
+   "nm": 4905,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>CIABJ": {
+   "nm": 4649,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>SNDKR": {
+   "nm": 3458,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>BRSSZ": {
+   "nm": 6392,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>BRPNG": {
+   "nm": 6523,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "EGDAM>BRRIG": {
+   "nm": 6877,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>DEHAM": {
+   "nm": 2089,
+   "eca_nm": 1127,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>NLRTM": {
+   "nm": 1834,
+   "eca_nm": 873,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>NLAMS": {
+   "nm": 1868,
+   "eca_nm": 907,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>BEANR": {
+   "nm": 1827,
+   "eca_nm": 865,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>BEGNE": {
+   "nm": 1812,
+   "eca_nm": 851,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>FRURO": {
+   "nm": 1701,
+   "eca_nm": 739,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>GBIMM": {
+   "nm": 1911,
+   "eca_nm": 949,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>PLGDN": {
+   "nm": 2678,
+   "eca_nm": 1716,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>LTKLJ": {
+   "nm": 2703,
+   "eca_nm": 1741,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>PLSZZ": {
+   "nm": 2545,
+   "eca_nm": 1584,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>LVRIX": {
+   "nm": 2858,
+   "eca_nm": 1897,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>ESBIO": {
+   "nm": 1346,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>ESTAR": {
+   "nm": 300,
+   "eca_nm": 300,
+   "passages": []
+  },
+  "DZALG>ESCRS": {
+   "nm": 306,
+   "eca_nm": 306,
+   "passages": []
+  },
+  "DZALG>ESVLC": {
+   "nm": 239,
+   "eca_nm": 239,
+   "passages": []
+  },
+  "DZALG>ESCAR": {
+   "nm": 239,
+   "eca_nm": 239,
+   "passages": []
+  },
+  "DZALG>ITRAN": {
+   "nm": 1271,
+   "eca_nm": 1271,
+   "passages": []
+  },
+  "DZALG>TRALI": {
+   "nm": 1257,
+   "eca_nm": 1257,
+   "passages": []
+  },
+  "DZALG>TRISK": {
+   "nm": 1656,
+   "eca_nm": 1656,
+   "passages": []
+  },
+  "DZALG>TRNEM": {
+   "nm": 1236,
+   "eca_nm": 1236,
+   "passages": []
+  },
+  "DZALG>TRDRC": {
+   "nm": 1442,
+   "eca_nm": 1442,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "DZALG>TRMER": {
+   "nm": 1590,
+   "eca_nm": 1590,
+   "passages": []
+  },
+  "DZALG>EGALY": {
+   "nm": 1420,
+   "eca_nm": 1420,
+   "passages": []
+  },
+  "DZALG>EGDAM": {
+   "nm": 1529,
+   "eca_nm": 1529,
+   "passages": []
+  },
+  "DZALG>DZORN": {
+   "nm": 244,
+   "eca_nm": 244,
+   "passages": []
+  },
+  "DZALG>TNSFA": {
+   "nm": 670,
+   "eca_nm": 670,
+   "passages": []
+  },
+  "DZALG>TNRAD": {
+   "nm": 420,
+   "eca_nm": 420,
+   "passages": []
+  },
+  "DZALG>ROCND": {
+   "nm": 1605,
+   "eca_nm": 1401,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "DZALG>MACAS": {
+   "nm": 648,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>MAJFL": {
+   "nm": 702,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>NGONN": {
+   "nm": 3841,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>NGAPP": {
+   "nm": 3622,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>GHTEM": {
+   "nm": 3430,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>CIABJ": {
+   "nm": 3173,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>SNDKR": {
+   "nm": 1982,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>BRSSZ": {
+   "nm": 4916,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>BRPNG": {
+   "nm": 5047,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZALG>BRRIG": {
+   "nm": 5401,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>DEHAM": {
+   "nm": 1909,
+   "eca_nm": 947,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>NLRTM": {
+   "nm": 1655,
+   "eca_nm": 693,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>NLAMS": {
+   "nm": 1689,
+   "eca_nm": 727,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>BEANR": {
+   "nm": 1647,
+   "eca_nm": 685,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>BEGNE": {
+   "nm": 1633,
+   "eca_nm": 671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>FRURO": {
+   "nm": 1522,
+   "eca_nm": 560,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>GBIMM": {
+   "nm": 1731,
+   "eca_nm": 770,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>PLGDN": {
+   "nm": 2499,
+   "eca_nm": 1537,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>LTKLJ": {
+   "nm": 2524,
+   "eca_nm": 1562,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>PLSZZ": {
+   "nm": 2366,
+   "eca_nm": 1404,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>LVRIX": {
+   "nm": 2679,
+   "eca_nm": 1717,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>ESBIO": {
+   "nm": 1167,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>ESTAR": {
+   "nm": 337,
+   "eca_nm": 337,
+   "passages": []
+  },
+  "DZORN>ESCRS": {
+   "nm": 130,
+   "eca_nm": 130,
+   "passages": []
+  },
+  "DZORN>ESVLC": {
+   "nm": 242,
+   "eca_nm": 242,
+   "passages": []
+  },
+  "DZORN>ESCAR": {
+   "nm": 174,
+   "eca_nm": 174,
+   "passages": []
+  },
+  "DZORN>ITRAN": {
+   "nm": 1461,
+   "eca_nm": 1461,
+   "passages": []
+  },
+  "DZORN>TRALI": {
+   "nm": 1448,
+   "eca_nm": 1448,
+   "passages": []
+  },
+  "DZORN>TRISK": {
+   "nm": 1846,
+   "eca_nm": 1846,
+   "passages": []
+  },
+  "DZORN>TRNEM": {
+   "nm": 1427,
+   "eca_nm": 1427,
+   "passages": []
+  },
+  "DZORN>TRDRC": {
+   "nm": 1633,
+   "eca_nm": 1633,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "DZORN>TRMER": {
+   "nm": 1781,
+   "eca_nm": 1781,
+   "passages": []
+  },
+  "DZORN>EGALY": {
+   "nm": 1610,
+   "eca_nm": 1610,
+   "passages": []
+  },
+  "DZORN>EGDAM": {
+   "nm": 1720,
+   "eca_nm": 1720,
+   "passages": []
+  },
+  "DZORN>DZALG": {
+   "nm": 244,
+   "eca_nm": 244,
+   "passages": []
+  },
+  "DZORN>TNSFA": {
+   "nm": 860,
+   "eca_nm": 860,
+   "passages": []
+  },
+  "DZORN>TNRAD": {
+   "nm": 611,
+   "eca_nm": 611,
+   "passages": []
+  },
+  "DZORN>ROCND": {
+   "nm": 1795,
+   "eca_nm": 1592,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "DZORN>MACAS": {
+   "nm": 468,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>MAJFL": {
+   "nm": 523,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>NGONN": {
+   "nm": 3662,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>NGAPP": {
+   "nm": 3442,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>GHTEM": {
+   "nm": 3250,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>CIABJ": {
+   "nm": 2994,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>SNDKR": {
+   "nm": 1803,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>BRSSZ": {
+   "nm": 4737,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>BRPNG": {
+   "nm": 4867,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "DZORN>BRRIG": {
+   "nm": 5222,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>DEHAM": {
+   "nm": 2705,
+   "eca_nm": 1743,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>NLRTM": {
+   "nm": 2451,
+   "eca_nm": 1489,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>NLAMS": {
+   "nm": 2485,
+   "eca_nm": 1523,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>BEANR": {
+   "nm": 2443,
+   "eca_nm": 1482,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>BEGNE": {
+   "nm": 2429,
+   "eca_nm": 1467,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>FRURO": {
+   "nm": 2318,
+   "eca_nm": 1356,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>GBIMM": {
+   "nm": 2528,
+   "eca_nm": 1566,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>PLGDN": {
+   "nm": 3295,
+   "eca_nm": 2333,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>LTKLJ": {
+   "nm": 3320,
+   "eca_nm": 2358,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>PLSZZ": {
+   "nm": 3162,
+   "eca_nm": 2200,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>LVRIX": {
+   "nm": 3475,
+   "eca_nm": 2513,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>ESBIO": {
+   "nm": 1963,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>ESTAR": {
+   "nm": 775,
+   "eca_nm": 775,
+   "passages": []
+  },
+  "TNSFA>ESCRS": {
+   "nm": 923,
+   "eca_nm": 923,
+   "passages": []
+  },
+  "TNSFA>ESVLC": {
+   "nm": 812,
+   "eca_nm": 812,
+   "passages": []
+  },
+  "TNSFA>ESCAR": {
+   "nm": 856,
+   "eca_nm": 856,
+   "passages": []
+  },
+  "TNSFA>ITRAN": {
+   "nm": 988,
+   "eca_nm": 988,
+   "passages": []
+  },
+  "TNSFA>TRALI": {
+   "nm": 946,
+   "eca_nm": 946,
+   "passages": []
+  },
+  "TNSFA>TRISK": {
+   "nm": 1329,
+   "eca_nm": 1329,
+   "passages": []
+  },
+  "TNSFA>TRNEM": {
+   "nm": 924,
+   "eca_nm": 924,
+   "passages": []
+  },
+  "TNSFA>TRDRC": {
+   "nm": 1131,
+   "eca_nm": 1131,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TNSFA>TRMER": {
+   "nm": 1264,
+   "eca_nm": 1264,
+   "passages": []
+  },
+  "TNSFA>EGALY": {
+   "nm": 1044,
+   "eca_nm": 1044,
+   "passages": []
+  },
+  "TNSFA>EGDAM": {
+   "nm": 1175,
+   "eca_nm": 1175,
+   "passages": []
+  },
+  "TNSFA>DZALG": {
+   "nm": 670,
+   "eca_nm": 670,
+   "passages": []
+  },
+  "TNSFA>DZORN": {
+   "nm": 860,
+   "eca_nm": 860,
+   "passages": []
+  },
+  "TNSFA>TNRAD": {
+   "nm": 306,
+   "eca_nm": 306,
+   "passages": []
+  },
+  "TNSFA>ROCND": {
+   "nm": 1294,
+   "eca_nm": 1090,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "TNSFA>MACAS": {
+   "nm": 1264,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>MAJFL": {
+   "nm": 1319,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>NGONN": {
+   "nm": 4458,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>NGAPP": {
+   "nm": 4238,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>GHTEM": {
+   "nm": 4046,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>CIABJ": {
+   "nm": 3790,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>SNDKR": {
+   "nm": 2599,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>BRSSZ": {
+   "nm": 5533,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>BRPNG": {
+   "nm": 5663,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNSFA>BRRIG": {
+   "nm": 6018,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>DEHAM": {
+   "nm": 2456,
+   "eca_nm": 1494,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>NLRTM": {
+   "nm": 2201,
+   "eca_nm": 1240,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>NLAMS": {
+   "nm": 2235,
+   "eca_nm": 1273,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>BEANR": {
+   "nm": 2194,
+   "eca_nm": 1232,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>BEGNE": {
+   "nm": 2179,
+   "eca_nm": 1218,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>FRURO": {
+   "nm": 2068,
+   "eca_nm": 1106,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>GBIMM": {
+   "nm": 2278,
+   "eca_nm": 1316,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>PLGDN": {
+   "nm": 3045,
+   "eca_nm": 2083,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>LTKLJ": {
+   "nm": 3070,
+   "eca_nm": 2108,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>PLSZZ": {
+   "nm": 2912,
+   "eca_nm": 1951,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>LVRIX": {
+   "nm": 3225,
+   "eca_nm": 2263,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>ESBIO": {
+   "nm": 1713,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>ESTAR": {
+   "nm": 538,
+   "eca_nm": 538,
+   "passages": []
+  },
+  "TNRAD>ESCRS": {
+   "nm": 673,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "TNRAD>ESVLC": {
+   "nm": 569,
+   "eca_nm": 569,
+   "passages": []
+  },
+  "TNRAD>ESCAR": {
+   "nm": 606,
+   "eca_nm": 606,
+   "passages": []
+  },
+  "TNRAD>ITRAN": {
+   "nm": 934,
+   "eca_nm": 934,
+   "passages": []
+  },
+  "TNRAD>TRALI": {
+   "nm": 916,
+   "eca_nm": 916,
+   "passages": []
+  },
+  "TNRAD>TRISK": {
+   "nm": 1302,
+   "eca_nm": 1302,
+   "passages": []
+  },
+  "TNRAD>TRNEM": {
+   "nm": 895,
+   "eca_nm": 895,
+   "passages": []
+  },
+  "TNRAD>TRDRC": {
+   "nm": 1102,
+   "eca_nm": 1102,
+   "passages": [
+    "dardanelles"
+   ]
+  },
+  "TNRAD>TRMER": {
+   "nm": 1237,
+   "eca_nm": 1237,
+   "passages": []
+  },
+  "TNRAD>EGALY": {
+   "nm": 1065,
+   "eca_nm": 1065,
+   "passages": []
+  },
+  "TNRAD>EGDAM": {
+   "nm": 1175,
+   "eca_nm": 1175,
+   "passages": []
+  },
+  "TNRAD>DZALG": {
+   "nm": 420,
+   "eca_nm": 420,
+   "passages": []
+  },
+  "TNRAD>DZORN": {
+   "nm": 611,
+   "eca_nm": 611,
+   "passages": []
+  },
+  "TNRAD>TNSFA": {
+   "nm": 306,
+   "eca_nm": 306,
+   "passages": []
+  },
+  "TNRAD>ROCND": {
+   "nm": 1265,
+   "eca_nm": 1061,
+   "passages": [
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "TNRAD>MACAS": {
+   "nm": 1015,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>MAJFL": {
+   "nm": 1069,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>NGONN": {
+   "nm": 4208,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>NGAPP": {
+   "nm": 3989,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>GHTEM": {
+   "nm": 3797,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>CIABJ": {
+   "nm": 3540,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>SNDKR": {
+   "nm": 2349,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>BRSSZ": {
+   "nm": 5283,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>BRPNG": {
+   "nm": 5414,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "TNRAD>BRRIG": {
+   "nm": 5768,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "ROCND>DEHAM": {
+   "nm": 3640,
+   "eca_nm": 2475,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>NLRTM": {
+   "nm": 3386,
+   "eca_nm": 2221,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>NLAMS": {
+   "nm": 3420,
+   "eca_nm": 2255,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>BEANR": {
+   "nm": 3379,
+   "eca_nm": 2213,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>BEGNE": {
+   "nm": 3364,
+   "eca_nm": 2199,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>FRURO": {
+   "nm": 3253,
+   "eca_nm": 2087,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>GBIMM": {
+   "nm": 3463,
+   "eca_nm": 2297,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>PLGDN": {
+   "nm": 4230,
+   "eca_nm": 3064,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>LTKLJ": {
+   "nm": 4255,
+   "eca_nm": 3089,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>PLSZZ": {
+   "nm": 4097,
+   "eca_nm": 2932,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>LVRIX": {
+   "nm": 4410,
+   "eca_nm": 3245,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>ESBIO": {
+   "nm": 2898,
+   "eca_nm": 1801,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>ESTAR": {
+   "nm": 1695,
+   "eca_nm": 1492,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>ESCRS": {
+   "nm": 1858,
+   "eca_nm": 1654,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>ESVLC": {
+   "nm": 1737,
+   "eca_nm": 1534,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>ESCAR": {
+   "nm": 1788,
+   "eca_nm": 1584,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>ITRAN": {
+   "nm": 1237,
+   "eca_nm": 1033,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>TRALI": {
+   "nm": 450,
+   "eca_nm": 247,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>TRISK": {
+   "nm": 1037,
+   "eca_nm": 834,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>TRNEM": {
+   "nm": 459,
+   "eca_nm": 255,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>TRDRC": {
+   "nm": 257,
+   "eca_nm": 54,
+   "passages": [
+    "bosporus"
+   ]
+  },
+  "ROCND>TRMER": {
+   "nm": 972,
+   "eca_nm": 768,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>EGALY": {
+   "nm": 935,
+   "eca_nm": 732,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>EGDAM": {
+   "nm": 993,
+   "eca_nm": 790,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>DZALG": {
+   "nm": 1605,
+   "eca_nm": 1401,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>DZORN": {
+   "nm": 1795,
+   "eca_nm": 1592,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>TNSFA": {
+   "nm": 1294,
+   "eca_nm": 1090,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>TNRAD": {
+   "nm": 1265,
+   "eca_nm": 1061,
+   "passages": [
+    "bosporus",
+    "dardanelles"
+   ]
+  },
+  "ROCND>MACAS": {
+   "nm": 2199,
+   "eca_nm": 1801,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>MAJFL": {
+   "nm": 2254,
+   "eca_nm": 1801,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>NGONN": {
+   "nm": 5393,
+   "eca_nm": 1801,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>NGAPP": {
+   "nm": 5173,
+   "eca_nm": 1801,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>GHTEM": {
+   "nm": 4981,
+   "eca_nm": 1801,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>CIABJ": {
+   "nm": 4725,
+   "eca_nm": 1801,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>SNDKR": {
+   "nm": 3534,
+   "eca_nm": 1801,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>BRSSZ": {
+   "nm": 6468,
+   "eca_nm": 1801,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>BRPNG": {
+   "nm": 6598,
+   "eca_nm": 1801,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "ROCND>BRRIG": {
+   "nm": 6953,
+   "eca_nm": 1801,
+   "passages": [
+    "bosporus",
+    "dardanelles",
+    "gibraltar"
+   ]
+  },
+  "MACAS>DEHAM": {
+   "nm": 1664,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "MACAS>NLRTM": {
+   "nm": 1410,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "MACAS>NLAMS": {
+   "nm": 1444,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "MACAS>BEANR": {
+   "nm": 1402,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "MACAS>BEGNE": {
+   "nm": 1388,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "MACAS>FRURO": {
+   "nm": 1277,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "MACAS>GBIMM": {
+   "nm": 1486,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "MACAS>PLGDN": {
+   "nm": 2254,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "MACAS>LTKLJ": {
+   "nm": 2278,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "MACAS>PLSZZ": {
+   "nm": 2121,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "MACAS>LVRIX": {
+   "nm": 2434,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "MACAS>ESBIO": {
+   "nm": 921,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MACAS>ESTAR": {
+   "nm": 702,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>ESCRS": {
+   "nm": 397,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>ESVLC": {
+   "nm": 604,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>ESCAR": {
+   "nm": 453,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>ITRAN": {
+   "nm": 1865,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>TRALI": {
+   "nm": 1852,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>TRISK": {
+   "nm": 2250,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>TRNEM": {
+   "nm": 1831,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>TRDRC": {
+   "nm": 2037,
+   "eca_nm": 1842,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "MACAS>TRMER": {
+   "nm": 2185,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>EGALY": {
+   "nm": 2014,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>EGDAM": {
+   "nm": 2124,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>DZALG": {
+   "nm": 648,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>DZORN": {
+   "nm": 468,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>TNSFA": {
+   "nm": 1264,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>TNRAD": {
+   "nm": 1015,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MACAS>ROCND": {
+   "nm": 2199,
+   "eca_nm": 1801,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "MACAS>MAJFL": {
+   "nm": 122,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MACAS>NGONN": {
+   "nm": 3261,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MACAS>NGAPP": {
+   "nm": 3041,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MACAS>GHTEM": {
+   "nm": 2849,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MACAS>CIABJ": {
+   "nm": 2593,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MACAS>SNDKR": {
+   "nm": 1402,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MACAS>BRSSZ": {
+   "nm": 4336,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MACAS>BRPNG": {
+   "nm": 4466,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MACAS>BRRIG": {
+   "nm": 4821,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MAJFL>DEHAM": {
+   "nm": 1677,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "MAJFL>NLRTM": {
+   "nm": 1423,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "MAJFL>NLAMS": {
+   "nm": 1457,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "MAJFL>BEANR": {
+   "nm": 1415,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "MAJFL>BEGNE": {
+   "nm": 1401,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "MAJFL>FRURO": {
+   "nm": 1290,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "MAJFL>GBIMM": {
+   "nm": 1499,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "MAJFL>PLGDN": {
+   "nm": 2267,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "MAJFL>LTKLJ": {
+   "nm": 2291,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "MAJFL>PLSZZ": {
+   "nm": 2134,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "MAJFL>LVRIX": {
+   "nm": 2447,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "MAJFL>ESBIO": {
+   "nm": 934,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MAJFL>ESTAR": {
+   "nm": 757,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>ESCRS": {
+   "nm": 452,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>ESVLC": {
+   "nm": 659,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>ESCAR": {
+   "nm": 507,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>ITRAN": {
+   "nm": 1920,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>TRALI": {
+   "nm": 1907,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>TRISK": {
+   "nm": 2305,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>TRNEM": {
+   "nm": 1885,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>TRDRC": {
+   "nm": 2091,
+   "eca_nm": 1842,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "MAJFL>TRMER": {
+   "nm": 2240,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>EGALY": {
+   "nm": 2069,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>EGDAM": {
+   "nm": 2178,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>DZALG": {
+   "nm": 702,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>DZORN": {
+   "nm": 523,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>TNSFA": {
+   "nm": 1319,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>TNRAD": {
+   "nm": 1069,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "MAJFL>ROCND": {
+   "nm": 2254,
+   "eca_nm": 1801,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "MAJFL>MACAS": {
+   "nm": 122,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MAJFL>NGONN": {
+   "nm": 3205,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MAJFL>NGAPP": {
+   "nm": 2986,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MAJFL>GHTEM": {
+   "nm": 2794,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MAJFL>CIABJ": {
+   "nm": 2538,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MAJFL>SNDKR": {
+   "nm": 1346,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MAJFL>BRSSZ": {
+   "nm": 4280,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MAJFL>BRPNG": {
+   "nm": 4411,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "MAJFL>BRRIG": {
+   "nm": 4766,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGONN>DEHAM": {
+   "nm": 4740,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "NGONN>NLRTM": {
+   "nm": 4486,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NGONN>NLAMS": {
+   "nm": 4520,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "NGONN>BEANR": {
+   "nm": 4478,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "NGONN>BEGNE": {
+   "nm": 4464,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "NGONN>FRURO": {
+   "nm": 4352,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "NGONN>GBIMM": {
+   "nm": 4562,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "NGONN>PLGDN": {
+   "nm": 5329,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "NGONN>LTKLJ": {
+   "nm": 5354,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "NGONN>PLSZZ": {
+   "nm": 5197,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "NGONN>LVRIX": {
+   "nm": 5510,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "NGONN>ESBIO": {
+   "nm": 4007,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGONN>ESTAR": {
+   "nm": 3895,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>ESCRS": {
+   "nm": 3591,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>ESVLC": {
+   "nm": 3798,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>ESCAR": {
+   "nm": 3646,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>ITRAN": {
+   "nm": 5059,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>TRALI": {
+   "nm": 5045,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>TRISK": {
+   "nm": 5444,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>TRNEM": {
+   "nm": 5024,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>TRDRC": {
+   "nm": 5230,
+   "eca_nm": 1842,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "NGONN>TRMER": {
+   "nm": 5378,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>EGALY": {
+   "nm": 5207,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>EGDAM": {
+   "nm": 5317,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>DZALG": {
+   "nm": 3841,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>DZORN": {
+   "nm": 3662,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>TNSFA": {
+   "nm": 4458,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>TNRAD": {
+   "nm": 4208,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGONN>ROCND": {
+   "nm": 5393,
+   "eca_nm": 1801,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "NGONN>MACAS": {
+   "nm": 3261,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGONN>MAJFL": {
+   "nm": 3205,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGONN>NGAPP": {
+   "nm": 326,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGONN>GHTEM": {
+   "nm": 523,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGONN>CIABJ": {
+   "nm": 777,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGONN>SNDKR": {
+   "nm": 1904,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGONN>BRSSZ": {
+   "nm": 3854,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGONN>BRPNG": {
+   "nm": 3985,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGONN>BRRIG": {
+   "nm": 4210,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGAPP>DEHAM": {
+   "nm": 4520,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "NGAPP>NLRTM": {
+   "nm": 4266,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "NGAPP>NLAMS": {
+   "nm": 4300,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "NGAPP>BEANR": {
+   "nm": 4259,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "NGAPP>BEGNE": {
+   "nm": 4244,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "NGAPP>FRURO": {
+   "nm": 4133,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "NGAPP>GBIMM": {
+   "nm": 4343,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "NGAPP>PLGDN": {
+   "nm": 5110,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "NGAPP>LTKLJ": {
+   "nm": 5135,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "NGAPP>PLSZZ": {
+   "nm": 4977,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "NGAPP>LVRIX": {
+   "nm": 5290,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "NGAPP>ESBIO": {
+   "nm": 3788,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGAPP>ESTAR": {
+   "nm": 3676,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>ESCRS": {
+   "nm": 3371,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>ESVLC": {
+   "nm": 3578,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>ESCAR": {
+   "nm": 3427,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>ITRAN": {
+   "nm": 4839,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>TRALI": {
+   "nm": 4826,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>TRISK": {
+   "nm": 5224,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>TRNEM": {
+   "nm": 4805,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>TRDRC": {
+   "nm": 5011,
+   "eca_nm": 1842,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "NGAPP>TRMER": {
+   "nm": 5159,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>EGALY": {
+   "nm": 4988,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>EGDAM": {
+   "nm": 5098,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>DZALG": {
+   "nm": 3622,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>DZORN": {
+   "nm": 3442,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>TNSFA": {
+   "nm": 4238,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>TNRAD": {
+   "nm": 3989,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "NGAPP>ROCND": {
+   "nm": 5173,
+   "eca_nm": 1801,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "NGAPP>MACAS": {
+   "nm": 3041,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGAPP>MAJFL": {
+   "nm": 2986,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGAPP>NGONN": {
+   "nm": 326,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGAPP>GHTEM": {
+   "nm": 242,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGAPP>CIABJ": {
+   "nm": 497,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGAPP>SNDKR": {
+   "nm": 1685,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGAPP>BRSSZ": {
+   "nm": 3779,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGAPP>BRPNG": {
+   "nm": 3910,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "NGAPP>BRRIG": {
+   "nm": 4180,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "GHTEM>DEHAM": {
+   "nm": 4328,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "GHTEM>NLRTM": {
+   "nm": 4074,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "GHTEM>NLAMS": {
+   "nm": 4108,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "GHTEM>BEANR": {
+   "nm": 4066,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "GHTEM>BEGNE": {
+   "nm": 4052,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "GHTEM>FRURO": {
+   "nm": 3941,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "GHTEM>GBIMM": {
+   "nm": 4151,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "GHTEM>PLGDN": {
+   "nm": 4918,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "GHTEM>LTKLJ": {
+   "nm": 4943,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "GHTEM>PLSZZ": {
+   "nm": 4785,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "GHTEM>LVRIX": {
+   "nm": 5098,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "GHTEM>ESBIO": {
+   "nm": 3596,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "GHTEM>ESTAR": {
+   "nm": 3484,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>ESCRS": {
+   "nm": 3179,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>ESVLC": {
+   "nm": 3386,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>ESCAR": {
+   "nm": 3234,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>ITRAN": {
+   "nm": 4647,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>TRALI": {
+   "nm": 4634,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>TRISK": {
+   "nm": 5032,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>TRNEM": {
+   "nm": 4612,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>TRDRC": {
+   "nm": 4818,
+   "eca_nm": 1842,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "GHTEM>TRMER": {
+   "nm": 4967,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>EGALY": {
+   "nm": 4796,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>EGDAM": {
+   "nm": 4905,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>DZALG": {
+   "nm": 3430,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>DZORN": {
+   "nm": 3250,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>TNSFA": {
+   "nm": 4046,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>TNRAD": {
+   "nm": 3797,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "GHTEM>ROCND": {
+   "nm": 4981,
+   "eca_nm": 1801,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "GHTEM>MACAS": {
+   "nm": 2849,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "GHTEM>MAJFL": {
+   "nm": 2794,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "GHTEM>NGONN": {
+   "nm": 523,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "GHTEM>NGAPP": {
+   "nm": 242,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "GHTEM>CIABJ": {
+   "nm": 304,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "GHTEM>SNDKR": {
+   "nm": 1493,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "GHTEM>BRSSZ": {
+   "nm": 3587,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "GHTEM>BRPNG": {
+   "nm": 3718,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "GHTEM>BRRIG": {
+   "nm": 3987,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "CIABJ>DEHAM": {
+   "nm": 4072,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "CIABJ>NLRTM": {
+   "nm": 3818,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "CIABJ>NLAMS": {
+   "nm": 3852,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "CIABJ>BEANR": {
+   "nm": 3810,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "CIABJ>BEGNE": {
+   "nm": 3796,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "CIABJ>FRURO": {
+   "nm": 3685,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "CIABJ>GBIMM": {
+   "nm": 3894,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "CIABJ>PLGDN": {
+   "nm": 4662,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "CIABJ>LTKLJ": {
+   "nm": 4687,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "CIABJ>PLSZZ": {
+   "nm": 4529,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "CIABJ>LVRIX": {
+   "nm": 4842,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "CIABJ>ESBIO": {
+   "nm": 3340,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "CIABJ>ESTAR": {
+   "nm": 3228,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>ESCRS": {
+   "nm": 2923,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>ESVLC": {
+   "nm": 3130,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>ESCAR": {
+   "nm": 2978,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>ITRAN": {
+   "nm": 4391,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>TRALI": {
+   "nm": 4378,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>TRISK": {
+   "nm": 4776,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>TRNEM": {
+   "nm": 4356,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>TRDRC": {
+   "nm": 4562,
+   "eca_nm": 1842,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "CIABJ>TRMER": {
+   "nm": 4711,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>EGALY": {
+   "nm": 4540,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>EGDAM": {
+   "nm": 4649,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>DZALG": {
+   "nm": 3173,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>DZORN": {
+   "nm": 2994,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>TNSFA": {
+   "nm": 3790,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>TNRAD": {
+   "nm": 3540,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "CIABJ>ROCND": {
+   "nm": 4725,
+   "eca_nm": 1801,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "CIABJ>MACAS": {
+   "nm": 2593,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "CIABJ>MAJFL": {
+   "nm": 2538,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "CIABJ>NGONN": {
+   "nm": 777,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "CIABJ>NGAPP": {
+   "nm": 497,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "CIABJ>GHTEM": {
+   "nm": 304,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "CIABJ>SNDKR": {
+   "nm": 1237,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "CIABJ>BRSSZ": {
+   "nm": 3331,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "CIABJ>BRPNG": {
+   "nm": 3462,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "CIABJ>BRRIG": {
+   "nm": 3731,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "SNDKR>DEHAM": {
+   "nm": 2881,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "SNDKR>NLRTM": {
+   "nm": 2627,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "SNDKR>NLAMS": {
+   "nm": 2661,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "SNDKR>BEANR": {
+   "nm": 2619,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "SNDKR>BEGNE": {
+   "nm": 2605,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "SNDKR>FRURO": {
+   "nm": 2494,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "SNDKR>GBIMM": {
+   "nm": 2703,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "SNDKR>PLGDN": {
+   "nm": 3471,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "SNDKR>LTKLJ": {
+   "nm": 3496,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "SNDKR>PLSZZ": {
+   "nm": 3338,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "SNDKR>LVRIX": {
+   "nm": 3651,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "SNDKR>ESBIO": {
+   "nm": 2149,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "SNDKR>ESTAR": {
+   "nm": 2037,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>ESCRS": {
+   "nm": 1732,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>ESVLC": {
+   "nm": 1939,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>ESCAR": {
+   "nm": 1787,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>ITRAN": {
+   "nm": 3200,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>TRALI": {
+   "nm": 3186,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>TRISK": {
+   "nm": 3585,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>TRNEM": {
+   "nm": 3165,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>TRDRC": {
+   "nm": 3371,
+   "eca_nm": 1842,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "SNDKR>TRMER": {
+   "nm": 3519,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>EGALY": {
+   "nm": 3349,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>EGDAM": {
+   "nm": 3458,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>DZALG": {
+   "nm": 1982,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>DZORN": {
+   "nm": 1803,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>TNSFA": {
+   "nm": 2599,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>TNRAD": {
+   "nm": 2349,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "SNDKR>ROCND": {
+   "nm": 3534,
+   "eca_nm": 1801,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "SNDKR>MACAS": {
+   "nm": 1402,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "SNDKR>MAJFL": {
+   "nm": 1346,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "SNDKR>NGONN": {
+   "nm": 1904,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "SNDKR>NGAPP": {
+   "nm": 1685,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "SNDKR>GHTEM": {
+   "nm": 1493,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "SNDKR>CIABJ": {
+   "nm": 1237,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "SNDKR>BRSSZ": {
+   "nm": 3148,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "SNDKR>BRPNG": {
+   "nm": 3279,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "SNDKR>BRRIG": {
+   "nm": 3634,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRSSZ>DEHAM": {
+   "nm": 5753,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "BRSSZ>NLRTM": {
+   "nm": 5499,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "BRSSZ>NLAMS": {
+   "nm": 5533,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "BRSSZ>BEANR": {
+   "nm": 5491,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BRSSZ>BEGNE": {
+   "nm": 5477,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BRSSZ>FRURO": {
+   "nm": 5365,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "BRSSZ>GBIMM": {
+   "nm": 5575,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "BRSSZ>PLGDN": {
+   "nm": 6342,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "BRSSZ>LTKLJ": {
+   "nm": 6367,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "BRSSZ>PLSZZ": {
+   "nm": 6210,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "BRSSZ>LVRIX": {
+   "nm": 6523,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "BRSSZ>ESBIO": {
+   "nm": 5025,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRSSZ>ESTAR": {
+   "nm": 4971,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>ESCRS": {
+   "nm": 4666,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>ESVLC": {
+   "nm": 4873,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>ESCAR": {
+   "nm": 4721,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>ITRAN": {
+   "nm": 6134,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>TRALI": {
+   "nm": 6120,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>TRISK": {
+   "nm": 6519,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>TRNEM": {
+   "nm": 6099,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>TRDRC": {
+   "nm": 6305,
+   "eca_nm": 1842,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "BRSSZ>TRMER": {
+   "nm": 6453,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>EGALY": {
+   "nm": 6283,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>EGDAM": {
+   "nm": 6392,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>DZALG": {
+   "nm": 4916,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>DZORN": {
+   "nm": 4737,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>TNSFA": {
+   "nm": 5533,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>TNRAD": {
+   "nm": 5283,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRSSZ>ROCND": {
+   "nm": 6468,
+   "eca_nm": 1801,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "BRSSZ>MACAS": {
+   "nm": 4336,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRSSZ>MAJFL": {
+   "nm": 4280,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRSSZ>NGONN": {
+   "nm": 3854,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRSSZ>NGAPP": {
+   "nm": 3779,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRSSZ>GHTEM": {
+   "nm": 3587,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRSSZ>CIABJ": {
+   "nm": 3331,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRSSZ>SNDKR": {
+   "nm": 3148,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRSSZ>BRPNG": {
+   "nm": 177,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRSSZ>BRRIG": {
+   "nm": 636,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRPNG>DEHAM": {
+   "nm": 5883,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "BRPNG>NLRTM": {
+   "nm": 5629,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "BRPNG>NLAMS": {
+   "nm": 5663,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "BRPNG>BEANR": {
+   "nm": 5622,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BRPNG>BEGNE": {
+   "nm": 5607,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BRPNG>FRURO": {
+   "nm": 5496,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "BRPNG>GBIMM": {
+   "nm": 5706,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "BRPNG>PLGDN": {
+   "nm": 6473,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "BRPNG>LTKLJ": {
+   "nm": 6498,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "BRPNG>PLSZZ": {
+   "nm": 6340,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "BRPNG>LVRIX": {
+   "nm": 6653,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "BRPNG>ESBIO": {
+   "nm": 5156,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRPNG>ESTAR": {
+   "nm": 5101,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>ESCRS": {
+   "nm": 4796,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>ESVLC": {
+   "nm": 5003,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>ESCAR": {
+   "nm": 4852,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>ITRAN": {
+   "nm": 6264,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>TRALI": {
+   "nm": 6251,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>TRISK": {
+   "nm": 6649,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>TRNEM": {
+   "nm": 6230,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>TRDRC": {
+   "nm": 6436,
+   "eca_nm": 1842,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "BRPNG>TRMER": {
+   "nm": 6584,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>EGALY": {
+   "nm": 6413,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>EGDAM": {
+   "nm": 6523,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>DZALG": {
+   "nm": 5047,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>DZORN": {
+   "nm": 4867,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>TNSFA": {
+   "nm": 5663,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>TNRAD": {
+   "nm": 5414,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRPNG>ROCND": {
+   "nm": 6598,
+   "eca_nm": 1801,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "BRPNG>MACAS": {
+   "nm": 4466,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRPNG>MAJFL": {
+   "nm": 4411,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRPNG>NGONN": {
+   "nm": 3985,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRPNG>NGAPP": {
+   "nm": 3910,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRPNG>GHTEM": {
+   "nm": 3718,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRPNG>CIABJ": {
+   "nm": 3462,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRPNG>SNDKR": {
+   "nm": 3279,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRPNG>BRSSZ": {
+   "nm": 177,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRPNG>BRRIG": {
+   "nm": 510,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRRIG>DEHAM": {
+   "nm": 6238,
+   "eca_nm": 673,
+   "passages": []
+  },
+  "BRRIG>NLRTM": {
+   "nm": 5984,
+   "eca_nm": 419,
+   "passages": []
+  },
+  "BRRIG>NLAMS": {
+   "nm": 6018,
+   "eca_nm": 453,
+   "passages": []
+  },
+  "BRRIG>BEANR": {
+   "nm": 5976,
+   "eca_nm": 411,
+   "passages": []
+  },
+  "BRRIG>BEGNE": {
+   "nm": 5962,
+   "eca_nm": 397,
+   "passages": []
+  },
+  "BRRIG>FRURO": {
+   "nm": 5851,
+   "eca_nm": 286,
+   "passages": []
+  },
+  "BRRIG>GBIMM": {
+   "nm": 6060,
+   "eca_nm": 496,
+   "passages": []
+  },
+  "BRRIG>PLGDN": {
+   "nm": 6828,
+   "eca_nm": 1263,
+   "passages": []
+  },
+  "BRRIG>LTKLJ": {
+   "nm": 6853,
+   "eca_nm": 1288,
+   "passages": []
+  },
+  "BRRIG>PLSZZ": {
+   "nm": 6695,
+   "eca_nm": 1130,
+   "passages": []
+  },
+  "BRRIG>LVRIX": {
+   "nm": 7008,
+   "eca_nm": 1443,
+   "passages": []
+  },
+  "BRRIG>ESBIO": {
+   "nm": 5511,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRRIG>ESTAR": {
+   "nm": 5456,
+   "eca_nm": 508,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>ESCRS": {
+   "nm": 5151,
+   "eca_nm": 203,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>ESVLC": {
+   "nm": 5358,
+   "eca_nm": 410,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>ESCAR": {
+   "nm": 5206,
+   "eca_nm": 258,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>ITRAN": {
+   "nm": 6619,
+   "eca_nm": 1671,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>TRALI": {
+   "nm": 6606,
+   "eca_nm": 1658,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>TRISK": {
+   "nm": 7004,
+   "eca_nm": 2056,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>TRNEM": {
+   "nm": 6584,
+   "eca_nm": 1636,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>TRDRC": {
+   "nm": 6790,
+   "eca_nm": 1842,
+   "passages": [
+    "gibraltar",
+    "dardanelles"
+   ]
+  },
+  "BRRIG>TRMER": {
+   "nm": 6939,
+   "eca_nm": 1990,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>EGALY": {
+   "nm": 6768,
+   "eca_nm": 1820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>EGDAM": {
+   "nm": 6877,
+   "eca_nm": 1929,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>DZALG": {
+   "nm": 5401,
+   "eca_nm": 453,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>DZORN": {
+   "nm": 5222,
+   "eca_nm": 274,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>TNSFA": {
+   "nm": 6018,
+   "eca_nm": 1070,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>TNRAD": {
+   "nm": 5768,
+   "eca_nm": 820,
+   "passages": [
+    "gibraltar"
+   ]
+  },
+  "BRRIG>ROCND": {
+   "nm": 6953,
+   "eca_nm": 1801,
+   "passages": [
+    "gibraltar",
+    "dardanelles",
+    "bosporus"
+   ]
+  },
+  "BRRIG>MACAS": {
+   "nm": 4821,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRRIG>MAJFL": {
+   "nm": 4766,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRRIG>NGONN": {
+   "nm": 4210,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRRIG>NGAPP": {
+   "nm": 4180,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRRIG>GHTEM": {
+   "nm": 3987,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRRIG>CIABJ": {
+   "nm": 3731,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRRIG>SNDKR": {
+   "nm": 3634,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRRIG>BRSSZ": {
+   "nm": 636,
+   "eca_nm": 0,
+   "passages": []
+  },
+  "BRRIG>BRPNG": {
+   "nm": 510,
+   "eca_nm": 0,
+   "passages": []
+  }
+ }
+}

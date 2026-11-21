@@ -1,0 +1,40 @@
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-12T09:00:00Z", "text": "Gota revised ETC Derince, will advise.", "answer": "LQ-02", "probe_id": "LEX-001", "ambiguous_nickname": false}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-23T09:00:00Z", "text": "Gota revised ETC Nemrut Bay, will advise.", "answer": "LQ-02", "probe_id": "LEX-002", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-18T09:00:00Z", "text": "Moor open Amsterdam next week?", "answer": "AB-09", "probe_id": "LEX-003", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-10-26T09:00:00Z", "text": "the Breeze open Gdansk next week?", "answer": "AB-13", "probe_id": "LEX-004", "ambiguous_nickname": false}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-20T09:00:00Z", "text": "the Star revised ETC Valencia, will advise.", "answer": "LQ-04", "probe_id": "LEX-005", "ambiguous_nickname": true}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-18T09:00:00Z", "text": "Moor open Alexandria next week?", "answer": "AB-09", "probe_id": "LEX-006", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-10-21T09:00:00Z", "text": "Harvey open Riga next week?", "answer": "AB-11", "probe_id": "LEX-007", "ambiguous_nickname": false}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-10T09:00:00Z", "text": "KB revised ETC Algiers, will advise.", "answer": "LQ-07", "probe_id": "LEX-008", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-08T09:00:00Z", "text": "the Star open Oran next week?", "answer": "AB-08", "probe_id": "LEX-009", "ambiguous_nickname": true}
+{"sender": "operator@argo-desk.example", "received_at": "2026-10-29T09:00:00Z", "text": "Baaki open Gdansk next week?", "answer": "AB-14", "probe_id": "LEX-010", "ambiguous_nickname": false}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-04T09:00:00Z", "text": "the Crest revised ETC Dakar, will advise.", "answer": "LQ-01", "probe_id": "LEX-011", "ambiguous_nickname": true}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-07T09:00:00Z", "text": "Skagen revised ETC Tema, will advise.", "answer": "LQ-06", "probe_id": "LEX-012", "ambiguous_nickname": false}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-23T09:00:00Z", "text": "the Star revised ETC Iskenderun, will advise.", "answer": "LQ-04", "probe_id": "LEX-013", "ambiguous_nickname": true}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-10-27T09:00:00Z", "text": "Skagen revised ETC Riga, will advise.", "answer": "LQ-06", "probe_id": "LEX-014", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-10-22T09:00:00Z", "text": "the Star open Antwerp next week?", "answer": "AB-08", "probe_id": "LEX-015", "ambiguous_nickname": true}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-04T09:00:00Z", "text": "the Pride revised ETC Rades, will advise.", "answer": "LQ-08", "probe_id": "LEX-016", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-19T09:00:00Z", "text": "the Breeze open Rades next week?", "answer": "AB-13", "probe_id": "LEX-017", "ambiguous_nickname": false}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-01T09:00:00Z", "text": "the Pride revised ETC Szczecin, will advise.", "answer": "LQ-08", "probe_id": "LEX-018", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-04T09:00:00Z", "text": "Otto open Gdansk next week?", "answer": "AB-06", "probe_id": "LEX-019", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-20T09:00:00Z", "text": "Baaki open Szczecin next week?", "answer": "AB-14", "probe_id": "LEX-020", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-14T09:00:00Z", "text": "the Pioneer open Antwerp next week?", "answer": "AB-07", "probe_id": "LEX-021", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-10-24T09:00:00Z", "text": "Moor open Dakar next week?", "answer": "AB-09", "probe_id": "LEX-022", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-10-16T09:00:00Z", "text": "the Crest open Tarragona next week?", "answer": "AB-02", "probe_id": "LEX-023", "ambiguous_nickname": true}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-08T09:00:00Z", "text": "Finki open Ghent next week?", "answer": "AB-05", "probe_id": "LEX-024", "ambiguous_nickname": false}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-24T09:00:00Z", "text": "the Crest revised ETC Oran, will advise.", "answer": "LQ-01", "probe_id": "LEX-025", "ambiguous_nickname": true}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-09T09:00:00Z", "text": "KW open Algiers next week?", "answer": "AB-04", "probe_id": "LEX-026", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-10-28T09:00:00Z", "text": "Willy open Immingham next week?", "answer": "AB-10", "probe_id": "LEX-027", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-03T09:00:00Z", "text": "the Breeze open Tema next week?", "answer": "AB-13", "probe_id": "LEX-028", "ambiguous_nickname": false}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-10-17T09:00:00Z", "text": "KB revised ETC Ravenna, will advise.", "answer": "LQ-07", "probe_id": "LEX-029", "ambiguous_nickname": false}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-05T09:00:00Z", "text": "Skagen revised ETC Mersin, will advise.", "answer": "LQ-06", "probe_id": "LEX-030", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-21T09:00:00Z", "text": "Willy open Ravenna next week?", "answer": "AB-10", "probe_id": "LEX-031", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-10-24T09:00:00Z", "text": "Baaki open Ravenna next week?", "answer": "AB-14", "probe_id": "LEX-032", "ambiguous_nickname": false}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-10-29T09:00:00Z", "text": "the Crest revised ETC Iskenderun, will advise.", "answer": "LQ-01", "probe_id": "LEX-033", "ambiguous_nickname": true}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-15T09:00:00Z", "text": "the Pride revised ETC Abidjan, will advise.", "answer": "LQ-08", "probe_id": "LEX-034", "ambiguous_nickname": false}
+{"sender": "ops@lindqvist-bulk.example", "received_at": "2026-11-17T09:00:00Z", "text": "the Star revised ETC Iskenderun, will advise.", "answer": "LQ-04", "probe_id": "LEX-035", "ambiguous_nickname": true}
+{"sender": "operator@argo-desk.example", "received_at": "2026-10-20T09:00:00Z", "text": "KW open Oran next week?", "answer": "AB-04", "probe_id": "LEX-036", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-16T09:00:00Z", "text": "the Breeze open Klaipeda next week?", "answer": "AB-13", "probe_id": "LEX-037", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-22T09:00:00Z", "text": "the Pioneer open Mersin next week?", "answer": "AB-07", "probe_id": "LEX-038", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-04T09:00:00Z", "text": "Otto open Amsterdam next week?", "answer": "AB-06", "probe_id": "LEX-039", "ambiguous_nickname": false}
+{"sender": "operator@argo-desk.example", "received_at": "2026-11-15T09:00:00Z", "text": "the Spirit open Rotterdam next week?", "answer": "AB-12", "probe_id": "LEX-040", "ambiguous_nickname": false}

@@ -15,3 +15,6 @@ data/expert/
 .models/
 *.safetensors
 *.gguf
+
+# raw deliveries (unpacked into argo-sim/)
+drive-download-*.zip

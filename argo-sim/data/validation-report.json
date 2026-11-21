@@ -1,0 +1,148 @@
+{
+ "passed": true,
+ "checks": 129791,
+ "failures": [],
+ "label_mix": {
+  "history/train": {
+   "no_feasible_ship": 409,
+   "offer": 628,
+   "no_ship_allowed_by_customer_rules": 90,
+   "port_closed": 11
+  },
+  "history/dev": {
+   "offer": 147,
+   "no_feasible_ship": 72,
+   "no_ship_allowed_by_customer_rules": 19
+  },
+  "stream/stream": {
+   "offer": 246,
+   "no_feasible_ship": 47,
+   "no_ship_allowed_by_customer_rules": 9,
+   "port_closed": 24,
+   "charterer_blacklisted": 17
+  },
+  "probes/retention": {
+   "offer": 54,
+   "no_feasible_ship": 37,
+   "no_ship_allowed_by_customer_rules": 7
+  },
+  "probes/weekly": {
+   "no_feasible_ship": 20,
+   "offer": 141,
+   "no_ship_allowed_by_customer_rules": 10,
+   "port_closed": 15,
+   "charterer_blacklisted": 11
+  }
+ },
+ "answers_changed_by_rules_vs_calculator": {
+  "history/train": {
+   "customer_max_age_15": 25,
+   "house_max_ballast": 108,
+   "port_closed": 3
+  },
+  "history/dev": {
+   "house_max_ballast": 18,
+   "customer_max_age_15": 8
+  },
+  "stream/stream": {
+   "customer_max_age_15": 14,
+   "house_max_ballast": 15,
+   "port_closed": 18,
+   "customer_refuses_ship": 1,
+   "customer_no_scrubber": 11,
+   "charterer_blacklisted": 15,
+   "ets_changes_winner": 1
+  },
+  "probes/retention": {
+   "customer_max_age_15": 4,
+   "house_max_ballast": 7
+  },
+  "probes/weekly": {
+   "house_max_ballast": 7,
+   "customer_max_age_15": 6,
+   "port_closed": 11,
+   "customer_refuses_ship": 1,
+   "customer_no_scrubber": 8,
+   "charterer_blacklisted": 11,
+   "ets_changes_winner": 2
+  }
+ },
+ "baselines_accuracy_pct": {
+  "always_decline": {
+   "history/train": 44.8,
+   "history/dev": 38.2,
+   "stream/stream": 28.3,
+   "probes/retention": 44.9,
+   "probes/weekly": 28.4
+  },
+  "first_ship_in_table": {
+   "history/train": 1.7,
+   "history/dev": 2.9,
+   "stream/stream": 2.3,
+   "probes/retention": 1.0,
+   "probes/weekly": 3.0
+  },
+  "nearest_feasible_ship": {
+   "history/train": 62.9,
+   "history/dev": 51.3,
+   "stream/stream": 25.7,
+   "probes/retention": 68.4,
+   "probes/weekly": 26.9
+  },
+  "cheapest_hire_feasible": {
+   "history/train": 73.7,
+   "history/dev": 55.0,
+   "stream/stream": 43.7,
+   "probes/retention": 71.4,
+   "probes/weekly": 38.6
+  },
+  "calculator_only_no_rules": {
+   "history/train": 88.0,
+   "history/dev": 89.1,
+   "stream/stream": 78.1,
+   "probes/retention": 88.8,
+   "probes/weekly": 76.6
+  },
+  "calculator_plus_written_rules": {
+   "history/train": 90.6,
+   "history/dev": 91.6,
+   "stream/stream": 93.3,
+   "probes/retention": 92.9,
+   "probes/weekly": 92.4
+  }
+ },
+ "calculator_baselines_by_stream_week": {
+  "calculator_only_no_rules": {
+   "1": 79.1,
+   "2": 90.5,
+   "3": 82.9,
+   "4": 78.0,
+   "5": 76.0,
+   "6": 59.5,
+   "7": 83.7,
+   "8": 73.0
+  },
+  "calculator_plus_written_rules": {
+   "1": 97.7,
+   "2": 97.6,
+   "3": 95.1,
+   "4": 98.0,
+   "5": 100.0,
+   "6": 78.4,
+   "7": 90.7,
+   "8": 83.8
+  }
+ },
+ "operator_reason_codes_for_calculator_only": {
+  "accepted": 268,
+  "customer_max_age_15": 13,
+  "no_ship_allowed_by_customer_rules": 9,
+  "port_closed": 20,
+  "customer_refuses_ship": 1,
+  "customer_no_scrubber": 7,
+  "charterer_blacklisted": 17,
+  "better_economics_ets": 1,
+  "house_max_ballast": 7
+ },
+ "scope": "Consistency between generator and an independent rule layer by the same author. Not practitioner validation."
+}

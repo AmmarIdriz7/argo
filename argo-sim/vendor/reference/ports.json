@@ -1,0 +1,568 @@
+[
+ {
+  "locode": "DEHAM",
+  "name": "Hamburg",
+  "aliases": [
+   "Hamburg",
+   "Hbg"
+  ],
+  "region": "CONT",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 0.5,
+  "da_handy_usd": 52000
+ },
+ {
+  "locode": "NLRTM",
+  "name": "Rotterdam",
+  "aliases": [
+   "Rotterdam",
+   "Rdam"
+  ],
+  "region": "CONT",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 0.5,
+  "da_handy_usd": 48000
+ },
+ {
+  "locode": "NLAMS",
+  "name": "Amsterdam",
+  "aliases": [
+   "Amsterdam",
+   "A'dam"
+  ],
+  "region": "CONT",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 0.5,
+  "da_handy_usd": 45000
+ },
+ {
+  "locode": "BEANR",
+  "name": "Antwerp",
+  "aliases": [
+   "Antwerp",
+   "Antwerpen"
+  ],
+  "region": "CONT",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 0.5,
+  "da_handy_usd": 50000
+ },
+ {
+  "locode": "BEGNE",
+  "name": "Ghent",
+  "aliases": [
+   "Ghent",
+   "Gent"
+  ],
+  "region": "CONT",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": 12.5,
+  "congestion_days": 0.5,
+  "da_handy_usd": 47000
+ },
+ {
+  "locode": "FRURO",
+  "name": "Rouen",
+  "aliases": [
+   "Rouen"
+  ],
+  "region": "CONT",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": 10.3,
+  "congestion_days": 0.5,
+  "da_handy_usd": 60000
+ },
+ {
+  "locode": "GBIMM",
+  "name": "Immingham",
+  "aliases": [
+   "Immingham"
+  ],
+  "region": "CONT",
+  "in_eca": true,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 1.0,
+  "da_handy_usd": 43000
+ },
+ {
+  "locode": "PLGDN",
+  "name": "Gdansk",
+  "aliases": [
+   "Gdansk",
+   "Gdańsk"
+  ],
+  "region": "BALT",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 1.0,
+  "da_handy_usd": 40000
+ },
+ {
+  "locode": "LTKLJ",
+  "name": "Klaipeda",
+  "aliases": [
+   "Klaipeda"
+  ],
+  "region": "BALT",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": 12.5,
+  "congestion_days": 1.0,
+  "da_handy_usd": 38000
+ },
+ {
+  "locode": "PLSZZ",
+  "name": "Szczecin",
+  "aliases": [
+   "Szczecin",
+   "Stettin"
+  ],
+  "region": "BALT",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": 9.15,
+  "congestion_days": 0.5,
+  "da_handy_usd": 36000
+ },
+ {
+  "locode": "LVRIX",
+  "name": "Riga",
+  "aliases": [
+   "Riga"
+  ],
+  "region": "BALT",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": 12.0,
+  "congestion_days": 1.0,
+  "da_handy_usd": 38000
+ },
+ {
+  "locode": "ESBIO",
+  "name": "Bilbao",
+  "aliases": [
+   "Bilbao"
+  ],
+  "region": "CONT",
+  "in_eca": false,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 0.5,
+  "da_handy_usd": 42000
+ },
+ {
+  "locode": "ESTAR",
+  "name": "Tarragona",
+  "aliases": [
+   "Tarragona"
+  ],
+  "region": "WMED",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 1.0,
+  "da_handy_usd": 40000
+ },
+ {
+  "locode": "ESCRS",
+  "name": "Carboneras",
+  "aliases": [
+   "Carboneras"
+  ],
+  "region": "WMED",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 0.5,
+  "da_handy_usd": 30000
+ },
+ {
+  "locode": "ESVLC",
+  "name": "Valencia",
+  "aliases": [
+   "Valencia"
+  ],
+  "region": "WMED",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 0.5,
+  "da_handy_usd": 42000
+ },
+ {
+  "locode": "ESCAR",
+  "name": "Cartagena",
+  "aliases": [
+   "Cartagena",
+   "Cartagena (Spain)"
+  ],
+  "region": "WMED",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 0.5,
+  "da_handy_usd": 38000
+ },
+ {
+  "locode": "ITRAN",
+  "name": "Ravenna",
+  "aliases": [
+   "Ravenna"
+  ],
+  "region": "CMED",
+  "in_eca": true,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": 10.5,
+  "congestion_days": 1.0,
+  "da_handy_usd": 46000
+ },
+ {
+  "locode": "TRALI",
+  "name": "Aliaga",
+  "aliases": [
+   "Aliaga",
+   "Aliağa"
+  ],
+  "region": "EMED",
+  "in_eca": true,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 1.0,
+  "da_handy_usd": 32000
+ },
+ {
+  "locode": "TRISK",
+  "name": "Iskenderun",
+  "aliases": [
+   "Iskenderun",
+   "Isken"
+  ],
+  "region": "EMED",
+  "in_eca": true,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 1.5,
+  "da_handy_usd": 36000
+ },
+ {
+  "locode": "TRNEM",
+  "name": "Nemrut Bay",
+  "aliases": [
+   "Nemrut",
+   "Nemrut Bay"
+  ],
+  "region": "EMED",
+  "in_eca": true,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 1.0,
+  "da_handy_usd": 30000
+ },
+ {
+  "locode": "TRDRC",
+  "name": "Derince",
+  "aliases": [
+   "Derince"
+  ],
+  "region": "EMED",
+  "in_eca": true,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 1.0,
+  "da_handy_usd": 34000
+ },
+ {
+  "locode": "TRMER",
+  "name": "Mersin",
+  "aliases": [
+   "Mersin"
+  ],
+  "region": "EMED",
+  "in_eca": true,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 1.5,
+  "da_handy_usd": 37000
+ },
+ {
+  "locode": "EGALY",
+  "name": "Alexandria",
+  "aliases": [
+   "Alexandria",
+   "Alex"
+  ],
+  "region": "EMED",
+  "in_eca": true,
+  "eu": false,
+  "weekend_day": "FRI",
+  "max_draft_m": null,
+  "congestion_days": 2.5,
+  "da_handy_usd": 68000
+ },
+ {
+  "locode": "EGDAM",
+  "name": "Damietta",
+  "aliases": [
+   "Damietta"
+  ],
+  "region": "EMED",
+  "in_eca": true,
+  "eu": false,
+  "weekend_day": "FRI",
+  "max_draft_m": null,
+  "congestion_days": 2.0,
+  "da_handy_usd": 62000
+ },
+ {
+  "locode": "DZALG",
+  "name": "Algiers",
+  "aliases": [
+   "Algiers",
+   "Alger"
+  ],
+  "region": "WMED",
+  "in_eca": true,
+  "eu": false,
+  "weekend_day": "FRI",
+  "max_draft_m": 11.5,
+  "congestion_days": 4.0,
+  "da_handy_usd": 64000
+ },
+ {
+  "locode": "DZORN",
+  "name": "Oran",
+  "aliases": [
+   "Oran"
+  ],
+  "region": "WMED",
+  "in_eca": true,
+  "eu": false,
+  "weekend_day": "FRI",
+  "max_draft_m": 11.0,
+  "congestion_days": 3.0,
+  "da_handy_usd": 58000
+ },
+ {
+  "locode": "TNSFA",
+  "name": "Sfax",
+  "aliases": [
+   "Sfax"
+  ],
+  "region": "CMED",
+  "in_eca": true,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": 10.0,
+  "congestion_days": 1.5,
+  "da_handy_usd": 40000
+ },
+ {
+  "locode": "TNRAD",
+  "name": "Rades",
+  "aliases": [
+   "Rades",
+   "Tunis/Rades"
+  ],
+  "region": "CMED",
+  "in_eca": true,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": 9.5,
+  "congestion_days": 1.5,
+  "da_handy_usd": 42000
+ },
+ {
+  "locode": "ROCND",
+  "name": "Constanta",
+  "aliases": [
+   "Constanta",
+   "Constantza"
+  ],
+  "region": "BSEA",
+  "in_eca": false,
+  "eu": true,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 1.0,
+  "da_handy_usd": 38000
+ },
+ {
+  "locode": "MACAS",
+  "name": "Casablanca",
+  "aliases": [
+   "Casablanca",
+   "Casa"
+  ],
+  "region": "NAFR",
+  "in_eca": false,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 2.0,
+  "da_handy_usd": 44000
+ },
+ {
+  "locode": "MAJFL",
+  "name": "Jorf Lasfar",
+  "aliases": [
+   "Jorf Lasfar",
+   "Jorf"
+  ],
+  "region": "NAFR",
+  "in_eca": false,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": null,
+  "congestion_days": 1.5,
+  "da_handy_usd": 38000
+ },
+ {
+  "locode": "NGONN",
+  "name": "Onne",
+  "aliases": [
+   "Onne"
+  ],
+  "region": "WAF",
+  "in_eca": false,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": 10.0,
+  "congestion_days": 3.0,
+  "da_handy_usd": 92000
+ },
+ {
+  "locode": "NGAPP",
+  "name": "Apapa",
+  "aliases": [
+   "Apapa",
+   "Lagos (Apapa)"
+  ],
+  "region": "WAF",
+  "in_eca": false,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": 11.0,
+  "congestion_days": 5.0,
+  "da_handy_usd": 98000
+ },
+ {
+  "locode": "GHTEM",
+  "name": "Tema",
+  "aliases": [
+   "Tema"
+  ],
+  "region": "WAF",
+  "in_eca": false,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": 11.5,
+  "congestion_days": 2.0,
+  "da_handy_usd": 70000
+ },
+ {
+  "locode": "CIABJ",
+  "name": "Abidjan",
+  "aliases": [
+   "Abidjan"
+  ],
+  "region": "WAF",
+  "in_eca": false,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": 11.8,
+  "congestion_days": 2.0,
+  "da_handy_usd": 66000
+ },
+ {
+  "locode": "SNDKR",
+  "name": "Dakar",
+  "aliases": [
+   "Dakar"
+  ],
+  "region": "WAF",
+  "in_eca": false,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": 11.0,
+  "congestion_days": 1.5,
+  "da_handy_usd": 58000
+ },
+ {
+  "locode": "BRSSZ",
+  "name": "Santos",
+  "aliases": [
+   "Santos"
+  ],
+  "region": "ECSA",
+  "in_eca": false,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": 12.5,
+  "congestion_days": 3.0,
+  "da_handy_usd": 78000
+ },
+ {
+  "locode": "BRPNG",
+  "name": "Paranagua",
+  "aliases": [
+   "Paranagua",
+   "Paranaguá"
+  ],
+  "region": "ECSA",
+  "in_eca": false,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": 12.3,
+  "congestion_days": 4.0,
+  "da_handy_usd": 74000
+ },
+ {
+  "locode": "BRRIG",
+  "name": "Rio Grande",
+  "aliases": [
+   "Rio Grande",
+   "Rio Grande do Sul"
+  ],
+  "region": "ECSA",
+  "in_eca": false,
+  "eu": false,
+  "weekend_day": "SUN",
+  "max_draft_m": 12.0,
+  "congestion_days": 2.0,
+  "da_handy_usd": 70000
+ }
+]

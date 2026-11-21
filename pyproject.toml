@@ -25,6 +25,7 @@ pythonpath = ["src"]
 [tool.ruff]
 line-length = 120
 src = ["src", "tests"]
+extend-exclude = ["argo-sim"]  # delivered as is by Paul, keep byte-identical
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

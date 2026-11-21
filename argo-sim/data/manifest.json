@@ -1,0 +1,57 @@
+{
+ "version": "course-1.0",
+ "seed": 20261201,
+ "synthetic": true,
+ "practitioner_validated": false,
+ "based_on": "Argo synthetic v2 oracle and email templates (vendor/, unchanged copies)",
+ "periods": {
+  "history_train": [
+   "2026-04-01T00:00:00Z",
+   "2026-09-01T00:00:00Z"
+  ],
+  "history_dev": [
+   "2026-09-01T00:00:00Z",
+   "2026-10-01T00:00:00Z"
+  ],
+  "stream": [
+   "2026-10-01T00:00:00Z",
+   "2026-11-26T00:00:00Z"
+  ]
+ },
+ "counts": {
+  "history/train": 1138,
+  "history/dev": 238,
+  "stream/stream": 343,
+  "probes/retention": 98,
+  "probes/weekly": 197
+ },
+ "fixtures": 67,
+ "outside_employment": 33,
+ "vendor_hashes": {
+  "vendor/oracle.py": "0c69e8da305dcf7feb48d523d0ea1a52432d450aff89190c3adb616207f3e7d9",
+  "vendor/reference/commodities.json": "271882ae11840780da0f17cc5d5b9df8427ceee2f7bbb0148b563a5850d185d0",
+  "vendor/reference/distances.json": "ff65c9159744897dd8aef1d2a355c52f9d58f0c5e37c9cbd342a705ae1ea7429",
+  "vendor/reference/ports.json": "3e3dbf790a7f186aa3ef245716a72502048dae679be3ef615bc213cf05464559",
+  "vendor/v2_text.py": "c968c0bdf6958b8ccd7ae349d210b530b0b32ca3c52e5be97aacd1ba2d2770a3"
+ },
+ "files": {
+  "history/dev_labels.jsonl": "8c559268a7ac5322606d58535d214f1036bdda0580cff48ba2b7db97a0987509",
+  "history/dev_requests.jsonl": "6175af4a1713594d950ffbcbff7bd75912892dd7b4c19c31cd818d92a8827be5",
+  "history/train_labels.jsonl": "b603a399ae638ea2bb0c243793e64e781d5316b1a89cf18cc49998cf4997acb5",
+  "history/train_requests.jsonl": "046ebc2fbdc99c0dfbd29010142dd94925d89e830c85704566d170f4c47326d5",
+  "probes/lexicon_probes.jsonl": "7cead0e2b5cd6c676fda4584cd459ea8a011ae4b50d2b8ed28ecbc29b997b3c4",
+  "probes/retention_labels.jsonl": "c5adc2329c246fa35b8d79ce4f6540eb3238ebfa15464df2c4798ddee473dbfb",
+  "probes/retention_requests.jsonl": "70e06d7f8ca91ffe520a8bdf008ce48fe769ef528905b305f6638174b60f4025",
+  "probes/weekly_labels.jsonl": "f03d0bc63481f098efeefd95b11ec9eb654f930c6a675e9cac98beafe7729e3c",
+  "probes/weekly_requests.jsonl": "5314f64007b45e8bfc35b105f42f3b087357aafcf1a38bf1dc6c5a8eeed4b97e",
+  "stream/stream_labels.jsonl": "c93be4f8487fd01e25b7413d80c6b07907ddb9a046313ee87108adf8bcb3e05d",
+  "stream/stream_requests.jsonl": "c37e9acaabe4e1a03aef8310748766c93c4b09d616597989d6bd1de70687fc8f",
+  "world/documents.jsonl": "2d08fefc094f25b99d6804f6dc75ad7bf7fcc917ca89ac1cd38cd6cf302ee88b",
+  "world/events.json": "310b8f39a0f3f32a47801ddc90a3f499b2995701acf62b154500ca4baab642cd",
+  "world/fixtures_log.jsonl": "572b58f180889c9c09908a421c593e832d45a90650939dc6668aafea5b2f4119",
+  "world/news.jsonl": "5620fc9fc283fe1afec5d80911f39cb1d2b634da5c13f73cfb3ea6b14b4d0505",
+  "world/outside_employment_log.jsonl": "98768465654bdd85efbe5f1ff5eae60299c86025f226c112bb5819250a69cd1d",
+  "world/port_allowances.json": "7a7ed88000d6a17b2ae35455c148d5ec63ab800ef82f01076a6343319bdcca5c",
+  "world/vessels.json": "e7696c3424ee7249e2b451344442769bf98edf9ae0ed42410d57ccb9f7d265b1"
+ }
+}
