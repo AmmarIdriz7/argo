@@ -1,0 +1,59 @@
+"""The memory guard (scripts/guard.py) must kill a job that grows, and leave a small job alone."""
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+GUARD = ROOT / "scripts" / "guard.py"
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import guard  # noqa: E402
+
+GB = 1024**3
+
+
+def test_check_reasons():
+    assert guard.check(1 * GB, 8 * GB, 1, max_gb=8, min_free_gb=1.5) is None
+    assert "limit" in guard.check(9 * GB, 8 * GB, 1, max_gb=8, min_free_gb=1.5)
+    assert "free memory" in guard.check(1 * GB, 1 * GB, 1, max_gb=8, min_free_gb=1.5)
+    assert "critical" in guard.check(1 * GB, 8 * GB, 4, max_gb=8, min_free_gb=1.5)
+
+
+GROW = "import time\nx=[]\nfor _ in range(400):\n    x.append(bytearray(10*1024*1024)); time.sleep(0.02)\n"
+
+
+def test_guard_kills_growing_job(tmp_path):
+    log = tmp_path / "guard.log"
+    cmd = [sys.executable, str(GUARD), "--name", "grow", "--max-gb", "0.3", "--min-free-gb", "0",
+           "--interval", "0.1", "--log", str(log), "--", sys.executable, "-c", GROW]  # fmt: skip
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    assert proc.returncode == guard.KILLED
+    last = json.loads(log.read_text().splitlines()[-1])
+    assert last["event"] == "killed" and last["peak_gb"] < 1.5
+
+
+MLX_GROW = (
+    "import mlx.core as mx, time\nxs=[]\n"
+    "for _ in range(60):\n    a=mx.zeros((25_000_000,)); mx.eval(a); xs.append(a); time.sleep(0.05)\n"
+)
+
+
+def test_guard_sees_gpu_memory(tmp_path):
+    """MLX arrays live in GPU memory that RSS does not show. The guard must still kill the job."""
+    log = tmp_path / "guard.log"
+    cmd = [sys.executable, str(GUARD), "--name", "mlx-grow", "--max-gb", "0.8", "--min-free-gb", "0",
+           "--interval", "0.1", "--log", str(log), "--", sys.executable, "-c", MLX_GROW]  # fmt: skip
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    assert proc.returncode == guard.KILLED, proc.stderr
+    assert json.loads(log.read_text().splitlines()[-1])["peak_gb"] > 0.8
+
+
+def test_guard_passes_small_job(tmp_path):
+    log = tmp_path / "guard.log"
+    cmd = [sys.executable, str(GUARD), "--max-gb", "2", "--min-free-gb", "0", "--interval", "0.1",
+           "--log", str(log), "--", sys.executable, "-c", "print('hi')"]  # fmt: skip
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    assert proc.returncode == 0
+    assert json.loads(log.read_text().splitlines()[-1])["event"] == "end"

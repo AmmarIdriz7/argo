@@ -103,7 +103,7 @@ The run adds questions that come from the real results.
 ### A7. Before you go to sleep (Ammar)
 
 1. **Laptop:** power cable in, lid open. The run keeps the laptop awake by itself. A closed lid would put it to sleep.
-2. **Close heavy apps.** The model needs the memory (16 GB).
+2. **Close heavy apps.** The model needs the memory (16 GB). Close Chrome, Teams, Spotify, Preview, Figma and extra Terminal windows. Keep only the one Claude window. (On 20 Nov the first try froze the whole laptop after 8 minutes because the memory was full. See B1a. The run now has a memory limit and a guard, so this should not happen again.)
 3. **Folder:** the run copies the project to `~/argo` and works there. Reason: your Desktop is managed by iCloud, and today macOS blocked Claude from reading the Desktop for some minutes. In a night run this would stop everything. The Desktop copy is not deleted.
 4. **Get Paul's new data.** Download `argo-sim.zip`, `README.md` and `DATA.md` from the Drive folder "Argo course simulator" and put them in the project folder (`argo/`). Claude cannot open the Drive. The run checks the new version with Paul's own checker and then uses it. Without this step the run uses the older version from 19 Nov.
 5. **By starting you say yes to:** installing Python packages, downloading 1 or 2 open models (about 1 to 2.5 GB each), and saving the work as local commits on a branch. Nothing is pushed to GitHub. Nothing is paid.
@@ -112,9 +112,9 @@ The run adds questions that come from the real results.
 
 Write this to Claude:
 
-> Run the night plan in docs/NIGHT_RUN.md. Go. Morning is 08:00. Use a workflow with parallel agents where the plan allows it.
+> Run the night plan in docs/NIGHT_RUN.md. Go. Morning is 08:00. Use parallel agents only where the plan allows it, and follow the memory rules in B1a.
 
-Change the time if you get up later. Without the last sentence Claude works with fewer helpers and is slower.
+Change the time if you get up later. The plan limits helpers to 2 at a time while a model runs (B1a), so the laptop does not run out of memory.
 
 ---
 
@@ -132,6 +132,31 @@ Change the time if you get up later. Without the last sentence Claude works with
 8. **Stuck three times on the same thing:** write it in `runs/night/STATE.md`, cut by B7, move on.
 9. **Language:** files for the team (`STATUS.md`, `tuesday/`, `FOR_PAUL.md`, the play page) are in very simple English. Code and comments are normal.
 10. **One model process at a time** (16 GB). All model jobs go through the queue (B6).
+11. **Memory rules in B1a always hold.** No model code runs outside the guard. If a rule in B1a and any other part of this plan disagree, B1a wins.
+
+### B1a. Memory guardrails (added after the crash on 20 Nov)
+
+**What happened.** On 20 Nov at 23:44, 8 minutes into P2, one Python process with MLX grew to 11.4 GB. About 6.5 GB more was wired for the GPU, and about 8 Claude agents used another 3 GB. The laptop has 16 GB, shared by CPU and GPU. macOS ran out of memory, the laptop froze and needed a hard restart. A Qwen 1.5B or 3B model in 4-bit needs only about 1 to 3 GB, so the cause was the test setup (too much input at once, no limit) and not the laptop. The test script was in `/tmp` and was lost.
+
+**Budget for 16 GB:**
+
+| Part | Max |
+|---|---|
+| Model process (MLX, CPU and GPU together) | 7 GB |
+| Claude sessions and agents | 3 GB |
+| macOS and the rest | 6 GB |
+
+**Rules:**
+
+1. **Hard limit inside every model process.** The first lines of every script that loads a model set an MLX memory limit of 7 GB and a wired (GPU) limit of 6 GB. Check the function names in the installed MLX version first (candidates: `mx.set_memory_limit`, `mx.set_wired_limit`, or the same under `mx.metal`). If no such limit exists in the installed version, stop and write it in `STATE.md`. Do not run models without a limit. Measured at the start of the run (21 Nov, 00:01): the MLX limit is soft. A single 1.5 GB array still gets allocated under a 0.5 GB limit. The limit only makes MLX free its cache earlier. So the guard (rule 2) is the real protection, and the MLX limit is the second line.
+2. **Guard outside the process.** Every model job runs as a child process of `scripts/guard.py`. The guard checks memory every 2 seconds (`psutil`, or `vm_stat` and `memory_pressure`). It measures the job by macOS `phys_footprint` (plain RSS does not show MLX's GPU memory: a 1.5 GB MLX array showed 0.03 GB RSS). It kills the job when the job uses more than 8 GB, or when free memory falls below 1.5 GB, or when macOS memory pressure is "critical". It writes the reason, the peak memory and the last input to `runs/night/guard.log`. `scripts/queue.py` only starts jobs through the guard.
+3. **Write the guard first and test it.** Before any model loads, run a fake job through the guard that grows a big list step by step. The guard must kill it at the limit. Only then go on. A unit test does the same with a small limit.
+4. **Small inputs.** Batch size 1 for inference and training. LoRA: batch size 1, max sequence length 1024 tokens (check the real prompt length first, cut the prompt if it is longer, and log how many prompts were cut), at most 8 LoRA layers, gradient checkpointing on if the installed `mlx-lm` has it. Never put all emails into one call.
+5. **Grow step by step.** Speed test order: 1 email, then 5, then 20, then the 50-step LoRA test. Log peak memory after each step. Go to the next step only if the peak is below 5 GB. The 3B model is tested only if the 1.5B peak in LoRA training is below 3.5 GB.
+6. **Few agents while a model runs.** While any model job runs: at most 2 helper agents besides the main session. Without a model job: at most 3 (B8). No workflow with more agents.
+7. **Scripts in the repo, not in `/tmp`.** Every script that runs goes into `scripts/` (or `src/`) and is committed, so a crash does not delete it.
+8. **After a guard kill:** do not restart the same job with the same settings. Halve the batch or sequence length, or switch to the smaller model, and write the change in `STATE.md`. After 2 kills of the same job, cut it by B7 and move on.
+9. **Memory in the report.** `runs/speed.json` and the morning report list peak memory per job and every guard kill.
 
 ### B2. What exists now
 
@@ -320,7 +345,9 @@ Times are from the start (T). "Morning" is the time Ammar gives. Build work can 
 
 **P0. Get ready (T+0:00 to 0:20)**
 - Copy the repo to `~/argo` (not under Desktop), leave a note file in the old folder, rebuild the venv, run `make check`.
-- Start `caffeinate`. Check power, free disk (need 15 GB), free memory.
+- Start `caffeinate`. Check power, free disk (need 15 GB), free memory. Free memory must be at least 9 GB (`memory_pressure` or `vm_stat`). If it is less, list the biggest apps in `STATE.md` and wait 5 minutes once. If it is still less, run with the 1.5B model only.
+- MLX in the venv was broken by the crash (`import mlx.core` fails). Reinstall `mlx` and `mlx-lm` in the new venv and check `import mlx.core` works. The models are already downloaded in `~/.cache/huggingface` (Qwen2.5 1.5B and 3B, 4-bit MLX). Do not download them again.
+- Write `scripts/guard.py` and test it (B1a, rules 2 and 3) before P2 starts.
 - Create the branch. Commit Paul's delivery and this plan as the first commit.
 - Paul's version 2: look for `argo-sim.zip`, `README.md` and `DATA.md` in the repo folder. Unpack into an empty folder, read `DATA.md`, `README.md` and the code before running anything, then run his validator. If it passes, replace `argo-sim/` with it and keep the old folder outside the repo. If the files are missing or the validator fails, stay on version 1 and write the reason in `FOR_PAUL.md` and `STATUS.md`. List every point where `DATA.md` differs from this plan in `STATE.md` and follow `DATA.md`.
 - Create `runs/night/STATE.md` (phase, done, next, blocked). Update it after every phase. After a pause or a context reset, read it first.
@@ -333,9 +360,10 @@ Times are from the start (T). "Morning" is the time Ammar gives. Build work can 
 - **Gate G1:** our B1, B2, B3 and B4 give exactly the numbers in the `validation-report.json` of the version in use (version 1: 28.3, 43.7, 78.1 and 93.3 on the stream). If not, the data door is wrong. Fix before anything else.
 
 **P2. Model on the laptop (T+0:20 to 1:15, beside P1)**
-- Install `mlx-lm`. Download Qwen2.5-1.5B-Instruct, 4-bit, MLX version. Check that the model page exists and read its licence line.
-- Measure with a real prompt from the data: seconds per email, peak memory, and seconds per training step in a 50-step LoRA test.
-- From this, compute how long the job list in B6 takes. If there is room, repeat with the 3B model and choose the bigger one that still fits. Write `runs/speed.json`.
+- Use the Qwen2.5-1.5B-Instruct, 4-bit, MLX version already in the cache. Read its licence line.
+- Every step runs through the guard, with the memory limit set (B1a).
+- Measure with a real prompt from the data, in the order of B1a rule 5 (1, 5, 20 emails, then the 50-step LoRA test): seconds per email, peak memory, and seconds per training step.
+- From this, compute how long the job list in B6 takes. Test the 3B model only under B1a rule 5, and choose the bigger one that fits both the time and the memory budget. Write `runs/speed.json` with peak memory per step.
 - **Gate G2:** the labels are single tokens, the ranker returns a full ranking, 20 emails run without error.
 - Write the answer to "laptop or cloud?" for the morning report: measured speed, time for a full run, and what a rented GPU would change.
 
@@ -402,8 +430,8 @@ Never cut: data door and wall tests, G1, the loop with one-command rerun, B0 to 
 ### B8. How to work
 
 - The main session is the lead: contracts, integration, commits, the queue, `STATE.md`.
-- After G3, at most 3 builders at a time, each in its own folder (`context`, `models`, `eval` and `viewer`). They do not touch the contracts. They get this file and the contracts as their brief. More helpers use the subscription limit faster, and a stop at the limit costs more than it saves.
-- Long model jobs run through `scripts/queue.py` in the background. Wait for them to report. Do not poll.
+- After G3, at most 3 builders at a time (only 2 while a model job runs, B1a rule 6), each in its own folder (`context`, `models`, `eval` and `viewer`). They do not touch the contracts. They get this file and the contracts as their brief. More helpers use the subscription limit faster, and a stop at the limit costs more than it saves.
+- Long model jobs run through `scripts/queue.py` in the background, and the queue starts each job through `scripts/guard.py`. Wait for them to report. Do not poll.
 - If Claude's limit stops the session: the queue keeps running. On "continue", read `STATE.md` and go on.
 - Tests come with every module. `make check` is green before each commit.
 
