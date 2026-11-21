@@ -107,7 +107,7 @@ class B5Truth(Baseline):
 
 
 BASELINES = {cls.name: cls for cls in (B0Random, B1NoShip, B2Cheapest, B3FirstLine, B4WrittenRules, B5Truth)}
-SYSTEMS = (*BASELINES, "V1")
+SYSTEMS = (*BASELINES, "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move")
 
 
 def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=None):
@@ -118,4 +118,58 @@ def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=N
         from argo.models.system_v1 import V1_MODEL, V1System
 
         return V1System(ranker=ranker, model=model or V1_MODEL)
+    if name in ("V2", "V4b-replay", "V4b-no-replay"):
+        return make_brain_system(name, cfg, model=model, ranker=ranker)
+    if name in ("V3", "V4a"):
+        from argo.config import REPO
+        from argo.models.system_notebook import NOTEBOOK_MODEL, V3System, V4aSystem, notebook_adapter
+
+        adapter, note = notebook_adapter(cfg, REPO)
+        cls = V3System if name == "V3" else V4aSystem
+        return cls(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note)
+    if name in ("V4c", "V4c-move"):
+        return make_v4c_system(name, cfg, model=model, ranker=ranker)
     raise ValueError(f"unknown system {name!r}; known: {', '.join(SYSTEMS)}")
+
+
+def make_brain_system(name: str, cfg: dict, model: str | None = None, ranker=None):
+    """V2 and V4b from configs/night.yaml `brain` (adapter paths relative to the repo)."""
+    from argo.config import REPO
+    from argo.models.brain import LoraSettings
+    from argo.models.system_v1 import V1_MODEL
+    from argo.models.system_v2 import V2System
+    from argo.models.system_v4b import V4bSystem
+
+    brain = cfg.get("brain", {})
+    model = model or brain.get("model", V1_MODEL)
+    adapter = REPO / brain.get("v2_adapter", "runs/brain/v2-final")
+    if name == "V2":
+        return V2System(ranker=ranker, model=model, adapter=adapter)
+    replay = name == "V4b-replay"
+    return V4bSystem(ranker=ranker, model=model, adapter=adapter, replay=replay,
+                     work_dir=REPO / "runs" / "brain" / name.lower(), retrain_every=brain.get("retrain_every_weeks", 1),
+                     replay_per_new=brain.get("replay_per_new", 2), seed=cfg["seeds"]["replay"],
+                     settings=LoraSettings.from_config(brain, model=model,
+                                                     learning_rate=brain.get("retrain_learning_rate", 2e-5)),
+                     epochs=brain.get("retrain_epochs", 1.0))  # fmt: skip
+
+
+def make_v4c_system(name: str, cfg: dict, model: str | None = None, ranker=None, **kw):
+    """V4c and V4c-move: start from the notebook adapter, else the V2 adapter, else the base model (B4.2).
+    Retrain settings as V4b-replay (configs/night.yaml `brain`). Work dir runs/v4c-brain/<name>."""
+    from argo.config import REPO
+    from argo.models.brain import LoraSettings
+    from argo.models.system_notebook import NOTEBOOK_MODEL, notebook_adapter
+    from argo.models.system_v4c import V4cMoveSystem, V4cSystem, start_adapter
+
+    brain = cfg.get("brain", {})
+    model = model or brain.get("model", NOTEBOOK_MODEL)
+    nb, _ = notebook_adapter(cfg, REPO)
+    adapter, note = start_adapter(nb, REPO / brain.get("v2_adapter", "runs/brain/v2-final"))
+    cls = V4cSystem if name == "V4c" else V4cMoveSystem
+    return cls(ranker=ranker, model=model, adapter_path=adapter, adapter_note=note,
+               work_dir=REPO / "runs" / "v4c-brain" / name.lower(), retrain_every=brain.get("retrain_every_weeks", 1),
+               replay_per_new=brain.get("replay_per_new", 2), seed=cfg["seeds"]["replay"],
+               settings=LoraSettings.from_config(brain, model=model,
+                                                 learning_rate=brain.get("retrain_learning_rate", 2e-5)),
+               epochs=brain.get("retrain_epochs", 1.0), max_seq_length=brain.get("max_seq_length", 1024), **kw)  # fmt: skip

@@ -103,13 +103,23 @@ def example_text(request: Request, proposed: str, feedback: Feedback) -> str:
             f"{_ship(request, feedback.correct)}. Said: \"{feedback.message}\"")  # fmt: skip
 
 
+def route_names(request: Request) -> str:
+    """'Santos -> Alexandria' from the port names of the view (codes when a name is missing)."""
+    c, names = request.cargo, request.port_names
+    return f"{names.get(c.load_port, c.load_port)} -> {', '.join(names.get(p, p) for p in c.discharge_ports)}"
+
+
 def file_correction(router: Router, request: Request, proposed: str, feedback: Feedback,
-                    notebook: Notebook) -> tuple[str, Entry | None]:  # fmt: skip
-    """Route one correction and write the entry it calls for. Returns (bin, new entry or None)."""
+                    notebook: Notebook, with_route: bool = False) -> tuple[str, Entry | None]:  # fmt: skip
+    """Route one correction and write the entry it calls for. Returns (bin, new entry or None).
+
+    `with_route` puts the voyage's port names into a rule entry ("Acme (Santos -> Alexandria): ..."), so a message
+    like "a port on this voyage is closed" matches later requests to that port and is retired when it reopens."""
     b = route_feedback(router, feedback)
     at = request.received_at
     if b == "rule":
-        return b, notebook.add("rule", f"{request.customer}: {feedback.message}", request.request_id, at)
+        who = f"{request.customer} ({route_names(request)})" if with_route else request.customer
+        return b, notebook.add("rule", f"{who}: {feedback.message}", request.request_id, at)
     if b == "example":
         return b, notebook.add("example", example_text(request, proposed, feedback), request.request_id, at)
     return b, None

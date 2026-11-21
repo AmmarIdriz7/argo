@@ -13,3 +13,17 @@ jobs:
   # B6 job 1: V1 on dev (prompt checks), then on the stream and exams
   - {id: v1-dev, system: V1, tier: dev, model: mlx-community/Qwen2.5-3B-Instruct-4bit}
   - {id: v1-full, system: V1, tier: full, model: mlx-community/Qwen2.5-3B-Instruct-4bit}
+  # B6 job 2: V2 (adapter runs/brain/v2-final, chosen on history/dev by scripts/train_v2.py; see runs/brain/CHOICE.json)
+  - {id: v2-dev, system: V2, tier: dev}
+  - {id: v2-full, system: V2, tier: full}
+  # B6 jobs 3-4: notebook adapter + obey test run outside the queue (scripts/brain_chain.sh); V3 and V4a jobs go here (lead adds them)
+  # B6 job 5: V4b, weekly retrain from the V2 adapter (brain.retrain_every_weeks = 1)
+  - {id: v4b-replay-full, system: V4b-replay, tier: full}
+  - {id: v4b-noreplay-full, system: V4b-no-replay, tier: full}
+  # B6 job 6+: V4c, V4c-move (lead adds them)
+  # B6 job 4 (lead, 04:45): V3 and V4a. Obey test < 80% after 3 tries -> by B4.6 the notebook versions use the base model.
+  # Second variant with the V2 adapter (configs/night_nb_v2.yaml), so V4a and V4c can be compared on the same brain.
+  - {id: v3-full, system: V3, tier: full}
+  - {id: v4a-full, system: V4a, tier: full}
+  - {id: v3-v2adapter-full, cmd: [scripts/run.py, --system, V3, --tier, full, --run-id, v3-v2adapter-full, --config, configs/night_nb_v2.yaml]}
+  - {id: v4a-v2adapter-full, cmd: [scripts/run.py, --system, V4a, --tier, full, --run-id, v4a-v2adapter-full, --config, configs/night_nb_v2.yaml]}

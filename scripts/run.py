@@ -60,7 +60,7 @@ def main() -> int:
     cfg = load_config(a.config)
     course = Course.from_config(cfg)
     system = make_system(a.system, course, cfg, model=a.model)
-    model = getattr(system, "model", None)
+    model = getattr(system, "model_desc", None) or getattr(system, "model", None)  # V3/V4a: model+adapter
     run_dir = REPO / "runs" / a.run_id
     play(system, course, OperatorDoor(), run_dir, a.tier, a.run_id, model=model, cfg_path=a.config)
     quick = quick_scores(run_dir, course)

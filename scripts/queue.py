@@ -77,12 +77,14 @@ def job_command(job: dict) -> list[str]:
     return cmd
 
 
-def guard_command(job: dict, memory: dict, guard_log: Path | None = None) -> list[str]:
+def guard_command(job: dict, memory: dict, guard_log: Path | None = None, lock: Path | None = None) -> list[str]:
     cmd = [PY, "scripts/guard.py", "--name", job["id"],
            "--max-gb", str(memory.get("guard_max_gb", 8.0)),
            "--min-free-gb", str(memory.get("guard_min_free_gb", 1.5))]  # fmt: skip
     if guard_log is not None:
         cmd += ["--log", str(guard_log)]
+    if lock is not None:
+        cmd += ["--lock", str(lock)]
     return [*cmd, "--", *job_command(job)]
 
 
@@ -99,13 +101,13 @@ def next_job(jobs: list[dict], tried: set[str], runs: Path, log: Path) -> dict |
 
 
 def run_queue(jobs_path: Path, runs: Path, log: Path, memory: dict, dry_run: bool = False,
-              guard_log: Path | None = None) -> list[tuple[str, int]]:  # fmt: skip
+              guard_log: Path | None = None, lock: Path | None = None) -> list[tuple[str, int]]:  # fmt: skip
     tried: set[str] = set()
     results = []
     env = os.environ | {"PYTHONPATH": str(ROOT / "src"), "HF_HUB_OFFLINE": "1"}
     log_line(log, {"event": "queue_start", "jobs": str(jobs_path), "pid": os.getpid()})
     while (job := next_job(load_jobs(jobs_path), tried, runs, log)) is not None:
-        cmd = guard_command(job, memory, guard_log)
+        cmd = guard_command(job, memory, guard_log, lock)
         log_line(log, {"event": "start", "id": job["id"], "cmd": cmd})
         if dry_run:
             results.append((job["id"], 0))

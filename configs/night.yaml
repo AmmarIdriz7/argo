@@ -20,3 +20,22 @@ memory:                        # B1a memory guardrails, 16 GB laptop
   lora_max_seq_length: 1024
   lora_num_layers: 8
   max_helper_agents_with_model: 2
+brain:                         # B4.5 / B4.6 brain training (builder "brain"); chosen on history/dev only
+  model: mlx-community/Qwen2.5-3B-Instruct-4bit
+  learning_rate: 2.0e-5
+  epochs: 2
+  save_every: 364              # half an epoch of history/train (727 examples)
+  rank: 8
+  scale: 20.0
+  num_layers: 8                # B1a: <= 8
+  max_seq_length: 1024         # B1a: <= 1024; longer examples are dropped and counted, never cut
+  notebook_lines: 5            # lead decision: about 5 short notebook lines
+  fake_exclude: [Delta Fert, Alexandria, EGALY, Parana, Alster Bay]   # never write made-up lines about the real future changes
+  # frozen 01:55 before any V2/V3/V4 stream run. The chosen adapters are copied into these fixed folders
+  # (see runs/brain/CHOICE.json); a missing notebook adapter means the notebook versions use the base model.
+  v2_adapter: runs/brain/v2-final
+  notebook_adapter: runs/brain/notebook-final
+  retrain_every_weeks: 1       # one weekly retrain took 75 s (108 examples, runs/brain/retrain_check.json) < 3 min
+  replay_per_new: 2            # V4b-replay: 2 random history/train emails per new one, seeded by seeds.replay and the week
+  retrain_epochs: 1
+  retrain_learning_rate: 2.0e-5

@@ -28,7 +28,7 @@ def test_run_jobs_in_order_skip_done_and_mark(tmp_path):
         {"id": "bad", "cmd": ["-c", "raise SystemExit(3)"]},
     ])  # fmt: skip
     results = jq.run_queue(jobs, runs, log, {"guard_max_gb": 8, "guard_min_free_gb": 0.1},
-                           guard_log=tmp_path / "guard.log")  # fmt: skip
+                           guard_log=tmp_path / "guard.log", lock=tmp_path / "m.lock")  # fmt: skip
     assert results == [("ok", 0), ("bad", 3)]
     assert (runs / "ok" / "done.json").exists() and not (runs / "bad" / "done.json").exists()
     assert "hi" in (runs / "ok" / "stdout.log").read_text()

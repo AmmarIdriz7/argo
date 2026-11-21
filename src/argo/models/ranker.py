@@ -107,13 +107,42 @@ class MlxRanker:
         from mlx_lm import load
 
         self.name = model.split("/")[-1] + (f"+{adapter_path}" if adapter_path else "")
-        self.model, self.tokenizer = load(model, adapter_path=adapter_path)
+        self.model, self.tokenizer = load(model, adapter_path=str(adapter_path) if adapter_path else None)
+        self.model_id = model
+        self.adapter_path = str(adapter_path) if adapter_path else None
         self.reuse_prefix = reuse_prefix
         self._cache = None
         self._cached_tokens: list[int] = []
         self._label_ids: dict[str, int] = {}
         self.last_prompt_tokens = 0
         self.last_new_tokens = 0
+
+    # -- adapters -----------------------------------------------------------
+
+    def load_adapter_weights(self, adapter_path) -> None:
+        """Swap in another adapter with the same LoRA shape (e.g. a checkpoint of the same training run) without
+        loading the base model again. The ranker must have been built with an adapter_path."""
+        from pathlib import Path
+
+        if self.adapter_path is None:
+            raise ValueError("load_adapter_weights needs a ranker built with adapter_path")
+        self.model.load_weights(str(Path(adapter_path) / "adapters.safetensors"), strict=False)
+        self.model.eval()
+        self.adapter_path = str(adapter_path)
+        self.name = self.model_id.split("/")[-1] + f"+{adapter_path}"
+        self._cache = None
+        self._cached_tokens = []
+
+    def close(self) -> None:
+        """Drop the model so that a training child process gets the memory (B1a). Unusable afterwards."""
+        import gc
+
+        import mlx.core as mx
+
+        self.model = None
+        self._cache = None
+        gc.collect()
+        mx.clear_cache()
 
     # -- tokens -------------------------------------------------------------
 
