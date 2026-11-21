@@ -113,3 +113,28 @@ What it means, in simple words:
 Ideas for the decision (not done):
 - **Give the rank as a column.** Add "money rank" (1 = best) to each row. The calculator already knows the rank, so this hides nothing. The brain then does not need to compare numbers; it must only learn to leave rank 1 when a note says so. With shuffled rows it must read the column, not the position. About 25 minutes on the laptop.
 - **Bigger model** (7B), see the Colab check.
+
+### Try 1b (11:33-12:01): shuffled rows + money rank column. Passed R1 and R2.
+
+Decision by Ammar after try 1: add the calculator's money rank (1 = best) as a column, so the brain need not compare numbers.
+dev sorted 89.5%, dev shuffled 89.5% (n=238). On shuffled tables it picks label A 48.2% (chance level), so it reads the rank, not the position. Obey 2.4% (no notebook training yet). `results/brain2_try1b_gates.json`.
+
+### Tries 2 to 4: + notebook block + 900 made-up notes (new mix). All fail R3 and R4. Stop rule applies.
+
+Gate check on 60 held-out dev emails with one made-up note each (42 changing notes, 18 distractors). Sources: `results/brain2_try2_gates.json`, `_try3_`, `_try4_`.
+
+| Try | Change | R1 dev sorted (>= 87.1) | R2 dev shuffled (>= 85) | R3 obey (>= 80) | R4 fooled (<= 10) |
+|---|---|---:|---:|---:|---:|
+| 2 | lr 2e-5 | 89.1 | 87.8 | 19.0 | 16.7 |
+| 3 | lr 5e-5 | 89.1 | 59.2 | 2.4 | 11.1 |
+| 4 | lr 2e-5, made-up notes x2 | 88.7 | 81.1 | **54.8** | 16.7 |
+
+Try 4 per kind of note (followed / cases): refused ship 6/7, closed discharge port 6/7, closed load port 4/7, age limit 7/12, blocked customer 0/7, no scrubber 0/2. Distractors: not fooled 15/18.
+
+What it means, in simple words:
+- Fix 1 works with the rank column: the brain no longer needs line A and finds the best ship anywhere in the table.
+- Fix 2 helps, but not enough: more made-up notes raise obeying from 2-19% to 55%, and in try 4 obeying was still rising at the last checkpoint (`runs/brain2/try4.out`: 42.9, 42.9, 28.6, 66.7 on the 30 pick cases). A higher learning rate (try 3) breaks it.
+- The n is small (42 and 18 cases), so the ranges are wide (roughly +-15 points on R3).
+- Memory: every try peaked at 4.2-4.3 GB, 0 guard kills.
+
+Not done (by the stop rule): no stream runs, no V4a on the new brain. Next ideas, for a decision: more made-up notes and 3 epochs (the trend in try 4), a larger obey test (n=150), or a bigger model (Colab check).
