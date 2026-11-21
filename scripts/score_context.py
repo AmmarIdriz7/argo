@@ -79,17 +79,20 @@ TEMPLATES = [
 # ---------------------------------------------------------------- librarian
 
 
-def score_librarian(course: Course) -> dict:
+def score_librarian(course: Course, librarian=None, until=None) -> dict:
+    """`librarian` defaults to KeywordLibrarian; `until` (datetime) scores only items before it."""
     hidden = {n["news_id"]: n["structured"] for n in course._news} | {
         d["doc_id"]: d["structured"] for d in course._docs
     }
     end = ts(course.manifest["periods"]["stream"][1])
     items = [from_news(n) for n in course.news_at(end)] + [from_document(d) for d in course.documents_at(end)]
     items = [i for i in items if i.source in hidden]  # everything up to the stream end
+    if until is not None:
+        items = [i for i in items if i.at < until]
     items.sort(key=lambda i: (i.at, i.source))
     later = [s for s in hidden if s not in {i.source for i in items}]
 
-    nb, lib = Notebook(), KeywordLibrarian()
+    nb, lib = Notebook(), librarian or KeywordLibrarian()
     rows, closure_entry = [], {}
     for item in items:
         before = {e.id for e in nb.active()}

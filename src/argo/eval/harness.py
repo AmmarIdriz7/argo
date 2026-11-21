@@ -46,6 +46,7 @@ TIERS = {
     "full": {"splits": ["stream", "weekly", "retention"], "weeks": 8},
 }
 RETENTION_AFTER = (4, 8)
+TRAIN_EXTRA = ("new", "routed_copies", "replay", "train_seconds", "error", "moved_examples", "moves", "dropped_long", "notebook_size")
 
 
 def now_iso() -> str:
@@ -90,10 +91,14 @@ class Harness:
     def _drain(self) -> None:
         for ev in getattr(self.system, "notebook_events", lambda: [])() or []:
             at = self.log.clock.isoformat() if self.log.clock else None
-            self.log.write({"kind": "notebook", "op": ev["op"], "entry": ev["entry"], "at": at})
+            rec = {"kind": "notebook", "op": ev["op"], "entry": ev["entry"], "at": at}
+            if ev.get("reason"):  # e.g. "moved to brain" (V4c-move)
+                rec["reason"] = ev["reason"]
+            self.log.write(rec)
         for ev in getattr(self.system, "train_events", lambda: [])() or []:
+            extra = {k: ev[k] for k in TRAIN_EXTRA if k in ev}  # optional details (V4b, V4c)
             self.log.write({"kind": "train", "week": ev["week"], "examples": ev["examples"],
-                            "seconds": ev["seconds"], "adapter": ev["adapter"]})  # fmt: skip
+                            "seconds": ev["seconds"], "adapter": ev["adapter"], **extra})  # fmt: skip
 
     # ------------------------------------------------------------------ one email
     def ask(self, request: Request, split: str, week: int | None) -> Decision:

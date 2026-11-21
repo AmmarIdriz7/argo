@@ -27,3 +27,6 @@ jobs:
   - {id: v4a-full, system: V4a, tier: full}
   - {id: v3-v2adapter-full, cmd: [scripts/run.py, --system, V3, --tier, full, --run-id, v3-v2adapter-full, --config, configs/night_nb_v2.yaml]}
   - {id: v4a-v2adapter-full, cmd: [scripts/run.py, --system, V4a, --tier, full, --run-id, v4a-v2adapter-full, --config, configs/night_nb_v2.yaml]}
+  # B6 jobs 6-7 (lead, 05:00): V4c and V4c-move. Notebook adapter missing -> they start from the V2 adapter (model_desc says so).
+  - {id: v4c-full, system: V4c, tier: full}
+  - {id: v4c-move-full, system: V4c-move, tier: full}
