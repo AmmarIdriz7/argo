@@ -51,13 +51,22 @@ def cargo_line(request: Request) -> str:
     )
 
 
-def table_lines(request: Request) -> list[str]:
+def table_lines(request: Request, sorted_rows: bool = True) -> list[str]:
+    """sorted_rows=False: the rows are in random order (shuffled training, plan brain-reads-numbers), so the header
+    must not say "best money first"."""
     freight = request.cargo.freight_usd_t is not None
-    if freight:
-        basis = "money = result after hire, thousand USD, highest first"
+    if sorted_rows:
+        if freight:
+            basis = "money = result after hire, thousand USD, highest first"
+        else:
+            basis = "money = break-even freight incl. hire, USD/t, lowest first"
+        lines = [f"Ships that can do it, best money first ({basis}):", HEADER]
     else:
-        basis = "money = break-even freight incl. hire, USD/t, lowest first"
-    lines = [f"Ships that can do it, best money first ({basis}):", HEADER]
+        if freight:
+            basis = "money = result after hire, thousand USD, higher is better"
+        else:
+            basis = "money = break-even freight incl. hire, USD/t, lower is better"
+        lines = [f"Ships that can do it, in random order ({basis}):", HEADER]
     for q in request.table:
         lines.append(
             " | ".join(
@@ -79,7 +88,7 @@ def table_lines(request: Request) -> list[str]:
     return lines
 
 
-def build_prompt(request: Request, handbook: str, notebook: Sequence[str] = ()) -> Prompt:
+def build_prompt(request: Request, handbook: str, notebook: Sequence[str] = (), sorted_rows: bool = True) -> Prompt:
     """The prompt text and its options: table label -> vessel id, plus N -> NO_SHIP."""
     if request.automatic:
         raise ValueError(f"{request.request_id}: no ship can do it; the harness answers NO_SHIP without a model")
@@ -98,7 +107,7 @@ def build_prompt(request: Request, handbook: str, notebook: Sequence[str] = ()) 
         "",
         "Cargo: " + cargo_line(request),
         "",
-        *table_lines(request),
+        *table_lines(request, sorted_rows),
         "",
         ANSWER,
     ]

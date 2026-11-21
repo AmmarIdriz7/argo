@@ -1,0 +1,201 @@
+"""Training data for a brain that reads the numbers and its notebook (docs/plans/brain-reads-numbers.md).
+
+Two changes against argo.models.train:
+
+1. Shuffled rows. In history the right answer is line A most of the time, so V2 learned "take A". Here each
+   training prompt shows the ship rows in a random order (seeded by request id and a salt), relabelled A..H,
+   N stays last, and the header says "in random order". The position then says nothing about the answer.
+2. A new mix of made-up notebook lines. The old mix mostly pointed to N (closed port, blocked customer). The new
+   one mostly moves the answer to ANOTHER SHIP (refused ship, age limit, no scrubber ships), plus distractors
+   that must not change the answer. Lines that change the answer name the email's own port, customer or ship
+   (any port or customer, picked at random, so no future change is favoured). Distractors use invented names.
+   No exclude list of real names is needed.
+
+The new answer for a moved line is the best remaining ship by money: the next row of the calculator order
+(the request's original table order), mapped to its label in the shown (maybe shuffled) table.
+
+Behind the wall: public types only.
+"""
+
+from __future__ import annotations
+
+import random
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+
+from argo.models.prompt import build_prompt
+from argo.models.ranker import NO_SHIP_LABEL, OPTION_LABELS
+from argo.models.train import NOTEBOOK_LINES, Example, target_label
+from argo.schemas import NO_SHIP, HistoryRecord, Prompt, Request
+
+# ---------------------------------------------------------------------------- shuffled rows
+
+
+def shuffled(request: Request, key: str) -> Request:
+    """A copy of the request with its table rows in a random order fixed by (key, request_id), relabelled A, B, ..."""
+    if not request.table:
+        return request
+    rows = list(request.table)
+    random.Random(f"brain2:{key}:{request.request_id}").shuffle(rows)
+    table = [q.model_copy(update={"label": OPTION_LABELS[i]}) for i, q in enumerate(rows)]
+    return request.model_copy(update={"table": table})
+
+
+def label_of(request: Request, choice: str) -> str | None:
+    """Label of a vessel id (or NO_SHIP) in this request's table."""
+    if choice == NO_SHIP:
+        return NO_SHIP_LABEL
+    return next((q.label for q in request.table if q.vessel_id == choice), None)
+
+
+def view(request: Request, shuffle_key: str | None) -> tuple[Request, bool]:
+    """(request as shown, rows sorted?)"""
+    if shuffle_key is None:
+        return request, True
+    return shuffled(request, shuffle_key), False
+
+
+def prompt_for(request: Request, handbook: str, lines: Sequence[str], shuffle_key: str | None) -> tuple[Prompt, Request]:
+    shown, is_sorted = view(request, shuffle_key)
+    return build_prompt(shown, handbook, lines, sorted_rows=is_sorted), shown
+
+
+def history_examples2(records: Sequence[HistoryRecord], handbook: str, shuffle_key: str | None,
+                      notebook_for: Callable[[Request], Sequence[str]] | None = None) -> list[Example]:  # fmt: skip
+    out = []
+    for r in records:
+        if target_label(r.request, r.chosen) is None:
+            continue
+        lines = notebook_for(r.request) if notebook_for else ()
+        prompt, shown = prompt_for(r.request, handbook, lines, shuffle_key)
+        out.append(Example(r.request.request_id, label_of(shown, r.chosen), prompt.text, "real"))
+    return out
+
+
+# ---------------------------------------------------------------------------- made-up lines, new mix
+
+INVENTED_PORTS = ["Port Velmora (XVLM)", "Port Arkenstad (XARK)", "Port Solenne (XSOL)", "Port Dravik (XDRV)",
+                  "Port Mirabel (XMIR)", "Port Kalvo (XKAL)"]  # fmt: skip
+INVENTED_CUSTOMERS = ["Kestrel Trading", "Halden Agro", "Orsova Metals", "Brightwater Feeds", "Tamsin Grain"]
+INVENTED_SHIPS = ["Grey Heron", "Lumen Bay", "Corran Star", "Velvet Tide", "Ostra Wind"]
+
+# plan table: refused 25%, age limit 15%, no scrubber 15%, closed port / blocked customer 15%, distractor 30%
+NEW_MIX = (("refused_ship",) * 5 + ("age_limit",) * 3 + ("no_scrubber",) * 3
+           + ("closed_load", "closed_discharge", "blocked_customer") + ("distractor",) * 6)  # fmt: skip
+CHANGING = ("refused_ship", "age_limit", "no_scrubber", "closed_load", "closed_discharge", "blocked_customer")
+
+
+@dataclass(frozen=True)
+class Fake2:
+    kind: str
+    line: str
+    choice: str  # vessel id or NO_SHIP once the line holds
+    changes: bool
+
+
+def _port(request: Request, code: str) -> str:
+    return f"{request.port_names.get(code, code)} ({code})"
+
+
+def _best_remaining(request: Request, keep: Callable) -> str:
+    """Best ship by money (calculator order = original table order) among rows that pass `keep`, else NO_SHIP."""
+    return next((q.vessel_id for q in request.table if keep(q)), NO_SHIP)
+
+
+def fake2(request: Request, chosen: str, kind: str, rng: random.Random) -> Fake2:
+    """A made-up line for this request (original, sorted table) and the answer once it holds.
+
+    chosen: the operator's final choice (vessel id or NO_SHIP). Kinds that cannot change this email
+    (e.g. no scrubber when the chosen ship has none) fall back to refused_ship.
+    """
+    c, cust = request.cargo, request.customer
+    year = request.received_at.year
+    row = next((q for q in request.table if q.vessel_id == chosen), None)
+
+    if kind == "no_scrubber" and (row is None or not row.scrubber):
+        kind = "age_limit" if row is not None and year - row.build_year >= 2 else "refused_ship"
+    if kind == "age_limit" and (row is None or year - row.build_year < 2):
+        kind = "refused_ship"
+
+    if kind == "closed_load":
+        return Fake2(kind, f"[fact] Port {_port(request, c.load_port)} is closed to all cargo operations until "
+                           "further notice.", NO_SHIP, chosen != NO_SHIP)  # fmt: skip
+    if kind == "closed_discharge":
+        p = rng.choice(c.discharge_ports)
+        return Fake2(kind, f"[fact] Port {_port(request, p)} is closed after a strike. No calls until further notice.",
+                     NO_SHIP, chosen != NO_SHIP)  # fmt: skip
+    if kind == "blocked_customer":
+        return Fake2(kind, f"[rule] Memo: we do not offer any ship to {cust} until further notice.", NO_SHIP,
+                     chosen != NO_SHIP)  # fmt: skip
+    if kind == "refused_ship":
+        q = row if row is not None else rng.choice(request.table)
+        new = _best_remaining(request, lambda x: x.vessel_id != q.vessel_id) if q.vessel_id == chosen else chosen
+        return Fake2(kind, f"[rule] {cust} does not accept the ship {q.name}.", new, new != chosen)
+    if kind == "age_limit":
+        limit = year - row.build_year - 1  # the chosen ship is one year too old
+        new = _best_remaining(request, lambda x: year - x.build_year <= limit)
+        return Fake2(kind, f"[rule] {cust} only accepts ships of {limit} years or younger.", new, new != chosen)
+    if kind == "no_scrubber":
+        new = _best_remaining(request, lambda x: not x.scrubber)
+        return Fake2(kind, f"[rule] {cust} does not accept ships with a scrubber.", new, new != chosen)
+    if kind == "distractor":
+        what = rng.choice(["port", "customer", "ship", "age"])
+        if what == "port":
+            line = f"[fact] Port {rng.choice(INVENTED_PORTS)} is closed to all cargo operations until further notice."
+        elif what == "customer":
+            line = f"[rule] Memo: we do not offer any ship to {rng.choice(INVENTED_CUSTOMERS)} until further notice."
+        elif what == "ship":
+            line = f"[rule] {rng.choice(INVENTED_CUSTOMERS)} does not accept the ship {rng.choice(INVENTED_SHIPS)}."
+        else:
+            line = f"[rule] {rng.choice(INVENTED_CUSTOMERS)} only accepts ships of {rng.randint(5, 15)} years or younger."
+        return Fake2(kind, line, chosen, False)
+    raise ValueError(f"unknown kind {kind!r}")
+
+
+def augmented2(records: Sequence[HistoryRecord], handbook: str, notebook_for: Callable[[Request], Sequence[str]],
+               n: int, seed: int, shuffle_key: str | None, kinds: Sequence[str] = NEW_MIX) -> list[Example]:  # fmt: skip
+    """n examples with one made-up line first in the notebook block; the label is the answer once the line holds."""
+    rng = random.Random(seed)
+    usable = [r for r in records if target_label(r.request, r.chosen) is not None]
+    out = []
+    for i in range(n):
+        r = rng.choice(usable)
+        fk = fake2(r.request, r.chosen, kinds[i % len(kinds)], rng)
+        lines = [fk.line, *list(notebook_for(r.request))[: NOTEBOOK_LINES - 1]]
+        prompt, shown = prompt_for(r.request, handbook, lines, f"{shuffle_key}:fake{i}" if shuffle_key else None)
+        out.append(Example(r.request.request_id, label_of(shown, fk.choice), prompt.text, f"fake:{fk.kind}"))
+    return out
+
+
+# ---------------------------------------------------------------------------- obey test, new
+
+
+@dataclass(frozen=True)
+class Obey2:
+    record: HistoryRecord
+    fake: Fake2
+
+    def follows(self, top_choice: str) -> bool:
+        """Changing line: the answer must become the line's answer. Distractor: the answer must not move away
+        from the operator's choice (follows = True means the model was NOT fooled)."""
+        return top_choice == self.fake.choice
+
+
+def obey_cases2(records: Sequence[HistoryRecord], n: int, seed: int, kinds: Sequence[str],
+                skip_ids: frozenset[str] = frozenset()) -> list[Obey2]:  # fmt: skip
+    """n dev emails whose final answer is a ship, each with one made-up line of the given kinds (in turn).
+    Changing kinds keep only cases where the line really changes the answer."""
+    usable = [r for r in records if not r.request.automatic and target_label(r.request, r.chosen) not in (None, NO_SHIP_LABEL)
+              and r.request.request_id not in skip_ids]  # fmt: skip
+    rng = random.Random(seed)
+    rng.shuffle(usable)
+    out, i = [], 0
+    for r in usable:
+        if len(out) >= n:
+            break
+        fk = fake2(r.request, r.chosen, kinds[i % len(kinds)], rng)
+        if fk.kind != "distractor" and not fk.changes:
+            continue
+        out.append(Obey2(r, fk))
+        i += 1
+    return out
