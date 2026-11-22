@@ -50,19 +50,23 @@ Speaker note (not on the slide): this is a good email for the notebook brain, no
 
 **Figure:** `results/paper/ext1_F1_stream_top1.png` (right answers per version on ext-1, with noise ranges; extras are hatched).
 
-**Title:** The notebook holds the right knowledge. Our 3B model does not use it reliably yet.
+**Title:** Saving corrections helps. Our small model does not use them well yet.
 
-**Three numbers** (one short line each on the slide; caveats are in the speaker notes below):
-1. **+15.8 pts**, notebook as a filter, over the calculator on change exams. Second world: +12.8. Clear in both. (Built after our first results.)
-2. **90%**, shuffled ship table: best-money ship found. The model reads the numbers, but still only copies the calculator. (First world only.)
-3. **−6.3 pts**, retraining without replay: one bad week in the first world. Second world: +0.6, no effect. (One event, not a proven effect.)
+**Three numbers, in plain words** (the deck uses these; exact values with n and ranges are in the speaker notes below):
+1. **+16** right answers per 100 emails just after something changed, when a simple rule reads the saved notes (exact: +15.8; second test world +12.8, i.e. +13).
+2. **9 of 10:** the model finds the most profitable ship even in a shuffled list (90.3%), but never beats the calculator.
+3. **−6** right answers per 100 when retraining without old emails (exact: −6.3), all from one bad week. Second world: no effect (+0.6).
 
-**Next:** measure forgetting every week; expert calls on our simulated data; full comparison and paper, 11 Dec.
+**Next:** check forgetting every week; ask shipping experts; paper by 11 Dec.
 
-**Questions for you (top 3 only, the rest stay in `docs/tuesday/questions.md` as backup):**
-1. Can a code filter on a learned notebook count as learning?
-2. How should we report predictions that missed?
-3. How should we report an effect that did not replicate?
+**Questions for you (top 3; the rest stay in `docs/tuesday/questions.md` as backup):**
+1. Our best result is notes + a simple rule. Is that learning?
+2. Many predictions missed. How do we report that?
+3. One effect did not repeat. Main result or side note?
+
+**Pitch script (about 100 seconds, also in the deck's speaker notes):**
+- Slide 1: "Shipping companies get cargo emails all day, and each one raises the same question: which of our ships should take it? Ranking ships by profit is easy, a calculator does that. The hard part is the knowledge that is not in any table. Here is a real example from our simulated data. On 7 October a person corrected Argo: this customer only takes ships of 15 years or younger. Two weeks later the same customer sends a new email. The most profitable ship is 18 years old. Argo without its notes picks it, which is wrong. Argo with its notes picks the next one, which is right. That is what we want: a system that remembers corrections, like a new colleague."
+- Slide 2: "Three findings. First, saving the corrections works. When we let a simple rule read Argo's notes, it gets 16 more emails right out of 100, just after something in the world changed, like a port closing. In a second test world it is 13. So the notes hold the right knowledge. Second, the model itself mostly copies the calculator. We shuffled the ship list to check it does not just take the top line: it still finds the most profitable ship 9 times out of 10. So it reads the numbers, but it has not learned the rules on top. Third, forgetting: retraining every week without old emails cost us 6 answers per 100 in one world, all from one bad week. In the second world it did not happen. So we call it one event, not a proven effect. Our questions for you are on the right."
 
 The figure `results/paper/ext1_F1_stream_top1.png` is backup only, if she asks.
 
