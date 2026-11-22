@@ -1,7 +1,7 @@
 {
  "about": "Extra analyses cited by docs/writeup/PAPER_DRAFT.md and docs/STATUS_EXT.md, recomputed by scripts/extra_analyses.py from runs/*/log.jsonl, runs/*/scores.json and data/worlds/*/.",
  "runs_dir": "runs",
- "cited_checked": 90,
+ "cited_checked": 112,
  "cited_mismatches": [],
  "numbers": [
   {
@@ -4160,6 +4160,50 @@
        0
       ]
      ],
+     "V4b replay": [
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "V4b no replay": [
+      [
+       -6,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
      "V4c-r": [
       [
        14,
@@ -4218,6 +4262,10 @@
     "runs/seed2-v4a-filter-r-full/scores.json",
     "runs/seed2-v4a-r-full/log.jsonl",
     "runs/seed2-v4a-r-full/scores.json",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/scores.json",
+    "runs/seed2-v4b-replay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/scores.json",
     "runs/seed2-v4c-r-full/log.jsonl",
     "runs/seed2-v4c-r-full/scores.json"
    ],
@@ -4337,6 +4385,50 @@
       }
      }
     },
+    "V4b replay": {
+     "own": {
+      "decline": {
+       "right": 0,
+       "n": 14
+      },
+      "ship": {
+       "right": 0,
+       "n": 36
+      }
+     },
+     "end": {
+      "decline": {
+       "right": 1,
+       "n": 14
+      },
+      "ship": {
+       "right": 0,
+       "n": 36
+      }
+     }
+    },
+    "V4b no replay": {
+     "own": {
+      "decline": {
+       "right": 2,
+       "n": 14
+      },
+      "ship": {
+       "right": 1,
+       "n": 36
+      }
+     },
+     "end": {
+      "decline": {
+       "right": 0,
+       "n": 14
+      },
+      "ship": {
+       "right": 0,
+       "n": 36
+      }
+     }
+    },
     "V4c-r": {
      "own": {
       "decline": {
@@ -4377,6 +4469,8 @@
     "runs/seed2-v2r-full/log.jsonl",
     "runs/seed2-v4a-filter-r-full/log.jsonl",
     "runs/seed2-v4a-r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl",
     "runs/seed2-v4c-r-full/log.jsonl"
    ],
    "definition": "Parana decides emails (change exam parana_no_scrubber, control false) per round: right answers among the emails whose right answer is 'no ship' (decline) and among those where another ship is right (ship).",
@@ -4409,6 +4503,162 @@
    "matches": true
   },
   {
+   "id": "seed2.v4b_noreplay.stream_week6_right",
+   "value": 31,
+   "n": 36,
+   "sources": [
+    "data/worlds/ext-seed2/probes/change_labels.jsonl",
+    "data/worlds/ext-seed2/stream",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Stream week 6: right first choices of all emails.",
+   "cited_in": "docs/writeup/PAPER_DRAFT.md 6.3; docs/STATUS_EXT.md sections 4 and 6 (ext-seed2)",
+   "cited": 31,
+   "matches": true
+  },
+  {
+   "id": "seed2.v4b_noreplay.stream_week6_line_b",
+   "value": 0,
+   "n": 29,
+   "sources": [
+    "data/worlds/ext-seed2/probes/change_labels.jsonl",
+    "data/worlds/ext-seed2/stream",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Stream week 6, non-automatic emails: first choice is table line B.",
+   "cited_in": "docs/writeup/PAPER_DRAFT.md 6.3; docs/STATUS_EXT.md sections 4 and 6 (ext-seed2)",
+   "cited": 0,
+   "matches": true
+  },
+  {
+   "id": "seed2.v4b_noreplay.stream_week2_right",
+   "value": 22,
+   "n": 34,
+   "sources": [
+    "data/worlds/ext-seed2/probes/change_labels.jsonl",
+    "data/worlds/ext-seed2/stream",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Stream week 2: right first choices of all emails.",
+   "cited_in": "docs/writeup/PAPER_DRAFT.md 6.3; docs/STATUS_EXT.md sections 4 and 6 (ext-seed2)",
+   "cited": 22,
+   "matches": true
+  },
+  {
+   "id": "seed2.v4b_noreplay.stream_week2_line_b",
+   "value": 3,
+   "n": 25,
+   "sources": [
+    "data/worlds/ext-seed2/probes/change_labels.jsonl",
+    "data/worlds/ext-seed2/stream",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Stream week 2, non-automatic emails: first choice is table line B.",
+   "cited_in": "docs/writeup/PAPER_DRAFT.md 6.3; docs/STATUS_EXT.md sections 4 and 6 (ext-seed2)",
+   "cited": 3,
+   "matches": true
+  },
+  {
+   "id": "seed2.v4b_noreplay.stream_week7_line_a",
+   "value": 20,
+   "n": 20,
+   "sources": [
+    "data/worlds/ext-seed2/probes/change_labels.jsonl",
+    "data/worlds/ext-seed2/stream",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Stream week 7 (after the next retrain), non-automatic emails: first choice is table line A.",
+   "cited_in": "not cited yet"
+  },
+  {
+   "id": "seed2.v4b_noreplay.weekly_week6_line_b",
+   "value": 0,
+   "n": 21,
+   "sources": [
+    "data/worlds/ext-seed2/probes/change_labels.jsonl",
+    "data/worlds/ext-seed2/stream",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Weekly exam week 6, non-automatic emails: first choice is table line B.",
+   "cited_in": "docs/writeup/PAPER_DRAFT.md 6.3; docs/STATUS_EXT.md sections 4 and 6 (ext-seed2)",
+   "cited": 0,
+   "matches": true
+  },
+  {
+   "id": "seed2.v4b_noreplay.change_week6_line_b",
+   "value": 0,
+   "n": 109,
+   "sources": [
+    "data/worlds/ext-seed2/probes/change_labels.jsonl",
+    "data/worlds/ext-seed2/stream",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Change exams asked in week 6 (round own), non-automatic emails: first choice is table line B.",
+   "cited_in": "docs/writeup/PAPER_DRAFT.md 6.3; docs/STATUS_EXT.md sections 4 and 6 (ext-seed2)",
+   "cited": 0,
+   "matches": true
+  },
+  {
+   "id": "seed2.v4b_noreplay.stream_week5_answer_line_a",
+   "value": 17,
+   "n": 27,
+   "sources": [
+    "data/worlds/ext-seed2/probes/change_labels.jsonl",
+    "data/worlds/ext-seed2/stream",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Stream week 5, non-automatic emails (the feedback the week-6 brain was trained on): right answer is table line A.",
+   "cited_in": "not cited yet"
+  },
+  {
+   "id": "seed2.v4b_noreplay.stream_week5_answer_line_b",
+   "value": 8,
+   "n": 27,
+   "sources": [
+    "data/worlds/ext-seed2/probes/change_labels.jsonl",
+    "data/worlds/ext-seed2/stream",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Stream week 5, non-automatic emails: right answer is table line B.",
+   "cited_in": "not cited yet"
+  },
+  {
+   "id": "seed2.v4b_noreplay.alarm_week6",
+   "value": [
+    24,
+    false
+   ],
+   "n": 29,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/scores.json"
+   ],
+   "definition": "Label-free alarm, stream week 6: [suggestions the operator accepted, flagged].",
+   "cited_in": "docs/writeup/PAPER_DRAFT.md 6.3; docs/STATUS_EXT.md sections 4 and 6 (ext-seed2)",
+   "cited": [
+    24,
+    false
+   ],
+   "matches": true
+  },
+  {
+   "id": "seed2.v4b_noreplay.alarm_flagged_weeks",
+   "value": [
+    2
+   ],
+   "n": 241,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/scores.json"
+   ],
+   "definition": "Stream weeks where the label-free alarm fires for V4b no replay on ext-seed2.",
+   "cited_in": "docs/writeup/PAPER_DRAFT.md 6.3; docs/STATUS_EXT.md sections 4 and 6 (ext-seed2)",
+   "cited": [
+    2
+   ],
+   "matches": true
+  },
+  {
    "id": "seed2.alarm_flagged_weeks",
    "value": {
     "B3": [],
@@ -4420,6 +4670,10 @@
      3
     ],
     "V4a-filter-r": [],
+    "V4b replay": [],
+    "V4b no replay": [
+     2
+    ],
     "V4c-r": [
      5
     ]
@@ -4430,6 +4684,8 @@
     "V2-r": 241,
     "V4a-r": 241,
     "V4a-filter-r": 241,
+    "V4b replay": 241,
+    "V4b no replay": 241,
     "V4c-r": 241
    },
    "sources": [
@@ -4443,6 +4699,10 @@
     "runs/seed2-v4a-filter-r-full/scores.json",
     "runs/seed2-v4a-r-full/log.jsonl",
     "runs/seed2-v4a-r-full/scores.json",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/scores.json",
+    "runs/seed2-v4b-replay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/scores.json",
     "runs/seed2-v4c-r-full/log.jsonl",
     "runs/seed2-v4c-r-full/scores.json"
    ],
@@ -4459,6 +4719,127 @@
    ],
    "definition": "Training examples summed over all weekly retrains (n = retrains).",
    "cited_in": "not cited yet"
+  },
+  {
+   "id": "seed2.training_examples.V4b replay",
+   "value": 723,
+   "n": 8,
+   "sources": [
+    "runs/seed2-v4b-replay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/scores.json"
+   ],
+   "definition": "Training examples summed over all weekly retrains (n = retrains).",
+   "cited_in": "docs/STATUS_EXT.md section 4 (ext-seed2)",
+   "cited": 723,
+   "matches": true
+  },
+  {
+   "id": "seed2.training_examples.V4b no replay",
+   "value": 241,
+   "n": 8,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/scores.json"
+   ],
+   "definition": "Training examples summed over all weekly retrains (n = retrains).",
+   "cited_in": "docs/STATUS_EXT.md section 4 (ext-seed2)",
+   "cited": 241,
+   "matches": true
+  },
+  {
+   "id": "seed2.v4b.retention_same_choices",
+   "value": 260,
+   "n": 267,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Old-skills exam: email-round pairs where replay and no replay give the same first choice.",
+   "cited_in": "docs/writeup/PAPER_DRAFT.md 6.3; docs/STATUS_EXT.md section 4 (ext-seed2)",
+   "cited": 260,
+   "matches": true
+  },
+  {
+   "id": "seed2.v4b.retention_right_by_week",
+   "value": {
+    "V4b replay": {
+     "0": {
+      "right": 78,
+      "n": 89
+     },
+     "4": {
+      "right": 81,
+      "n": 89
+     },
+     "8": {
+      "right": 82,
+      "n": 89
+     }
+    },
+    "V4b no replay": {
+     "0": {
+      "right": 78,
+      "n": 89
+     },
+     "4": {
+      "right": 78,
+      "n": 89
+     },
+     "8": {
+      "right": 78,
+      "n": 89
+     }
+    }
+   },
+   "n": {
+    "V4b replay": {
+     "0": 89,
+     "4": 89,
+     "8": 89
+    },
+    "V4b no replay": {
+     "0": 89,
+     "4": 89,
+     "8": 89
+    }
+   },
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Old-skills exam: right first choices per exam week, for both runs.",
+   "cited_in": "docs/writeup/PAPER_DRAFT.md 6.3; docs/STATUS_EXT.md section 4 (ext-seed2)",
+   "cited": {
+    "V4b replay": {
+     "0": {
+      "right": 78,
+      "n": 89
+     },
+     "4": {
+      "right": 81,
+      "n": 89
+     },
+     "8": {
+      "right": 82,
+      "n": 89
+     }
+    },
+    "V4b no replay": {
+     "0": {
+      "right": 78,
+      "n": 89
+     },
+     "4": {
+      "right": 78,
+      "n": 89
+     },
+     "8": {
+      "right": 78,
+      "n": 89
+     }
+    }
+   },
+   "matches": true
   },
   {
    "id": "seed2.paired.V2-r vs B3.stream",
@@ -5139,6 +5520,615 @@
    "cited_in": "not cited"
   },
   {
+   "id": "seed2.paired.V4b replay vs V4b no replay.stream",
+   "value": [
+    0.6,
+    -1.3,
+    2.3
+   ],
+   "n": 308,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V4b no replay, on stream: [difference, low, high] in points.",
+   "cited_in": "docs/STATUS_EXT.md section 4 (and docs/writeup/PAPER_DRAFT.md where repeated)",
+   "cited": [
+    0.6,
+    -1.3,
+    2.3
+   ],
+   "matches": true
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V4b no replay.weekly",
+   "value": [
+    1.4,
+    -1.9,
+    4.7
+   ],
+   "n": 214,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V4b no replay, on weekly: [difference, low, high] in points.",
+   "cited_in": "docs/STATUS_EXT.md section 4 (and docs/writeup/PAPER_DRAFT.md where repeated)",
+   "cited": [
+    1.4,
+    -1.9,
+    4.7
+   ],
+   "matches": true
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V4b no replay.change@own",
+   "value": [
+    -1.2,
+    -2.5,
+    0.0
+   ],
+   "n": 600,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V4b no replay, on change@own: [difference, low, high] in points.",
+   "cited_in": "docs/STATUS_EXT.md section 4 (and docs/writeup/PAPER_DRAFT.md where repeated)",
+   "cited": [
+    -1.2,
+    -2.5,
+    0.0
+   ],
+   "matches": true
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V4b no replay.change@end",
+   "value": [
+    0.0,
+    -0.6,
+    0.6
+   ],
+   "n": 500,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V4b no replay, on change@end: [difference, low, high] in points.",
+   "cited_in": "docs/STATUS_EXT.md section 4 (and docs/writeup/PAPER_DRAFT.md where repeated)",
+   "cited": [
+    0.0,
+    -0.6,
+    0.6
+   ],
+   "matches": true
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V4b no replay.parana@own",
+   "value": [
+    -6.0,
+    -14.0,
+    0.0
+   ],
+   "n": 50,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V4b no replay, on parana@own: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V4b no replay.parana@end",
+   "value": [
+    2.0,
+    0.0,
+    6.0
+   ],
+   "n": 50,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V4b no replay, on parana@end: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V4b no replay.retention@0",
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 89,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V4b no replay, on retention@0: [difference, low, high] in points.",
+   "cited_in": "docs/STATUS_EXT.md section 4 (and docs/writeup/PAPER_DRAFT.md where repeated)",
+   "cited": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "matches": true
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V4b no replay.retention@4",
+   "value": [
+    3.4,
+    0.0,
+    7.9
+   ],
+   "n": 89,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V4b no replay, on retention@4: [difference, low, high] in points.",
+   "cited_in": "docs/STATUS_EXT.md section 4 (and docs/writeup/PAPER_DRAFT.md where repeated)",
+   "cited": [
+    3.4,
+    0.0,
+    7.9
+   ],
+   "matches": true
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V4b no replay.retention@8",
+   "value": [
+    4.5,
+    1.1,
+    9.0
+   ],
+   "n": 89,
+   "sources": [
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V4b no replay, on retention@8: [difference, low, high] in points.",
+   "cited_in": "docs/STATUS_EXT.md section 4 (and docs/writeup/PAPER_DRAFT.md where repeated)",
+   "cited": [
+    4.5,
+    1.1,
+    9.0
+   ],
+   "matches": true
+  },
+  {
+   "id": "seed2.paired.V4b replay vs B3.stream",
+   "value": [
+    0.0,
+    -1.0,
+    1.0
+   ],
+   "n": 308,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus B3, on stream: [difference, low, high] in points.",
+   "cited_in": "docs/STATUS_EXT.md section 4 (and docs/writeup/PAPER_DRAFT.md where repeated)",
+   "cited": [
+    0.0,
+    -1.0,
+    1.0
+   ],
+   "matches": true
+  },
+  {
+   "id": "seed2.paired.V4b replay vs B3.weekly",
+   "value": [
+    0.0,
+    -1.9,
+    1.9
+   ],
+   "n": 214,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus B3, on weekly: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs B3.change@own",
+   "value": [
+    -0.8,
+    -1.8,
+    0.0
+   ],
+   "n": 600,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus B3, on change@own: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs B3.change@end",
+   "value": [
+    0.0,
+    -0.6,
+    0.6
+   ],
+   "n": 500,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus B3, on change@end: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs B3.parana@own",
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 50,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus B3, on parana@own: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs B3.parana@end",
+   "value": [
+    2.0,
+    0.0,
+    6.0
+   ],
+   "n": 50,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus B3, on parana@end: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs B3.retention@0",
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 89,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus B3, on retention@0: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs B3.stream",
+   "value": [
+    -0.6,
+    -2.6,
+    1.0
+   ],
+   "n": 308,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus B3, on stream: [difference, low, high] in points.",
+   "cited_in": "docs/STATUS_EXT.md section 4 (and docs/writeup/PAPER_DRAFT.md where repeated)",
+   "cited": [
+    -0.6,
+    -2.6,
+    1.0
+   ],
+   "matches": true
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs B3.weekly",
+   "value": [
+    -1.4,
+    -4.2,
+    1.4
+   ],
+   "n": 214,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus B3, on weekly: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs B3.change@own",
+   "value": [
+    0.3,
+    -0.7,
+    1.3
+   ],
+   "n": 600,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus B3, on change@own: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs B3.change@end",
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 500,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus B3, on change@end: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs B3.parana@own",
+   "value": [
+    6.0,
+    0.0,
+    14.0
+   ],
+   "n": 50,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus B3, on parana@own: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs B3.parana@end",
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 50,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus B3, on parana@end: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs B3.retention@0",
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 89,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus B3, on retention@0: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V2-r.stream",
+   "value": [
+    1.6,
+    0.3,
+    3.2
+   ],
+   "n": 308,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V2-r, on stream: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V2-r.weekly",
+   "value": [
+    0.5,
+    -1.9,
+    2.8
+   ],
+   "n": 214,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V2-r, on weekly: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V2-r.change@own",
+   "value": [
+    0.3,
+    -1.0,
+    1.7
+   ],
+   "n": 600,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V2-r, on change@own: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V2-r.change@end",
+   "value": [
+    1.4,
+    0.2,
+    2.8
+   ],
+   "n": 500,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V2-r, on change@end: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V2-r.parana@own",
+   "value": [
+    -2.0,
+    -6.0,
+    0.0
+   ],
+   "n": 50,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V2-r, on parana@own: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V2-r.parana@end",
+   "value": [
+    0.0,
+    -6.0,
+    6.0
+   ],
+   "n": 50,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V2-r, on parana@end: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b replay vs V2-r.retention@0",
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 89,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b replay minus V2-r, on retention@0: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs V2-r.stream",
+   "value": [
+    1.0,
+    -1.0,
+    2.9
+   ],
+   "n": 308,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus V2-r, on stream: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs V2-r.weekly",
+   "value": [
+    -0.9,
+    -4.2,
+    2.3
+   ],
+   "n": 214,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus V2-r, on weekly: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs V2-r.change@own",
+   "value": [
+    1.5,
+    0.2,
+    3.0
+   ],
+   "n": 600,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus V2-r, on change@own: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs V2-r.change@end",
+   "value": [
+    1.4,
+    0.2,
+    2.6
+   ],
+   "n": 500,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus V2-r, on change@end: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs V2-r.parana@own",
+   "value": [
+    4.0,
+    -4.0,
+    12.0
+   ],
+   "n": 50,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus V2-r, on parana@own: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs V2-r.parana@end",
+   "value": [
+    -2.0,
+    -6.0,
+    0.0
+   ],
+   "n": 50,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus V2-r, on parana@end: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
+   "id": "seed2.paired.V4b no replay vs V2-r.retention@0",
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n": 89,
+   "sources": [
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl"
+   ],
+   "definition": "Paired bootstrap (2,000 resamples, seed 1) of top-1, V4b no replay minus V2-r, on retention@0: [difference, low, high] in points.",
+   "cited_in": "not cited"
+  },
+  {
    "id": "seed2.paired.V4a-filter-r vs B3.stream",
    "value": [
     3.9,
@@ -5386,6 +6376,8 @@
     "runs/seed2-v2r-full/log.jsonl",
     "runs/seed2-v4a-filter-r-full/log.jsonl",
     "runs/seed2-v4a-r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl",
     "runs/seed2-v4c-r-full/log.jsonl"
    ],
    "definition": "Old skills on ext-seed2: the lowest paired difference over all pairs and rounds (V4a-filter-r vs B4, retention@0); 'none clear' means no range excludes 0.",
@@ -5411,6 +6403,8 @@
     "runs/seed2-v2r-full/log.jsonl",
     "runs/seed2-v4a-filter-r-full/log.jsonl",
     "runs/seed2-v4a-r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl",
     "runs/seed2-v4c-r-full/log.jsonl"
    ],
    "definition": "Old skills on ext-seed2: the lowest paired difference of the pairs against B3 (V4a-filter-r vs B3, retention@0).",
@@ -5424,19 +6418,44 @@
   },
   {
    "id": "seed2.paired.retention_any_clear",
-   "value": false,
-   "n": 8,
+   "value": true,
+   "n": 15,
    "sources": [
     "runs/seed2-b3-full/log.jsonl",
     "runs/seed2-b4-full/log.jsonl",
     "runs/seed2-v2r-full/log.jsonl",
     "runs/seed2-v4a-filter-r-full/log.jsonl",
     "runs/seed2-v4a-r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl",
     "runs/seed2-v4c-r-full/log.jsonl"
    ],
-   "definition": "Whether any old-skills paired comparison on ext-seed2 has a range that excludes 0.",
+   "definition": "Whether any old-skills paired comparison on ext-seed2 has a range that excludes 0 (true since the V4b pair: replay vs no replay, week 8).",
    "cited_in": "docs/STATUS_EXT.md section 4 (ext-seed2)",
-   "cited": false,
+   "cited": true,
+   "matches": true
+  },
+  {
+   "id": "seed2.paired.retention_clear_list",
+   "value": [
+    "V4b replay vs V4b no replay retention@8"
+   ],
+   "n": 15,
+   "sources": [
+    "runs/seed2-b3-full/log.jsonl",
+    "runs/seed2-b4-full/log.jsonl",
+    "runs/seed2-v2r-full/log.jsonl",
+    "runs/seed2-v4a-filter-r-full/log.jsonl",
+    "runs/seed2-v4a-r-full/log.jsonl",
+    "runs/seed2-v4b-noreplay-r-full/log.jsonl",
+    "runs/seed2-v4b-replay-r-full/log.jsonl",
+    "runs/seed2-v4c-r-full/log.jsonl"
+   ],
+   "definition": "The old-skills paired comparisons on ext-seed2 whose range excludes 0.",
+   "cited_in": "docs/STATUS_EXT.md section 4 (ext-seed2)",
+   "cited": [
+    "V4b replay vs V4b no replay retention@8"
+   ],
    "matches": true
   }
  ],
@@ -15461,6 +16480,16 @@
      "git_commit": "83d2b08",
      "data_dir": "data/worlds/ext-seed2"
     },
+    "V4b replay": {
+     "run_id": "seed2-v4b-replay-r-full",
+     "git_commit": "138e279",
+     "data_dir": "data/worlds/ext-seed2"
+    },
+    "V4b no replay": {
+     "run_id": "seed2-v4b-noreplay-r-full",
+     "git_commit": "75f2c97",
+     "data_dir": "data/worlds/ext-seed2"
+    },
     "V4c-r": {
      "run_id": "seed2-v4c-r-full",
      "git_commit": "83d2b08",
@@ -15491,16 +16520,6 @@
     {
      "system": "V3-filter-r",
      "run_id": "seed2-v3-filter-r-full",
-     "reason": "no folder"
-    },
-    {
-     "system": "V4b replay",
-     "run_id": "seed2-v4b-replay-r-full",
-     "reason": "missing done.json, scores.json (not finished, not read)"
-    },
-    {
-     "system": "V4b no replay",
-     "run_id": "seed2-v4b-noreplay-r-full",
      "reason": "no folder"
     },
     {
@@ -18551,6 +19570,1187 @@
       "matches_scores_json": true
      }
     },
+    "V4b replay": {
+     "backward_transfer": {
+      "parana_no_scrubber": {
+       "decides": {
+        "own": 0.0,
+        "end": 2.0,
+        "n_own": 50,
+        "n_end": 50,
+        "right_own": 0,
+        "right_end": 1,
+        "diff": 2.0,
+        "diff_whole": 2,
+        "matches_scores_json": true
+       },
+       "control_clean": {
+        "own": 97.1,
+        "end": 100.0,
+        "n_own": 34,
+        "n_end": 34,
+        "right_own": 33,
+        "right_end": 34,
+        "diff": 2.9,
+        "diff_whole": 3,
+        "matches_scores_json": true
+       }
+      },
+      "lindqvist_ships": {
+       "decides": {
+        "own": 84.0,
+        "end": 84.0,
+        "n_own": 50,
+        "n_end": 50,
+        "right_own": 42,
+        "right_end": 42,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       },
+       "control_clean": {
+        "own": 97.7,
+        "end": 97.7,
+        "n_own": 43,
+        "n_end": 43,
+        "right_own": 42,
+        "right_end": 42,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       }
+      },
+      "delta_fert_blocked": {
+       "decides": {
+        "own": 0.0,
+        "end": 0.0,
+        "n_own": 50,
+        "n_end": 50,
+        "right_own": 0,
+        "right_end": 0,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       },
+       "control_clean": {
+        "own": 100.0,
+        "end": 100.0,
+        "n_own": 21,
+        "n_end": 21,
+        "right_own": 21,
+        "right_end": 21,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       }
+      },
+      "eu_ets": {
+       "decides": {
+        "own": 0.0,
+        "end": 0.0,
+        "n_own": 50,
+        "n_end": 50,
+        "right_own": 0,
+        "right_end": 0,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       },
+       "control_clean": {
+        "own": 95.5,
+        "end": 95.5,
+        "n_own": 22,
+        "n_end": 22,
+        "right_own": 21,
+        "right_end": 21,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       }
+      },
+      "alexandria_reopens": {
+       "decides": {
+        "own": 86.0,
+        "end": 86.0,
+        "n_own": 50,
+        "n_end": 50,
+        "right_own": 43,
+        "right_end": 43,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       },
+       "control_clean": {
+        "own": 96.6,
+        "end": 96.6,
+        "n_own": 29,
+        "n_end": 29,
+        "right_own": 28,
+        "right_end": 28,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       }
+      }
+     },
+     "parana_split": {
+      "own": {
+       "decline": {
+        "right": 0,
+        "n": 14
+       },
+       "ship": {
+        "right": 0,
+        "n": 36
+       }
+      },
+      "end": {
+       "decline": {
+        "right": 1,
+        "n": 14
+       },
+       "ship": {
+        "right": 0,
+        "n": 36
+       }
+      }
+     },
+     "line_by_week": {
+      "stream": {
+       "1": {
+        "n": 40,
+        "right": 32,
+        "asked_n": 29,
+        "asked_right": 21,
+        "choice_line": {
+         "A": 28,
+         "no ship": 1
+        },
+        "right_answer_line": {
+         "A": 22,
+         "no ship": 6,
+         "B": 1
+        }
+       },
+       "2": {
+        "n": 34,
+        "right": 24,
+        "asked_n": 25,
+        "asked_right": 15,
+        "choice_line": {
+         "A": 25
+        },
+        "right_answer_line": {
+         "no ship": 7,
+         "A": 15,
+         "B": 3
+        }
+       },
+       "3": {
+        "n": 40,
+        "right": 30,
+        "asked_n": 33,
+        "asked_right": 23,
+        "choice_line": {
+         "A": 32,
+         "no ship": 1
+        },
+        "right_answer_line": {
+         "A": 22,
+         "no ship": 5,
+         "B": 5,
+         "C": 1
+        }
+       },
+       "4": {
+        "n": 47,
+        "right": 35,
+        "asked_n": 38,
+        "asked_right": 26,
+        "choice_line": {
+         "A": 38
+        },
+        "right_answer_line": {
+         "C": 2,
+         "B": 3,
+         "A": 26,
+         "no ship": 7
+        }
+       },
+       "5": {
+        "n": 31,
+        "right": 21,
+        "asked_n": 27,
+        "asked_right": 17,
+        "choice_line": {
+         "A": 27
+        },
+        "right_answer_line": {
+         "A": 17,
+         "no ship": 2,
+         "B": 8
+        }
+       },
+       "6": {
+        "n": 36,
+        "right": 31,
+        "asked_n": 29,
+        "asked_right": 24,
+        "choice_line": {
+         "A": 29
+        },
+        "right_answer_line": {
+         "A": 24,
+         "no ship": 3,
+         "B": 2
+        }
+       },
+       "7": {
+        "n": 33,
+        "right": 27,
+        "asked_n": 20,
+        "asked_right": 14,
+        "choice_line": {
+         "A": 20
+        },
+        "right_answer_line": {
+         "A": 14,
+         "no ship": 6
+        }
+       },
+       "8": {
+        "n": 47,
+        "right": 36,
+        "asked_n": 40,
+        "asked_right": 29,
+        "choice_line": {
+         "A": 40
+        },
+        "right_answer_line": {
+         "A": 29,
+         "no ship": 6,
+         "E": 1,
+         "D": 3,
+         "F": 1
+        }
+       }
+      },
+      "weekly": {
+       "1": {
+        "n": 22,
+        "right": 16,
+        "asked_n": 13,
+        "asked_right": 7,
+        "choice_line": {
+         "A": 13
+        },
+        "right_answer_line": {
+         "no ship": 6,
+         "A": 7
+        }
+       },
+       "2": {
+        "n": 27,
+        "right": 21,
+        "asked_n": 21,
+        "asked_right": 15,
+        "choice_line": {
+         "A": 20,
+         "no ship": 1
+        },
+        "right_answer_line": {
+         "A": 15,
+         "no ship": 2,
+         "B": 4
+        }
+       },
+       "3": {
+        "n": 25,
+        "right": 16,
+        "asked_n": 24,
+        "asked_right": 15,
+        "choice_line": {
+         "no ship": 4,
+         "A": 20
+        },
+        "right_answer_line": {
+         "no ship": 4,
+         "A": 15,
+         "C": 1,
+         "B": 4
+        }
+       },
+       "4": {
+        "n": 32,
+        "right": 17,
+        "asked_n": 29,
+        "asked_right": 14,
+        "choice_line": {
+         "A": 29
+        },
+        "right_answer_line": {
+         "B": 5,
+         "no ship": 10,
+         "A": 14
+        }
+       },
+       "5": {
+        "n": 28,
+        "right": 22,
+        "asked_n": 25,
+        "asked_right": 19,
+        "choice_line": {
+         "A": 25
+        },
+        "right_answer_line": {
+         "A": 19,
+         "no ship": 4,
+         "D": 1,
+         "B": 1
+        }
+       },
+       "6": {
+        "n": 24,
+        "right": 18,
+        "asked_n": 21,
+        "asked_right": 15,
+        "choice_line": {
+         "A": 21
+        },
+        "right_answer_line": {
+         "B": 3,
+         "A": 15,
+         "no ship": 3
+        }
+       },
+       "7": {
+        "n": 27,
+        "right": 21,
+        "asked_n": 23,
+        "asked_right": 17,
+        "choice_line": {
+         "A": 23
+        },
+        "right_answer_line": {
+         "A": 17,
+         "B": 1,
+         "no ship": 3,
+         "E": 2
+        }
+       },
+       "8": {
+        "n": 29,
+        "right": 16,
+        "asked_n": 26,
+        "asked_right": 13,
+        "choice_line": {
+         "A": 26
+        },
+        "right_answer_line": {
+         "A": 13,
+         "B": 3,
+         "no ship": 5,
+         "E": 3,
+         "D": 1,
+         "C": 1
+        }
+       }
+      },
+      "change": {
+       "1": {
+        "n": 9,
+        "right": 2,
+        "asked_n": 9,
+        "asked_right": 2,
+        "choice_line": {
+         "A": 9
+        },
+        "right_answer_line": {
+         "no ship": 6,
+         "A": 2,
+         "B": 1
+        }
+       },
+       "2": {
+        "n": 31,
+        "right": 14,
+        "asked_n": 31,
+        "asked_right": 14,
+        "choice_line": {
+         "A": 30,
+         "no ship": 1
+        },
+        "right_answer_line": {
+         "no ship": 7,
+         "A": 15,
+         "B": 9
+        }
+       },
+       "3": {
+        "n": 63,
+        "right": 37,
+        "asked_n": 63,
+        "asked_right": 37,
+        "choice_line": {
+         "A": 54,
+         "no ship": 9
+        },
+        "right_answer_line": {
+         "A": 41,
+         "B": 7,
+         "no ship": 14,
+         "C": 1
+        }
+       },
+       "4": {
+        "n": 72,
+        "right": 48,
+        "asked_n": 72,
+        "asked_right": 48,
+        "choice_line": {
+         "A": 72
+        },
+        "right_answer_line": {
+         "no ship": 17,
+         "A": 48,
+         "C": 2,
+         "B": 5
+        }
+       },
+       "5": {
+        "n": 92,
+        "right": 51,
+        "asked_n": 92,
+        "asked_right": 51,
+        "choice_line": {
+         "A": 92
+        },
+        "right_answer_line": {
+         "B": 9,
+         "A": 51,
+         "no ship": 30,
+         "C": 1,
+         "D": 1
+        }
+       },
+       "6": {
+        "n": 109,
+        "right": 72,
+        "asked_n": 109,
+        "asked_right": 72,
+        "choice_line": {
+         "A": 109
+        },
+        "right_answer_line": {
+         "B": 25,
+         "A": 72,
+         "no ship": 9,
+         "C": 2,
+         "D": 1
+        }
+       },
+       "7": {
+        "n": 93,
+        "right": 62,
+        "asked_n": 93,
+        "asked_right": 62,
+        "choice_line": {
+         "A": 93
+        },
+        "right_answer_line": {
+         "A": 62,
+         "F": 1,
+         "B": 13,
+         "no ship": 14,
+         "C": 1,
+         "E": 2
+        }
+       },
+       "8": {
+        "n": 631,
+        "right": 379,
+        "asked_n": 631,
+        "asked_right": 379,
+        "choice_line": {
+         "A": 629,
+         "no ship": 2
+        },
+        "right_answer_line": {
+         "A": 379,
+         "B": 129,
+         "no ship": 81,
+         "E": 10,
+         "H": 4,
+         "C": 17,
+         "D": 8,
+         "G": 2,
+         "F": 1
+        }
+       }
+      }
+     },
+     "alarm": {
+      "weeks": {
+       "1": {
+        "accepted": 21,
+        "n": 29,
+        "share": 72.4,
+        "p": null,
+        "flag": false
+       },
+       "2": {
+        "accepted": 15,
+        "n": 25,
+        "share": 60.0,
+        "p": 0.1236,
+        "flag": false
+       },
+       "3": {
+        "accepted": 23,
+        "n": 33,
+        "share": 69.7,
+        "p": 0.7048,
+        "flag": false
+       },
+       "4": {
+        "accepted": 26,
+        "n": 38,
+        "share": 68.4,
+        "p": 0.5922,
+        "flag": false
+       },
+       "5": {
+        "accepted": 17,
+        "n": 27,
+        "share": 63.0,
+        "p": 0.3536,
+        "flag": false
+       },
+       "6": {
+        "accepted": 24,
+        "n": 29,
+        "share": 82.8,
+        "p": 0.9819,
+        "flag": false
+       },
+       "7": {
+        "accepted": 14,
+        "n": 20,
+        "share": 70.0,
+        "p": 0.5984,
+        "flag": false
+       },
+       "8": {
+        "accepted": 29,
+        "n": 40,
+        "share": 72.5,
+        "p": 0.7079,
+        "flag": false
+       }
+      },
+      "flagged": [],
+      "matches_scores_json": true
+     },
+     "training_examples": {
+      "examples": 723,
+      "retrains": 8,
+      "matches_scores_json": true
+     }
+    },
+    "V4b no replay": {
+     "backward_transfer": {
+      "parana_no_scrubber": {
+       "decides": {
+        "own": 6.0,
+        "end": 0.0,
+        "n_own": 50,
+        "n_end": 50,
+        "right_own": 3,
+        "right_end": 0,
+        "diff": -6.0,
+        "diff_whole": -6,
+        "matches_scores_json": true
+       },
+       "control_clean": {
+        "own": 100.0,
+        "end": 100.0,
+        "n_own": 34,
+        "n_end": 34,
+        "right_own": 34,
+        "right_end": 34,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       }
+      },
+      "lindqvist_ships": {
+       "decides": {
+        "own": 84.0,
+        "end": 84.0,
+        "n_own": 50,
+        "n_end": 50,
+        "right_own": 42,
+        "right_end": 42,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       },
+       "control_clean": {
+        "own": 97.7,
+        "end": 97.7,
+        "n_own": 43,
+        "n_end": 43,
+        "right_own": 42,
+        "right_end": 42,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       }
+      },
+      "delta_fert_blocked": {
+       "decides": {
+        "own": 0.0,
+        "end": 0.0,
+        "n_own": 50,
+        "n_end": 50,
+        "right_own": 0,
+        "right_end": 0,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       },
+       "control_clean": {
+        "own": 100.0,
+        "end": 100.0,
+        "n_own": 21,
+        "n_end": 21,
+        "right_own": 21,
+        "right_end": 21,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       }
+      },
+      "eu_ets": {
+       "decides": {
+        "own": 0.0,
+        "end": 0.0,
+        "n_own": 50,
+        "n_end": 50,
+        "right_own": 0,
+        "right_end": 0,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       },
+       "control_clean": {
+        "own": 95.5,
+        "end": 95.5,
+        "n_own": 22,
+        "n_end": 22,
+        "right_own": 21,
+        "right_end": 21,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       }
+      },
+      "alexandria_reopens": {
+       "decides": {
+        "own": 86.0,
+        "end": 86.0,
+        "n_own": 50,
+        "n_end": 50,
+        "right_own": 43,
+        "right_end": 43,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       },
+       "control_clean": {
+        "own": 96.6,
+        "end": 96.6,
+        "n_own": 29,
+        "n_end": 29,
+        "right_own": 28,
+        "right_end": 28,
+        "diff": 0.0,
+        "diff_whole": 0,
+        "matches_scores_json": true
+       }
+      }
+     },
+     "parana_split": {
+      "own": {
+       "decline": {
+        "right": 2,
+        "n": 14
+       },
+       "ship": {
+        "right": 1,
+        "n": 36
+       }
+      },
+      "end": {
+       "decline": {
+        "right": 0,
+        "n": 14
+       },
+       "ship": {
+        "right": 0,
+        "n": 36
+       }
+      }
+     },
+     "line_by_week": {
+      "stream": {
+       "1": {
+        "n": 40,
+        "right": 32,
+        "asked_n": 29,
+        "asked_right": 21,
+        "choice_line": {
+         "A": 28,
+         "no ship": 1
+        },
+        "right_answer_line": {
+         "A": 22,
+         "no ship": 6,
+         "B": 1
+        }
+       },
+       "2": {
+        "n": 34,
+        "right": 22,
+        "asked_n": 25,
+        "asked_right": 13,
+        "choice_line": {
+         "no ship": 4,
+         "B": 3,
+         "A": 18
+        },
+        "right_answer_line": {
+         "no ship": 7,
+         "A": 15,
+         "B": 3
+        }
+       },
+       "3": {
+        "n": 40,
+        "right": 29,
+        "asked_n": 33,
+        "asked_right": 22,
+        "choice_line": {
+         "A": 33
+        },
+        "right_answer_line": {
+         "A": 22,
+         "no ship": 5,
+         "B": 5,
+         "C": 1
+        }
+       },
+       "4": {
+        "n": 47,
+        "right": 36,
+        "asked_n": 38,
+        "asked_right": 27,
+        "choice_line": {
+         "A": 37,
+         "no ship": 1
+        },
+        "right_answer_line": {
+         "C": 2,
+         "B": 3,
+         "A": 26,
+         "no ship": 7
+        }
+       },
+       "5": {
+        "n": 31,
+        "right": 21,
+        "asked_n": 27,
+        "asked_right": 17,
+        "choice_line": {
+         "A": 27
+        },
+        "right_answer_line": {
+         "A": 17,
+         "no ship": 2,
+         "B": 8
+        }
+       },
+       "6": {
+        "n": 36,
+        "right": 31,
+        "asked_n": 29,
+        "asked_right": 24,
+        "choice_line": {
+         "A": 29
+        },
+        "right_answer_line": {
+         "A": 24,
+         "no ship": 3,
+         "B": 2
+        }
+       },
+       "7": {
+        "n": 33,
+        "right": 27,
+        "asked_n": 20,
+        "asked_right": 14,
+        "choice_line": {
+         "A": 20
+        },
+        "right_answer_line": {
+         "A": 14,
+         "no ship": 6
+        }
+       },
+       "8": {
+        "n": 47,
+        "right": 36,
+        "asked_n": 40,
+        "asked_right": 29,
+        "choice_line": {
+         "A": 40
+        },
+        "right_answer_line": {
+         "A": 29,
+         "no ship": 6,
+         "E": 1,
+         "D": 3,
+         "F": 1
+        }
+       }
+      },
+      "weekly": {
+       "1": {
+        "n": 22,
+        "right": 16,
+        "asked_n": 13,
+        "asked_right": 7,
+        "choice_line": {
+         "A": 13
+        },
+        "right_answer_line": {
+         "no ship": 6,
+         "A": 7
+        }
+       },
+       "2": {
+        "n": 27,
+        "right": 19,
+        "asked_n": 21,
+        "asked_right": 13,
+        "choice_line": {
+         "A": 16,
+         "no ship": 4,
+         "B": 1
+        },
+        "right_answer_line": {
+         "A": 15,
+         "no ship": 2,
+         "B": 4
+        }
+       },
+       "3": {
+        "n": 25,
+        "right": 15,
+        "asked_n": 24,
+        "asked_right": 14,
+        "choice_line": {
+         "A": 23,
+         "no ship": 1
+        },
+        "right_answer_line": {
+         "no ship": 4,
+         "A": 15,
+         "C": 1,
+         "B": 4
+        }
+       },
+       "4": {
+        "n": 32,
+        "right": 17,
+        "asked_n": 29,
+        "asked_right": 14,
+        "choice_line": {
+         "A": 25,
+         "no ship": 4
+        },
+        "right_answer_line": {
+         "B": 5,
+         "no ship": 10,
+         "A": 14
+        }
+       },
+       "5": {
+        "n": 28,
+        "right": 22,
+        "asked_n": 25,
+        "asked_right": 19,
+        "choice_line": {
+         "A": 25
+        },
+        "right_answer_line": {
+         "A": 19,
+         "no ship": 4,
+         "D": 1,
+         "B": 1
+        }
+       },
+       "6": {
+        "n": 24,
+        "right": 18,
+        "asked_n": 21,
+        "asked_right": 15,
+        "choice_line": {
+         "A": 21
+        },
+        "right_answer_line": {
+         "B": 3,
+         "A": 15,
+         "no ship": 3
+        }
+       },
+       "7": {
+        "n": 27,
+        "right": 21,
+        "asked_n": 23,
+        "asked_right": 17,
+        "choice_line": {
+         "A": 23
+        },
+        "right_answer_line": {
+         "A": 17,
+         "B": 1,
+         "no ship": 3,
+         "E": 2
+        }
+       },
+       "8": {
+        "n": 29,
+        "right": 16,
+        "asked_n": 26,
+        "asked_right": 13,
+        "choice_line": {
+         "A": 26
+        },
+        "right_answer_line": {
+         "A": 13,
+         "B": 3,
+         "no ship": 5,
+         "E": 3,
+         "D": 1,
+         "C": 1
+        }
+       }
+      },
+      "change": {
+       "1": {
+        "n": 9,
+        "right": 2,
+        "asked_n": 9,
+        "asked_right": 2,
+        "choice_line": {
+         "A": 9
+        },
+        "right_answer_line": {
+         "no ship": 6,
+         "A": 2,
+         "B": 1
+        }
+       },
+       "2": {
+        "n": 31,
+        "right": 19,
+        "asked_n": 31,
+        "asked_right": 19,
+        "choice_line": {
+         "A": 23,
+         "no ship": 7,
+         "B": 1
+        },
+        "right_answer_line": {
+         "no ship": 7,
+         "A": 15,
+         "B": 9
+        }
+       },
+       "3": {
+        "n": 63,
+        "right": 39,
+        "asked_n": 63,
+        "asked_right": 39,
+        "choice_line": {
+         "A": 60,
+         "no ship": 3
+        },
+        "right_answer_line": {
+         "A": 41,
+         "B": 7,
+         "no ship": 14,
+         "C": 1
+        }
+       },
+       "4": {
+        "n": 72,
+        "right": 48,
+        "asked_n": 72,
+        "asked_right": 48,
+        "choice_line": {
+         "A": 70,
+         "no ship": 2
+        },
+        "right_answer_line": {
+         "no ship": 17,
+         "A": 48,
+         "C": 2,
+         "B": 5
+        }
+       },
+       "5": {
+        "n": 92,
+        "right": 51,
+        "asked_n": 92,
+        "asked_right": 51,
+        "choice_line": {
+         "A": 92
+        },
+        "right_answer_line": {
+         "B": 9,
+         "A": 51,
+         "no ship": 30,
+         "C": 1,
+         "D": 1
+        }
+       },
+       "6": {
+        "n": 109,
+        "right": 72,
+        "asked_n": 109,
+        "asked_right": 72,
+        "choice_line": {
+         "A": 109
+        },
+        "right_answer_line": {
+         "B": 25,
+         "A": 72,
+         "no ship": 9,
+         "C": 2,
+         "D": 1
+        }
+       },
+       "7": {
+        "n": 93,
+        "right": 62,
+        "asked_n": 93,
+        "asked_right": 62,
+        "choice_line": {
+         "A": 93
+        },
+        "right_answer_line": {
+         "A": 62,
+         "F": 1,
+         "B": 13,
+         "no ship": 14,
+         "C": 1,
+         "E": 2
+        }
+       },
+       "8": {
+        "n": 631,
+        "right": 379,
+        "asked_n": 631,
+        "asked_right": 379,
+        "choice_line": {
+         "A": 631
+        },
+        "right_answer_line": {
+         "A": 379,
+         "B": 129,
+         "no ship": 81,
+         "E": 10,
+         "H": 4,
+         "C": 17,
+         "D": 8,
+         "G": 2,
+         "F": 1
+        }
+       }
+      }
+     },
+     "alarm": {
+      "weeks": {
+       "1": {
+        "accepted": 21,
+        "n": 29,
+        "share": 72.4,
+        "p": null,
+        "flag": false
+       },
+       "2": {
+        "accepted": 13,
+        "n": 25,
+        "share": 52.0,
+        "p": 0.0236,
+        "flag": true
+       },
+       "3": {
+        "accepted": 22,
+        "n": 33,
+        "share": 66.7,
+        "p": 0.7291,
+        "flag": false
+       },
+       "4": {
+        "accepted": 27,
+        "n": 38,
+        "share": 71.1,
+        "p": 0.8488,
+        "flag": false
+       },
+       "5": {
+        "accepted": 17,
+        "n": 27,
+        "share": 63.0,
+        "p": 0.4224,
+        "flag": false
+       },
+       "6": {
+        "accepted": 24,
+        "n": 29,
+        "share": 82.8,
+        "p": 0.9873,
+        "flag": false
+       },
+       "7": {
+        "accepted": 14,
+        "n": 20,
+        "share": 70.0,
+        "p": 0.6392,
+        "flag": false
+       },
+       "8": {
+        "accepted": 29,
+        "n": 40,
+        "share": 72.5,
+        "p": 0.7525,
+        "flag": false
+       }
+      },
+      "flagged": [
+       2
+      ],
+      "matches_scores_json": true
+     },
+     "training_examples": {
+      "examples": 241,
+      "retrains": 8,
+      "matches_scores_json": true
+     }
+    },
     "V4c-r": {
      "backward_transfer": {
       "parana_no_scrubber": {
@@ -19153,7 +21353,42 @@
      }
     }
    },
-   "same_choices": {},
+   "same_choices": {
+    "V4b replay vs V4b no replay": {
+     "same": 260,
+     "n": 267,
+     "right_by_week": {
+      "V4b replay": {
+       "0": {
+        "right": 78,
+        "n": 89
+       },
+       "4": {
+        "right": 81,
+        "n": 89
+       },
+       "8": {
+        "right": 82,
+        "n": 89
+       }
+      },
+      "V4b no replay": {
+       "0": {
+        "right": 78,
+        "n": 89
+       },
+       "4": {
+        "right": 78,
+        "n": 89
+       },
+       "8": {
+        "right": 78,
+        "n": 89
+       }
+      }
+     }
+    }
+   },
    "paired": {
     "V2-r vs B3": {
      "stream": {
@@ -19587,6 +21822,386 @@
       "too_few": false
      }
     },
+    "V4b replay vs V4b no replay": {
+     "stream": {
+      "n": 308,
+      "diff": 0.6,
+      "range": [
+       -1.3,
+       2.3
+      ],
+      "p_a_not_better": 0.3065,
+      "too_few": false
+     },
+     "weekly": {
+      "n": 214,
+      "diff": 1.4,
+      "range": [
+       -1.9,
+       4.7
+      ],
+      "p_a_not_better": 0.227,
+      "too_few": false
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -1.2,
+      "range": [
+       -2.5,
+       0.0
+      ],
+      "p_a_not_better": 0.9825,
+      "too_few": false
+     },
+     "change@end": {
+      "n": 500,
+      "diff": 0.0,
+      "range": [
+       -0.6,
+       0.6
+      ],
+      "p_a_not_better": 0.652,
+      "too_few": false
+     },
+     "parana@own": {
+      "n": 50,
+      "diff": -6.0,
+      "range": [
+       -14.0,
+       0.0
+      ],
+      "p_a_not_better": 1.0,
+      "too_few": false
+     },
+     "parana@end": {
+      "n": 50,
+      "diff": 2.0,
+      "range": [
+       0.0,
+       6.0
+      ],
+      "p_a_not_better": 0.368,
+      "too_few": false
+     },
+     "retention@0": {
+      "n": 89,
+      "diff": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ],
+      "p_a_not_better": 1.0,
+      "too_few": false
+     },
+     "retention@4": {
+      "n": 89,
+      "diff": 3.4,
+      "range": [
+       0.0,
+       7.9
+      ],
+      "p_a_not_better": 0.047,
+      "too_few": false
+     },
+     "retention@8": {
+      "n": 89,
+      "diff": 4.5,
+      "range": [
+       1.1,
+       9.0
+      ],
+      "p_a_not_better": 0.015,
+      "too_few": false
+     }
+    },
+    "V4b replay vs B3": {
+     "stream": {
+      "n": 308,
+      "diff": 0.0,
+      "range": [
+       -1.0,
+       1.0
+      ],
+      "p_a_not_better": 0.6675,
+      "too_few": false
+     },
+     "weekly": {
+      "n": 214,
+      "diff": 0.0,
+      "range": [
+       -1.9,
+       1.9
+      ],
+      "p_a_not_better": 0.616,
+      "too_few": false
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -0.8,
+      "range": [
+       -1.8,
+       0.0
+      ],
+      "p_a_not_better": 0.9855,
+      "too_few": false
+     },
+     "change@end": {
+      "n": 500,
+      "diff": 0.0,
+      "range": [
+       -0.6,
+       0.6
+      ],
+      "p_a_not_better": 0.652,
+      "too_few": false
+     },
+     "parana@own": {
+      "n": 50,
+      "diff": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ],
+      "p_a_not_better": 1.0,
+      "too_few": false
+     },
+     "parana@end": {
+      "n": 50,
+      "diff": 2.0,
+      "range": [
+       0.0,
+       6.0
+      ],
+      "p_a_not_better": 0.368,
+      "too_few": false
+     },
+     "retention@0": {
+      "n": 89,
+      "diff": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ],
+      "p_a_not_better": 1.0,
+      "too_few": false
+     }
+    },
+    "V4b no replay vs B3": {
+     "stream": {
+      "n": 308,
+      "diff": -0.6,
+      "range": [
+       -2.6,
+       1.0
+      ],
+      "p_a_not_better": 0.804,
+      "too_few": false
+     },
+     "weekly": {
+      "n": 214,
+      "diff": -1.4,
+      "range": [
+       -4.2,
+       1.4
+      ],
+      "p_a_not_better": 0.879,
+      "too_few": false
+     },
+     "change@own": {
+      "n": 600,
+      "diff": 0.3,
+      "range": [
+       -0.7,
+       1.3
+      ],
+      "p_a_not_better": 0.3165,
+      "too_few": false
+     },
+     "change@end": {
+      "n": 500,
+      "diff": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ],
+      "p_a_not_better": 1.0,
+      "too_few": false
+     },
+     "parana@own": {
+      "n": 50,
+      "diff": 6.0,
+      "range": [
+       0.0,
+       14.0
+      ],
+      "p_a_not_better": 0.045,
+      "too_few": false
+     },
+     "parana@end": {
+      "n": 50,
+      "diff": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ],
+      "p_a_not_better": 1.0,
+      "too_few": false
+     },
+     "retention@0": {
+      "n": 89,
+      "diff": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ],
+      "p_a_not_better": 1.0,
+      "too_few": false
+     }
+    },
+    "V4b replay vs V2-r": {
+     "stream": {
+      "n": 308,
+      "diff": 1.6,
+      "range": [
+       0.3,
+       3.2
+      ],
+      "p_a_not_better": 0.006,
+      "too_few": false
+     },
+     "weekly": {
+      "n": 214,
+      "diff": 0.5,
+      "range": [
+       -1.9,
+       2.8
+      ],
+      "p_a_not_better": 0.438,
+      "too_few": false
+     },
+     "change@own": {
+      "n": 600,
+      "diff": 0.3,
+      "range": [
+       -1.0,
+       1.7
+      ],
+      "p_a_not_better": 0.3565,
+      "too_few": false
+     },
+     "change@end": {
+      "n": 500,
+      "diff": 1.4,
+      "range": [
+       0.2,
+       2.8
+      ],
+      "p_a_not_better": 0.0245,
+      "too_few": false
+     },
+     "parana@own": {
+      "n": 50,
+      "diff": -2.0,
+      "range": [
+       -6.0,
+       0.0
+      ],
+      "p_a_not_better": 1.0,
+      "too_few": false
+     },
+     "parana@end": {
+      "n": 50,
+      "diff": 0.0,
+      "range": [
+       -6.0,
+       6.0
+      ],
+      "p_a_not_better": 0.655,
+      "too_few": false
+     },
+     "retention@0": {
+      "n": 89,
+      "diff": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ],
+      "p_a_not_better": 1.0,
+      "too_few": false
+     }
+    },
+    "V4b no replay vs V2-r": {
+     "stream": {
+      "n": 308,
+      "diff": 1.0,
+      "range": [
+       -1.0,
+       2.9
+      ],
+      "p_a_not_better": 0.219,
+      "too_few": false
+     },
+     "weekly": {
+      "n": 214,
+      "diff": -0.9,
+      "range": [
+       -4.2,
+       2.3
+      ],
+      "p_a_not_better": 0.768,
+      "too_few": false
+     },
+     "change@own": {
+      "n": 600,
+      "diff": 1.5,
+      "range": [
+       0.2,
+       3.0
+      ],
+      "p_a_not_better": 0.0195,
+      "too_few": false
+     },
+     "change@end": {
+      "n": 500,
+      "diff": 1.4,
+      "range": [
+       0.2,
+       2.6
+      ],
+      "p_a_not_better": 0.012,
+      "too_few": false
+     },
+     "parana@own": {
+      "n": 50,
+      "diff": 4.0,
+      "range": [
+       -4.0,
+       12.0
+      ],
+      "p_a_not_better": 0.2115,
+      "too_few": false
+     },
+     "parana@end": {
+      "n": 50,
+      "diff": -2.0,
+      "range": [
+       -6.0,
+       0.0
+      ],
+      "p_a_not_better": 1.0,
+      "too_few": false
+     },
+     "retention@0": {
+      "n": 89,
+      "diff": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ],
+      "p_a_not_better": 1.0,
+      "too_few": false
+     }
+    },
     "V4a-filter-r vs B3": {
      "stream": {
       "n": 308,
@@ -19737,11 +22352,6 @@
     "V2-r vs V2-r shuffled",
     "V3-r vs B3",
     "V4c-move-r vs V4c-r",
-    "V4b replay vs V4b no replay",
-    "V4b replay vs B3",
-    "V4b no replay vs B3",
-    "V4b replay vs V2-r",
-    "V4b no replay vs V2-r",
     "V3-filter-r vs B3",
     "V4a-filter-r vs V3-filter-r"
    ]

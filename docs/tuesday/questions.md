@@ -8,8 +8,9 @@ Very simple English. Updated 22 Nov after the extended run (`docs/STATUS_EXT.md`
    The notebook is filled from news, memos and the person's corrections (that part learns). Then simple code reads it and removes ships. On our extended world it beats the calculator by 11.5 points (range 6.3 to 16.6, n=331). We built it after seeing the first results, but we wrote the prediction down before this run (commit `666a7ad`). On a second world it is only +3.9 (range −0.6 to 8.4), not clear. How should we label it in the paper: main result, or a clearly marked extra?
 2. **How do we report predictions that missed?**
    We wrote 23 number predictions and 48 change-exam predictions before the run. 21 of 23 numbers and 41 of 48 cells were inside their range. But only 15 of 34 "clear / not clear" verdicts were right. Our plan: one table in the paper with every line, misses included. Is that the right way, and is it worth the space?
-3. **Is a one-week break "forgetting"?**
-   Retraining every week without old emails costs 6.3 points (range 3.3 to 9.7, n=331), but all of it in one week (6 of 36 right, then back to normal). The old-skills exam, asked only after weeks 4 and 8, saw nothing (87 of 98 every time). Can we call this the forgetting result? Should we rerun with an old-skills exam every week?
+3. **How do we report an effect that did not replicate?** (new, 22 Nov)
+   In our first world, retraining every week without old emails cost 6.3 points (range 3.3 to 9.7, n=331), all of it in one week (6 of 36 right, then back to normal). We ran the same pair in our second world: +0.6 (range −1.3 to 2.3, n=308), no bad week at all (`docs/STATUS_EXT.md`, section 4). We had not written a prediction for the second run (we added it after seeing the first result). Our plan: keep both numbers in the paper, call it "a collapse in one world that did not repeat", and say replay is cheap insurance, not a proven effect. Is that the right way? Should a non-replicated result stay in the main results, or move to a smaller section? And is "one event in two worlds" worth more seeds before 11 Dec?
+   (Old question, now part of this one: is a one-week break "forgetting" at all? Our old-skills exam, asked only after weeks 4 and 8, saw nothing on the first world.)
 
 ## Other new questions
 
@@ -26,6 +27,6 @@ Very simple English. Updated 22 Nov after the extended run (`docs/STATUS_EXT.md`
 11. **Pretend data, no expert check yet.** We plan 2 or 3 expert calls. What would convince you?
 12. **The model does not do the voyage maths.** A calculator gives the numbers. Is that fine for this course?
 13. **Format.** Which day do we present, 1 or 3 December? Is there a wanted format or length for the paper?
-14. **Many runs on the same test weeks.** We now ran 11 full model runs on ext-1 (plus 2 two-week smoke runs) and 4 on ext-seed2, all named in `results/table.md`. Is naming all of them enough?
+14. **Many runs on the same test weeks.** We now ran 11 full model runs on ext-1 (plus 2 two-week smoke runs) and 6 on ext-seed2 (the last 2, the V4b pair, added on 22 Nov), all named in `results/table.md`. Is naming all of them enough?
 
-Answered since the night run (no need to ask): the change exams exist now (old question 2), and wrong corrections and undo are now measured (old question 3, see 8 above). The old "forgetting not testable yet" question is replaced by 3.
+Answered since the night run (no need to ask): the change exams exist now (old question 2), and wrong corrections and undo are now measured (old question 3, see 8 above). The old "forgetting not testable yet" question is replaced by 3, which since 22 Nov is about the failed replication.

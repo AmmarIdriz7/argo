@@ -4,11 +4,11 @@ Written Sun 22 Nov. Worktree `/Users/ammaridriz/argo-brain2`, branch `a/ext-data
 
 > **Read this first**
 >
-> 1. **What ran:** all 24 jobs, all exit 0, 0 killed by the memory guard, highest memory 4.75 GB. One stop: the laptop hibernated at 1% battery from 22:54 to 23:23 and then went on. Nothing was lost.
+> 1. **What ran:** all 24 jobs, all exit 0, 0 killed by the memory guard, highest memory 4.75 GB. One stop: the laptop hibernated at 1% battery from 22:54 to 23:23 and then went on. Nothing was lost. **Later on 22 Nov:** 2 more jobs, the forgetting replication on ext-seed2 (V4b replay and no replay, 05:32 to 06:11, both exit 0, peaks 4.60 and 4.52 GB; `runs/ext/queue_seed2_v4b.log`, `runs/ext-guard.log`).
 > 2. **Main number:** the notebook used as a filter (extra, but **predicted before it ran**) gets **81.3%** on ext-1 against **69.8%** for the calculator: +11.5 points (range 6.3 to 16.6, n=331). On the replication world ext-seed2 it is only +3.9 (range −0.6 to 8.4): **not clear**.
 > 3. **The planned systems still do not beat the calculator.** The new brain no longer just takes the first row: with shuffled rows it still picks the calculator's best ship 90.3% of the time. It does this by reading the money rank column (1 = best), which the shuffled rows still carry, so this does not show that it compares the money numbers itself. And V2-r = calculator (−0.3 points). The planned notebook version V4a-r is worse (−5.4).
-> 4. **Forgetting, first real result:** retraining without replay costs 6.3 points on the stream against replay (range 3.3 to 9.7). It all comes from one week: in week 6 the no-replay brain took line B on 29 of 30 emails. The old-skills exam (weeks 0, 4, 8) saw nothing: 87/98 every time.
-> 5. **Predictions:** 21 of 23 predicted numbers and 39 of 48 change-exam cells landed inside their range (41 of 48 if the results are first rounded to whole points), but only 15 of 34 "clear / not clear" verdicts were right (section 9). **To decide:** section 12. **Where to click:** `results/paper/ext1_F1_stream_top1.png`, `results/paper/F8_replication.png`, `results/paper/ext1_F7_forgetting.png`, `results/table.md`.
+> 4. **Forgetting: it did NOT replicate.** On ext-1, retraining without replay cost 6.3 points on the stream against replay (range 3.3 to 9.7, n=331). It all came from one week: in week 6 the no-replay brain took line B on 29 of 30 emails. **On ext-seed2 the same pair gives +0.6 (range −1.3 to 2.3, n=308): no clear difference**, and the no-replay brain had **no collapse week** (week 6: 31/36, the same as replay; line B on 0 of 29). So the ext-1 result is **one collapse in one world**. Replay is cheap insurance, not a measured stable effect (section 4, "Forgetting replication"). Note: the seed2 V4b runs had **no registered prediction** (added after the ext-1 result).
+> 5. **Predictions:** 21 of 23 predicted numbers and 39 of 48 change-exam cells landed inside their range (41 of 48 if the results are first rounded to whole points), but only 15 of 34 "clear / not clear" verdicts were right (section 9). **To decide:** section 12. **Where to click:** `results/paper/ext1_F1_stream_top1.png`, `results/paper/F8_replication.png`, `results/paper/ext1_F7_forgetting.png`, `results/paper/seed2_F7_forgetting.png`, `results/table.md`.
 
 Words (same as `docs/STATUS.md`, plus a few new ones):
 - **Stream:** the 8 pretend weeks of emails. Argo answers, then the person corrects it. ext-1 has 331 stream emails, ext-seed2 has 308.
@@ -110,9 +110,13 @@ Same company and rules, new emails (seed 20261202). Source: `runs/seed2-<id>-ful
 | V2-r | 75.0 (70.1-79.9) | 68.2 (62.1-74.3) | 58.7 (54.8-62.5) | 60.8 (56.4-65.0) | 78 |
 | V4a-r | 72.4 (67.2-77.3) | 63.1 (56.5-69.6) | 56.7 (52.8-60.7) | 58.6 (54.2-62.8) | 76 |
 | V4c-r | 76.0 (71.1-80.5) | 68.2 (62.1-74.8) | 60.5 (56.8-64.2) | 59.6 (55.2-63.8) | 76 / 75 / 80 |
+| V4b-r retrain + replay (added 22 Nov, not predicted) | 76.6 (72.1-81.2) | 68.7 (62.1-75.2) | 59.0 (55.2-62.8) | 62.2 (57.8-66.2) | 78 / 81 / 82 |
+| V4b-r retrain, no replay (added 22 Nov, not predicted) | 76.0 (71.1-80.8) | 67.3 (60.7-73.8) | 60.2 (56.3-64.2) | 62.2 (57.8-66.2) | 78 / 78 / 78 |
 | *V4a-filter-r (extra, post-hoc, predicted)* | *80.5 (76.3-84.7)* | *75.2 (69.2-81.3)* | *72.7 (69.0-76.2)* | *69.0 (64.6-73.0)* | *76* |
 
-Wilson ranges: 78/89 = 87.6% (79.2-93.0); 79/89 = 88.8% (80.5-93.8); 76/89 = 85.4% (76.6-91.3); 75/89 = 84.3% (75.3-90.4); 80/89 = 89.9% (81.9-94.6).
+Wilson ranges: 78/89 = 87.6% (79.2-93.0); 79/89 = 88.8% (80.5-93.8); 76/89 = 85.4% (76.6-91.3); 75/89 = 84.3% (75.3-90.4); 80/89 = 89.9% (81.9-94.6); 81/89 = 91.0% (83.3-95.4); 82/89 = 92.1% (84.6-96.1).
+
+The two V4b rows come from `configs/jobs_seed2_v4b.yaml` (queue log `runs/ext/queue_seed2_v4b.log`). Their runs carry the commit stamps `138e279` (replay) and `75f2c97` (no replay), both clean. Between `90227c6` and `75f2c97` nothing in `src/` or `configs/` changed except the job file itself (`git diff --stat 90227c6 75f2c97`), so the code is the same as the clean commit `90227c6` named in the job file. Costs (`costs` in `scores.json`): training 9.2 min with 723 examples (replay) and 3.4 min with 241 examples (no replay).
 
 Picture: `results/paper/F8_replication.png` (both worlds side by side).
 
@@ -157,7 +161,7 @@ Tool: `PYTHONPATH=src .venv/bin/python -m argo.eval.metrics --compare runs/A run
 
 ### The forgetting result, in plain words (V4b replay vs no replay)
 
-- **On the stream, replay wins clearly: +6.3 points** (3.3 to 9.7, n=331). The same on the weekly exam (+6.3) and the change exams at their own date (+7.0).
+- **On ext-1, replay wins clearly: +6.3 points** (3.3 to 9.7, n=331). The same on the weekly exam (+6.3) and the change exams at their own date (+7.0).
 - **Where it comes from:** one week. Stream right answers per week (`splits.stream.by_week`):
 
 | Week | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
@@ -171,6 +175,7 @@ Tool: `PYTHONPATH=src .venv/bin/python -m argo.eval.metrics --compare runs/A run
 - **The old-skills exam saw nothing:** 87/98 in weeks 0, 4 and 8 for both. It is asked only after week 4 and week 8, so it missed the broken week 6. **Lesson: our forgetting test measures at the wrong times.** The damage was to the current work, not to old skills, and it came and went between two exam rounds.
 - At the end both are the same (change exams round `end`: 0.0 points). Replay itself has a small cost: in week 8 replay got 21/41 against 26/41 for B3.
 - Picture: `results/paper/ext1_F7_forgetting.png`.
+- **Replication (22 Nov): it did not repeat on ext-seed2** (+0.6, range −1.3 to 2.3; no collapse week). See "Forgetting replication" below.
 
 **V4c-move costs old skills.** After week 8, V4c-move gets 80/98 on the old-skills exam against 90/98 for V4c (−10.2, range −18.4 to −3.1). The move step trained on 1,985 examples instead of 585 (`costs`). It checked 41 notes and moved 39 to the brain (23 rules, 11 examples, 5 facts; 2 facts kept; `runs/ext1-v4c-move-r-full/log.jsonl`, `moves`; recomputed in `results/extra_analyses.json`). On the stream it changes nothing (+0.3). V4c alone went up from 86 to 90 of 98 between week 0 and week 8.
 
@@ -186,8 +191,37 @@ Tool: `PYTHONPATH=src .venv/bin/python -m argo.eval.metrics --compare runs/A run
 | V4c-r vs V2-r | 1.0 (−1.6 to 3.9) | 0.0 (−3.3 to 3.7) | | |
 | *V4a-filter-r vs B3 (extra)* | *3.9 (−0.6 to 8.4)* | *6.5 (−0.5 to 14.0)* | ***+12.8 (9.0 to 16.7)*** | ***+6.8 (3.2 to 10.6)*** |
 | *V4a-filter-r vs B4 (extra)* | ***−6.2 (−9.4 to −2.9)*** | ***−9.8 (−14.5 to −5.1)*** | ***−13.2 (−16.5 to −10.0)*** | ***−14.4 (−18.0 to −11.0)*** |
+| **V4b replay vs V4b no replay** (added 22 Nov) | 0.6 (−1.3 to 2.3) | 1.4 (−1.9 to 4.7) | −1.2 (−2.5 to 0.0) | 0.0 (−0.6 to 0.6) |
+| V4b replay vs B3 | 0.0 (−1.0 to 1.0) | 0.0 (−1.9 to 1.9) | −0.8 (−1.8 to 0.0) | 0.0 (−0.6 to 0.6) |
+| V4b no replay vs B3 | −0.6 (−2.6 to 1.0) | −1.4 (−4.2 to 1.4) | 0.3 (−0.7 to 1.3) | 0.0 (0.0 to 0.0) |
 
-Old skills on ext-seed2: every pair within −3.4 (V4a-filter-r vs B4 in week 0, range −9.0 to 1.1), none clear (`results/extra_analyses.json`). The pairs against B3 are all within −2.2 (range −6.7 to 2.2).
+Old skills on ext-seed2: the lowest pair is −3.4 (V4a-filter-r vs B4 in week 0, range −9.0 to 1.1). The pairs against B3 are all within −2.2 (range −6.7 to 2.2). **One pair is clear, and it is new:** V4b replay vs no replay, week 8: **+4.5 (1.1 to 9.0)**, n=89 (week 4: +3.4, 0.0 to 7.9, touches 0). See the forgetting replication below (`results/extra_analyses.json`, `paired`).
+
+### Forgetting replication: V4b replay vs no replay on ext-seed2
+
+Source: `runs/seed2-v4b-replay-r-full`, `runs/seed2-v4b-noreplay-r-full` (`scores.json`, `log.jsonl`), recomputed by `scripts/extra_analyses.py` into `results/extra_analyses.json`. Compare tool: `PYTHONPATH=src .venv/bin/python -m argo.eval.metrics --compare runs/seed2-v4b-replay-r-full runs/seed2-v4b-noreplay-r-full --split stream|weekly|change@own|change@end` (same values as the table above). Picture: `results/paper/seed2_F7_forgetting.png` (left: stream per week; right: old-skills exam), next to `results/paper/ext1_F7_forgetting.png`.
+
+**Was this predicted?** No. `docs/writeup/PREDICTIONS_EXT.md` has no line for a seed2 V4b run. The two jobs were added after we had seen the ext-1 result (`configs/jobs_seed2_v4b.yaml`, commit `138e279`, 22 Nov 05:32). The re-grade asked for a prediction file first (`docs/writeup/INSTRUCTOR_CRITIQUE.md`, Re-grade 22 Nov, step 1); none was written. So this replication is a plain check, not a pre-registered test.
+
+**Stream right answers per week, both worlds** (`line_by_week.stream` in `results/extra_analyses.json`, the same as `splits.stream.by_week`):
+
+| Week | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| ext-1 n | 43 | 42 | 40 | 49 | 35 | 36 | 45 | 41 |
+| ext-1 B3 | 34 | 32 | 31 | 26 | 23 | 30 | 29 | 26 |
+| ext-1 replay | 32 | 32 | 31 | 26 | 23 | 30 | 29 | 21 |
+| ext-1 no replay | 32 | 32 | 29 | 26 | 23 | **6** | 29 | 26 |
+| ext-seed2 n | 40 | 34 | 40 | 47 | 31 | 36 | 33 | 47 |
+| ext-seed2 B3 | 33 | 24 | 29 | 35 | 21 | 31 | 27 | 36 |
+| ext-seed2 replay | 32 | 24 | 30 | 35 | 21 | 31 | 27 | 36 |
+| ext-seed2 no replay | 32 | 22 | 29 | 36 | 21 | 31 | 27 | 36 |
+
+- **No collapse week on ext-seed2.** The biggest weekly gap is week 2: no replay 22/34 against 24/34 for replay (2 emails). In that week the no-replay brain left line A on 7 of 25 non-automatic emails (line B 3, "no ship" 4). In week 6, where ext-1 broke, it took line B on 0 of 29 (`v4b_noreplay` in `results/extra_analyses.json`). On ext-1 the worst week was 24 emails apart (30 against 6).
+- **The alarm:** for no replay on ext-seed2 it fired only in week 2 (13 of 25 suggestions accepted); in week 6 it accepted 24 of 29 and did not fire. Replay: no week flagged (`alarm` in `scores.json`, `alarm_flagged_weeks` in `results/extra_analyses.json`). So the alarm fired on the small wobble too, which fits "a warning, not a diagnosis".
+- **Paired, ext-seed2:** stream +0.6 (−1.3 to 2.3, n=308), weekly +1.4 (−1.9 to 4.7, n=214), change@own −1.2 (−2.5 to 0.0, n=600), change@end 0.0 (−0.6 to 0.6, n=500). Nothing clear. On change@own no replay is even a little ahead (60.2 against 59.0).
+- **Both V4b versions sit on the calculator in ext-seed2:** replay vs B3 0.0 (−1.0 to 1.0), no replay vs B3 −0.6 (−2.6 to 1.0) on the stream.
+- **Old-skills exam, ext-seed2:** replay 78 / 81 / 82 of 89 (weeks 0 / 4 / 8), no replay 78 / 78 / 78. Paired: week 4 +3.4 (0.0 to 7.9, touches 0), week 8 **+4.5 (1.1 to 9.0), clear**. Same first choice on 260 of 267 email-round pairs (on ext-1: 294 of 294). Careful: no replay did **not** fall below its own week 0. Replay went **up** by 4 emails. This is a small gain from replay (the replayed history emails look like the exam), not forgetting by no replay. One run, n=89, 7 different choices: we do not build a claim on it.
+- **What this means:** the ext-1 forgetting result is **one collapse in one world that did not repeat in the replication world**. We still keep replay in the design, as cheap insurance: it costs about 6 minutes of training per run here (9.2 against 3.4 min) and it was not clearly worse than no replay anywhere in ext-seed2. But "replay prevents forgetting" is not a measured stable effect in our data.
 
 ### The shuffle test: does the new brain read the numbers?
 
@@ -280,7 +314,12 @@ Picture: `results/paper/ext1_F6_change_exams.png`, `results/paper/seed2_F6_chang
 | Filter below the ceiling (extra) | −5.7 (−8.8 to −2.7) | −6.2 (−9.4 to −2.9) | **Yes** |
 | Filter learns closes and Delta Fert (100 decides) | yes | yes | **Yes** |
 | Nobody learns Parana or EU carbon | yes | yes (Parana up to 20% decides for V4a-r) | **Mostly yes** |
-| Replay vs no replay, shuffle test, V4c-move | ext-1 only | not run | **Not tested** |
+| **Replay beats no replay (stream)** | **+6.3 (3.3 to 9.7)**, all from the week-6 collapse | 0.6 (−1.3 to 2.3), no collapse week | **No.** One collapse in one world. (seed2 run added after the ext-1 result, not predicted.) |
+| Replay vs no replay, change exams round own | **+7.0 (3.5 to 10.5)** | −1.2 (−2.5 to 0.0) | **No** |
+| Old-skills exam: replay = no replay | 0.0 in weeks 4 and 8 (87/98 all) | week 8 +4.5 (1.1 to 9.0): replay up 4 emails, no replay flat | **No, but small and the other way** (replay gains, nobody forgets) |
+| Shuffle test, V4c-move | ext-1 only | not run | **Not tested** |
+
+**The strongest result that holds in both worlds** is the filter's gain on the change exams (V4a-filter-r vs B3, round own, n=600 each): +15.8 (12.0 to 19.7) on ext-1 and +12.8 (9.0 to 16.7) on ext-seed2, both clear. Careful with the word "predicted": we wrote predictions before these runs, but for the stream (point, range and the verdict "clear on both worlds", which was a half miss: seed2 +3.9, not clear) and for single change-exam cells (section 9). The paired n=600 gain itself was not a registered prediction. Next: V4a-r below the calculator in both worlds (−5.4 and −4.2, both clear).
 
 Why the filter gains less on seed2: the calculator is already stronger there (76.6 vs 69.8; the B3-to-B4 gap is 10.1 points instead of 17.2, `docs/DATA_EXT.md`). Less room to win.
 
@@ -435,6 +474,10 @@ Other change-exam predictions:
 | try 4: obey 45% (35 to 56), fooled 15% (5 to 28) | 51.3%, 15.4% | hit, hit |
 | try 4 − try 5 about +18 points; Wilson ranges barely overlap or not | +24.4; no overlap | direction right; hit |
 
+### Not in the predictions: the seed2 V4b pair
+
+`docs/writeup/PREDICTIONS_EXT.md` has no line for `seed2-v4b-replay-r-full` or `seed2-v4b-noreplay-r-full`. These two jobs were added on 22 Nov after the ext-1 forgetting result was known (`configs/jobs_seed2_v4b.yaml`, commit `138e279`). They are not counted in any hit/miss number below. If we had written the prediction the re-grade suggested ("no replay below replay, clear"), it would have been a **miss** (+0.6, range −1.3 to 2.3).
+
 ### Summary, honestly
 
 - **Points (single numbers with a range): 21 of 23 hit** (ext-1 stream 8 of 9, seed2 6 of 6, added jobs 7 of 8). The 2 misses: V4b no replay (61.3, predicted 64 to 71) and the label-A share of V2-r shuffled (19.5%, predicted 20 to 35%).
@@ -447,7 +490,7 @@ Other change-exam predictions:
 
 ## 10. What surprised us
 
-1. **No replay broke for exactly one week.** 6 of 36 right in week 6, line B on 29 of 30 emails, then back to normal. And our forgetting exam did not see it, because it is asked only after weeks 4 and 8. Forgetting can be short and current, not slow and old.
+1. **No replay broke for exactly one week, and only in one world.** On ext-1: 6 of 36 right in week 6, line B on 29 of 30 emails, then back to normal, and our forgetting exam did not see it (asked only after weeks 4 and 8). On ext-seed2 the same pair never broke (worst week: 2 emails apart; +0.6 overall, not clear). So our "best planned-system result" was one event. Forgetting can be short and current, and it can also just not happen.
 2. **The new brain follows the rank column, and then copies the calculator anyway.** With shuffled rows it still finds the best ship 90.3% of the time (the rank column tells it which row is best). But on the sorted table it leaves line A only 4 times in 277. Reading the numbers is not the same as learning the rules.
 3. **The notebook brain is a cost, not a help, even inside the filter.** The filter on "always line A" gets 87.6 on ext-1 (control test), above B4 (87.0). With the try-4 brain under it, 81.3. The brain's own mistakes (16 pure-calculator emails and 5 new-ship emails broken, `results/error_analysis_ext1.json`) eat about 6 points.
 4. **V4c-r learned "Parana = decline".** Its Parana score at the end went from 12 to 40, but only by declining, and it now refuses good Parana emails too (clean controls 85 → 68). A real "learned a habit" result, but the wrong habit.
@@ -466,13 +509,13 @@ Other change-exam predictions:
 ## 12. To decide (max 5, each with a suggestion)
 
 1. **What is the main claim of the paper now?**
-   Suggestion: "the notebook content is right, the small brain cannot use it, and weekly retraining needs replay". Main evidence: filter +11.5 on ext-1 (extra, but predicted), V4a-r −5.4, replay +6.3. Say clearly that the filter does not replicate clearly on seed2 (+3.9, range −0.6 to 8.4).
+   Suggestion (updated 22 Nov): "the notebook content is right and the small brain cannot use it". Main evidence: filter vs B3 on the change exams, clear in both worlds (+15.8 and +12.8, n=600 each; extra; predictions existed for the stream and the single change cells, not for this paired number), V4a-r below B3 in both worlds (−5.4 and −4.2). Say clearly that the filter's stream gain does not replicate clearly on seed2 (+3.9, range −0.6 to 8.4). **Drop "weekly retraining needs replay" from the main claim:** the +6.3 did not replicate (+0.6 on ext-seed2).
 2. **How to report the predictions.**
    Suggestion: one table in the paper (Section 6.5/6.6) with every line of section 9, misses included. Say "points mostly right, verdicts often wrong". Do not change `docs/writeup/PREDICTIONS_EXT.md`, only add the "result" column (the page allows this).
 3. **Fix the forgetting test?**
-   Suggestion: yes, in the paper describe the week-6 break as the forgetting result, and say the old-skills rounds (weeks 0, 4, 8) were too few. For a rerun, ask the old-skills exam every week. That is a code change in the harness plus one V4b no-replay run (about 22 min), ideally with 2 more seeds to see if the break happens again. Only if we have time before 1 Dec.
+   **Update 22 Nov:** the ext-seed2 replication found no collapse (+0.6, range −1.3 to 2.3). New suggestion: in the paper, describe the week-6 break as "a collapse in one world that did not repeat in the replication world"; keep replay as cheap insurance; do not call it a stable effect. Still say the old-skills rounds (weeks 0, 4, 8) were too few to see a one-week break. Old suggestion, kept for the record: describe the week-6 break as the forgetting result. For a rerun, ask the old-skills exam every week. That is a code change in the harness plus one V4b no-replay run (about 22 min), ideally with 2 more seeds to see if the break happens again. Only if we have time before 1 Dec.
 4. **Run more on ext-seed2?**
-   Suggestion: yes, V4b replay and no replay on seed2 (about 50 min together). It is the only replication missing for our strongest planned-system result. Write the prediction first ("no replay below replay, clear") and commit it before the run.
+   **Done 22 Nov** (39 min together, `runs/ext/queue_seed2_v4b.log`), but without a prediction committed first. Result: no replication (section 4). Next suggestion: **stop here for forgetting**, unless the team wants 2 more ext-1 no-replay seeds (17 to 22 min each: 16.7 min on ext-seed2, 21.8 min on ext-1, section 1) to see how often a collapse happens. Decide before the talk; do not let it delay the writeup.
 5. **Fix the compare tool for change rounds?**
    Suggestion: yes, small fix: `compare_runs` should use `rows_of(rows, split)` so that `--split change@own` works. Add a test. **Done** (commit `90227c6`); the change-round numbers are also in `results/extra_analyses.json` (section 4).
 
@@ -482,14 +525,15 @@ Other change-exam predictions:
 
 - **Everything "-r" is post-hoc.** The brain2 adapters, the rank column, the filters and the extended worlds were all made after we saw the night results. What saves us: their ext results were predicted before they ran (`666a7ad`), except V2-r on ext-1, which was running when the predictions were written and had finished before the commit (section 9). The control test was not predicted.
 - **Both brain2 adapters failed their gates** (obey 54.8% and 26.9%, goal 80%). We ran them anyway, against our own stop rule.
-- **One seed per world, one run per system.** Seed2 has only 6 systems. No seed2 run for replay vs no replay, the shuffle test or V4c-move.
-- **The week-6 break is one event.** We do not know if it would happen again with another seed.
+- **One seed per world, one run per system.** Seed2 has 8 systems (6 planned + the V4b pair added later). No seed2 run for the shuffle test or V4c-move.
+- **The week-6 break is one event.** It did not happen again on ext-seed2 (section 4). We do not know how often it happens; two worlds cannot tell us that.
+- **The seed2 V4b pair was not predicted** (added after the ext-1 result, section 9).
 - **Our own data.** ext-1 and ext-seed2 come from our fork of Paul's version 1 code. Paul has not reviewed it. The same team wrote the generator and the validator.
 - **The ext worlds were designed knowing the night results** (Parana boost, change exams). Not tuned on any system, but not blind.
 - **Small cells.** On the stream, blocked customer (14), EU carbon (2), ballast (9) and named ship (7) are below 20. The change exams fix this for the 6 changes (50 + 50 each).
 - **Code changed while the queue ran.** Runs carry 5 different commit stamps (`git_commit` in `scores.json`: `f1eebb8` for B0-B5 and V1, `f1eebb8+dirty` for V2-r, `86410a3+dirty` for V3-r, `666a7ad` for V4a-r, the two filters and V4b replay, `83d2b08` for the rest). Between `f1eebb8` and `83d2b08` the only code changes are in `src/argo/eval/systems.py` and `src/argo/models/system_v2_shuffled.py` (for the shuffle job) plus the job list. "+dirty" means there were uncommitted changes at that moment, which we cannot see any more. We did not check line by line that no job was affected.
 - **The compare tool returns n=0 for change rounds** (section 4).
-- **Checked again on 22 Nov by a second pass:** every table number on this page was recomputed from `scores.json`, every paired line with `paired_bootstrap` (all matched), and the counts from `log.jsonl`. The fixes from that pass are: the V2-r prediction timing, the rank-column caveat of the shuffle test, the change-exam cell count (39 of 48 unrounded), the seed2 "learned" line for B4, and three wording fixes in sections 7, 8 and 10. Our change-round comparisons use the same functions; since 22 Nov they, the backward-transfer table, the Parana split, the week-6 counts, the alarm weeks, the moves and the old-skills same-choice count are recomputed by `scripts/extra_analyses.py` into `results/extra_analyses.json`, which also checks each one against the number cited here and in the paper (90 checked, 0 differ). That pass corrected four small claims: the ext-seed2 old-skills range (−3.4, not −2.2, when B4 is counted), the tie for the highest Parana ship count (V2-r shuffled also 3/26), the Parana split of V3-r, V3-filter-r and V2-r shuffled (paper Appendix C5), and the alarm systems of ext-1 week 4 (paper 7.5).
+- **Checked again on 22 Nov by a second pass:** every table number on this page was recomputed from `scores.json`, every paired line with `paired_bootstrap` (all matched), and the counts from `log.jsonl`. The fixes from that pass are: the V2-r prediction timing, the rank-column caveat of the shuffle test, the change-exam cell count (39 of 48 unrounded), the seed2 "learned" line for B4, and three wording fixes in sections 7, 8 and 10. Our change-round comparisons use the same functions; since 22 Nov they, the backward-transfer table, the Parana split, the week-6 counts, the alarm weeks, the moves and the old-skills same-choice count are recomputed by `scripts/extra_analyses.py` into `results/extra_analyses.json`, which also checks each one against the number cited here and in the paper (112 checked, 0 differ, after the seed2 V4b runs were added). That pass corrected four small claims: the ext-seed2 old-skills range (−3.4, not −2.2, when B4 is counted), the tie for the highest Parana ship count (V2-r shuffled also 3/26), the Parana split of V3-r, V3-filter-r and V2-r shuffled (paper Appendix C5), and the alarm systems of ext-1 week 4 (paper 7.5).
 - **The control test uses a fake ranker** (always line A), so it says nothing about the brain under wrong teaching.
 - **Laptop battery** (section 11).
 

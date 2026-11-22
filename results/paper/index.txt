@@ -19,6 +19,7 @@ Figures in this folder:
 - seed2_F4_learning_curve.png
 - seed2_F5_alarm.png
 - seed2_F6_change_exams.png
+- seed2_F7_forgetting.png
 
 Made by the last call:
 - night_F1_stream_top1.png
@@ -37,9 +38,9 @@ Made by the last call:
 - seed2_F4_learning_curve.png
 - seed2_F5_alarm.png
 - seed2_F6_change_exams.png
+- seed2_F7_forgetting.png
 - F8_replication.png
 - F9_control_test.png
 
 Skipped (missing run folders or files, or not planned in that world):
 - seed2_F2: no shuffled job planned in this world
-- seed2_F7: no V4b run in this world

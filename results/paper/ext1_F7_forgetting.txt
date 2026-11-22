@@ -1,6 +1,6 @@
 Figure ext1_F7_forgetting
 
-Forgetting on our extended world ext-1 (docs/DATA_EXT.md). The retention exam has 98 old emails from the history weeks (probes/retention). It is asked at the start (round 0), after stream week 4 and after week 8, but only to systems whose brain changes during the stream (src/argo/eval/harness.py, brain_changes). V4b retrains the adapter every week, once with replay (2 old emails per new one) and once without. V2-r never changes its brain, so it has round 0 only; its point is the reference. Points are shifted sideways so that equal values stay visible; whiskers are 95% Wilson ranges from right / n in scores.json (splits.retention.by_week). Checks from log.jsonl: V4b-r retrain + replay gives the same first choice in all its rounds on 98 of 98 exam emails; V4b-r retrain, no replay gives the same first choice in all its rounds on 98 of 98 exam emails; replay and no replay give the same first choice on 294 of 294 (email, round) pairs. 37 of the 98 exam emails are answered automatically (one ship or none fits), in every round. So the exam shows no forgetting, but it also cannot show that replay protects old skills: on these emails the weekly retrains changed no first choice, so there was nothing to forget. Predicted before the run (docs/writeup/PREDICTIONS_EXT.md, section 1, committed in 666a7ad): no clear difference between replay and no replay, both within 2 emails of their round-0 value. Every brain system marked -r runs on the brain2 adapters with the calculator's money rank column in the prompt (configs/ext_r.yaml, configs/seed2_r.yaml). The brain2 design and the rank column were made after the night results were seen, so they are extra (post-hoc) as well; but the results of the -r runs in the ext worlds, the filters V3-filter-r and V4a-filter-r included, were predicted before they ran (docs/writeup/PREDICTIONS_EXT.md, committed in 666a7ad). One exception: V2-r on ext-1 finished at 23:54, before that commit (00:09), so its prediction is weaker evidence.
+Forgetting on our extended world ext-1 (docs/DATA_EXT.md). Left: stream top-1 per week (the current work), from splits.stream.by_week; points are shifted slightly sideways, weekly n is 35 to 49, so single weeks have wide ranges (95% Wilson ranges are in the plotted values below). Left panel: the largest weekly gap of no replay below replay is 24 emails, in week 6 (6/36 against 30/36). Right: the retention exam. It has 98 old emails from the history weeks (probes/retention). It is asked at the start (round 0), after stream week 4 and after week 8, but only to systems whose brain changes during the stream (src/argo/eval/harness.py, brain_changes). V4b retrains the adapter every week, once with replay (2 old emails per new one) and once without. V2-r never changes its brain, so it has round 0 only; its point is the reference. Points are shifted sideways so that equal values stay visible; whiskers are 95% Wilson ranges from right / n in scores.json (splits.retention.by_week). Checks from log.jsonl: V4b-r retrain + replay gives the same first choice in all its rounds on 98 of 98 exam emails; V4b-r retrain, no replay gives the same first choice in all its rounds on 98 of 98 exam emails; replay and no replay give the same first choice on 294 of 294 (email, round) pairs. 37 of the 98 exam emails are answered automatically (one ship or none fits), in every round. So the exam shows no forgetting, but it also cannot show that replay protects old skills: on these emails the weekly retrains changed no first choice, so there was nothing to forget. Predicted before the run (docs/writeup/PREDICTIONS_EXT.md, section 1, committed in 666a7ad): no clear difference between replay and no replay, both within 2 emails of their round-0 value. Every brain system marked -r runs on the brain2 adapters with the calculator's money rank column in the prompt (configs/ext_r.yaml, configs/seed2_r.yaml). The brain2 design and the rank column were made after the night results were seen, so they are extra (post-hoc) as well; but the results of the -r runs in the ext worlds, the filters V3-filter-r and V4a-filter-r included, were predicted before they ran (docs/writeup/PREDICTIONS_EXT.md, committed in 666a7ad). One exception: V2-r on ext-1 finished at 23:54, before that commit (00:09), so its prediction is weaker evidence. The two V4b runs on ext-seed2 (configs/jobs_seed2_v4b.yaml) were added after the ext-1 results were seen and have no registered prediction.
 
 Source files:
 - /Users/ammaridriz/argo-brain2/runs/ext1-v4b-replay-r-full/scores.json
@@ -9,8 +9,33 @@ Source files:
 - /Users/ammaridriz/argo-brain2/runs/ext1-v4b-noreplay-r-full/log.jsonl
 - /Users/ammaridriz/argo-brain2/runs/ext1-v2r-full/scores.json
 - /Users/ammaridriz/argo-brain2/runs/ext1-v2r-full/log.jsonl
+- /Users/ammaridriz/argo-brain2/runs/ext1-b3-full/scores.json
 
 Plotted values:
+- stream B3 calculator week 1: 79.1% (34/43), Wilson [64.8, 88.6], run ext1-b3-full
+- stream B3 calculator week 2: 76.2% (32/42), Wilson [61.5, 86.5], run ext1-b3-full
+- stream B3 calculator week 3: 77.5% (31/40), Wilson [62.5, 87.7], run ext1-b3-full
+- stream B3 calculator week 4: 53.1% (26/49), Wilson [39.4, 66.3], run ext1-b3-full
+- stream B3 calculator week 5: 65.7% (23/35), Wilson [49.2, 79.2], run ext1-b3-full
+- stream B3 calculator week 6: 83.3% (30/36), Wilson [68.1, 92.1], run ext1-b3-full
+- stream B3 calculator week 7: 64.4% (29/45), Wilson [49.8, 76.8], run ext1-b3-full
+- stream B3 calculator week 8: 63.4% (26/41), Wilson [48.1, 76.4], run ext1-b3-full
+- stream V4b-r retrain + replay week 1: 74.4% (32/43), Wilson [59.8, 85.1], run ext1-v4b-replay-r-full
+- stream V4b-r retrain + replay week 2: 76.2% (32/42), Wilson [61.5, 86.5], run ext1-v4b-replay-r-full
+- stream V4b-r retrain + replay week 3: 77.5% (31/40), Wilson [62.5, 87.7], run ext1-v4b-replay-r-full
+- stream V4b-r retrain + replay week 4: 53.1% (26/49), Wilson [39.4, 66.3], run ext1-v4b-replay-r-full
+- stream V4b-r retrain + replay week 5: 65.7% (23/35), Wilson [49.2, 79.2], run ext1-v4b-replay-r-full
+- stream V4b-r retrain + replay week 6: 83.3% (30/36), Wilson [68.1, 92.1], run ext1-v4b-replay-r-full
+- stream V4b-r retrain + replay week 7: 64.4% (29/45), Wilson [49.8, 76.8], run ext1-v4b-replay-r-full
+- stream V4b-r retrain + replay week 8: 51.2% (21/41), Wilson [36.5, 65.7], run ext1-v4b-replay-r-full
+- stream V4b-r retrain, no replay week 1: 74.4% (32/43), Wilson [59.8, 85.1], run ext1-v4b-noreplay-r-full
+- stream V4b-r retrain, no replay week 2: 76.2% (32/42), Wilson [61.5, 86.5], run ext1-v4b-noreplay-r-full
+- stream V4b-r retrain, no replay week 3: 72.5% (29/40), Wilson [57.2, 83.9], run ext1-v4b-noreplay-r-full
+- stream V4b-r retrain, no replay week 4: 53.1% (26/49), Wilson [39.4, 66.3], run ext1-v4b-noreplay-r-full
+- stream V4b-r retrain, no replay week 5: 65.7% (23/35), Wilson [49.2, 79.2], run ext1-v4b-noreplay-r-full
+- stream V4b-r retrain, no replay week 6: 16.7% (6/36), Wilson [7.9, 31.9], run ext1-v4b-noreplay-r-full
+- stream V4b-r retrain, no replay week 7: 64.4% (29/45), Wilson [49.8, 76.8], run ext1-v4b-noreplay-r-full
+- stream V4b-r retrain, no replay week 8: 63.4% (26/41), Wilson [48.1, 76.4], run ext1-v4b-noreplay-r-full
 - V4b-r retrain + replay round 0: 88.8% (87/98), Wilson [81.0, 93.6], run ext1-v4b-replay-r-full
 - V4b-r retrain + replay round 4: 88.8% (87/98), Wilson [81.0, 93.6], run ext1-v4b-replay-r-full
 - V4b-r retrain + replay round 8: 88.8% (87/98), Wilson [81.0, 93.6], run ext1-v4b-replay-r-full

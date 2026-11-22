@@ -365,7 +365,26 @@ PAIRED_CITED = {  # docs/STATUS_EXT.md section 4 (and the paper where it repeats
         ("V4a-filter-r vs B3", "change@end"): (6.8, 3.2, 10.6),
         ("V4a-filter-r vs B4", "change@own"): (-13.2, -16.5, -10.0),
         ("V4a-filter-r vs B4", "change@end"): (-14.4, -18.0, -11.0),
+        # forgetting replication (runs/seed2-v4b-*-r-full, configs/jobs_seed2_v4b.yaml; no registered prediction)
+        ("V4b replay vs V4b no replay", "stream"): (0.6, -1.3, 2.3),
+        ("V4b replay vs V4b no replay", "weekly"): (1.4, -1.9, 4.7),
+        ("V4b replay vs V4b no replay", "change@own"): (-1.2, -2.5, 0.0),
+        ("V4b replay vs V4b no replay", "change@end"): (0.0, -0.6, 0.6),
+        ("V4b replay vs V4b no replay", "retention@0"): (0.0, 0.0, 0.0),
+        ("V4b replay vs V4b no replay", "retention@4"): (3.4, 0.0, 7.9),
+        ("V4b replay vs V4b no replay", "retention@8"): (4.5, 1.1, 9.0),
+        ("V4b replay vs B3", "stream"): (0.0, -1.0, 1.0),
+        ("V4b no replay vs B3", "stream"): (-0.6, -2.6, 1.0),
     },
+}  # fmt: skip
+SEED2_V4B_CITED = {  # docs/STATUS_EXT.md sections 4 and 6, paper 6.3: the ext-seed2 V4b pair
+    "stream_week6_right": 31, "stream_week6_line_b": 0, "weekly_week6_line_b": 0, "change_week6_line_b": 0,
+    "alarm_week6": [24, False], "stream_week2_right": 22, "stream_week2_line_b": 3, "alarm_flagged_weeks_noreplay": [2],
+    "retention_same_choices": 260,
+    "retention_right_by_week": {"V4b replay": {"0": {"right": 78, "n": 89}, "4": {"right": 81, "n": 89},
+                                               "8": {"right": 82, "n": 89}},
+                                "V4b no replay": {w: {"right": 78, "n": 89} for w in ("0", "4", "8")}},
+    "training_examples.V4b replay": 723, "training_examples.V4b no replay": 241,
 }  # fmt: skip
 
 
@@ -471,9 +490,18 @@ def world_numbers(prefix: str, w: dict) -> list[dict]:
         lw = per["V4b no replay"]["line_by_week"]
         src = runs["V4b no replay"].sources("log.jsonl") + [f"data/worlds/{w['world']}/stream", labels]
         cite = prefix == "ext1"
+        s2 = prefix == "seed2"
+        where = f"{PAPER} 6.3; {STATUS} sections 4 and 6 (ext-seed2)"
 
         def add(nid, cell, part, line, definition, cited):
             if cell is None:
+                return
+            if s2 and nid in SEED2_V4B_CITED:
+                val = {"right": cell["right"], "choice": cell["choice_line"].get(line, 0),
+                       "answer": cell["right_answer_line"].get(line, 0)}[part]  # fmt: skip
+                n = cell["n"] if part == "right" else cell["asked_n"]
+                out.append(entry(f"{prefix}.v4b_noreplay.{nid}", val, n, src, definition, where,
+                                 SEED2_V4B_CITED[nid]))  # fmt: skip
                 return
             if part == "right":
                 val, n = cell["right"], cell["n"]
@@ -489,6 +517,11 @@ def world_numbers(prefix: str, w: dict) -> list[dict]:
         add("stream_week6_right", s.get("6"), "right", None, "Stream week 6: right first choices of all emails.", 6)
         add("stream_week6_line_b", s.get("6"), "choice", "B",
             "Stream week 6, non-automatic emails: first choice is table line B.", 29)
+        if s2:
+            add("stream_week2_right", s.get("2"), "right", None, "Stream week 2: right first choices of all emails.",
+                None)
+            add("stream_week2_line_b", s.get("2"), "choice", "B",
+                "Stream week 2, non-automatic emails: first choice is table line B.", None)
         add("stream_week7_line_a", s.get("7"), "choice", "A",
             "Stream week 7 (after the next retrain), non-automatic emails: first choice is table line A.", None)
         add("weekly_week6_line_b", lw.get("weekly", {}).get("6"), "choice", "B",
@@ -505,8 +538,14 @@ def world_numbers(prefix: str, w: dict) -> list[dict]:
             out.append(entry(f"{prefix}.v4b_noreplay.alarm_week6", [a["accepted"], a["flag"]], a["n"],
                              runs["V4b no replay"].sources("log.jsonl", "scores.json"),
                              "Label-free alarm, stream week 6: [suggestions the operator accepted, flagged].",
-                             f"{PAPER} 6.3 and 7.5" if cite else "not cited yet",
-                             [0, True] if cite else None))  # fmt: skip
+                             f"{PAPER} 6.3 and 7.5" if cite else (where if s2 else "not cited yet"),
+                             [0, True] if cite else (SEED2_V4B_CITED["alarm_week6"] if s2 else None)))  # fmt: skip
+        if s2:
+            out.append(entry("seed2.v4b_noreplay.alarm_flagged_weeks", per["V4b no replay"]["alarm"]["flagged"],
+                             sum(v["n"] for v in per["V4b no replay"]["alarm"]["weeks"].values()),
+                             runs["V4b no replay"].sources("log.jsonl", "scores.json"),
+                             "Stream weeks where the label-free alarm fires for V4b no replay on ext-seed2.", where,
+                             SEED2_V4B_CITED["alarm_flagged_weeks_noreplay"]))  # fmt: skip
 
     # alarm table: flagged weeks per system
     flags = {n: per[n]["alarm"]["flagged"] for n in runs}
@@ -541,11 +580,13 @@ def world_numbers(prefix: str, w: dict) -> list[dict]:
     for name, cite in (("V4c-move-r", 1985), ("V4c-r", 585), ("V4b replay", 831), ("V4b no replay", 277)):
         if name in runs and "training_examples" in per[name]:
             t = per[name]["training_examples"]
+            s2c = SEED2_V4B_CITED.get(f"training_examples.{name}") if prefix == "seed2" else None
             out.append(entry(f"{prefix}.training_examples.{name}", t["examples"], t["retrains"],
                              runs[name].sources("log.jsonl", "scores.json"),
                              "Training examples summed over all weekly retrains (n = retrains).",
-                             f"{PAPER} 6.3; {STATUS} section 2" if prefix == "ext1" else "not cited yet",
-                             cite if prefix == "ext1" else None))  # fmt: skip
+                             f"{PAPER} 6.3; {STATUS} section 2" if prefix == "ext1"
+                             else (f"{STATUS} section 4 (ext-seed2)" if s2c is not None else "not cited yet"),
+                             cite if prefix == "ext1" else s2c))  # fmt: skip
 
     # old-skills exam: replay vs no replay
     sc = w["same_choices"].get("V4b replay vs V4b no replay")
@@ -554,13 +595,14 @@ def world_numbers(prefix: str, w: dict) -> list[dict]:
         cite = prefix == "ext1"
         out.append(entry(f"{prefix}.v4b.retention_same_choices", sc["same"], sc["n"], src,
                          "Old-skills exam: email-round pairs where replay and no replay give the same first choice.",
-                         f"{PAPER} 6.3" if cite else "not cited yet", 294 if cite else None))  # fmt: skip
+                         f"{PAPER} 6.3" if cite else f"{PAPER} 6.3; {STATUS} section 4 (ext-seed2)",
+                         294 if cite else SEED2_V4B_CITED["retention_same_choices"]))  # fmt: skip
         out.append(entry(f"{prefix}.v4b.retention_right_by_week", sc["right_by_week"],
                          {k: {w2: v["n"] for w2, v in d.items()} for k, d in sc["right_by_week"].items()}, src,
                          "Old-skills exam: right first choices per exam week, for both runs.",
-                         f"{PAPER} 6.3; {STATUS} section 4" if cite else "not cited yet",
+                         f"{PAPER} 6.3; {STATUS} section 4" + ("" if cite else " (ext-seed2)"),
                          {k: {w2: {"right": 87, "n": 98} for w2 in ("0", "4", "8")} for k in sc["right_by_week"]}
-                         if cite else None))  # fmt: skip
+                         if cite else SEED2_V4B_CITED["retention_right_by_week"]))  # fmt: skip
 
     # paired comparisons
     cited = PAIRED_CITED.get(prefix, {})
@@ -593,8 +635,13 @@ def world_numbers(prefix: str, w: dict) -> list[dict]:
                                  f"({pair}, {k}).", f"{STATUS} section 4 (ext-seed2)", [-2.2, -6.7, 2.2]))  # fmt: skip
             out.append(entry("seed2.paired.retention_any_clear",
                              any(x[1] and (x[1][0] > 0 or x[1][1] < 0) for x in ret), len(ret), logs,
-                             "Whether any old-skills paired comparison on ext-seed2 has a range that excludes 0.",
-                             f"{STATUS} section 4 (ext-seed2)", False))  # fmt: skip
+                             "Whether any old-skills paired comparison on ext-seed2 has a range that excludes 0 "
+                             "(true since the V4b pair: replay vs no replay, week 8).",
+                             f"{STATUS} section 4 (ext-seed2)", True))  # fmt: skip
+            clear = sorted(f"{x[2]} {x[3]}" for x in ret if x[1] and (x[1][0] > 0 or x[1][1] < 0))
+            out.append(entry("seed2.paired.retention_clear_list", clear, len(ret), logs,
+                             "The old-skills paired comparisons on ext-seed2 whose range excludes 0.",
+                             f"{STATUS} section 4 (ext-seed2)", ["V4b replay vs V4b no replay retention@8"]))  # fmt: skip
     return out
 
 

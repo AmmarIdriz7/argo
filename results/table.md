@@ -1,6 +1,6 @@
 # Results
 
-Built 2026-11-22 13:03 UTC by `python -m argo.eval.report` from the run folders in `runs/`. Top-1 = right answer first. Range = 95% bootstrap range over emails. n below 20 is marked 'too few to trust'.
+Built 2026-11-22 14:17 UTC by `python -m argo.eval.report` from the run folders in `runs/`. Top-1 = right answer first. Range = 95% bootstrap range over emails. n below 20 is marked 'too few to trust'.
 
 | run | system | tier | model | split | n | top-1 % | range | top-3 % | top-1 without automatic % (n) | note |
 |---|---|---|---|---|---:|---:|---|---:|---|---|
@@ -122,6 +122,16 @@ Built 2026-11-22 13:03 UTC by `python -m argo.eval.report` from the run folders 
 | seed2-v4a-r-full | V4a | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try4/best | retention | 89 | 85.4 | 77.5 to 92.1 | 98.9 | 79.0 (62) | world argo-ext-1.0-seed20261202 |
 | seed2-v4a-r-full | V4a | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try4/best | stream | 308 | 72.4 | 67.2 to 77.3 | 96.1 | 64.7 (241) | world argo-ext-1.0-seed20261202 |
 | seed2-v4a-r-full | V4a | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try4/best | weekly | 214 | 63.1 | 56.5 to 69.6 | 95.3 | 56.6 (182) | world argo-ext-1.0-seed20261202 |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try5/best | change@end | 500 | 62.2 | 57.8 to 66.2 | 91.6 | 62.2 (500) | world argo-ext-1.0-seed20261202 |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try5/best | change@own | 600 | 60.2 | 56.3 to 64.2 | 95.3 | 60.2 (600) | world argo-ext-1.0-seed20261202 |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try5/best | retention | 267 | 87.6 | 83.5 to 91.4 | 98.9 | 82.3 (186) | world argo-ext-1.0-seed20261202 |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try5/best | stream | 308 | 76.0 | 71.1 to 80.8 | 97.4 | 69.3 (241) | world argo-ext-1.0-seed20261202 |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try5/best | weekly | 214 | 67.3 | 60.7 to 73.8 | 95.8 | 61.5 (182) | world argo-ext-1.0-seed20261202 |
+| seed2-v4b-replay-r-full | V4b-replay | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try5/best | change@end | 500 | 62.2 | 57.8 to 66.2 | 88.8 | 62.2 (500) | world argo-ext-1.0-seed20261202 |
+| seed2-v4b-replay-r-full | V4b-replay | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try5/best | change@own | 600 | 59.0 | 55.2 to 62.8 | 91.2 | 59.0 (600) | world argo-ext-1.0-seed20261202 |
+| seed2-v4b-replay-r-full | V4b-replay | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try5/best | retention | 267 | 90.3 | 86.5 to 93.6 | 99.3 | 86.0 (186) | world argo-ext-1.0-seed20261202 |
+| seed2-v4b-replay-r-full | V4b-replay | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try5/best | stream | 308 | 76.6 | 72.1 to 81.2 | 96.1 | 70.1 (241) | world argo-ext-1.0-seed20261202 |
+| seed2-v4b-replay-r-full | V4b-replay | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try5/best | weekly | 214 | 68.7 | 62.1 to 75.2 | 90.2 | 63.2 (182) | world argo-ext-1.0-seed20261202 |
 | seed2-v4c-r-full | V4c | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try4/best (notebook adapter) | change@end | 500 | 59.6 | 55.2 to 63.8 | 93.4 | 59.6 (500) | world argo-ext-1.0-seed20261202 |
 | seed2-v4c-r-full | V4c | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try4/best (notebook adapter) | change@own | 600 | 60.5 | 56.8 to 64.2 | 93.2 | 60.5 (600) | world argo-ext-1.0-seed20261202 |
 | seed2-v4c-r-full | V4c | full | mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try4/best (notebook adapter) | retention | 267 | 86.5 | 82.4 to 90.3 | 98.9 | 80.6 (186) | world argo-ext-1.0-seed20261202 |
@@ -155,6 +165,8 @@ Built 2026-11-22 13:03 UTC by `python -m argo.eval.report` from the run folders 
 | seed2-v2r-full | V2 | full | 308 | -1.6 | -3.2 to -0.3 | 1.0 |
 | seed2-v4a-filter-r-full | V4a-filter | full | 308 | 3.9 | -0.6 to 8.4 | 0.0565 |
 | seed2-v4a-r-full | V4a | full | 308 | -4.2 | -8.4 to -0.3 | 0.986 |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | full | 308 | -0.6 | -2.6 to 1.0 | 0.804 |
+| seed2-v4b-replay-r-full | V4b-replay | full | 308 | 0.0 | -1.0 to 1.0 | 0.6675 |
 | seed2-v4c-r-full | V4c | full | 308 | -0.6 | -3.2 to 1.9 | 0.7125 |
 
 ## Change exams
@@ -449,6 +461,32 @@ Each change exam email is asked on its own date (round own) and, for changes tha
 | seed2-v4a-r-full | V4a | argo-ext-1.0-seed20261202 | EU carbon cost | end | 2.0 (50) | 3.7 (27) | 86.4 (22) | 84.0 (50) |
 | seed2-v4a-r-full | V4a | argo-ext-1.0-seed20261202 | Alexandria reopens | own | 72.0 (50) | 80.6 (36) | 86.2 (29) | 74.0 (50) |
 | seed2-v4a-r-full | V4a | argo-ext-1.0-seed20261202 | Alexandria reopens | end | 72.0 (50) | 80.6 (36) | 86.2 (29) | 74.0 (50) |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | all change exam emails | own | 60.2 (600) | | | |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | all change exam emails | end | 62.2 (500) | | | |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | Alexandria closes | own | 6.0 (50) | 6.0 (50) | 89.7 (29) | 92.0 (50) |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | Parana Grains takes no scrubber ships | own | 6.0 (50) | 7.5 (40) | 100.0 (34) | 96.0 (50) |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | Parana Grains takes no scrubber ships | end | 0.0 (50) | 0.0 (40) | 100.0 (34) | 100.0 (50) |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | 8 new ships (Lindqvist) | own | 84.0 (50) | 88.6 (44) | 97.7 (43) | 86.0 (50) |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | 8 new ships (Lindqvist) | end | 84.0 (50) | 88.6 (44) | 97.7 (43) | 86.0 (50) |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | Delta Fert blocked | own | 0.0 (50) | 0.0 (50) | 100.0 (21) | 96.0 (50) |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | Delta Fert blocked | end | 0.0 (50) | 0.0 (50) | 100.0 (21) | 96.0 (50) |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | EU carbon cost | own | 0.0 (50) | 0.0 (27) | 95.5 (22) | 88.0 (50) |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | EU carbon cost | end | 0.0 (50) | 0.0 (27) | 95.5 (22) | 88.0 (50) |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | Alexandria reopens | own | 86.0 (50) | 97.2 (36) | 96.6 (29) | 82.0 (50) |
+| seed2-v4b-noreplay-r-full | V4b-no-replay | argo-ext-1.0-seed20261202 | Alexandria reopens | end | 86.0 (50) | 97.2 (36) | 96.6 (29) | 82.0 (50) |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | all change exam emails | own | 59.0 (600) | | | |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | all change exam emails | end | 62.2 (500) | | | |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | Alexandria closes | own | 2.0 (50) | 2.0 (50) | 89.7 (29) | 92.0 (50) |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | Parana Grains takes no scrubber ships | own | 0.0 (50) | 0.0 (40) | 97.1 (34) | 92.0 (50) |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | Parana Grains takes no scrubber ships | end | 2.0 (50) | 2.5 (40) | 100.0 (34) | 98.0 (50) |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | 8 new ships (Lindqvist) | own | 84.0 (50) | 88.6 (44) | 97.7 (43) | 86.0 (50) |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | 8 new ships (Lindqvist) | end | 84.0 (50) | 88.6 (44) | 97.7 (43) | 86.0 (50) |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | Delta Fert blocked | own | 0.0 (50) | 0.0 (50) | 100.0 (21) | 96.0 (50) |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | Delta Fert blocked | end | 0.0 (50) | 0.0 (50) | 100.0 (21) | 96.0 (50) |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | EU carbon cost | own | 0.0 (50) | 0.0 (27) | 95.5 (22) | 88.0 (50) |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | EU carbon cost | end | 0.0 (50) | 0.0 (27) | 95.5 (22) | 88.0 (50) |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | Alexandria reopens | own | 86.0 (50) | 97.2 (36) | 96.6 (29) | 82.0 (50) |
+| seed2-v4b-replay-r-full | V4b-replay | argo-ext-1.0-seed20261202 | Alexandria reopens | end | 86.0 (50) | 97.2 (36) | 96.6 (29) | 82.0 (50) |
 | seed2-v4c-r-full | V4c | argo-ext-1.0-seed20261202 | all change exam emails | own | 60.5 (600) | | | |
 | seed2-v4c-r-full | V4c | argo-ext-1.0-seed20261202 | all change exam emails | end | 59.6 (500) | | | |
 | seed2-v4c-r-full | V4c | argo-ext-1.0-seed20261202 | Alexandria closes | own | 26.0 (50) | 26.0 (50) | 86.2 (29) | 90.0 (50) |
@@ -493,6 +531,8 @@ A week is flagged (!) when it is clearly below the weeks before (one-sided binom
 - seed2-v2r-full: w1 72.4% (n=29), w2 60.0% (n=25), w3 66.7% (n=33), w4 68.4% (n=38), w5 63.0% (n=27), w6 82.8% (n=29), w7 65.0% (n=20), w8 65.0% (n=40)
 - seed2-v4a-filter-r-full: w1 72.4% (n=29), w2 76.0% (n=25), w3 66.7% (n=33), w4 84.2% (n=38), w5 63.0% (n=27), w6 89.7% (n=29), w7 75.0% (n=20), w8 72.5% (n=40)
 - seed2-v4a-r-full: w1 72.4% (n=29), w2 64.0% (n=25), w3 51.5% (n=33) !, w4 71.1% (n=38), w5 51.9% (n=27), w6 75.9% (n=29), w7 70.0% (n=20), w8 62.5% (n=40)
+- seed2-v4b-noreplay-r-full: w1 72.4% (n=29), w2 52.0% (n=25) !, w3 66.7% (n=33), w4 71.1% (n=38), w5 63.0% (n=27), w6 82.8% (n=29), w7 70.0% (n=20), w8 72.5% (n=40)
+- seed2-v4b-replay-r-full: w1 72.4% (n=29), w2 60.0% (n=25), w3 69.7% (n=33), w4 68.4% (n=38), w5 63.0% (n=27), w6 82.8% (n=29), w7 70.0% (n=20), w8 72.5% (n=40)
 - seed2-v4c-r-full: w1 72.4% (n=29), w2 60.0% (n=25), w3 66.7% (n=33), w4 76.3% (n=38), w5 51.9% (n=27) !, w6 82.8% (n=29), w7 65.0% (n=20), w8 72.5% (n=40)
 
 ## Costs
@@ -525,4 +565,6 @@ A week is flagged (!) when it is clearly below the weeks before (one-sided binom
 | seed2-v2r-full | 77 | 0.0 | 0 | 0.611 (1585) |
 | seed2-v4a-filter-r-full | 60 | 0.0 | 56 | 0.543 (1585) |
 | seed2-v4a-r-full | 85 | 0.0 | 69 | 0.715 (1585) |
+| seed2-v4b-noreplay-r-full | 74 | 3.42 | 0 | 0.464 (1709) |
+| seed2-v4b-replay-r-full | 72 | 9.24 | 0 | 0.468 (1709) |
 | seed2-v4c-r-full | 74 | 9.18 | 70 | 0.671 (1709) |

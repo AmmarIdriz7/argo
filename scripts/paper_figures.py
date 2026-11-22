@@ -18,7 +18,8 @@ Figures (night prefix `night_`, ext-1 prefix `ext1_`, ext-seed2 prefix `seed2_`)
   F4 learning curve per stream week, change weeks marked
   F5 alarm: accepted share per stream week, flagged weeks marked
   F6 change exams: "decides" vs clean controls per change (ext-1 and ext-seed2 only)
-  F7 forgetting: retention exam top-1 by round (0, 4, 8) for V4b-replay, V4b-no-replay and V2 (night and ext-1)
+  F7 forgetting: left, stream top-1 per week for B3, V4b-replay and V4b-no-replay; right, retention exam top-1 by
+     round (0, 4, 8) for V4b-replay, V4b-no-replay and V2 (night, ext-1 and ext-seed2)
   F8 replication: stream top-1 on ext-1 vs ext-seed2 for the six systems run on both (F8_replication)
   F9 control test: V4a-filter top-1 vs the rate of wrong operator corrections, with and without undo (F9_control_test)
 
@@ -67,7 +68,8 @@ F1_ORDER = ["B1", "B2", "B3", "B4", "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-
 F4_SYSTEMS = ["V1", "V2", "V4a", "V4c", "V4a-filter"]
 F5_SYSTEMS = ["V2", "V4a-filter"]
 F6_SYSTEMS = ["B3", "B4", "V2", "V4a", "V4c", "V4a-filter"]
-F7_SYSTEMS = ["V4b-replay", "V4b-noreplay", "V2"]
+F7_SYSTEMS = ["V4b-replay", "V4b-noreplay", "V2"]  # right panel: retention exam by round
+F7_STREAM = ["B3", "V4b-replay", "V4b-noreplay"]  # left panel: stream top-1 per week
 F8_SYSTEMS = ["B3", "B4", "V2", "V4a", "V4c", "V4a-filter"]
 # Brain systems that run on the brain2 adapters with the money rank column in the ext worlds ("-r" in the job ids).
 BRAIN_R = {"V2", "V3", "V4a", "V4b-replay", "V4b-noreplay", "V4c", "V4c-move", "V3-filter", "V4a-filter"}
@@ -77,7 +79,8 @@ R_NOTE = (
     f"results were seen, so they are {EXTRA} as well; but the results of the -r runs in the ext worlds, the filters "
     "V3-filter-r and V4a-filter-r included, were predicted before they ran (docs/writeup/PREDICTIONS_EXT.md, "
     "committed in 666a7ad). One exception: V2-r on ext-1 finished at 23:54, before that commit (00:09), so its "
-    "prediction is weaker evidence."
+    "prediction is weaker evidence. The two V4b runs on ext-seed2 (configs/jobs_seed2_v4b.yaml) were added after "
+    "the ext-1 results were seen and have no registered prediction."
 )
 _R = False  # True while the figures of an ext world are made: brain systems get the "-r" suffix
 
@@ -93,9 +96,11 @@ EXT_IDS = {"B1": "ext1-b1-full", "B2": "ext1-b2-full", "B3": "ext1-b3-full", "B4
            "V4b-replay": "ext1-v4b-replay-r-full", "V4b-noreplay": "ext1-v4b-noreplay-r-full", "V4c": "ext1-v4c-r-full", "V4c-move": "ext1-v4c-move-r-full",
            "V3-filter": "ext1-v3-filter-r-full", "V4a-filter": "ext1-v4a-filter-r-full",
            "V2-shuffled": "ext1-v2r-shuffled-full"}  # fmt: skip
-# ext-seed2 replication: only these six systems were run (configs/jobs_ext.yaml), no shuffled job.
+# ext-seed2 replication: six systems from configs/jobs_ext.yaml (no shuffled job), plus the two V4b runs of
+# configs/jobs_seed2_v4b.yaml (added after the ext-1 forgetting result; no registered prediction).
 SEED2_IDS = {"B3": "seed2-b3-full", "B4": "seed2-b4-full", "V2": "seed2-v2r-full", "V4a": "seed2-v4a-r-full",
-             "V4c": "seed2-v4c-r-full", "V4a-filter": "seed2-v4a-filter-r-full"}  # fmt: skip
+             "V4c": "seed2-v4c-r-full", "V4a-filter": "seed2-v4a-filter-r-full",
+             "V4b-replay": "seed2-v4b-replay-r-full", "V4b-noreplay": "seed2-v4b-noreplay-r-full"}  # fmt: skip
 
 TRIES = ["1", "1b", "2", "3", "4", "5"]
 # Gates from docs/plans/brain-reads-numbers.md: (key in the gates file, n key, bar, "min" or "max", title)
@@ -113,7 +118,9 @@ EXPECTED = [
     ("ext1_F5_alarm", "runs/ext1-{v2r,v4a-filter-r}-full/scores.json, alarm"),
     ("ext1_F6_change_exams", "runs/ext1-{b3,b4,v2r,v4a-r,v4c-r,v4a-filter-r}-full/scores.json, "
      "change_exams.changes.<change>.rounds.own (decides, control_clean)"),
-    ("ext1_F7_forgetting", "runs/ext1-{v4b-replay-r,v4b-noreplay-r,v2r}-full/scores.json, splits.retention.by_week"),
+    ("ext1_F7_forgetting", "runs/ext1-{b3,v4b-replay-r,v4b-noreplay-r,v2r}-full/scores.json, splits.stream.by_week "
+     "and splits.retention.by_week"),
+    ("seed2_F7_forgetting", "runs/seed2-{b3,v4b-replay-r,v4b-noreplay-r,v2r}-full/scores.json (configs/jobs_seed2_v4b.yaml)"),
     ("seed2_F1_stream_top1", "runs/seed2-*-full/scores.json, splits.stream.all"),
     ("seed2_F6_change_exams", "runs/seed2-*-full/scores.json, change_exams"),
     ("F8_replication", "runs/ext1-*-full and runs/seed2-*-full, splits.stream.all"),
@@ -660,7 +667,38 @@ def fig_forgetting(scores: dict[str, dict], runs_dir: Path, prefix: str, world_t
     if not systems:
         return []
     plt = plt_setup()
-    fig, ax = plt.subplots(figsize=(3.4, 2.3))
+    stream_systems = [s for s in F7_STREAM if s in scores and scores[s]["splits"].get("stream", {}).get("by_week")]
+    fig, (ax_s, ax) = plt.subplots(1, 2, figsize=(6.8, 2.4), gridspec_kw={"width_ratios": [1.6, 1]})
+    stream_values, n_week, worst = [], {}, ""
+    sdodge = {s: (i - (len(stream_systems) - 1) / 2) * 0.08 for i, s in enumerate(stream_systems)}
+    stream_bw = {}
+    for sys_name in stream_systems:
+        bw = {int(w): v for w, v in scores[sys_name]["splits"]["stream"]["by_week"].items() if str(w).isdigit()}
+        stream_bw[sys_name] = bw
+        ws = sorted(bw)
+        style = line_style(sys_name) | {"marker": {"V4b-replay": "^", "V4b-noreplay": "v"}.get(sys_name, "x")}
+        ax_s.plot([w + sdodge[sys_name] for w in ws], [bw[w]["top1"] for w in ws], label=label(sys_name), **style)
+        for w in ws:
+            n_week.setdefault(w, bw[w]["n"])
+            stream_values.append(f"stream {label(sys_name)} week {w}: {bw[w]['top1']}% ({bw[w]['right']}/{bw[w]['n']}), "
+                                 f"Wilson {fmt_range(wilson(bw[w]['right'], bw[w]['n']))}{few(bw[w]['n'])}, "
+                                 f"run {scores[sys_name]['run_id']}")  # fmt: skip
+    if "V4b-replay" in stream_bw and "V4b-noreplay" in stream_bw:
+        a, b = stream_bw["V4b-replay"], stream_bw["V4b-noreplay"]
+        gaps = [(a[w]["right"] - b[w]["right"], w) for w in a if w in b]
+        if gaps:
+            g, w = max(gaps)
+            worst = (f" Left panel: the largest weekly gap of no replay below replay is {g} emails, in week {w} "
+                     f"({b[w]['right']}/{b[w]['n']} against {a[w]['right']}/{a[w]['n']}).")  # fmt: skip
+    if n_week:
+        ax_s.set_xticks(sorted(n_week))
+        ax_s.set_xticklabels([f"{w}\nn={n_week[w]}" for w in sorted(n_week)], fontsize=5.5)
+    ax_s.set_xlabel("Stream week (n = emails in that week)")
+    ax_s.set_ylabel("Stream top-1 (%)")
+    ax_s.set_ylim(0, 100)
+    ax_s.set_title("Current work: stream, per week", pad=3)
+    ax_s.legend(loc="upper center", bbox_to_anchor=(0.5, -0.42), ncol=3, frameon=False)
+    ax.set_title("Old skills: retention exam", pad=3)
     dodge = {s: (i - (len(systems) - 1) / 2) * 0.35 for i, s in enumerate(systems)}
     values, sources, rounds_seen, n_round = [], [], set(), {}
     choices = {}
@@ -718,14 +756,20 @@ def fig_forgetting(scores: dict[str, dict], runs_dir: Path, prefix: str, world_t
     ax.set_ylabel("Retention exam top-1 (%)")
     ax.set_ylim(50, 100)
     ax.grid(axis="x", visible=False)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.38), ncol=2, frameon=False)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.38), ncol=1, frameon=False)
     if prefix == "night_":
         prior = " The same flat result was seen in the night run before (docs/STATUS.md, section 5)."
+    elif prefix == "seed2_":
+        prior = (" No prediction was registered for this pair: the two ext-seed2 V4b runs were added after the ext-1 "
+                 "result was seen (configs/jobs_seed2_v4b.yaml, commit 138e279), and docs/writeup/PREDICTIONS_EXT.md "
+                 "has no line for them.")  # fmt: skip
     else:
         prior = (" Predicted before the run (docs/writeup/PREDICTIONS_EXT.md, section 1, committed in 666a7ad): no "
                  "clear difference between replay and no replay, both within 2 emails of their round-0 value.")  # fmt: skip
     caption = f"""
-Forgetting on {world_text}. The retention exam has {next(iter(n_round.values()), 0)} old emails from the history
+Forgetting on {world_text}. Left: stream top-1 per week (the current work), from splits.stream.by_week; points are
+shifted slightly sideways, weekly n is {min(n_week.values()) if n_week else 0} to {max(n_week.values()) if n_week else 0}, so single weeks have wide
+ranges (95% Wilson ranges are in the plotted values below).{worst} Right: the retention exam. It has {next(iter(n_round.values()), 0)} old emails from the history
 weeks (probes/retention). It is asked at the start (round 0), after stream week 4 and after week 8, but only to
 systems whose brain changes during the stream (src/argo/eval/harness.py, brain_changes). V4b retrains the adapter
 every week, once with replay (2 old emails per new one) and once without. {short("V2")} never changes its brain, so it
@@ -733,7 +777,11 @@ has round 0 only; its point is the reference. Points are shifted sideways so tha
 whiskers are 95% Wilson ranges from right / n in scores.json (splits.retention.by_week). Checks from log.jsonl:
 {"; ".join(checks) or "none"}.{auto} {verdict}{prior}{r_note()}
 """
-    return save(fig, f"{prefix}F7_forgetting", caption, sources, values, out)
+    for s in stream_systems:
+        if scores[s]["_path"] not in sources:
+            sources.append(scores[s]["_path"])
+    fig.tight_layout(w_pad=1.2)
+    return save(fig, f"{prefix}F7_forgetting", caption, sources, stream_values + values, out)
 
 
 # ---------------------------------------------------------------- F8 replication
@@ -915,7 +963,7 @@ def make_world(world: str, runs_dir: Path, out: Path, seed: int, skipped: list[s
             made += fig_change_exams(s6, prefix, world_text, out)
         else:
             skipped.append(f"{prefix}F6: no change-exam run found")
-    s7 = {k: v for k, v in s1.items() if k in F7_SYSTEMS}
+    s7 = {k: v for k, v in s1.items() if k in F7_SYSTEMS or k in F7_STREAM}
     if any(k.startswith("V4b") for k in s7):
         made += fig_forgetting(s7, runs_dir, prefix, world_text, out)
     else:

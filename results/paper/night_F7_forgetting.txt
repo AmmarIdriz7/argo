@@ -1,6 +1,6 @@
 Figure night_F7_forgetting
 
-Forgetting on the night run on Paul's simulated company, data version 1. The retention exam has 98 old emails from the history weeks (probes/retention). It is asked at the start (round 0), after stream week 4 and after week 8, but only to systems whose brain changes during the stream (src/argo/eval/harness.py, brain_changes). V4b retrains the adapter every week, once with replay (2 old emails per new one) and once without. V2 never changes its brain, so it has round 0 only; its point is the reference. Points are shifted sideways so that equal values stay visible; whiskers are 95% Wilson ranges from right / n in scores.json (splits.retention.by_week). Checks from log.jsonl: V4b retrain + replay gives the same first choice in all its rounds on 98 of 98 exam emails; V4b retrain, no replay gives the same first choice in all its rounds on 98 of 98 exam emails; replay and no replay give the same first choice on 294 of 294 (email, round) pairs. 37 of the 98 exam emails are answered automatically (one ship or none fits), in every round. So the exam shows no forgetting, but it also cannot show that replay protects old skills: on these emails the weekly retrains changed no first choice, so there was nothing to forget. The same flat result was seen in the night run before (docs/STATUS.md, section 5).
+Forgetting on the night run on Paul's simulated company, data version 1. Left: stream top-1 per week (the current work), from splits.stream.by_week; points are shifted slightly sideways, weekly n is 37 to 50, so single weeks have wide ranges (95% Wilson ranges are in the plotted values below). Left panel: the largest weekly gap of no replay below replay is 0 emails, in week 8 (27/37 against 27/37). Right: the retention exam. It has 98 old emails from the history weeks (probes/retention). It is asked at the start (round 0), after stream week 4 and after week 8, but only to systems whose brain changes during the stream (src/argo/eval/harness.py, brain_changes). V4b retrains the adapter every week, once with replay (2 old emails per new one) and once without. V2 never changes its brain, so it has round 0 only; its point is the reference. Points are shifted sideways so that equal values stay visible; whiskers are 95% Wilson ranges from right / n in scores.json (splits.retention.by_week). Checks from log.jsonl: V4b retrain + replay gives the same first choice in all its rounds on 98 of 98 exam emails; V4b retrain, no replay gives the same first choice in all its rounds on 98 of 98 exam emails; replay and no replay give the same first choice on 294 of 294 (email, round) pairs. 37 of the 98 exam emails are answered automatically (one ship or none fits), in every round. So the exam shows no forgetting, but it also cannot show that replay protects old skills: on these emails the weekly retrains changed no first choice, so there was nothing to forget. The same flat result was seen in the night run before (docs/STATUS.md, section 5).
 
 Source files:
 - /Users/ammaridriz/argo/runs/v4b-replay-full/scores.json
@@ -9,8 +9,33 @@ Source files:
 - /Users/ammaridriz/argo/runs/v4b-noreplay-full/log.jsonl
 - /Users/ammaridriz/argo/runs/v2-full/scores.json
 - /Users/ammaridriz/argo/runs/v2-full/log.jsonl
+- /Users/ammaridriz/argo/runs/b3-full/scores.json
 
 Plotted values:
+- stream B3 calculator week 1: 79.1% (34/43), Wilson [64.8, 88.6], run b3-full
+- stream B3 calculator week 2: 90.5% (38/42), Wilson [77.9, 96.2], run b3-full
+- stream B3 calculator week 3: 82.9% (34/41), Wilson [68.7, 91.5], run b3-full
+- stream B3 calculator week 4: 78.0% (39/50), Wilson [64.8, 87.2], run b3-full
+- stream B3 calculator week 5: 76.0% (38/50), Wilson [62.6, 85.7], run b3-full
+- stream B3 calculator week 6: 59.5% (22/37), Wilson [43.5, 73.7], run b3-full
+- stream B3 calculator week 7: 83.7% (36/43), Wilson [70.0, 91.9], run b3-full
+- stream B3 calculator week 8: 73.0% (27/37), Wilson [57.0, 84.6], run b3-full
+- stream V4b retrain + replay week 1: 79.1% (34/43), Wilson [64.8, 88.6], run v4b-replay-full
+- stream V4b retrain + replay week 2: 90.5% (38/42), Wilson [77.9, 96.2], run v4b-replay-full
+- stream V4b retrain + replay week 3: 82.9% (34/41), Wilson [68.7, 91.5], run v4b-replay-full
+- stream V4b retrain + replay week 4: 78.0% (39/50), Wilson [64.8, 87.2], run v4b-replay-full
+- stream V4b retrain + replay week 5: 76.0% (38/50), Wilson [62.6, 85.7], run v4b-replay-full
+- stream V4b retrain + replay week 6: 59.5% (22/37), Wilson [43.5, 73.7], run v4b-replay-full
+- stream V4b retrain + replay week 7: 83.7% (36/43), Wilson [70.0, 91.9], run v4b-replay-full
+- stream V4b retrain + replay week 8: 73.0% (27/37), Wilson [57.0, 84.6], run v4b-replay-full
+- stream V4b retrain, no replay week 1: 79.1% (34/43), Wilson [64.8, 88.6], run v4b-noreplay-full
+- stream V4b retrain, no replay week 2: 90.5% (38/42), Wilson [77.9, 96.2], run v4b-noreplay-full
+- stream V4b retrain, no replay week 3: 82.9% (34/41), Wilson [68.7, 91.5], run v4b-noreplay-full
+- stream V4b retrain, no replay week 4: 78.0% (39/50), Wilson [64.8, 87.2], run v4b-noreplay-full
+- stream V4b retrain, no replay week 5: 76.0% (38/50), Wilson [62.6, 85.7], run v4b-noreplay-full
+- stream V4b retrain, no replay week 6: 59.5% (22/37), Wilson [43.5, 73.7], run v4b-noreplay-full
+- stream V4b retrain, no replay week 7: 83.7% (36/43), Wilson [70.0, 91.9], run v4b-noreplay-full
+- stream V4b retrain, no replay week 8: 73.0% (27/37), Wilson [57.0, 84.6], run v4b-noreplay-full
 - V4b retrain + replay round 0: 88.8% (87/98), Wilson [81.0, 93.6], run v4b-replay-full
 - V4b retrain + replay round 4: 88.8% (87/98), Wilson [81.0, 93.6], run v4b-replay-full
 - V4b retrain + replay round 8: 88.8% (87/98), Wilson [81.0, 93.6], run v4b-replay-full
