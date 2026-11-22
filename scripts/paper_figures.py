@@ -2,20 +2,25 @@
 
     PYTHONPATH=src .venv/bin/python scripts/paper_figures.py                  # night run (Paul's data v1)
     PYTHONPATH=src .venv/bin/python scripts/paper_figures.py --world ext      # extended world ext-1, when its runs exist
-    PYTHONPATH=src .venv/bin/python scripts/paper_figures.py --world all
+    PYTHONPATH=src .venv/bin/python scripts/paper_figures.py --world seed2    # replication world ext-seed2
+    PYTHONPATH=src .venv/bin/python scripts/paper_figures.py --world all      # all of the above, plus F8 and F9
 
 The script only READS run folders. It never scores a run again and never writes into a run folder.
 Night runs:  /Users/ammaridriz/argo/runs/<id>/scores.json (and log.jsonl for the position test)
-Ext runs:    runs/ext1-<id>-full/scores.json in this worktree
+Ext runs:    runs/ext1-<id>-full/scores.json and runs/seed2-<id>-full/scores.json in this worktree
 Gates:       results/brain2_try*_gates.json in this worktree
+Control:     results/control_test.json (scripts/control_test.py, no model)
 
-Figures (night prefix `night_`, ext prefix `ext1_`):
+Figures (night prefix `night_`, ext-1 prefix `ext1_`, ext-seed2 prefix `seed2_`):
   F1 stream top-1 per system, with 95% bootstrap range
   F2 position test: V2 on sorted vs shuffled tables (night only, needs v2-shuffled-full)
   F3 brain2 tries 1, 1b, 2 to 5 against the gates R1 to R4 (not tied to a world, made with the night figures)
   F4 learning curve per stream week, change weeks marked
   F5 alarm: accepted share per stream week, flagged weeks marked
-  F6 change exams: "decides" vs clean controls per change (ext only)
+  F6 change exams: "decides" vs clean controls per change (ext-1 and ext-seed2 only)
+  F7 forgetting: retention exam top-1 by round (0, 4, 8) for V4b-replay, V4b-no-replay and V2 (night and ext-1)
+  F8 replication: stream top-1 on ext-1 vs ext-seed2 for the six systems run on both (F8_replication)
+  F9 control test: V4a-filter top-1 vs the rate of wrong operator corrections, with and without undo (F9_control_test)
 
 Every figure gets results/paper/<name>.txt with the caption, n, the source files and the plotted values.
 A missing run is skipped and named on stdout and in results/paper/index.txt. Smoke and dev runs are never used.
@@ -45,35 +50,52 @@ COLOR = {
     "B1": "#bdbdbd", "B2": "#969696", "B3": "#636363", "B4": "#252525",
     "V1": "#6baed6", "V2": "#2171b5",
     "V3": "#fdae6b", "V4a": "#e6550d",
-    "V4b-replay": "#74c476", "V4c": "#31a354", "V4c-move": "#006d2c",
+    "V4b-replay": "#74c476", "V4b-noreplay": "#a1d99b", "V4c": "#31a354", "V4c-move": "#006d2c",
     "V3-filter": "#fdae6b", "V4a-filter": "#e6550d",
 }  # fmt: skip
 EXTRAS = {"V3-filter", "V4a-filter"}
 FAMILY = {"B1": "baseline", "B2": "baseline", "B3": "baseline", "B4": "baseline", "V1": "plain brain",
-          "V2": "plain brain", "V3": "notebook", "V4a": "notebook", "V4b-replay": "retrain", "V4c": "retrain",
+          "V2": "plain brain", "V3": "notebook", "V4a": "notebook", "V4b-replay": "retrain", "V4b-noreplay": "retrain", "V4c": "retrain",
           "V4c-move": "retrain", "V3-filter": EXTRA, "V4a-filter": EXTRA}  # fmt: skip
 NAME = {"B1": "B1 always no ship", "B2": "B2 cheapest ship", "B3": "B3 calculator", "B4": "B4 ceiling",
         "V1": "V1 base model", "V2": "V2 trained brain", "V3": "V3 notebook", "V4a": "V4a notebook + corr.",
-        "V4b-replay": "V4b retrain + replay", "V4c": "V4c retrain + notebook", "V4c-move": "V4c-move",
+        "V4b-replay": "V4b retrain + replay", "V4b-noreplay": "V4b retrain, no replay", "V4c": "V4c retrain + notebook", "V4c-move": "V4c-move",
         "V3-filter": "V3-filter", "V4a-filter": "V4a-filter"}  # fmt: skip
 
-F1_ORDER = ["B1", "B2", "B3", "B4", "V1", "V2", "V3", "V4a", "V4b-replay", "V4c", "V4c-move", "V3-filter",
-            "V4a-filter"]  # fmt: skip
+F1_ORDER = ["B1", "B2", "B3", "B4", "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-noreplay", "V4c", "V4c-move",
+            "V3-filter", "V4a-filter"]  # fmt: skip
 F4_SYSTEMS = ["V1", "V2", "V4a", "V4c", "V4a-filter"]
 F5_SYSTEMS = ["V2", "V4a-filter"]
 F6_SYSTEMS = ["B3", "B4", "V2", "V4a", "V4c", "V4a-filter"]
+F7_SYSTEMS = ["V4b-replay", "V4b-noreplay", "V2"]
+F8_SYSTEMS = ["B3", "B4", "V2", "V4a", "V4c", "V4a-filter"]
+# Brain systems that run on the brain2 adapters with the money rank column in the ext worlds ("-r" in the job ids).
+BRAIN_R = {"V2", "V3", "V4a", "V4b-replay", "V4b-noreplay", "V4c", "V4c-move", "V3-filter", "V4a-filter"}
+R_NOTE = (
+    "Every brain system marked -r runs on the brain2 adapters with the calculator's money rank column in the prompt "
+    "(configs/ext_r.yaml, configs/seed2_r.yaml). The brain2 design and the rank column were made after the night "
+    f"results were seen, so they are {EXTRA} as well; but the results of the -r runs in the ext worlds, the filters "
+    "V3-filter-r and V4a-filter-r included, were predicted before they ran (docs/writeup/PREDICTIONS_EXT.md, "
+    "committed in 666a7ad). One exception: V2-r on ext-1 finished at 23:54, before that commit (00:09), so its "
+    "prediction is weaker evidence."
+)
+_R = False  # True while the figures of an ext world are made: brain systems get the "-r" suffix
 
 # system -> run id. Night: planned runs as in docs/STATUS.md section 2 (V3, V4a on the base model, plan B4.6).
 NIGHT_IDS = {"B1": "b1-full", "B2": "b2-full", "B3": "b3-full", "B4": "b4-full", "V1": "v1-full", "V2": "v2-full",
-             "V3": "v3-full", "V4a": "v4a-full", "V4b-replay": "v4b-replay-full", "V4c": "v4c-full",
+             "V3": "v3-full", "V4a": "v4a-full", "V4b-replay": "v4b-replay-full", "V4b-noreplay": "v4b-noreplay-full",
+             "V4c": "v4c-full",
              "V4c-move": "v4c-move-full", "V3-filter": "v3-filter-full", "V4a-filter": "v4a-filter-full",
              "V2-shuffled": "v2-shuffled-full"}  # fmt: skip
 # Ext: configs/jobs_ext.yaml. "r" = brain2 adapters with the money rank column (configs/ext_r.yaml).
 EXT_IDS = {"B1": "ext1-b1-full", "B2": "ext1-b2-full", "B3": "ext1-b3-full", "B4": "ext1-b4-full",
            "V1": "ext1-v1-full", "V2": "ext1-v2r-full", "V3": "ext1-v3r-full", "V4a": "ext1-v4a-r-full",
-           "V4b-replay": "ext1-v4b-replay-r-full", "V4c": "ext1-v4c-r-full", "V4c-move": "ext1-v4c-move-r-full",
+           "V4b-replay": "ext1-v4b-replay-r-full", "V4b-noreplay": "ext1-v4b-noreplay-r-full", "V4c": "ext1-v4c-r-full", "V4c-move": "ext1-v4c-move-r-full",
            "V3-filter": "ext1-v3-filter-r-full", "V4a-filter": "ext1-v4a-filter-r-full",
            "V2-shuffled": "ext1-v2r-shuffled-full"}  # fmt: skip
+# ext-seed2 replication: only these six systems were run (configs/jobs_ext.yaml), no shuffled job.
+SEED2_IDS = {"B3": "seed2-b3-full", "B4": "seed2-b4-full", "V2": "seed2-v2r-full", "V4a": "seed2-v4a-r-full",
+             "V4c": "seed2-v4c-r-full", "V4a-filter": "seed2-v4a-filter-r-full"}  # fmt: skip
 
 TRIES = ["1", "1b", "2", "3", "4", "5"]
 # Gates from docs/plans/brain-reads-numbers.md: (key in the gates file, n key, bar, "min" or "max", title)
@@ -84,13 +106,18 @@ GATES = [("R1_dev_sorted", "dev_n", 87.1, "min", "R1 dev, sorted table"),
 CHANGE_SHORT = {"port_closure": "closes", "no_scrubber": "no scrubber", "new_ships": "new ships",
                 "blacklist": "blocked", "ets": "EU carbon", "port_reopen": "reopens"}  # fmt: skip
 
-EXT_PENDING = [
+EXPECTED = [
     ("ext1_F1_stream_top1", "runs/ext1-*-full/scores.json, splits.stream.all (top1, range, n)"),
     ("ext1_F2_position_test", "runs/ext1-v2r-full and runs/ext1-v2r-shuffled-full (no shuffled job in configs/jobs_ext.yaml)"),
     ("ext1_F4_learning_curve", "runs/ext1-{v1,v2r,v4a-r,v4c-r,v4a-filter-r}-full/scores.json, splits.stream.by_week"),
     ("ext1_F5_alarm", "runs/ext1-{v2r,v4a-filter-r}-full/scores.json, alarm"),
     ("ext1_F6_change_exams", "runs/ext1-{b3,b4,v2r,v4a-r,v4c-r,v4a-filter-r}-full/scores.json, "
      "change_exams.changes.<change>.rounds.own (decides, control_clean)"),
+    ("ext1_F7_forgetting", "runs/ext1-{v4b-replay-r,v4b-noreplay-r,v2r}-full/scores.json, splits.retention.by_week"),
+    ("seed2_F1_stream_top1", "runs/seed2-*-full/scores.json, splits.stream.all"),
+    ("seed2_F6_change_exams", "runs/seed2-*-full/scores.json, change_exams"),
+    ("F8_replication", "runs/ext1-*-full and runs/seed2-*-full, splits.stream.all"),
+    ("F9_control_test", "results/control_test.json"),
 ]  # fmt: skip
 
 # ---------------------------------------------------------------- small helpers
@@ -107,8 +134,26 @@ def wilson(right: int, n: int, z: float = 1.96) -> tuple[float, float] | None:
     return round(100 * max(0.0, c - h), 1), round(100 * min(1.0, c + h), 1)
 
 
+def nm(system: str) -> str:
+    """Display name; in the ext worlds the brain systems get "-r" after their id (V2 -> V2-r)."""
+    name = NAME.get(system, system)
+    if _R and system in BRAIN_R:
+        first = name.split(" ")[0]
+        name = first + "-r" + name[len(first) :]
+    return name
+
+
 def label(system: str) -> str:
-    return NAME.get(system, system) + (f" [{EXTRA}]" if system in EXTRAS else "")
+    return nm(system) + (f" [{EXTRA}]" if system in EXTRAS else "")
+
+
+def short(system: str) -> str:
+    """The system id alone, with "-r" in the ext worlds (V2-r)."""
+    return nm(system).split(" ")[0]
+
+
+def r_note() -> str:
+    return " " + R_NOTE if _R else ""
 
 
 def load_scores(runs_dir: Path, run_id: str) -> dict | None:
@@ -125,7 +170,7 @@ def load_scores(runs_dir: Path, run_id: str) -> dict | None:
 
 def collect(runs_dir: Path, ids: dict[str, str], systems: list[str], skipped: list[str]) -> dict[str, dict]:
     got = {}
-    for sys_name in systems:
+    for sys_name in [s for s in systems if s in ids]:  # a system with no planned run in this world is not "missing"
         s = load_scores(runs_dir, ids[sys_name])
         if s is None:
             skipped.append(f"{sys_name}: {runs_dir / ids[sys_name] / 'scores.json'} missing or not tier full")
@@ -163,6 +208,11 @@ def save(fig, name: str, caption: str, sources: list[str], values: list[str], ou
     return paths + [out / f"{name}.txt"]
 
 
+def few(n: int) -> str:
+    """The too-few mark of the plotted values (n < 20, as in argo.eval.metrics)."""
+    return " (too few, n < 20)" if n < 20 else ""
+
+
 def fmt_range(r) -> str:
     return f"[{r[0]:.1f}, {r[1]:.1f}]" if r else "[no range]"
 
@@ -190,7 +240,7 @@ def fig_stream(scores: dict[str, dict], prefix: str, world_text: str, out: Path)
         values.append(f"{label(sys_name)}: top-1 {a['top1']:.1f}% ({a['right']}/{a['n']}), 95% bootstrap range "
                       f"{fmt_range(r)}, run {scores[sys_name]['run_id']}")  # fmt: skip
     ax.set_yticks(range(len(systems)))
-    ax.set_yticklabels([NAME[s] + (" *" if s in EXTRAS else "") for s in reversed(systems)])
+    ax.set_yticklabels([nm(s) + (" *" if s in EXTRAS else "") for s in reversed(systems)])
     for sys_name, ls in (("B3", "--"), ("B4", ":")):
         if sys_name in scores:
             ax.axvline(scores[sys_name]["splits"]["stream"]["all"]["top1"], color=COLOR[sys_name], ls=ls, lw=0.8)
@@ -215,7 +265,7 @@ calculator B3 ({b3.get("top1", "missing")}%); the dotted line is the ceiling B4,
 rules taken from the hidden truth ({b4.get("top1", "missing")}%). Colours mark the system family: baselines grey,
 plain brain blue, notebook orange, weekly retrain green. Hatched bars marked * are {EXTRA}: the notebook used as a
 keyword filter in code, built after the night results were seen, not tuned, one run each. They are not part of the
-planned comparison. {n_txt.capitalize()}.
+planned comparison. {n_txt.capitalize()}.{r_note()}
 """
     sources = [scores[s]["_path"] for s in systems]
     return save(fig, f"{prefix}F1_stream_top1", caption, sources, values, out)
@@ -241,7 +291,12 @@ def stream_position(run_dir: Path, shuffled: bool, seed: int) -> dict:
     return {"n": n, "label_A": a, "calc_best": best}
 
 
-def fig_position(runs_dir: Path, ids: dict, prefix: str, seed: int, out: Path, skipped: list[str]) -> list[Path]:
+def fig_position(
+    runs_dir: Path, ids: dict, prefix: str, seed: int, out: Path, skipped: list[str], world_text: str = ""
+) -> list[Path]:
+    if "V2-shuffled" not in ids:
+        skipped.append(f"{prefix}F2: no shuffled job planned in this world")
+        return []
     s_sorted, s_shuf = load_scores(runs_dir, ids["V2"]), load_scores(runs_dir, ids["V2-shuffled"])
     if s_sorted is None or s_shuf is None:
         skipped.append(f"{prefix}F2: needs {ids['V2']} and {ids['V2-shuffled']} (tier full) in {runs_dir}")
@@ -270,7 +325,7 @@ def fig_position(runs_dir: Path, ids: dict, prefix: str, seed: int, out: Path, s
             values.append(f"{cond}: {k} {v:.1f}% ({p[k]}/{p['n']} non-automatic stream emails), Wilson {fmt_range(w)}")
         xs = [i + (j - 0.5) * 0.38 for i in range(3)]
         ax.bar(xs, vals, width=0.36, color=col, edgecolor=COLOR["V2"], hatch=hatch, linewidth=0.8,
-               label=f"V2, {cond} table")  # fmt: skip
+               label=f"{short('V2')}, {cond} table")  # fmt: skip
         ax.errorbar(xs, vals, yerr=[lo, hi], fmt="none", ecolor="black", elinewidth=0.7, capsize=1.5)
         for x, v, h in zip(xs, vals, hi, strict=True):
             ax.text(x, v + h + 1.5, f"{v:.0f}", ha="center", va="bottom", fontsize=6)
@@ -281,17 +336,33 @@ def fig_position(runs_dir: Path, ids: dict, prefix: str, seed: int, out: Path, s
     ax.set_yticks(range(0, 101, 20))
     ax.grid(axis="x", visible=False)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.28), ncol=2, frameon=False)
+    shuf = pos["shuffled"]
+    a_shuf, best_shuf = 100 * shuf["label_A"] / shuf["n"], 100 * shuf["calc_best"] / shuf["n"]
+    if a_shuf > best_shuf:
+        verdict = (f"With shuffled rows {short('V2')} still takes the first row shown in {a_shuf:.1f}% of emails, but "
+                   f"that row is the calculator's best in only {best_shuf:.1f}%. {short('V2')} learned the position of "
+                   "the answer, not the numbers in the table.")  # fmt: skip
+    else:
+        verdict = (f"With shuffled rows {short('V2')} takes the first row shown in only {a_shuf:.1f}% of emails and "
+                   f"the calculator's best ship in {best_shuf:.1f}%: it finds the best row wherever it is shown, so it "
+                   "does not just copy the position.")  # fmt: skip
+        if _R:
+            verdict += (" The shuffled rows still carry the money rank column, which names the best row, so this "
+                        "shows that the brain follows the rank label; it does not show that it compares the money "
+                        "numbers itself.")  # fmt: skip
+    trained = (
+        "best first, as in training"
+        if not _R
+        else "best first, as in the stream; this adapter was trained on shuffled rows with the rank column"
+    )
     caption = f"""
-Position test for the trained brain V2. The same adapter answers the stream twice: once with the ship table sorted
-by money (best first, as in training) and once with the rows in a seeded random order (V2-shuffled). Left: top-1
+Position test for the trained brain {short("V2")} on {world_text}. The same adapter answers the stream twice: once with
+the ship table sorted by money ({trained}) and once with the rows in a seeded random order (shuffled). Left: top-1
 accuracy on all {top["sorted"]["n"]} stream emails, with the 95% bootstrap range from scores.json. Middle and right:
 on the {pos["sorted"]["n"]} stream emails that need a model decision (not answered automatically), the share of
 choices that are the first row shown (label A) and the share that are the calculator's best ship, with 95% Wilson
-ranges. With sorted rows both shares are the same thing. With shuffled rows V2 still takes the first row shown in
-{100 * pos["shuffled"]["label_A"] / pos["shuffled"]["n"]:.1f}% of emails, but that row is the calculator's best in
-only {100 * pos["shuffled"]["calc_best"] / pos["shuffled"]["n"]:.1f}%. V2 learned the position of the answer, not
-the numbers in the table. The shares are recomputed from log.jsonl with the rules of scripts/shuffle_position.py
-(shuffle seed {seed}); nothing is written to the run folders.
+ranges. With sorted rows both shares are the same thing. {verdict} The shares are recomputed from log.jsonl with
+the rules of scripts/shuffle_position.py (shuffle seed {seed}); nothing is written to the run folders.{r_note()}
 """
     sources = [s_sorted["_path"], s_shuf["_path"], str(runs_dir / ids["V2"] / "log.jsonl"),
                str(runs_dir / ids["V2-shuffled"] / "log.jsonl")]  # fmt: skip
@@ -430,7 +501,7 @@ def fig_curve(scores: dict[str, dict], prefix: str, world_text: str, out: Path) 
         for w in ws:
             n_week.setdefault(w, bw[w]["n"])
         values += [f"{label(sys_name)} week {w}: {bw[w]['top1']}% ({bw[w]['right']}/{bw[w]['n']}), Wilson "
-                   f"{fmt_range(r)}" for w, r in zip(ws, rs, strict=True)]  # fmt: skip
+                   f"{fmt_range(r)}{few(bw[w]['n'])}" for w, r in zip(ws, rs, strict=True)]  # fmt: skip
     marks = change_marks(ax, next(iter(scores.values())).get("change_weeks") or {}) if scores else []
     weeks = sorted(n_week)
     ax.set_xticks(weeks)
@@ -454,7 +525,7 @@ lines mark the week in which a change happens in the simulated company ({"; ".jo
 plain brain blue, notebook orange, weekly retrain green; the dashed line is V4a-filter, an {EXTRA} system (built
 after the night results were seen, not tuned, one run). A learning system should recover after each change; a system that only
 copies the calculator moves with the calculator.{same} Weekly n is between {min(n_week.values()) if n_week else 0}
-and {max(n_week.values()) if n_week else 0}, so single weeks have wide ranges.
+and {max(n_week.values()) if n_week else 0}, so single weeks have wide ranges.{r_note()}
 """
     sources = [scores[s]["_path"] for s in systems]
     return save(fig, f"{prefix}F4_learning_curve", caption, sources, values, out)
@@ -475,11 +546,12 @@ def fig_alarm(scores: dict[str, dict], prefix: str, world_text: str, out: Path) 
         fw = [w for w in ws if al[w]["flag"]]
         ax.scatter(fw, [al[w]["share"] for w in fw], s=46, facecolors="none", edgecolors="#b2182b", linewidths=1.0,
                    zorder=5)  # fmt: skip
-        flagged.append(f"{NAME[sys_name]}: week {', '.join(map(str, fw)) or 'none'}")
+        flagged.append(f"{nm(sys_name)}: week {', '.join(map(str, fw)) or 'none'}")
         for w in ws:
             n_week.setdefault(w, al[w]["n"])
         values += [f"{label(sys_name)} week {w}: accepted {al[w]['share']}% ({al[w]['accepted']}/{al[w]['n']}), "
-                   f"p={al[w]['p']}, flag={al[w]['flag']}, Wilson {fmt_range(r)}" for w, r in zip(ws, rs, strict=True)]  # fmt: skip
+                   f"p={al[w]['p']}, flag={al[w]['flag']}, Wilson {fmt_range(r)}{few(al[w]['n'])}"
+                   for w, r in zip(ws, rs, strict=True)]  # fmt: skip
     marks = change_marks(ax, next(iter(scores.values())).get("change_weeks") or {}) if scores else []
     week6 = (
         " In the night run, week 6 is the week Alexandria reopens and the ship Alster Bay is sold (memo DOC-006; "
@@ -500,7 +572,7 @@ Drift alarm on {world_text}. For each stream week, the share of the system's sug
 with a 95% Wilson band. The alarm needs no hidden labels: it uses only the operator's replies. A week is flagged (red
 circle) when its share is clearly below the weeks before it (one-sided binomial test, p < 0.05, stored in
 scores.json under alarm). Flagged weeks: {"; ".join(flagged)}. Dotted lines mark the changes ({"; ".join(marks)}).
-V4a-filter is {EXTRA} (built after the night results were seen, not tuned, one run).{week6}
+V4a-filter is {EXTRA} (built after the night results were seen, not tuned, one run).{week6}{r_note()}
 """
     sources = [scores[s]["_path"] for s in systems]
     return save(fig, f"{prefix}F5_alarm", caption, sources, values, out)
@@ -533,11 +605,11 @@ def fig_change_exams(scores: dict[str, dict], prefix: str, world_text: str, out:
                             mfc=face, mec=COLOR[sys_name], ecolor=COLOR[sys_name], elinewidth=0.7,
                             ls="none", capsize=0)  # fmt: skip
                 values.append(f"{ch} {rnd} {label(sys_name)} {kind}: {a['top1']}% ({a['right']}/{a['n']}), "
-                              f"range {fmt_range(r)}")  # fmt: skip
+                              f"range {fmt_range(r)}{few(a['n'])}")  # fmt: skip
         lab = scores[systems[0]]["change_exams"]["changes"][ch].get("label", ch)
         ax.set_title(lab, pad=2, fontsize=6.5)
         ax.set_yticks(range(len(systems)))
-        ax.set_yticklabels([NAME[s].split(" ")[0] + ("*" if s in EXTRAS else "") for s in reversed(systems)])
+        ax.set_yticklabels([nm(s).split(" ")[0] + ("*" if s in EXTRAS else "") for s in reversed(systems)])
         ax.set_xlim(-5, 105)
         ax.set_xticks([0, 50, 100])
         ax.grid(axis="y", visible=False)
@@ -558,27 +630,277 @@ the exam has emails where the change decides the right answer (filled dot) and c
 and weeks that no change decides (open dot). A system that learned a change scores high on both; a system that
 over-applies it scores high on "decides" but low on the controls; a system that missed it scores low on "decides".
 Whiskers are the 95% bootstrap range stored in scores.json (change_exams.changes.<change>.rounds.{rnd}). n for
-"decides" per change: {", ".join(ns)}; clean controls have fewer emails (see plotted values). Systems: B3 calculator,
+"decides" per change: {", ".join(ns)}; clean controls have fewer emails (see plotted values, where n < 20 is
+marked too few). Systems: B3 calculator,
 B4 ceiling, V2 brain2 adapter with the money rank column, V4a notebook + corrections on that brain, V4c weekly retrain
-with notebook, V4a-filter* = {EXTRA}.
+with notebook, V4a-filter* = {EXTRA}.{r_note()}
 """
     sources = [scores[s]["_path"] for s in systems]
     return save(fig, f"{prefix}F6_change_exams", caption, sources, values, out)
 
 
+# ---------------------------------------------------------------- F7 forgetting
+
+
+def retention_choices(run_dir: Path) -> dict[str, dict[int, tuple[str | None, bool]]]:
+    """request id -> round -> (first choice, answered automatically), from log.jsonl. Read only."""
+    out: dict = {}
+    p = run_dir / "log.jsonl"
+    if not p.exists():
+        return out
+    for line in p.read_text().splitlines():
+        r = json.loads(line)
+        if r.get("kind") == "decision" and r.get("split") == "retention":
+            out.setdefault(r["request_id"], {})[int(r.get("week") or 0)] = (r.get("choice"), bool(r.get("automatic")))
+    return out
+
+
+def fig_forgetting(scores: dict[str, dict], runs_dir: Path, prefix: str, world_text: str, out: Path) -> list[Path]:
+    systems = [s for s in F7_SYSTEMS if s in scores and scores[s]["splits"].get("retention")]
+    if not systems:
+        return []
+    plt = plt_setup()
+    fig, ax = plt.subplots(figsize=(3.4, 2.3))
+    dodge = {s: (i - (len(systems) - 1) / 2) * 0.35 for i, s in enumerate(systems)}
+    values, sources, rounds_seen, n_round = [], [], set(), {}
+    choices = {}
+    for sys_name in systems:
+        sc = scores[sys_name]
+        bw = {int(w): v for w, v in sc["splits"]["retention"]["by_week"].items() if str(w).isdigit()}
+        ws = sorted(bw)
+        rounds_seen.update(ws)
+        xs = [w + dodge[sys_name] for w in ws]
+        ys = [bw[w]["top1"] for w in ws]
+        rs = [wilson(bw[w]["right"], bw[w]["n"]) for w in ws]
+        style = line_style(sys_name) | {"marker": {"V4b-replay": "^", "V4b-noreplay": "v"}.get(sys_name, "s")}
+        ax.errorbar(xs, ys, yerr=[[y - r[0] for y, r in zip(ys, rs, strict=True)],
+                                  [r[1] - y for y, r in zip(ys, rs, strict=True)]],
+                    ecolor=style["color"], elinewidth=0.7, capsize=1.5,
+                    label=label(sys_name) + ("" if len(ws) > 1 else " (round 0 only)"), **style)  # fmt: skip
+        for w, r in zip(ws, rs, strict=True):
+            n_round.setdefault(w, bw[w]["n"])
+            values.append(f"{label(sys_name)} round {w}: {bw[w]['top1']}% ({bw[w]['right']}/{bw[w]['n']}), Wilson "
+                          f"{fmt_range(r)}{few(bw[w]['n'])}, run {sc['run_id']}")  # fmt: skip
+        sources.append(sc["_path"])
+        run_dir = Path(sc["_path"]).parent
+        choices[sys_name] = retention_choices(run_dir)
+        if choices[sys_name]:
+            sources.append(str(run_dir / "log.jsonl"))
+    # Same first choice in every round (per system) and between the two V4b runs (per round), from log.jsonl.
+    checks = []
+    for sys_name in systems:
+        ch = choices[sys_name]
+        multi = [rid for rid, by in ch.items() if len(by) > 1]
+        if multi:
+            same = sum(len({c for c, _ in ch[rid].values()}) == 1 for rid in multi)
+            checks.append(f"{nm(sys_name)} gives the same first choice in all its rounds on {same} of {len(multi)} "
+                          "exam emails")  # fmt: skip
+    if "V4b-replay" in choices and "V4b-noreplay" in choices:
+        a, b = choices["V4b-replay"], choices["V4b-noreplay"]
+        pairs = [(rid, w) for rid in a for w in a[rid] if w in b.get(rid, {})]
+        same = sum(a[rid][w][0] == b[rid][w][0] for rid, w in pairs)
+        checks.append(f"replay and no replay give the same first choice on {same} of {len(pairs)} (email, round) pairs")
+    all_same = bool(checks) and all(" on " in c and c.split(" on ")[1].split(" of ")[0]
+                                    == c.split(" of ")[-1].split(" ")[0] for c in checks)  # fmt: skip
+    if all_same:
+        verdict = ("So the exam shows no forgetting, but it also cannot show that replay protects old skills: on these "
+                   "emails the weekly retrains changed no first choice, so there was nothing to forget.")  # fmt: skip
+    else:
+        verdict = "Some first choices change between rounds; the plotted values give the size of the change."
+    auto = ""
+    ref = next(iter(choices.values()), {})
+    if ref:
+        n_auto = sum(by.get(0, (None, False))[1] for by in ref.values())
+        auto = f" {n_auto} of the {len(ref)} exam emails are answered automatically (one ship or none fits), in every round."
+    ax.set_xticks(sorted(rounds_seen))
+    ax.set_xticklabels([f"round {w}\n{'start' if w == 0 else f'after week {w}'}\nn={n_round[w]}" for w in sorted(rounds_seen)],
+                       fontsize=5.5)  # fmt: skip
+    ax.set_ylabel("Retention exam top-1 (%)")
+    ax.set_ylim(50, 100)
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.38), ncol=2, frameon=False)
+    if prefix == "night_":
+        prior = " The same flat result was seen in the night run before (docs/STATUS.md, section 5)."
+    else:
+        prior = (" Predicted before the run (docs/writeup/PREDICTIONS_EXT.md, section 1, committed in 666a7ad): no "
+                 "clear difference between replay and no replay, both within 2 emails of their round-0 value.")  # fmt: skip
+    caption = f"""
+Forgetting on {world_text}. The retention exam has {next(iter(n_round.values()), 0)} old emails from the history
+weeks (probes/retention). It is asked at the start (round 0), after stream week 4 and after week 8, but only to
+systems whose brain changes during the stream (src/argo/eval/harness.py, brain_changes). V4b retrains the adapter
+every week, once with replay (2 old emails per new one) and once without. {short("V2")} never changes its brain, so it
+has round 0 only; its point is the reference. Points are shifted sideways so that equal values stay visible;
+whiskers are 95% Wilson ranges from right / n in scores.json (splits.retention.by_week). Checks from log.jsonl:
+{"; ".join(checks) or "none"}.{auto} {verdict}{prior}{r_note()}
+"""
+    return save(fig, f"{prefix}F7_forgetting", caption, sources, values, out)
+
+
+# ---------------------------------------------------------------- F8 replication
+
+
+def fig_replication(ext: dict[str, dict], seed2: dict[str, dict], out: Path) -> list[Path]:
+    systems = [s for s in F8_SYSTEMS if s in ext and s in seed2]
+    if not systems:
+        return []
+    global _R
+    _R = True
+    plt = plt_setup()
+    from matplotlib.patches import Patch
+
+    fig, ax = plt.subplots(figsize=(3.4, 0.42 * len(systems) + 1.0))
+    values, ns = [], {"ext-1": set(), "ext-seed2": set()}
+    for i, sys_name in enumerate(systems):
+        y = len(systems) - 1 - i
+        extra = sys_name in EXTRAS
+        for world, sc, off, alpha in (("ext-1", ext, 0.2, 1.0), ("ext-seed2", seed2, -0.2, 0.45)):
+            a = sc[sys_name]["splits"]["stream"]["all"]
+            r = a.get("range")
+            ax.barh(y + off, a["top1"], height=0.38, color="white" if extra else COLOR[sys_name], alpha=alpha,
+                    edgecolor=COLOR[sys_name], hatch="/////" if extra else None, linewidth=0.8)  # fmt: skip
+            if r:
+                ax.errorbar(a["top1"], y + off, xerr=[[a["top1"] - r[0]], [r[1] - a["top1"]]], fmt="none",
+                            ecolor="black", elinewidth=0.7, capsize=1.5)  # fmt: skip
+            ax.text((r[1] if r else a["top1"]) + 1.2, y + off, f"{a['top1']:.1f}", va="center", fontsize=5.5)
+            ns[world].add(a["n"])
+            values.append(f"{world} {label(sys_name)}: top-1 {a['top1']:.1f}% ({a['right']}/{a['n']}), 95% bootstrap "
+                          f"range {fmt_range(r)}, run {sc[sys_name]['run_id']}")  # fmt: skip
+        d = seed2[sys_name]["splits"]["stream"]["all"]["top1"] - ext[sys_name]["splits"]["stream"]["all"]["top1"]
+        values.append(f"{label(sys_name)}: ext-seed2 minus ext-1 = {d:+.1f} points (different emails, not paired)")
+    ax.set_yticks(range(len(systems)))
+    ax.set_yticklabels([nm(s) + (" *" if s in EXTRAS else "") for s in reversed(systems)])
+    ax.set_xlim(0, 108)
+    ax.set_xlabel("Stream top-1 (%)")
+    ax.grid(axis="y", visible=False)
+    n1, n2 = (", ".join(map(str, sorted(ns[w]))) for w in ("ext-1", "ext-seed2"))
+    handles = [Patch(color="#636363", label=f"ext-1 (n = {n1})"),
+               Patch(color="#636363", alpha=0.45, label=f"ext-seed2 (n = {n2})"),
+               Patch(facecolor="white", edgecolor=COLOR["V4a"], hatch="/////", label="* " + EXTRA)]  # fmt: skip
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.42, -0.14), ncol=3, frameon=False,
+              handlelength=1.2, columnspacing=0.8)  # fmt: skip
+
+    def order(sc: dict) -> str:
+        ranked = sorted(systems, key=lambda s: -sc[s]["splits"]["stream"]["all"]["top1"])
+        return " > ".join(f"{nm(s).split(' ')[0]} {sc[s]['splits']['stream']['all']['top1']:.1f}" for s in ranked)
+
+    caption = f"""
+Replication. Stream top-1 of the six systems that were run on both extended worlds: ext-1 (dark bars, n = {n1}) and
+ext-seed2 (light bars, n = {n2}), which has the same company and rules but new emails made with another seed
+(docs/DATA_EXT.md). Whiskers are the 95% bootstrap range over emails from each run's scores.json
+(splits.stream.all.range). The two worlds have different emails, so the ranges are not paired; compare each system
+with B3 inside one world (python -m argo.eval.metrics --compare). Observed order, ext-1: {order(ext)}. Observed
+order, ext-seed2: {order(seed2)}. Predicted order for both worlds (docs/writeup/PREDICTIONS_EXT.md, section 3):
+V4a-filter-r > B3 >= V2-r > V4a-r ≈ V4c-r. B3 and B4 are code, so their numbers equal the validator's
+(docs/DATA_EXT.md). Hatched bars marked * are {EXTRA}.{r_note()}
+"""
+    sources = [ext[s]["_path"] for s in systems] + [seed2[s]["_path"] for s in systems]
+    return save(fig, "F8_replication", caption, sources, values, out)
+
+
+# ---------------------------------------------------------------- F9 control test
+
+
+def fig_control(path: Path, out: Path, skipped: list[str]) -> list[Path]:
+    if not path.exists():
+        skipped.append(f"F9: {path} missing")
+        return []
+    c = json.loads(path.read_text())
+    worlds = list(c.get("worlds") or {})
+    if not worlds or not c.get("summary"):
+        skipped.append(f"F9: {path} has no summary")
+        return []
+    plt = plt_setup()
+    from matplotlib.lines import Line2D
+
+    fig, axes = plt.subplots(1, len(worlds), figsize=(3.4, 2.3), sharey=True, squeeze=False)
+    values, n_stream, n_seeds = [], {}, set()
+    col = COLOR["V4a-filter"]
+    for ax, world in zip(axes[0], worlds, strict=True):
+        for undo, face, ls, off in ((False, "white", "--", -0.25), (True, col, "-", 0.25)):
+            rows = sorted((e for e in c["summary"] if e["world"] == world and e["undo"] == undo), key=lambda e: e["p"])
+            if not rows:
+                continue
+            xs, ys, lo, hi = [], [], [], []
+            for e in rows:
+                st = e["stream_top1"]
+                x = 100 * e["p"] + off
+                runs = [r for r in c.get("runs", []) if r["world"] == world and r["p"] == e["p"] and r["undo"] == undo]
+                if not runs and e["p"] == 0:  # p = 0 has nothing to undo: both lines share the one run without undo
+                    runs = [r for r in c.get("runs", []) if r["world"] == world and r["p"] == 0]
+                if st["n_seeds"] > 1:
+                    r_lo, r_hi, kind = st["min"], st["max"], f"min to max over {st['n_seeds']} seeds"
+                    ax.scatter([x] * len(runs), [r["splits"]["stream"]["top1"] for r in runs], s=4, color=col,
+                               alpha=0.35, lw=0, zorder=2)  # fmt: skip
+                else:
+                    rng = runs[0]["splits"]["stream"].get("range") if runs else None
+                    r_lo, r_hi = rng if rng else (st["mean"], st["mean"])
+                    kind = "one run, 95% bootstrap range over emails" if rng else "one run, no range"
+                xs.append(x)
+                ys.append(st["mean"])
+                lo.append(st["mean"] - r_lo)
+                hi.append(r_hi - st["mean"])
+                n_stream[world] = e["n_stream"]
+                n_seeds.add(st["n_seeds"])
+                values.append(
+                    f"{world} p={e['p']:.2f} undo={undo}: stream top-1 mean {st['mean']}% (n = {e['n_stream']} emails "
+                    f"per run), range [{r_lo}, {r_hi}] ({kind}); weekly top-1 mean {e['weekly_top1']['mean']}% "
+                    f"(n = {e['n_weekly']}); wrong corrections injected mean {e['injected']['mean']}; wrong notebook "
+                    f"entries still active at the end mean {e['wrong_entries_active_at_end']['mean']}"
+                )
+            ax.errorbar(xs, ys, yerr=[lo, hi], color=col, ls=ls, lw=1.2, marker="o", ms=3.2, mfc=face, mec=col,
+                        ecolor=col, elinewidth=0.7, capsize=1.5, zorder=3)  # fmt: skip
+        ax.set_title(f"{world}\nn = {n_stream.get(world, '?')} emails per run", pad=3)
+        ax.set_xticks([round(100 * p) for p in c.get("ps", [])])
+        ax.set_xlim(-1.5, 100 * max(c.get("ps", [0.1])) + 1.5)
+        ax.grid(axis="x", visible=False)
+    axes[0][0].set_ylabel("Stream top-1 (%)")
+    axes[0][0].set_ylim(40, 100)
+    fig.supxlabel("Wrong corrections p (% of stream emails)", fontsize=7, y=0.08)
+    fig.legend(handles=[Line2D([], [], color=col, ls="--", marker="o", mfc="white", ms=3.2, label="no undo"),
+                        Line2D([], [], color=col, ls="-", marker="o", ms=3.2, label="undo by entry id"),
+                        Line2D([], [], color=col, alpha=0.35, marker="o", ls="none", ms=2, label="one seed")],
+               loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.06))  # fmt: skip
+    fig.tight_layout(rect=(0, 0.08, 1, 1), w_pad=0.8)
+    check = ""
+    for key, v in (c.get("checks") or {}).items():
+        if v.get("checked"):
+            check += (f" Check {key}: with p = 0 the fake ranker gives the same first choice as the real night run "
+                      f"{v.get('night_run')} on {v.get('same_first_choice')} of {v.get('emails')} emails.")  # fmt: skip
+    caption = f"""
+Control test: can a person undo wrong teaching? V4a-filter (the notebook used as a keyword filter in code, {EXTRA})
+gets wrong operator corrections on purpose: with probability p per stream email the operator "corrects" it with a
+wrong ship and a made-up reason (kinds: {", ".join(c.get("kinds", []))}). Without undo the wrong notebook entries stay;
+with undo they are retired by their id at the end of each week. To make 10 seeds affordable, the first-line ranker
+is fake (no model), so this tests the notebook and the undo, not the brain (scripts/control_test.py). Points are the
+mean over seeds; whiskers for p > 0 are min to max over the {max(n_seeds)} seeds (the spread over seeds, not a 95%
+range); small dots are single seeds. p = 0 is one run shared by both lines (there is nothing to undo); its whisker
+is the 95% bootstrap range over its emails. The control
+test was designed after the night results were seen and was not predicted in docs/writeup/PREDICTIONS_EXT.md.{check}
+"""
+    return save(fig, "F9_control_test", caption, [str(path)], values, out)
+
+
 # ---------------------------------------------------------------- main
 
 
-def make_world(world: str, runs_dir: Path, out: Path, seed: int, skipped: list[str]) -> list[Path]:
-    ids = NIGHT_IDS if world == "night" else EXT_IDS
-    prefix = "night_" if world == "night" else "ext1_"
-    world_text = ("the night run on Paul's simulated company, data version 1" if world == "night"
-                  else "our extended world ext-1 (docs/DATA_EXT.md)")  # fmt: skip
+WORLDS = {
+    "night": ("night_", NIGHT_IDS, "the night run on Paul's simulated company, data version 1"),
+    "ext": ("ext1_", EXT_IDS, "our extended world ext-1 (docs/DATA_EXT.md)"),
+    "seed2": ("seed2_", SEED2_IDS, "our replication world ext-seed2 (same company and rules as ext-1, new emails; "
+              "docs/DATA_EXT.md)"),
+}  # fmt: skip
+
+
+def make_world(world: str, runs_dir: Path, out: Path, seed: int, skipped: list[str]) -> tuple[list[Path], dict]:
+    """F1, F2, F4 to F7 of one world (each where its runs exist). Returns the figures and the loaded scores."""
+    global _R
+    prefix, ids, world_text = WORLDS[world]
+    _R = world != "night"
     made: list[Path] = []
     s1 = collect(runs_dir, ids, F1_ORDER, skipped)
     if s1:
         made += fig_stream(s1, prefix, world_text, out)
-    made += fig_position(runs_dir, ids, prefix, seed, out, skipped)
+    made += fig_position(runs_dir, ids, prefix, seed, out, skipped, world_text)
     s4 = {k: v for k, v in s1.items() if k in F4_SYSTEMS}
     made += fig_curve(s4, prefix, world_text, out) if s4 else []
     if not s4:
@@ -587,24 +909,31 @@ def make_world(world: str, runs_dir: Path, out: Path, seed: int, skipped: list[s
     made += fig_alarm(s5, prefix, world_text, out) if s5 else []
     if not s5:
         skipped.append(f"{prefix}F5: none of {', '.join(F5_SYSTEMS)} has a run")
-    if world == "ext":
+    if world != "night":
         s6 = {k: v for k, v in s1.items() if k in F6_SYSTEMS}
         if s6:
             made += fig_change_exams(s6, prefix, world_text, out)
         else:
-            skipped.append("ext1_F6: no change-exam run found")
-    return made
+            skipped.append(f"{prefix}F6: no change-exam run found")
+    s7 = {k: v for k, v in s1.items() if k in F7_SYSTEMS}
+    if any(k.startswith("V4b") for k in s7):
+        made += fig_forgetting(s7, runs_dir, prefix, world_text, out)
+    else:
+        skipped.append(f"{prefix}F7: no V4b run in this world")
+    _R = False
+    return made, s1
 
 
 def write_index(out: Path, made: list[Path], skipped: list[str]) -> Path:
     lines = ["Paper figures, made by scripts/paper_figures.py. Each figure has a .png, a .svg and a .txt caption.", ""]
     lines += ["Figures in this folder:"] + [f"- {p.name}" for p in sorted(out.glob("*.png"))]
     lines += ["", "Made by the last call:"] + [f"- {p.name}" for p in made if p.suffix == ".png"]
-    lines += ["", "Skipped (missing run folders or files):"] + [f"- {s}" for s in skipped or ["nothing"]]
-    pending = [(name, src) for name, src in EXT_PENDING if not (out / f"{name}.png").exists()]
+    lines += ["", "Skipped (missing run folders or files, or not planned in that world):"]
+    lines += [f"- {s}" for s in skipped or ["nothing"]]
+    pending = [(name, src) for name, src in EXPECTED if not (out / f"{name}.png").exists()]
     if pending:
-        lines += ["", "Extended world, not made yet (the ext queue is still running):"]
-        lines += [f"- [[EXT: {name}.png/.svg/.txt, filled by {src}; make with --world ext]]" for name, src in pending]
+        lines += ["", "Expected but not made yet (their runs or files are missing):"]
+        lines += [f"- [[EXT: {name}.png/.svg/.txt, filled by {src}; make with --world all]]" for name, src in pending]
     p = out / "index.txt"
     p.write_text("\n".join(lines) + "\n")
     return p
@@ -612,19 +941,28 @@ def write_index(out: Path, made: list[Path], skipped: list[str]) -> Path:
 
 def main(argv: list[str] | None = None) -> list[Path]:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--world", choices=["night", "ext", "all"], default="night")
+    ap.add_argument("--world", choices=["night", "ext", "seed2", "all"], default="night")
     ap.add_argument("--night-runs", default=str(NIGHT_RUNS))
     ap.add_argument("--ext-runs", default=str(EXT_RUNS))
-    ap.add_argument("--results", default=str(RESULTS), help="folder with brain2_try*_gates.json")
+    ap.add_argument("--results", default=str(RESULTS), help="folder with brain2_try*_gates.json and control_test.json")
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--seed", type=int, default=20261120, help="shuffle seed of V2-shuffled (configs/night.yaml)")
     a = ap.parse_args(argv)
     out, skipped, made = Path(a.out), [], []
+    loaded: dict[str, dict] = {}
     if a.world in ("night", "all"):
-        made += make_world("night", Path(a.night_runs), out, a.seed, skipped)
-        made += fig_tries(Path(a.results), out, skipped, night_reference(Path(a.night_runs)))
-    if a.world in ("ext", "all"):
-        made += make_world("ext", Path(a.ext_runs), out, a.seed, skipped)
+        m, _ = make_world("night", Path(a.night_runs), out, a.seed, skipped)
+        made += m + fig_tries(Path(a.results), out, skipped, night_reference(Path(a.night_runs)))
+    for world in ("ext", "seed2"):
+        if a.world in (world, "all"):
+            m, loaded[world] = make_world(world, Path(a.ext_runs), out, a.seed, skipped)
+            made += m
+    if a.world == "all":
+        f8 = fig_replication(loaded.get("ext", {}), loaded.get("seed2", {}), out)
+        if not f8:
+            skipped.append("F8: no system has a full run on both ext-1 and ext-seed2")
+        made += f8
+        made += fig_control(Path(a.results) / "control_test.json", out, skipped)
     made.append(write_index(out, made, skipped))
     for p in made:
         print("wrote", p)

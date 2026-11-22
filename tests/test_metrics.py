@@ -183,3 +183,14 @@ def test_first_line_run_scores_pauls_b3_number(tmp_path):
     assert learner["splits"]["retention"]["all"]["n"] == 98 * 3
     assert learner["costs"]["notebook_final"] > 0
     assert set(learner["alarm"]) == {str(w) for w in range(1, 9)}
+
+
+def test_compare_runs_uses_change_rounds(monkeypatch):
+    """compare_runs must select change-exam rounds through rows_of (it returned n=0 for change@own before)."""
+    from argo.eval import metrics as m
+
+    rows = [{"kind": "decision", "split": "change", "round": "own", "request_id": "X1", "choice": "A"},
+            {"kind": "decision", "split": "change", "round": "end", "request_id": "X1", "choice": "A"},
+            {"kind": "decision", "split": "stream", "request_id": "S1", "choice": "A"}]  # fmt: skip
+    got = m.rows_of(m.decisions(rows), "change@own")
+    assert [r["round"] for r in got] == ["own"]

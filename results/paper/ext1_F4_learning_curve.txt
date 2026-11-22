@@ -1,0 +1,52 @@
+Figure ext1_F4_learning_curve
+
+Stream top-1 per week on our extended world ext-1 (docs/DATA_EXT.md). Each point is one stream week; the shaded band is the 95% Wilson range from right / n of that week. Points are shifted slightly sideways so that lines that agree stay visible. Dotted vertical lines mark the week in which a change happens in the simulated company (closes = week 1; no scrubber = week 2; new ships = week 3; blocked = week 4; EU carbon = week 5; reopens = week 6). Colours as in F1: plain brain blue, notebook orange, weekly retrain green; the dashed line is V4a-filter, an extra (post-hoc) system (built after the night results were seen, not tuned, one run). A learning system should recover after each change; a system that only copies the calculator moves with the calculator. Weekly n is between 35 and 49, so single weeks have wide ranges. Every brain system marked -r runs on the brain2 adapters with the calculator's money rank column in the prompt (configs/ext_r.yaml, configs/seed2_r.yaml). The brain2 design and the rank column were made after the night results were seen, so they are extra (post-hoc) as well; but the results of the -r runs in the ext worlds, the filters V3-filter-r and V4a-filter-r included, were predicted before they ran (docs/writeup/PREDICTIONS_EXT.md, committed in 666a7ad). One exception: V2-r on ext-1 finished at 23:54, before that commit (00:09), so its prediction is weaker evidence.
+
+Source files:
+- /Users/ammaridriz/argo-brain2/runs/ext1-v1-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/ext1-v2r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/ext1-v4a-r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/ext1-v4c-r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/ext1-v4a-filter-r-full/scores.json
+
+Plotted values:
+- V1 base model week 1: 41.9% (18/43), Wilson [28.4, 56.7]
+- V1 base model week 2: 38.1% (16/42), Wilson [25.0, 53.2]
+- V1 base model week 3: 27.5% (11/40), Wilson [16.1, 42.8]
+- V1 base model week 4: 26.5% (13/49), Wilson [16.2, 40.3]
+- V1 base model week 5: 28.6% (10/35), Wilson [16.3, 45.1]
+- V1 base model week 6: 27.8% (10/36), Wilson [15.8, 44.0]
+- V1 base model week 7: 42.2% (19/45), Wilson [29.0, 56.7]
+- V1 base model week 8: 26.8% (11/41), Wilson [15.7, 41.9]
+- V2-r trained brain week 1: 74.4% (32/43), Wilson [59.8, 85.1]
+- V2-r trained brain week 2: 76.2% (32/42), Wilson [61.5, 86.5]
+- V2-r trained brain week 3: 77.5% (31/40), Wilson [62.5, 87.7]
+- V2-r trained brain week 4: 53.1% (26/49), Wilson [39.4, 66.3]
+- V2-r trained brain week 5: 65.7% (23/35), Wilson [49.2, 79.2]
+- V2-r trained brain week 6: 83.3% (30/36), Wilson [68.1, 92.1]
+- V2-r trained brain week 7: 64.4% (29/45), Wilson [49.8, 76.8]
+- V2-r trained brain week 8: 65.9% (27/41), Wilson [50.5, 78.4]
+- V4a-r notebook + corr. week 1: 65.1% (28/43), Wilson [50.2, 77.6]
+- V4a-r notebook + corr. week 2: 71.4% (30/42), Wilson [56.4, 82.8]
+- V4a-r notebook + corr. week 3: 77.5% (31/40), Wilson [62.5, 87.7]
+- V4a-r notebook + corr. week 4: 53.1% (26/49), Wilson [39.4, 66.3]
+- V4a-r notebook + corr. week 5: 54.3% (19/35), Wilson [38.2, 69.5]
+- V4a-r notebook + corr. week 6: 77.8% (28/36), Wilson [61.9, 88.3]
+- V4a-r notebook + corr. week 7: 60.0% (27/45), Wilson [45.5, 73.0]
+- V4a-r notebook + corr. week 8: 58.5% (24/41), Wilson [43.4, 72.2]
+- V4c-r retrain + notebook week 1: 65.1% (28/43), Wilson [50.2, 77.6]
+- V4c-r retrain + notebook week 2: 76.2% (32/42), Wilson [61.5, 86.5]
+- V4c-r retrain + notebook week 3: 77.5% (31/40), Wilson [62.5, 87.7]
+- V4c-r retrain + notebook week 4: 51.0% (25/49), Wilson [37.5, 64.4]
+- V4c-r retrain + notebook week 5: 68.6% (24/35), Wilson [52.0, 81.4]
+- V4c-r retrain + notebook week 6: 75.0% (27/36), Wilson [58.9, 86.2]
+- V4c-r retrain + notebook week 7: 64.4% (29/45), Wilson [49.8, 76.8]
+- V4c-r retrain + notebook week 8: 65.9% (27/41), Wilson [50.5, 78.4]
+- V4a-filter-r [extra (post-hoc)] week 1: 76.7% (33/43), Wilson [62.3, 86.8]
+- V4a-filter-r [extra (post-hoc)] week 2: 81.0% (34/42), Wilson [66.7, 90.0]
+- V4a-filter-r [extra (post-hoc)] week 3: 87.5% (35/40), Wilson [73.9, 94.5]
+- V4a-filter-r [extra (post-hoc)] week 4: 81.6% (40/49), Wilson [68.6, 90.0]
+- V4a-filter-r [extra (post-hoc)] week 5: 74.3% (26/35), Wilson [57.9, 85.8]
+- V4a-filter-r [extra (post-hoc)] week 6: 94.4% (34/36), Wilson [81.9, 98.5]
+- V4a-filter-r [extra (post-hoc)] week 7: 86.7% (39/45), Wilson [73.8, 93.7]
+- V4a-filter-r [extra (post-hoc)] week 8: 68.3% (28/41), Wilson [53.0, 80.4]

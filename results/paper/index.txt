@@ -2,24 +2,44 @@ Paper figures, made by scripts/paper_figures.py. Each figure has a .png, a .svg 
 
 Figures in this folder:
 - F3_brain2_tries.png
+- F8_replication.png
+- F9_control_test.png
+- ext1_F1_stream_top1.png
+- ext1_F2_position_test.png
+- ext1_F4_learning_curve.png
+- ext1_F5_alarm.png
+- ext1_F6_change_exams.png
+- ext1_F7_forgetting.png
 - night_F1_stream_top1.png
 - night_F2_position_test.png
 - night_F4_learning_curve.png
 - night_F5_alarm.png
+- night_F7_forgetting.png
+- seed2_F1_stream_top1.png
+- seed2_F4_learning_curve.png
+- seed2_F5_alarm.png
+- seed2_F6_change_exams.png
 
 Made by the last call:
 - night_F1_stream_top1.png
 - night_F2_position_test.png
 - night_F4_learning_curve.png
 - night_F5_alarm.png
+- night_F7_forgetting.png
 - F3_brain2_tries.png
+- ext1_F1_stream_top1.png
+- ext1_F2_position_test.png
+- ext1_F4_learning_curve.png
+- ext1_F5_alarm.png
+- ext1_F6_change_exams.png
+- ext1_F7_forgetting.png
+- seed2_F1_stream_top1.png
+- seed2_F4_learning_curve.png
+- seed2_F5_alarm.png
+- seed2_F6_change_exams.png
+- F8_replication.png
+- F9_control_test.png
 
-Skipped (missing run folders or files):
-- nothing
-
-Extended world, not made yet (the ext queue is still running):
-- [[EXT: ext1_F1_stream_top1.png/.svg/.txt, filled by runs/ext1-*-full/scores.json, splits.stream.all (top1, range, n); make with --world ext]]
-- [[EXT: ext1_F2_position_test.png/.svg/.txt, filled by runs/ext1-v2r-full and runs/ext1-v2r-shuffled-full (no shuffled job in configs/jobs_ext.yaml); make with --world ext]]
-- [[EXT: ext1_F4_learning_curve.png/.svg/.txt, filled by runs/ext1-{v1,v2r,v4a-r,v4c-r,v4a-filter-r}-full/scores.json, splits.stream.by_week; make with --world ext]]
-- [[EXT: ext1_F5_alarm.png/.svg/.txt, filled by runs/ext1-{v2r,v4a-filter-r}-full/scores.json, alarm; make with --world ext]]
-- [[EXT: ext1_F6_change_exams.png/.svg/.txt, filled by runs/ext1-{b3,b4,v2r,v4a-r,v4c-r,v4a-filter-r}-full/scores.json, change_exams.changes.<change>.rounds.own (decides, control_clean); make with --world ext]]
+Skipped (missing run folders or files, or not planned in that world):
+- seed2_F2: no shuffled job planned in this world
+- seed2_F7: no V4b run in this world

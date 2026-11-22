@@ -1,24 +1,31 @@
-# Questions for the professor, Tuesday 24 Nov
+# Questions for the professor, Tuesday 24 Nov (studio critique)
 
-Very simple English. First the questions from before the run (`docs/NIGHT_RUN.md`, A6). Then new questions from the night run results (`docs/STATUS.md`).
+Very simple English. Updated 22 Nov after the extended run (`docs/STATUS_EXT.md`). First the 3 questions we most want answered. Then the other new ones. Then the old questions, with what changed.
 
-## From before the run (A6)
+## Top 3 (ask these first)
 
-1. We test on one pretend company. Is that enough, or do you want a second company as a final test that we open only once?
-2. For each change we plan 50 extra exam emails plus control emails, like an eval set. Is this a good way to measure? (Note: they come with Paul's data version 2. Last night we had only version 1, so we used the weekly exam emails. Most changes then have fewer than 20 emails.)
-3. Wrong corrections and undo: is it fine to describe this as a limit, or should we show it?
-4. Our data is pretend data. We plan 2 or 3 expert calls to check it. What would convince you?
-5. The model does not do the voyage maths. A calculator gives the numbers. Is that fine for this course?
-6. Which day do we present, 1 or 3 December? Is there a wanted format or length for the paper?
+1. **Can a code filter on a learned notebook count as "learning"?**
+   The notebook is filled from news, memos and the person's corrections (that part learns). Then simple code reads it and removes ships. On our extended world it beats the calculator by 11.5 points (range 6.3 to 16.6, n=331). We built it after seeing the first results, but we wrote the prediction down before this run (commit `666a7ad`). On a second world it is only +3.9 (range −0.6 to 8.4), not clear. How should we label it in the paper: main result, or a clearly marked extra?
+2. **How do we report predictions that missed?**
+   We wrote 23 number predictions and 48 change-exam predictions before the run. 21 of 23 numbers and 41 of 48 cells were inside their range. But only 15 of 34 "clear / not clear" verdicts were right. Our plan: one table in the paper with every line, misses included. Is that the right way, and is it worth the space?
+3. **Is a one-week break "forgetting"?**
+   Retraining every week without old emails costs 6.3 points (range 3.3 to 9.7, n=331), but all of it in one week (6 of 36 right, then back to normal). The old-skills exam, asked only after weeks 4 and 8, saw nothing (87 of 98 every time). Can we call this the forgetting result? Should we rerun with an old-skills exam every week?
 
-## New, from the results
+## Other new questions
 
-7. **Is a code filter on top of a learned notebook fair to call "learning"?**
-   The notebook is filled from news, memos and the person's corrections (that part learns). Then simple code reads the notebook and removes ships. This gets 92.4% vs 78.1% for the calculator (n = 343, full tier). We built it after seeing the results, did not tune it, and ran it once. Can we show it, and how should we label it?
-8. **Is a 3B model enough, or should the brain be bigger?**
-   Our 3B model ignores its notebook (it follows a made-up notebook line at most 23.3% of the time, n = 30; goal 80%). Should we try a 7B model (may need a cloud GPU), or is "a small model cannot read its notebook" a fine finding by itself?
-9. **The trained model only learned "always take line A".** Line A is already right about 8 of 10 times. Is this an honest negative result for the paper, or should we change the training (for example more emails where line A is wrong)?
-10. **Extras built after seeing the results.** How do you want us to report them? Our plan: a separate table, marked "not in the plan, not tuned, one run", and the main table only with planned versions.
-11. **Forgetting test without learning.** Replay vs no replay gives the same numbers, because the brain never left line A. Is it OK to report this as "not testable yet", or must we show forgetting another way?
-12. **How many runs on the test weeks are OK?** We ran many versions on the same 8 weeks (13 full model runs). We name all of them. Is that enough, or do we need fresh test weeks that we touch only once?
-13. **The person's sentences come from about 12 templates.** Our keyword sorter is 100% on them (n = 17, too few to trust) and 50% on new wordings (n = 80). Should we test on new wordings only?
+4. **The brain now reads the numbers, but still copies the calculator.** With shuffled rows it finds the best ship 90.3% of the time (night brain: it fell to 26.2%). But it leaves line A only 4 times in 277. Is "reading the numbers is not learning the rules" a good finding, or should we try once more to train it away from line A?
+5. **Is a 3B model enough?** Our best notebook brain follows a made-up notebook line 51.3% of the time (n=78; goal 80%), and never follows "this customer is blocked" (0 of 13). Should we try a 7B model (may need a cloud GPU), or is "a small model cannot read its notebook" enough for the paper?
+6. **Our own data.** Paul's version 2 never arrived, so we extended his version 1 code ourselves (more Parana emails, change exams, a second world). We designed it after seeing the night results, but did not tune any system on it. Is that fair, and how much should we say about it?
+7. **One habit, the wrong one.** One version learned "Parana Grains = decline" (40% on its exam emails, up from 12%) instead of the real rule "no scrubber ships", and now also declines good Parana emails. Is this worth a paragraph as a "learned the wrong rule" example?
+8. **Control test: wrong corrections and undo.** With 10% wrong corrections the filter drops from 87.6% to 66.5%; with undo (retire the wrong notes each week) it is back at 83.3% (10 seeds, `results/control_test.json`). It uses a fake ranker (no model). Is this enough to show "the person stays in control"?
+
+## From before the run (A6), with updates
+
+9. **One company only.** Still one pretend company. We now have a second world with new emails (same company and rules). Is that enough, or do you want a second company as a final test?
+10. **Change exams: 50 emails per change plus controls.** Now built and run (`docs/DATA_EXT.md`). Is "decides vs clean controls" a good way to measure, as in Jang et al. (2022)?
+11. **Pretend data, no expert check yet.** We plan 2 or 3 expert calls. What would convince you?
+12. **The model does not do the voyage maths.** A calculator gives the numbers. Is that fine for this course?
+13. **Format.** Which day do we present, 1 or 3 December? Is there a wanted format or length for the paper?
+14. **Many runs on the same test weeks.** We now ran 11 full model runs on ext-1 (plus 2 two-week smoke runs) and 4 on ext-seed2, all named in `results/table.md`. Is naming all of them enough?
+
+Answered since the night run (no need to ask): the change exams exist now (old question 2), and wrong corrections and undo are now measured (old question 3, see 8 above). The old "forgetting not testable yet" question is replaced by 3.

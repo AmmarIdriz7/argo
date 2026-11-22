@@ -1,6 +1,8 @@
 # Tuesday 24 Nov: text for 2 slides
 
-Very simple English. Every number names its file. Data: Paul's version 1. Model: Qwen2.5 3B, 4-bit, on a laptop.
+Very simple English. Every number names its file. Data: our extended world ext-1 (`docs/DATA_EXT.md`, built from Paul's version 1 code; Paul's version 2 never arrived). Model: Qwen2.5 3B, 4-bit, on a laptop. Full report: `docs/STATUS_EXT.md`.
+
+Rule for the slides: **3 result numbers, no more.** The numbers inside the email and the ship table are data, not results.
 
 ---
 
@@ -10,42 +12,55 @@ Very simple English. Every number names its file. Data: Paul's version 1. Model:
 An email asks for a ship. A calculator lists the ships that can do the job, best money first.
 Argo picks one. The person corrects it. Argo should learn from the corrections, the news and the memos, like a new colleague.
 
-**One real email from the data** (`argo-sim/data/stream/stream_requests.jsonl`, REQ-01508, 5 Oct 2026, week 1):
+**One real email from our data** (`data/worlds/ext-1/stream/stream_requests.jsonl`, REQ-01655, 21 Oct 2026, week 3; public text, shortened):
 
-> hi
-> acct Anatolia Steel / 31k full and complete cargo HMS 1/2 80:20 / Bilbao/Nemrut Bay+Iskenderun / 18/28 Oct / 5k pwwd shinc / 5k shex uu / 3.75+1.25 / chrts bid USD 34.75 pmt fio
-> pls revert w/ suitable ship
-> sophie
+> Subject: Steel Scrap Bilbao - Aliaga
+>
+> ACCT: ANATOLIA STEEL
+> CGO: 30,000 MT 5% MORE OR LESS IN OWNERS OPTION HMS 1/2 80:20
+> LOAD: 1 SAFE BERTH BILBAO / DISCH: 1 SB SP ALIAGA
+> LAYCAN: NOV 12-21
+> FRT: FREIGHT IDEA USD 34.75/MT
+> Tks/brgds, Mads, Kestrel Shipbrokers
 
-**The ship table Argo sees, shortened** (built by our code from the public data, best money first; Argo also sees size and voyage days, and the money rounded to thousands, e.g. "174k"):
+**The ship table, shortened** (built by our code from the public data, best money first; Argo sees the money rounded to thousands):
 
-| Line | Ship | Built | Scrubber | Free at | Ballast (nm) | Spare days | Result after hire (USD) |
-|---|---|---:|---|---|---:|---:|---:|
-| A | Hanse Pioneer | 2009 | yes | Sfax | 1,963 | 7.5 | 174,196 |
-| B | Moorburg | 2017 | yes | Dakar | 2,149 | 1.0 | 856 |
-| C | Wilhelmsburg | 2008 | no | Cartagena | 1,151 | 17.2 | -48,453 |
-| D | Kehrwieder | 2018 | no | Nemrut Bay | 2,529 | 14.6 | -150,637 |
-| E | Harvestehude | 2019 | no | Paranagua | 5,156 | 6.1 | -370,888 |
+| Line | Ship | Built | Result after hire (USD) |
+|---|---|---:|---:|
+| A | Wilhelmsburg | 2008 | 244k |
+| B | Ottensen | 2011 | 230k |
+| C | Silver Crest | 2011 | 183k |
+| D | Harvestehude | 2019 | 89k |
 
-**The person's answer:** "Anatolia Steel only takes ships of 15 years or younger, Hanse Pioneer is from 2009. Moor instead."
-The calculator says A. The right answer is B. The age rule is written in the handbook that Argo sees in every prompt, and the person already corrected the same rule 4 days earlier (REQ-01479, 1 Oct). The trained model still takes line A.
+**What Argo should have learned:** two weeks earlier (7 Oct) the person had corrected Argo twice, for example: "Anatolia Steel only takes ships of 15 years or younger, Wilhelmsburg is from 2008. Kehrwieder instead." (REQ-01539; also REQ-01533). The same rule is in the handbook.
 
-What our versions answered (`runs/*/log.jsonl`): base model: "no ship". Trained model: A (wrong). Notebook as filter (extra, built after seeing the results, not tuned, one run): B (right).
+**What our versions answered** (`runs/ext1-*-full/log.jsonl`):
+- Calculator: A (wrong, too old).
+- Trained brain (V2-r): A (wrong).
+- Brain + notebook with the corrections (V4a-r): **B (right)**. It had the two corrections in its prompt (`notebook_ids` in the log).
+- Notebook used as a filter (extra): B (right).
+
+Speaker note (not on the slide): this is a good email for the notebook brain, not a typical one. Over all 331 stream emails the notebook brain is below the calculator, because it also breaks emails where line A was right (`docs/STATUS_EXT.md`, section 8).
 
 ---
 
-## Slide 2. Where we are (after the night run, 21 Nov)
+## Slide 2. What we found (extended run, 21 to 22 Nov)
 
-**Figure:** `results/figures/bars.png` (right answers per version, with noise ranges). Careful: the figure today also shows smoke runs (only 2 weeks, n=85) and does not mark the filter bars as extras. For the slide: keep only the full runs and mark V3-filter and V4a-filter as extras.
+**Figure:** `results/paper/ext1_F1_stream_top1.png` (right answers per version on ext-1, with noise ranges; extras are hatched).
 
-**Three numbers** (stream emails, n = 343, full tier, `results/table.md`):
-1. **28.6% to 78.1%:** training the model on history. But 78.1% is exactly the calculator. The model only learned "always take line A" (shuffle test: 26.2% when the lines are shuffled).
-2. **78.1%:** the planned notebook and retraining versions on the trained brain (V3 and V4a on the V2 brain, V4b, V4c), the same as the calculator. On the base model the notebook versions stay at 28.3 to 28.6%. V4c-move gets 79.0% (+0.9 points vs V2, range 0.0 to 2.0, not a clear difference). The small model ignores its notebook.
-3. **92.4%:** the notebook read by simple code as a filter, close to the ceiling of 93.3%. **Extra, built after seeing the results, not tuned, one run.** So the notebook content is right. The weak part is the small model reading it.
+**Three numbers** (ext-1, stream, same emails, paired comparison):
+1. **+11.5 points** for the notebook used as a simple code filter, against the calculator. We built the filter after seeing the first results, but we **wrote down this prediction before the run**. So the notebook holds the right information.
+2. **90%:** with the table rows shuffled, the trained brain still finds the best-money ship. It no longer just takes the first row; it follows the money rank column we added (1 = best). But it still only copies the calculator, so no planned version beats the calculator.
+3. **−6.3 points** when we retrain every week **without** replaying old emails. All of it in one week: the brain suddenly picked the second line almost always, then recovered. Our old-skills exam (after weeks 4 and 8) did not see it.
 
 **Next steps:**
-- Teach the model to read its notebook (stronger training), or try a bigger model (7B).
-- Rerun everything on Paul's data version 2 (exam emails per change, more examples of the silent habit). One command.
-- 2 or 3 expert calls to check the pretend data.
+- Measure forgetting every week, not only at weeks 4 and 8.
+- Replicate the replay result on our second world (the filter result was weaker there).
+- Expert calls to check the pretend data.
 
-**Our questions:** see `docs/tuesday/questions.md` (top 3: is the filter extra fair to call learning? is a 3B model enough? is one company enough?).
+**Our questions:** `docs/tuesday/questions.md` (top 3: can the filter count as learning? how to report predictions that missed? is a one-week break "forgetting"?).
+
+Speaker notes (not on the slide), with n and ranges:
+- 1: V4a-filter-r 81.3% vs calculator 69.8%, +11.5 (range 6.3 to 16.6), n=331. Predicted: 79.0 (73 to 85), about +9. On the second world (ext-seed2, n=308): +3.9 (range −0.6 to 8.4), not clear. Ceiling B4: 87.0%. Predictions: `docs/writeup/PREDICTIONS_EXT.md`, commit `666a7ad`.
+- 2: V2-r with shuffled rows picks the calculator's best ship on 250 of 277 non-automatic emails (90.3%, Wilson 86.2 to 93.2), `results/paper/ext1_F2_position_test.txt`. The shuffled rows still carry the rank column, so this shows it follows the rank label, not that it compares the money numbers itself. V2-r vs calculator: −0.3 (range −1.5 to 0.6). The night brain fell to 26.2% with shuffled rows (`docs/STATUS.md`; Paul's world and a different brain, so not a paired comparison with ext-1).
+- 3: V4b replay vs no replay +6.3 (range 3.3 to 9.7), n=331. Week 6: no replay right on 6 of 36, line B on 29 of 30 non-automatic emails. Old-skills exam 87/98 in weeks 0, 4 and 8 for both. `results/paper/ext1_F7_forgetting.png`, `docs/STATUS_EXT.md` section 4.

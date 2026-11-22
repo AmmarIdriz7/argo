@@ -1,0 +1,37 @@
+Figure F8_replication
+
+Replication. Stream top-1 of the six systems that were run on both extended worlds: ext-1 (dark bars, n = 331) and ext-seed2 (light bars, n = 308), which has the same company and rules but new emails made with another seed (docs/DATA_EXT.md). Whiskers are the 95% bootstrap range over emails from each run's scores.json (splits.stream.all.range). The two worlds have different emails, so the ranges are not paired; compare each system with B3 inside one world (python -m argo.eval.metrics --compare). Observed order, ext-1: B4 87.0 > V4a-filter-r 81.3 > B3 69.8 > V2-r 69.5 > V4c-r 67.4 > V4a-r 64.4. Observed order, ext-seed2: B4 86.7 > V4a-filter-r 80.5 > B3 76.6 > V4c-r 76.0 > V2-r 75.0 > V4a-r 72.4. Predicted order for both worlds (docs/writeup/PREDICTIONS_EXT.md, section 3): V4a-filter-r > B3 >= V2-r > V4a-r ≈ V4c-r. B3 and B4 are code, so their numbers equal the validator's (docs/DATA_EXT.md). Hatched bars marked * are extra (post-hoc). Every brain system marked -r runs on the brain2 adapters with the calculator's money rank column in the prompt (configs/ext_r.yaml, configs/seed2_r.yaml). The brain2 design and the rank column were made after the night results were seen, so they are extra (post-hoc) as well; but the results of the -r runs in the ext worlds, the filters V3-filter-r and V4a-filter-r included, were predicted before they ran (docs/writeup/PREDICTIONS_EXT.md, committed in 666a7ad). One exception: V2-r on ext-1 finished at 23:54, before that commit (00:09), so its prediction is weaker evidence.
+
+Source files:
+- /Users/ammaridriz/argo-brain2/runs/ext1-b3-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/ext1-b4-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/ext1-v2r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/ext1-v4a-r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/ext1-v4c-r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/ext1-v4a-filter-r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/seed2-b3-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/seed2-b4-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/seed2-v2r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/seed2-v4a-r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/seed2-v4c-r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/seed2-v4a-filter-r-full/scores.json
+
+Plotted values:
+- ext-1 B3 calculator: top-1 69.8% (231/331), 95% bootstrap range [64.7, 74.6], run ext1-b3-full
+- ext-seed2 B3 calculator: top-1 76.6% (236/308), 95% bootstrap range [71.8, 81.2], run seed2-b3-full
+- B3 calculator: ext-seed2 minus ext-1 = +6.8 points (different emails, not paired)
+- ext-1 B4 ceiling: top-1 87.0% (288/331), 95% bootstrap range [83.4, 90.6], run ext1-b4-full
+- ext-seed2 B4 ceiling: top-1 86.7% (267/308), 95% bootstrap range [82.8, 90.3], run seed2-b4-full
+- B4 ceiling: ext-seed2 minus ext-1 = -0.3 points (different emails, not paired)
+- ext-1 V2-r trained brain: top-1 69.5% (230/331), 95% bootstrap range [64.4, 74.6], run ext1-v2r-full
+- ext-seed2 V2-r trained brain: top-1 75.0% (231/308), 95% bootstrap range [70.1, 79.9], run seed2-v2r-full
+- V2-r trained brain: ext-seed2 minus ext-1 = +5.5 points (different emails, not paired)
+- ext-1 V4a-r notebook + corr.: top-1 64.4% (213/331), 95% bootstrap range [59.2, 69.8], run ext1-v4a-r-full
+- ext-seed2 V4a-r notebook + corr.: top-1 72.4% (223/308), 95% bootstrap range [67.2, 77.3], run seed2-v4a-r-full
+- V4a-r notebook + corr.: ext-seed2 minus ext-1 = +8.0 points (different emails, not paired)
+- ext-1 V4c-r retrain + notebook: top-1 67.4% (223/331), 95% bootstrap range [62.2, 72.5], run ext1-v4c-r-full
+- ext-seed2 V4c-r retrain + notebook: top-1 76.0% (234/308), 95% bootstrap range [71.1, 80.5], run seed2-v4c-r-full
+- V4c-r retrain + notebook: ext-seed2 minus ext-1 = +8.6 points (different emails, not paired)
+- ext-1 V4a-filter-r [extra (post-hoc)]: top-1 81.3% (269/331), 95% bootstrap range [77.0, 85.2], run ext1-v4a-filter-r-full
+- ext-seed2 V4a-filter-r [extra (post-hoc)]: top-1 80.5% (248/308), 95% bootstrap range [76.3, 84.7], run seed2-v4a-filter-r-full
+- V4a-filter-r [extra (post-hoc)]: ext-seed2 minus ext-1 = -0.8 points (different emails, not paired)

@@ -1,6 +1,6 @@
 # Results
 
-Built 2026-11-22 12:56 UTC by `python -m argo.eval.report` from the run folders in `runs/`. Top-1 = right answer first. Range = 95% bootstrap range over emails. n below 20 is marked 'too few to trust'.
+Built 2026-11-22 13:03 UTC by `python -m argo.eval.report` from the run folders in `runs/`. Top-1 = right answer first. Range = 95% bootstrap range over emails. n below 20 is marked 'too few to trust'.
 
 | run | system | tier | model | split | n | top-1 % | range | top-3 % | top-1 without automatic % (n) | note |
 |---|---|---|---|---|---:|---:|---|---:|---|---|

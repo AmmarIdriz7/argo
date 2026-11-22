@@ -1,0 +1,20 @@
+Figure night_F7_forgetting
+
+Forgetting on the night run on Paul's simulated company, data version 1. The retention exam has 98 old emails from the history weeks (probes/retention). It is asked at the start (round 0), after stream week 4 and after week 8, but only to systems whose brain changes during the stream (src/argo/eval/harness.py, brain_changes). V4b retrains the adapter every week, once with replay (2 old emails per new one) and once without. V2 never changes its brain, so it has round 0 only; its point is the reference. Points are shifted sideways so that equal values stay visible; whiskers are 95% Wilson ranges from right / n in scores.json (splits.retention.by_week). Checks from log.jsonl: V4b retrain + replay gives the same first choice in all its rounds on 98 of 98 exam emails; V4b retrain, no replay gives the same first choice in all its rounds on 98 of 98 exam emails; replay and no replay give the same first choice on 294 of 294 (email, round) pairs. 37 of the 98 exam emails are answered automatically (one ship or none fits), in every round. So the exam shows no forgetting, but it also cannot show that replay protects old skills: on these emails the weekly retrains changed no first choice, so there was nothing to forget. The same flat result was seen in the night run before (docs/STATUS.md, section 5).
+
+Source files:
+- /Users/ammaridriz/argo/runs/v4b-replay-full/scores.json
+- /Users/ammaridriz/argo/runs/v4b-replay-full/log.jsonl
+- /Users/ammaridriz/argo/runs/v4b-noreplay-full/scores.json
+- /Users/ammaridriz/argo/runs/v4b-noreplay-full/log.jsonl
+- /Users/ammaridriz/argo/runs/v2-full/scores.json
+- /Users/ammaridriz/argo/runs/v2-full/log.jsonl
+
+Plotted values:
+- V4b retrain + replay round 0: 88.8% (87/98), Wilson [81.0, 93.6], run v4b-replay-full
+- V4b retrain + replay round 4: 88.8% (87/98), Wilson [81.0, 93.6], run v4b-replay-full
+- V4b retrain + replay round 8: 88.8% (87/98), Wilson [81.0, 93.6], run v4b-replay-full
+- V4b retrain, no replay round 0: 88.8% (87/98), Wilson [81.0, 93.6], run v4b-noreplay-full
+- V4b retrain, no replay round 4: 88.8% (87/98), Wilson [81.0, 93.6], run v4b-noreplay-full
+- V4b retrain, no replay round 8: 88.8% (87/98), Wilson [81.0, 93.6], run v4b-noreplay-full
+- V2 trained brain round 0: 88.8% (87/98), Wilson [81.0, 93.6], run v2-full

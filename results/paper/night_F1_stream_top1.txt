@@ -12,6 +12,7 @@ Source files:
 - /Users/ammaridriz/argo/runs/v3-full/scores.json
 - /Users/ammaridriz/argo/runs/v4a-full/scores.json
 - /Users/ammaridriz/argo/runs/v4b-replay-full/scores.json
+- /Users/ammaridriz/argo/runs/v4b-noreplay-full/scores.json
 - /Users/ammaridriz/argo/runs/v4c-full/scores.json
 - /Users/ammaridriz/argo/runs/v4c-move-full/scores.json
 - /Users/ammaridriz/argo/runs/v3-filter-full/scores.json
@@ -27,6 +28,7 @@ Plotted values:
 - V3 notebook: top-1 28.3% (97/343), 95% bootstrap range [23.6, 32.9], run v3-full
 - V4a notebook + corr.: top-1 28.6% (98/343), 95% bootstrap range [23.6, 33.2], run v4a-full
 - V4b retrain + replay: top-1 78.1% (268/343), 95% bootstrap range [73.5, 82.2], run v4b-replay-full
+- V4b retrain, no replay: top-1 78.1% (268/343), 95% bootstrap range [73.5, 82.2], run v4b-noreplay-full
 - V4c retrain + notebook: top-1 78.1% (268/343), 95% bootstrap range [73.5, 82.2], run v4c-full
 - V4c-move: top-1 79.0% (271/343), 95% bootstrap range [74.3, 83.1], run v4c-move-full
 - V3-filter [extra (post-hoc)]: top-1 88.9% (305/343), 95% bootstrap range [85.4, 92.1], run v3-filter-full

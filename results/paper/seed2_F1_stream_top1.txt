@@ -1,0 +1,19 @@
+Figure seed2_F1_stream_top1
+
+Stream top-1 accuracy per system on our replication world ext-seed2 (same company and rules as ext-1, new emails; docs/DATA_EXT.md). Top-1 is the share of stream emails where the system's first choice is the right ship, or "no ship" when no ship is right. Bars show the point value; whiskers show the 95% bootstrap range over emails stored in each run's scores.json (splits.stream.all.range). The dashed line is the calculator B3 (76.6%); the dotted line is the ceiling B4, the calculator plus the written rules taken from the hidden truth (86.7%). Colours mark the system family: baselines grey, plain brain blue, notebook orange, weekly retrain green. Hatched bars marked * are extra (post-hoc): the notebook used as a keyword filter in code, built after the night results were seen, not tuned, one run each. They are not part of the planned comparison. N = 308 emails per system. Every brain system marked -r runs on the brain2 adapters with the calculator's money rank column in the prompt (configs/ext_r.yaml, configs/seed2_r.yaml). The brain2 design and the rank column were made after the night results were seen, so they are extra (post-hoc) as well; but the results of the -r runs in the ext worlds, the filters V3-filter-r and V4a-filter-r included, were predicted before they ran (docs/writeup/PREDICTIONS_EXT.md, committed in 666a7ad). One exception: V2-r on ext-1 finished at 23:54, before that commit (00:09), so its prediction is weaker evidence.
+
+Source files:
+- /Users/ammaridriz/argo-brain2/runs/seed2-b3-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/seed2-b4-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/seed2-v2r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/seed2-v4a-r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/seed2-v4c-r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/seed2-v4a-filter-r-full/scores.json
+
+Plotted values:
+- B3 calculator: top-1 76.6% (236/308), 95% bootstrap range [71.8, 81.2], run seed2-b3-full
+- B4 ceiling: top-1 86.7% (267/308), 95% bootstrap range [82.8, 90.3], run seed2-b4-full
+- V2-r trained brain: top-1 75.0% (231/308), 95% bootstrap range [70.1, 79.9], run seed2-v2r-full
+- V4a-r notebook + corr.: top-1 72.4% (223/308), 95% bootstrap range [67.2, 77.3], run seed2-v4a-r-full
+- V4c-r retrain + notebook: top-1 76.0% (234/308), 95% bootstrap range [71.1, 80.5], run seed2-v4c-r-full
+- V4a-filter-r [extra (post-hoc)]: top-1 80.5% (248/308), 95% bootstrap range [76.3, 84.7], run seed2-v4a-filter-r-full

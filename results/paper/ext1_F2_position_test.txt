@@ -1,0 +1,17 @@
+Figure ext1_F2_position_test
+
+Position test for the trained brain V2-r on our extended world ext-1 (docs/DATA_EXT.md). The same adapter answers the stream twice: once with the ship table sorted by money (best first, as in the stream; this adapter was trained on shuffled rows with the rank column) and once with the rows in a seeded random order (shuffled). Left: top-1 accuracy on all 331 stream emails, with the 95% bootstrap range from scores.json. Middle and right: on the 277 stream emails that need a model decision (not answered automatically), the share of choices that are the first row shown (label A) and the share that are the calculator's best ship, with 95% Wilson ranges. With sorted rows both shares are the same thing. With shuffled rows V2-r takes the first row shown in only 19.5% of emails and the calculator's best ship in 90.3%: it finds the best row wherever it is shown, so it does not just copy the position. The shuffled rows still carry the money rank column, which names the best row, so this shows that the brain follows the rank label; it does not show that it compares the money numbers itself. The shares are recomputed from log.jsonl with the rules of scripts/shuffle_position.py (shuffle seed 20261120); nothing is written to the run folders. Every brain system marked -r runs on the brain2 adapters with the calculator's money rank column in the prompt (configs/ext_r.yaml, configs/seed2_r.yaml). The brain2 design and the rank column were made after the night results were seen, so they are extra (post-hoc) as well; but the results of the -r runs in the ext worlds, the filters V3-filter-r and V4a-filter-r included, were predicted before they ran (docs/writeup/PREDICTIONS_EXT.md, committed in 666a7ad). One exception: V2-r on ext-1 finished at 23:54, before that commit (00:09), so its prediction is weaker evidence.
+
+Source files:
+- /Users/ammaridriz/argo-brain2/runs/ext1-v2r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/ext1-v2r-shuffled-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/ext1-v2r-full/log.jsonl
+- /Users/ammaridriz/argo-brain2/runs/ext1-v2r-shuffled-full/log.jsonl
+
+Plotted values:
+- sorted: top-1 69.5% (230/331), bootstrap [64.4, 74.6]
+- sorted: label_A 98.6% (273/277 non-automatic stream emails), Wilson [96.3, 99.4]
+- sorted: calc_best 98.6% (273/277 non-automatic stream emails), Wilson [96.3, 99.4]
+- shuffled: top-1 65.6% (217/331), bootstrap [60.4, 70.4]
+- shuffled: label_A 19.5% (54/277 non-automatic stream emails), Wilson [15.3, 24.6]
+- shuffled: calc_best 90.3% (250/277 non-automatic stream emails), Wilson [86.2, 93.2]

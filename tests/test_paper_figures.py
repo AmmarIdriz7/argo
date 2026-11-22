@@ -66,3 +66,56 @@ def test_smoke_runs_are_ignored(tmp_path):
     d.mkdir()
     (d / "scores.json").write_text(json.dumps({"tier": "smoke"}))
     assert figs.load_scores(tmp_path, "b3-full") is None
+
+
+def test_new_figures_from_fake_runs(tmp_path):
+    """F7 forgetting (night names), the seed2 world, F8 replication and F9 control test, all on fake inputs."""
+    fake = load_script("fake_run")
+    figs = load_script("paper_figures")
+    src = tmp_path / "fake"
+    fake.main(["--weeks", "2", "--out", str(src)])
+    night, ext = tmp_path / "night", tmp_path / "ext"
+    copies = [("fake-calc", night / "v2-full"), ("fake-learner", night / "v4b-replay-full"),
+              ("fake-learner", night / "v4b-noreplay-full"), ("fake-calc", ext / "ext1-b3-full"),
+              ("fake-calc", ext / "seed2-b3-full"), ("fake-learner", ext / "ext1-v4a-filter-r-full"),
+              ("fake-learner", ext / "seed2-v4a-filter-r-full")]  # fmt: skip
+    for fake_id, d in copies:
+        shutil.copytree(src / fake_id, d)
+        cfg = json.loads((d / "config.json").read_text()) | {"tier": "full", "run_id": d.name}
+        (d / "config.json").write_text(json.dumps(cfg))
+        metrics.score_run(d)
+    results = tmp_path / "results"
+    results.mkdir()
+    run = {"splits": {"stream": {"n": 343, "right": 317, "top1": 92.4, "range": [89.5, 95.0]}}}
+    summary, runs = [], []
+    for p, undo, mean, lo, hi, k in ((0.0, False, 92.4, 92.4, 92.4, 1), (0.0, True, 92.4, 92.4, 92.4, 1),
+                                     (0.1, False, 65.8, 53.4, 81.0, 2), (0.1, True, 85.2, 81.9, 90.1, 2)):  # fmt: skip
+        summary.append({"world": "paul-v1", "p": p, "undo": undo, "n_stream": 343, "n_weekly": 197,
+                        "stream_top1": {"mean": mean, "min": lo, "max": hi, "n_seeds": k},
+                        "weekly_top1": {"mean": mean}, "injected": {"mean": 28.0 * (p > 0)},
+                        "wrong_entries_active_at_end": {"mean": 28.0 * (p > 0) * (not undo)}})  # fmt: skip
+        if p == 0 and not undo:
+            runs.append({"world": "paul-v1", "p": p, "undo": undo, "seed": 0} | run)
+        for s, v in enumerate((lo, hi) if p else ()):
+            runs.append({"world": "paul-v1", "p": p, "undo": undo, "seed": s + 1,
+                         "splits": {"stream": {"n": 343, "top1": v}}})  # fmt: skip
+    control = {"worlds": {"paul-v1": "x"}, "ps": [0.0, 0.1], "kinds": ["age"], "summary": summary, "runs": runs,
+               "checks": {}}  # fmt: skip
+    (results / "control_test.json").write_text(json.dumps(control))
+    out = tmp_path / "paper"
+    figs.main(["--world", "all", "--night-runs", str(night), "--ext-runs", str(ext), "--results", str(results),
+               "--out", str(out)])  # fmt: skip
+    for name in ("night_F7_forgetting", "seed2_F1_stream_top1", "F8_replication", "F9_control_test"):
+        for suffix in ("png", "svg", "txt"):
+            assert (out / f"{name}.{suffix}").stat().st_size > 0, name
+    f7 = (out / "night_F7_forgetting.txt").read_text()
+    assert "splits.retention.by_week" not in f7.split("Source files:")[1]  # sources are files, not keys
+    assert str(night / "v4b-replay-full" / "scores.json") in f7
+    f8 = (out / "F8_replication.txt").read_text()
+    assert "V4a-filter-r [extra (post-hoc)]" in f8 and "PREDICTIONS_EXT.md" in f8
+    f9 = (out / "F9_control_test.txt").read_text()
+    assert "p=0.10 undo=True: stream top-1 mean 85.2%" in f9 and "min to max over 2 seeds" in f9
+    index = (out / "index.txt").read_text()
+    assert "seed2_F2: no shuffled job planned" in index
+    # the ext world never needs a night run name; the night world never gets the "-r" names
+    assert "V2-r" not in (out / "night_F7_forgetting.txt").read_text()

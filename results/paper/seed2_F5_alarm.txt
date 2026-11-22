@@ -1,0 +1,25 @@
+Figure seed2_F5_alarm
+
+Drift alarm on our replication world ext-seed2 (same company and rules as ext-1, new emails; docs/DATA_EXT.md). For each stream week, the share of the system's suggestions that the operator accepted, with a 95% Wilson band. The alarm needs no hidden labels: it uses only the operator's replies. A week is flagged (red circle) when its share is clearly below the weeks before it (one-sided binomial test, p < 0.05, stored in scores.json under alarm). Flagged weeks: V2-r trained brain: week none; V4a-filter-r: week none. Dotted lines mark the changes (closes = week 1; no scrubber = week 2; new ships = week 3; blocked = week 4; EU carbon = week 5; reopens = week 6). V4a-filter is extra (post-hoc) (built after the night results were seen, not tuned, one run). Every brain system marked -r runs on the brain2 adapters with the calculator's money rank column in the prompt (configs/ext_r.yaml, configs/seed2_r.yaml). The brain2 design and the rank column were made after the night results were seen, so they are extra (post-hoc) as well; but the results of the -r runs in the ext worlds, the filters V3-filter-r and V4a-filter-r included, were predicted before they ran (docs/writeup/PREDICTIONS_EXT.md, committed in 666a7ad). One exception: V2-r on ext-1 finished at 23:54, before that commit (00:09), so its prediction is weaker evidence.
+
+Source files:
+- /Users/ammaridriz/argo-brain2/runs/seed2-v2r-full/scores.json
+- /Users/ammaridriz/argo-brain2/runs/seed2-v4a-filter-r-full/scores.json
+
+Plotted values:
+- V2-r trained brain week 1: accepted 72.4% (21/29), p=None, flag=False, Wilson [54.3, 85.3]
+- V2-r trained brain week 2: accepted 60.0% (15/25), p=0.1236, flag=False, Wilson [40.7, 76.6]
+- V2-r trained brain week 3: accepted 66.7% (22/33), p=0.5651, flag=False, Wilson [49.6, 80.2]
+- V2-r trained brain week 4: accepted 68.4% (26/38), p=0.6496, flag=False, Wilson [52.5, 80.9]
+- V2-r trained brain week 5: accepted 63.0% (17/27), p=0.3877, flag=False, Wilson [44.2, 78.5]
+- V2-r trained brain week 6: accepted 82.8% (24/29), p=0.9848, flag=False, Wilson [65.5, 92.4]
+- V2-r trained brain week 7: accepted 65.0% (13/20), p=0.4282, flag=False, Wilson [43.3, 81.9]
+- V2-r trained brain week 8: accepted 65.0% (26/40), p=0.3645, flag=False, Wilson [49.5, 77.9]
+- V4a-filter-r [extra (post-hoc)] week 1: accepted 72.4% (21/29), p=None, flag=False, Wilson [54.3, 85.3]
+- V4a-filter-r [extra (post-hoc)] week 2: accepted 76.0% (19/25), p=0.7265, flag=False, Wilson [56.6, 88.5]
+- V4a-filter-r [extra (post-hoc)] week 3: accepted 66.7% (22/33), p=0.2162, flag=False, Wilson [49.6, 80.2]
+- V4a-filter-r [extra (post-hoc)] week 4: accepted 84.2% (32/38), p=0.9795, flag=False, Wilson [69.6, 92.6]
+- V4a-filter-r [extra (post-hoc)] week 5: accepted 63.0% (17/27), p=0.1085, flag=False, Wilson [44.2, 78.5]
+- V4a-filter-r [extra (post-hoc)] week 6: accepted 89.7% (26/29), p=0.9926, flag=False, Wilson [73.6, 96.4]
+- V4a-filter-r [extra (post-hoc)] week 7: accepted 75.0% (15/20), p=0.5568, flag=False, Wilson [53.1, 88.8]
+- V4a-filter-r [extra (post-hoc)] week 8: accepted 72.5% (29/40), p=0.3804, flag=False, Wilson [57.2, 83.9]

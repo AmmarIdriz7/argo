@@ -495,7 +495,7 @@ def compare_runs(dir_a: Path | str, dir_b: Path | str, split: str = "stream", co
     if va and vb and va != vb:
         raise ValueError(f"cannot compare runs on different worlds: {va!r} vs {vb!r}")
     course = course_for_run(ca or cb, course)
-    ra, rb = decisions(ra, split), decisions(rb, split)
+    ra, rb = rows_of(decisions(ra), split), rows_of(decisions(rb), split)  # rows_of handles change@own / change@end
     key = answer_key(course, [r["request_id"] for r in ra + rb])
     return paired_bootstrap(ra, rb, key, seed)
 

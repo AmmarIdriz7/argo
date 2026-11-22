@@ -204,3 +204,87 @@ Every change is a correction of a fact or a hedge of an overstated claim. No new
 14. **Section 7.5:** "(Lecture 4)" → "(Lectures 4 and 5)", with Lecture 5's "investigation, not automatic retraining".
 15. **Section 8, money lost:** corrected list of systems with 0 USD, the non-zero systems, the 178-of-343 coverage and the `rough` flag.
 16. **Section 9:** "post-hoc" added to the filter claim.
+
+---
+
+## Re-grade 22 Nov
+
+Written Sun 22 Nov 2026 by Claude, again playing the INFO 290T instructor, after the ext run (24 jobs, `runs/ext/queue.log`) and the second paper draft. Read with: `docs/writeup/PAPER_DRAFT.md` (second draft), `docs/STATUS_EXT.md`, `docs/writeup/PREDICTIONS_EXT.md`, `results/paper/`. Every number names its file. Before grading I re-checked every number in `STATUS_EXT.md`, `docs/tuesday/slides.md` and `PAPER_DRAFT.md`: the main tables against `runs/*/scores.json`, every quoted paired comparison with `paired_bootstrap` (all matched exactly), the week-6, Parana and moves counts against `runs/*/log.jsonl`, the night numbers against `/Users/ammaridriz/argo/runs/*/scores.json`. The fixes are listed at the end of this section.
+
+### 1. Grade estimate now
+
+**A (range A− to A).** First critique: A− (range B+ to A). The draft moved up by about one step. A+ is within reach, but it needs the steps in part 4.
+
+Reasons, against the central question (*accumulate experience after deployment while remaining reliable, controllable, and useful to people*) and the six learning goals:
+
+| Goal | Evidence now | Grade on this goal | Change since 21 Nov |
+|---|---|---|---|
+| LG1 shift, online adaptation, forgetting | First real forgetting result: no replay vs replay −6.3 on the stream (range −9.7 to −3.3, n=331), all from one week (6 of 36 right in week 6; line B on 29 of 30, `runs/ext1-v4b-noreplay-r-full/log.jsonl`). The old-skills exam missed it (87/98 in weeks 0, 4, 8 for both). V4c-move loses old skills (80/98 vs 90/98, paired −10.2, range −18.4 to −3.1). Change exams with clean controls and an `end` round give backward transfer per change (Appendix C5). | Very good | up (was "no result") |
+| LG2 compare memory types | Notebook vs weights vs both, on two new worlds. The answer is diagnostic: the notebook content is right (filter +11.5 vs B3 on ext-1, range 6.3 to 16.6; post-hoc but predicted), the small model cannot read it (obey 51.3%, n=78, `results/brain2_obey_compare.json`), and the only habit that reached the weights was the wrong one ("decline Parana": 20/24 declines, 0/26 ships at round `end`). | Very good | up |
+| LG3 test-time, in-context, meta-learning, agents | Section 7.2 now uses the course terms: notebook = test-time learning without gradients (Reflexion), made-up-note training = learning to read context, and the obey test decides whether it works. | Good | up (was "weak tie") |
+| LG4 benefits and risks of updating systems | Measured: wrong corrections damage about 7 later emails each on ext-1 without undo, about 1 with a weekly undo by id (p = 0.05, `results/control_test.json`). The no-replay collapse is a measured risk of updating, and the label-free alarm caught it (0 of 30 accepted in week 6). Still no person outside the team. | Good | up (was "discussion only") |
+| LG5 design and prototype | Full loop, 3 worlds, 24 more jobs, 0 guard kills, peak 4.75 GB (`runs/ext-guard.log`). | Excellent | same |
+| LG6 communicate | Reframed title and abstract match the evidence; 12 figures cited from `results/paper/`; predictions with hits and misses reported. Still at the top of the length target (about 5,700 words with headings) and the disclosure and contribution lines are open. | Good to very good | up |
+
+Why it is an A and not yet an A+:
+1. **The central claim still rests on a post-hoc extra.** The planned systems do not beat B3 in any world (V2-r −0.3, V4a-r −5.4, V4c-r −2.4 on ext-1; `docs/STATUS_EXT.md`, section 4). The filter's design is post-hoc, and it does not replicate clearly on the stream of ext-seed2 (+3.9, range −0.6 to 8.4, n=308). The predictions make this much stronger than a plain post-hoc result, but a careful reader will still ask "is the filter learning?". It is clear on the change exams of both worlds (+15.8 and +12.8, n=600 each), and that is the line to lead with.
+2. **The forgetting result is one event, in one world, with one seed.** It is the best planned-system result, and it has no replication (no seed2 V4b run, `configs/jobs_ext.yaml`).
+3. **"Useful to people" has no person in it.** The control test uses a simulated wrong operator and a fake ranker. The expert calls (K16) have not happened.
+4. **Reproducibility is not yet clean.** The ext runs carry five commit stamps, two with "+dirty"; several numbers in the paper (Appendix C5, the Parana split, the week-6 counts) come from scratch scripts that are not in the repo; the compare tool returns n=0 for change rounds (`src/argo/eval/metrics.py`, `compare_runs`).
+5. **The pre-registration has two small holes.** (a) V2-r on ext-1 started at 23:36:58 and finished at 23:54:07, before the predictions commit at 00:09:37 (`runs/ext/queue.log`, `git log 666a7ad`). (b) The predictions used smoke runs on ext-1 weeks 1 and 2 (85 of the 331 test emails, E5 and E6 in `PREDICTIONS_EXT.md`). Both are now stated in the paper; they lower the confirmatory weight a little but do not break it, because the filters and every later job started after the commit.
+
+### 2. What moved since the first critique
+
+| First critique item (Section 2) | Status 22 Nov | Evidence |
+|---|---|---|
+| 1. Predictions before results | **Done.** 21 of 23 points and 39 of 48 change-exam cells hit (41 at whole-point rounding); only 15 of 34 verdicts right. All misses are reported. | `docs/writeup/PREDICTIONS_EXT.md` (commit `666a7ad`), `docs/STATUS_EXT.md` section 9, paper 6.7 and Appendix D |
+| 2. Reframe around the real finding | **Done.** Title: "stores the right lessons but cannot use them". | `PAPER_DRAFT.md`, title, abstract, Section 1 |
+| 3. Measured control experiment | **Done (post-hoc, not predicted).** | `results/control_test.json`, `results/paper/F9_control_test.png`, paper 6.5 |
+| 4. Error analysis | **Done** for the night run and ext-1. | `results/error_analysis.json`, `results/error_analysis_ext1.json`, paper 6.6 |
+| 5. Shuffle test on ext and same-email obey test | **Done.** V2-r keeps 65.6% with shuffled rows (paired −3.9, range −6.9 to −0.9); try 4 vs try 5 on the same 117 emails: 51.3% vs 26.9%. | `runs/ext1-v2r-shuffled-full`, `results/brain2_obey_compare.json` |
+| 6. Course concepts by name | **Done.** Lectures 1, 2-3, 5, 6, 7, 8, 9-10; Lecture 1's five questions answered in 7.6. | paper Sections 2 and 7 |
+| 7. Figures in the text, length | **Mostly done.** 12 figures cited; about 5,700 words with headings (was about 9,300). | `results/paper/index.txt` |
+| 8. Clean rerun, AI log, contribution lines | **Not done.** AI disclosure stays a placeholder (Ammar's decision, final touch). | paper, `[[TEAM]]` markers |
+
+New since the first critique and not asked for: the replication world ext-seed2 (6 systems, one run each), the V4c-move old-skills loss, the "decline Parana" habit with its decline/ship split, and the alarm catching the week-6 collapse.
+
+### 3. Things a grader will still poke at
+
+- **"The brain reads the money."** It follows the rank column, which the shuffled rows still carry (`results/paper/ext1_F2_position_test.txt` says so). Fixed in the status page and slides on 22 Nov; keep saying "follows the rank label", never "reads the numbers".
+- **The alarm is noisy.** Besides the real changes it also fired in ext-1 weeks 7 and 8 for B4 and in week 8 for V4a-filter-r and V4b-replay-r (`alarm` in each `scores.json`). Fixed in paper 7.5.
+- **Replay "wins" only because no replay broke once.** At the end both are equal (change round `end`: 0.0), and replay is itself clearly a little below B3 (−2.1, range −3.6 to −0.6). Say "replay prevented a one-week collapse", not "replay improves learning".
+
+### 4. The top 5 steps to A+ (before the talk on 1 or 3 Dec and the writeup on 11 Dec)
+
+Effort: S = under 2 hours, M = half a day, L = a day or more. Laptop time is the model runtime from `runs/ext/queue.log`.
+
+1. **Replicate the forgetting result, with predictions committed first.** (Owner: Anton, with Ammar running the queue. Effort: M; about 50 min laptop for seed2 V4b replay + no replay, plus about 22 min per extra no-replay seed on ext-1. Before the talk.)
+   Write and commit one short prediction file first (for example "no replay below replay on the stream, clear; one or more collapse weeks"). Then run seed2 V4b replay and no replay, and ext-1 V4b no replay with 2 more seeds. Add the old-skills exam every week (small harness change, S) so the exam can see a short collapse. This turns the best planned-system result from one event into a pattern, or honestly shows it was a one-off. Use a strong charger (`docs/STATUS_EXT.md`, section 11).
+
+2. **Put a person in the loop for "controllable and useful to people".** (Owner: Paul. Effort: M. Talk: one slide; paper: by 11 Dec.)
+   Two expert calls (K16) about whether the simulated desk and its rules are realistic, and one 20-minute session where a shipping person (or a classmate playing operator) reads the ext-1 notebook of V4a-r (94 entries, `runs/ext1-v4a-r-full/scores.json`, `costs.notebook_final`), finds three planted wrong corrections and retires them by id. Report time taken and how many they found. This is small, but it is the only human evidence for the central question, and it makes the control test (6.5) more than a simulation.
+
+3. **Make every paper number re-checkable from the repo.** (Owner: Ammar. Effort: M. Before the talk.)
+   (a) Fix `compare_runs` to use `rows_of()` so `--split change@own` works, and add a test. (b) Move the scratch analyses into `scripts/` with outputs in `results/`: backward transfer per change (Appendix C5), the Parana decline/ship split, the week-6 line-B counts, the alarm table. (c) Rerun the headline runs from one clean commit (B3, B4, V2-r, V4a-r, V4a-filter-r, both V4b on ext-1; about 2 h laptop) or list the exact diffs between the five commit stamps. A grader who reruns one number and gets it is worth a lot.
+
+4. **Lead with the cleanest confirmatory result and cut to length.** (Owner: Ammar writes, Paul and Anton each review two sections. Effort: M. Writeup by 11 Dec, story by the talk.)
+   In the abstract and the talk, lead with the change exams: filter vs B3 +15.8 (ext-1) and +12.8 (ext-seed2), both clear, n=600, predicted before they ran; then the stream gain that does not replicate clearly. Cut Section 7.6 or the setup paragraph of 6.5 to get under 5,500 words. Each person writes their own contribution line (syllabus, "Collaboration"). Ammar writes the AI-use disclosure as planned.
+
+5. **Explain-back session and talk rehearsal.** (Owner: all three; Paul and Anton explain, Ammar checks. Effort: S to M, about 2 hours. Before 1 Dec.)
+   The syllabus says "Do not submit AI-generated text, code, or analysis that you cannot explain." Each person explains back, without notes: the wall between public and hidden data (`tests/test_wall.py`), the paired bootstrap, the shuffle test and why the rank column is a caveat, the obey test, the week-6 collapse, and the control test. Then one timed rehearsal with 3 figures only (`results/paper/ext1_F1_stream_top1.png`, `results/paper/ext1_F7_forgetting.png`, `results/paper/F9_control_test.png`). In the Q&A a grader will ask "why does replay win?" and "is the filter learning?"; have one-sentence answers ready (part 3 above).
+
+Optional if laptop time is left: a try 6 brain with the training mix fixed ("blocked customer" as often as its distractor twin, `docs/plans/brain-reads-numbers.md`). It could give the first planned version that reads its notebook, but it is L effort, needs its own gate and prediction, and should not delay steps 1 to 5.
+
+### 5. Fixes made on 22 Nov by the number check
+
+All in `docs/STATUS_EXT.md`, `docs/tuesday/slides.md` and `docs/writeup/PAPER_DRAFT.md`. Everything else checked out.
+
+1. **Prediction timing (all three files where it is claimed):** V2-r on ext-1 was running when the predictions were written and finished at 23:54:07, before the commit at 00:09:37 (`runs/ext/queue.log`). "Committed before any model result existed" and "before any of these jobs had finished" were wrong; now stated, with V2-r ext-1 marked as weaker evidence.
+2. **Change-exam cells:** 41 of 48 → 39 of 48 on unrounded values (V4a-r closes clean control 71.9 vs range 72-95; V4c-r Delta Fert clean control 95.2 vs 70-95); "41 at whole-point rounding" kept as a note. "6 of 7 misses better" → "7 of 9".
+3. **Shuffle test wording:** "reads the money / reads the numbers" → "follows the rank column" (status page, slides); cross-world contrast with the night −51.9 labelled as two paired tests in different worlds.
+4. **Error analysis:** "V2-r misses exactly the rule emails" → 99 of 101 (2 pure-calculator "no ship" misses); "the same 21 broken emails" → "breaks 21 emails"; paper now counts the 4 written-rule misses left under the filter.
+5. **Control test:** "rule-mistake count barely moves" was wrong for ext-1 (it falls from 30 to 14.6); "damages about 7" now says p = 0.05 (9.0 at p = 0.10).
+6. **Alarm (paper 7.5):** "once in a week with no dated change" → it also fired in ext-1 weeks 7 and 8 for several systems.
+7. **Backward transfer:** "the largest gain" → "one of the largest" (V4c-move-r +32 vs V4c-r +28); V4c-move-r Parana clean control −30 → −29 (97.1 → 67.6).
+8. **seed2 order prediction:** the paper justified the miss with a change-exam difference; now it uses the stream points and the paired stream ranges (both not clear).
+9. **Smaller labels:** obey test emails are Paul's dev emails, not ext; abstract now marks the rank column and the control test as post-hoc; job-23/24 "added at 23:51" had no source, now "first in `666a7ad`"; "both reopenings" → "all three worlds"; seed2 "learned" line now names B4.
