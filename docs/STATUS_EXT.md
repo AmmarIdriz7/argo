@@ -122,7 +122,7 @@ Picture: `results/paper/F8_replication.png` (both worlds side by side).
 
 Tool: `PYTHONPATH=src .venv/bin/python -m argo.eval.metrics --compare runs/A runs/B --split <split>`, run 22 Nov. "A − B" in points, range in brackets. **Bold** = clear.
 
-**Tool problem we found:** `--split change@own` and `--split change@end` return `n: 0` (the tool filters on the raw split name `change`, `src/argo/eval/metrics.py`, `compare_runs`). For the change rounds and the old-skills rounds below we called the same functions (`paired_bootstrap` on `rows_of(..., "change@own")`, and on the retention rows of one week) from a small script. Same bootstrap, same seed. We did not change the code.
+**Tool problem we found:** `--split change@own` and `--split change@end` return `n: 0` (the tool filters on the raw split name `change`, `src/argo/eval/metrics.py`, `compare_runs`). For the change rounds and the old-skills rounds below we called the same functions (`paired_bootstrap` on `rows_of(..., "change@own")`, and on the retention rows of one week). That script is now `scripts/extra_analyses.py`, and its output `results/extra_analyses.json` (`paired`) gives every change-round and old-skills-round number below, with n and source files. Same bootstrap, same seed. The tool itself is fixed since (commit `90227c6`), and gives the same values.
 
 ### ext-1
 
@@ -167,12 +167,12 @@ Tool: `PYTHONPATH=src .venv/bin/python -m argo.eval.metrics --compare runs/A run
 | V4b replay | 32 | 32 | 31 | 26 | 23 | 30 | 29 | 21 |
 | V4b no replay | 32 | 32 | 29 | 26 | 23 | **6** | 29 | 26 |
 
-- In week 6 the no-replay brain (trained only on the 30 corrections of week 5) took **line B** on 29 of the 30 non-automatic stream emails, 21 of 23 weekly exam emails and 110 of 113 change exam emails of that week (counted from `runs/ext1-v4b-noreplay-r-full/log.jsonl`). One week later, after the next retrain, it was back to line A. Week 5's corrections were not mostly "line B" (18 of 30 right answers were line A, 6 were line B), so we do not know why it flipped. It looks like a small training set pushing the adapter too far.
+- In week 6 the no-replay brain (trained only on the 30 corrections of week 5) took **line B** on 29 of the 30 non-automatic stream emails, 21 of 23 weekly exam emails and 110 of 113 change exam emails of that week (counted from `runs/ext1-v4b-noreplay-r-full/log.jsonl`; recomputed in `results/extra_analyses.json`, `v4b_noreplay`). One week later, after the next retrain, it was back to line A. Week 5's corrections were not mostly "line B" (18 of 30 right answers were line A, 6 were line B), so we do not know why it flipped. It looks like a small training set pushing the adapter too far.
 - **The old-skills exam saw nothing:** 87/98 in weeks 0, 4 and 8 for both. It is asked only after week 4 and week 8, so it missed the broken week 6. **Lesson: our forgetting test measures at the wrong times.** The damage was to the current work, not to old skills, and it came and went between two exam rounds.
 - At the end both are the same (change exams round `end`: 0.0 points). Replay itself has a small cost: in week 8 replay got 21/41 against 26/41 for B3.
 - Picture: `results/paper/ext1_F7_forgetting.png`.
 
-**V4c-move costs old skills.** After week 8, V4c-move gets 80/98 on the old-skills exam against 90/98 for V4c (−10.2, range −18.4 to −3.1). The move step trained on 1,985 examples instead of 585 (`costs`). It checked 41 notes and moved 39 to the brain (23 rules, 11 examples, 5 facts; 2 facts kept; `runs/ext1-v4c-move-r-full/log.jsonl`, `moves`). On the stream it changes nothing (+0.3). V4c alone went up from 86 to 90 of 98 between week 0 and week 8.
+**V4c-move costs old skills.** After week 8, V4c-move gets 80/98 on the old-skills exam against 90/98 for V4c (−10.2, range −18.4 to −3.1). The move step trained on 1,985 examples instead of 585 (`costs`). It checked 41 notes and moved 39 to the brain (23 rules, 11 examples, 5 facts; 2 facts kept; `runs/ext1-v4c-move-r-full/log.jsonl`, `moves`; recomputed in `results/extra_analyses.json`). On the stream it changes nothing (+0.3). V4c alone went up from 86 to 90 of 98 between week 0 and week 8.
 
 ### ext-seed2 (replication)
 
@@ -187,7 +187,7 @@ Tool: `PYTHONPATH=src .venv/bin/python -m argo.eval.metrics --compare runs/A run
 | *V4a-filter-r vs B3 (extra)* | *3.9 (−0.6 to 8.4)* | *6.5 (−0.5 to 14.0)* | ***+12.8 (9.0 to 16.7)*** | ***+6.8 (3.2 to 10.6)*** |
 | *V4a-filter-r vs B4 (extra)* | ***−6.2 (−9.4 to −2.9)*** | ***−9.8 (−14.5 to −5.1)*** | ***−13.2 (−16.5 to −10.0)*** | ***−14.4 (−18.0 to −11.0)*** |
 
-Old skills on ext-seed2: every pair within −2.2 (range −6.7 to 2.2), none clear.
+Old skills on ext-seed2: every pair within −3.4 (V4a-filter-r vs B4 in week 0, range −9.0 to 1.1), none clear (`results/extra_analyses.json`). The pairs against B3 are all within −2.2 (range −6.7 to 2.2).
 
 ### The shuffle test: does the new brain read the numbers?
 
@@ -249,7 +249,7 @@ How to read it:
 - **Only the filters (extras) learned real changes:** closes and Delta Fert blocked, from news and a memo, with 0 corrections needed. V4a-filter-r keeps its clean controls for closes at 88 (same as B3 and B4).
 - **The notebook brain (try 4) follows some closure notes** (V4a-r 24, V4c-r 32 on closes, against 0 for B3), but it pays for it on the clean controls (72 and 78 against 88). It does not follow the blocked-customer memo (V4a-r 10). This fits the obey test: closed ports 20/26, blocked customer 0/13 (section 7).
 - **EU carbon cost and Parana: nobody**, not even B4 for Parana (never written down). V4b no replay has 28 on EU carbon, but its clean controls fall to 72: this is the line-B week, not learning.
-- **The Parana "win" of V4c-r at the end is a decline habit.** Its right answers there are 20 of the 24 "decline" emails and 0 of the 26 emails where another ship is right (counted from `runs/ext1-v4c-r-full/log.jsonl`). Paired vs B3 on Parana decides, round end: +40 (26 to 54), clear. But it now also declines good Parana emails: clean controls 68. It learned "Parana = decline", not "Parana = no scrubber ships".
+- **The Parana "win" of V4c-r at the end is a decline habit.** Its right answers there are 20 of the 24 "decline" emails and 0 of the 26 emails where another ship is right (counted from `runs/ext1-v4c-r-full/log.jsonl`; `parana_split` in `results/extra_analyses.json`). Paired vs B3 on Parana decides, round end: +40 (26 to 54), clear. But it now also declines good Parana emails: clean controls 68. It learned "Parana = decline", not "Parana = no scrubber ships".
 
 ### ext-seed2, round own (same layout)
 
@@ -262,7 +262,7 @@ How to read it:
 | V4c-r | 26 (14-38) / 86 (72-97) | 0 / 91 (82-100) | 82 (72-92) / 95 (88-100) | 0 / 95 (86-100) | 2 (0-6) / 96 (86-100) | 86 (76-94) / 97 (90-100) |
 | *V4a-filter-r (extra)* | *100 / 72 (55-86)* | *16 (6-26) / 88 (76-97)* | *82 (72-92) / 93 (84-100)* | *100 / 86 (67-100)* | *0 / 91 (77-100)* | *72 (58-84) / 90 (76-100)* |
 
-Learned on ext-seed2 (same rule): the filter learned closes and Delta Fert (yes), like B4 (B4 is also "part" on EU carbon); every other system "no" on closes, Parana, Delta Fert and EU carbon; Lindqvist and reopens "part" for everyone, B3 and B4 too. One new thing: on Parana, V4a-r gets 8 of the 36 "another ship" emails right (22%) and the filter 6 of 36 (17%), against 0 to 3 for every system on ext-1. Too small to call learning, but it is the first sign.
+Learned on ext-seed2 (same rule): the filter learned closes and Delta Fert (yes), like B4 (B4 is also "part" on EU carbon); every other system "no" on closes, Parana, Delta Fert and EU carbon; Lindqvist and reopens "part" for everyone, B3 and B4 too. One new thing: on Parana, V4a-r gets 8 of the 36 "another ship" emails right (22%) and the filter 6 of 36 (17%), against 0 to 3 for every system on ext-1 (`parana_split` in `results/extra_analyses.json`). Too small to call learning, but it is the first sign.
 
 Picture: `results/paper/ext1_F6_change_exams.png`, `results/paper/seed2_F6_change_exams.png`.
 
@@ -406,7 +406,7 @@ Source: `docs/writeup/PREDICTIONS_EXT.md` (written 23:48 on 21 Nov, when only B0
 
 Other change-exam predictions:
 - No notebook version below 50 on reopens (else the retirement failed): lowest notebook version 90 (V4c-r). **Hit.**
-- Every system below 15% on the 26 Parana "another ship" emails: highest 3/26 (V4c-r). **Hit.**
+- Every system below 15% on the 26 Parana "another ship" emails: highest 3/26 (V4c-r, and V2-r shuffled, round own; `results/extra_analyses.json`). **Hit.**
 - Parana decides, V4b and V4c vs B3: no clear difference. V4b replay +6 (0 to 12, touches 0), V4b no replay +2 (0 to 6): not clear. **V4c-r +12 (4 to 22) and +40 at the end (26 to 54): clear.** **Miss** for V4c (but the gain is declines, section 5).
 
 ### ext-seed2 (n=308)
@@ -474,7 +474,7 @@ Other change-exam predictions:
 4. **Run more on ext-seed2?**
    Suggestion: yes, V4b replay and no replay on seed2 (about 50 min together). It is the only replication missing for our strongest planned-system result. Write the prediction first ("no replay below replay, clear") and commit it before the run.
 5. **Fix the compare tool for change rounds?**
-   Suggestion: yes, small fix: `compare_runs` should use `rows_of(rows, split)` so that `--split change@own` works. Add a test. Until then, the numbers here are from the same functions called by hand (section 4).
+   Suggestion: yes, small fix: `compare_runs` should use `rows_of(rows, split)` so that `--split change@own` works. Add a test. **Done** (commit `90227c6`); the change-round numbers are also in `results/extra_analyses.json` (section 4).
 
 ---
 
@@ -489,9 +489,9 @@ Other change-exam predictions:
 - **Small cells.** On the stream, blocked customer (14), EU carbon (2), ballast (9) and named ship (7) are below 20. The change exams fix this for the 6 changes (50 + 50 each).
 - **Code changed while the queue ran.** Runs carry 5 different commit stamps (`git_commit` in `scores.json`: `f1eebb8` for B0-B5 and V1, `f1eebb8+dirty` for V2-r, `86410a3+dirty` for V3-r, `666a7ad` for V4a-r, the two filters and V4b replay, `83d2b08` for the rest). Between `f1eebb8` and `83d2b08` the only code changes are in `src/argo/eval/systems.py` and `src/argo/models/system_v2_shuffled.py` (for the shuffle job) plus the job list. "+dirty" means there were uncommitted changes at that moment, which we cannot see any more. We did not check line by line that no job was affected.
 - **The compare tool returns n=0 for change rounds** (section 4).
-- **Checked again on 22 Nov by a second pass:** every table number on this page was recomputed from `scores.json`, every paired line with `paired_bootstrap` (all matched), and the counts from `log.jsonl`. The fixes from that pass are: the V2-r prediction timing, the rank-column caveat of the shuffle test, the change-exam cell count (39 of 48 unrounded), the seed2 "learned" line for B4, and three wording fixes in sections 7, 8 and 10. Our change-round comparisons use the same functions, called by hand.
+- **Checked again on 22 Nov by a second pass:** every table number on this page was recomputed from `scores.json`, every paired line with `paired_bootstrap` (all matched), and the counts from `log.jsonl`. The fixes from that pass are: the V2-r prediction timing, the rank-column caveat of the shuffle test, the change-exam cell count (39 of 48 unrounded), the seed2 "learned" line for B4, and three wording fixes in sections 7, 8 and 10. Our change-round comparisons use the same functions; since 22 Nov they, the backward-transfer table, the Parana split, the week-6 counts, the alarm weeks, the moves and the old-skills same-choice count are recomputed by `scripts/extra_analyses.py` into `results/extra_analyses.json`, which also checks each one against the number cited here and in the paper (90 checked, 0 differ). That pass corrected four small claims: the ext-seed2 old-skills range (−3.4, not −2.2, when B4 is counted), the tie for the highest Parana ship count (V2-r shuffled also 3/26), the Parana split of V3-r, V3-filter-r and V2-r shuffled (paper Appendix C5), and the alarm systems of ext-1 week 4 (paper 7.5).
 - **The control test uses a fake ranker** (always line A), so it says nothing about the brain under wrong teaching.
 - **Laptop battery** (section 11).
 
 ### Numbers checked
-Every number on this page was read from the file named next to it, or counted from `runs/*/log.jsonl` with the eval code (`argo.eval.metrics`). Paired tests: `python -m argo.eval.metrics --compare` and, for change rounds and old-skills rounds, the same `paired_bootstrap` function. No number is estimated by hand.
+Every number on this page was read from the file named next to it, or counted from `runs/*/log.jsonl` with the eval code (`argo.eval.metrics`). Paired tests: `python -m argo.eval.metrics --compare` and, for change rounds and old-skills rounds, the same `paired_bootstrap` function in `scripts/extra_analyses.py` (`results/extra_analyses.json`). No number is estimated by hand.
