@@ -12,9 +12,16 @@ Every score stores its n. Percentages are rounded to one decimal, like Paul's va
 Each run is scored against its own world: config.json names it (`data_dir`, `sim_dir`, `data_version`); runs from
 before the extended worlds have no `data_dir` and use Paul's argo-sim/data (`course_for_run`).
 
-Change exams (split "change", extended worlds only, docs/DATA_EXT.md): `change_exam_scores` gives, per change and
-round ("own" = asked at its date, "end" = asked again after the last week), top-1 on the emails the change decides
-and on the control emails side by side, plus "decides_single" (only emails that this one change decides).
+Change exams (split "change", extended worlds only, docs/DATA_EXT.md): the two rounds ("own" = asked at its date,
+"end" = asked again after the last week) are never merged. `splits` has "change@own" and "change@end" (each with
+its own n and range), never "change". `change_exam_scores` gives, per change and round, top-1 with n and range on:
+  decides         the emails the change decides (label control = false)
+  decides_single  decides emails where this change is the only deciding change (deciding_changes == [change])
+  control         all control emails of the change (label control = true)
+  control_clean   control emails that no change decides at all (deciding_changes == [])
+Many controls of one change are decided by another change of the stream (e.g. a Lindqvist control whose right
+ship is chosen because of the EU carbon cost), so "control" alone mixes two things.
+Change exam logs carry the public id (REQ-9xxxx); the key is looked up through Course.hidden_id.
 """
 
 from __future__ import annotations
@@ -140,7 +147,7 @@ def answer_key(course, request_ids) -> dict[str, Key]:
     reopen = tuple(events["reopen"]) if "reopen" in events else None
     out = {}
     for rid in dict.fromkeys(request_ids):
-        lab = course._lab[rid]
+        lab = course._lab[getattr(course, "hidden_id", lambda x: x)(rid)]
         truth = course.truth(rid)
         freight = lab["cargo"]["freight"] is not None
         ships = {}
@@ -238,15 +245,36 @@ def change_scores(rows: list[dict], key: dict[str, Key], weeks: dict[str, int | 
     return out
 
 
-def change_exam_scores(rows: list[dict], key: dict[str, Key]) -> dict:
-    """Change exams: per change and round, top-1 on 'decides' and 'control' emails side by side (B4.7), and
-    'decides_single' = the decides emails where this change is the only deciding change (a clean per-change
-    score, docs/DATA_EXT.md). 'all' per round = every change exam email of that round."""
+def exam_round(r: dict) -> str:
+    """The round of a change exam decision row ('own' when the row has none)."""
+    return r.get("round") or "own"
+
+
+def split_keys(rows: list[dict]) -> list[str]:
+    """Score groups of the decision rows: the split name, except change exams, which are 'change@<round>'."""
+    return sorted({f"change@{exam_round(r)}" if r["split"] == "change" else r["split"] for r in rows})
+
+
+def rows_of(rows: list[dict], split_key: str) -> list[dict]:
+    if split_key.startswith("change@"):
+        rd = split_key.split("@", 1)[1]
+        return [r for r in rows if r["split"] == "change" and exam_round(r) == rd]
+    return [r for r in rows if r["split"] == split_key]
+
+
+def accuracy_range(rows: list[dict], key: dict[str, Key], seed: int = 1) -> dict:
+    return accuracy(rows, key) | {"range": bootstrap_range([r["choice"] == key[r["request_id"]].correct for r in rows], seed)}
+
+
+def change_exam_scores(rows: list[dict], key: dict[str, Key], seed: int = 1) -> dict:
+    """Change exams, per change and round (never merged): top-1 with n and range on 'decides', 'decides_single',
+    'control' (all controls) and 'control_clean' (controls no change decides), see the module doc. 'all' per round =
+    every change exam email of that round."""
     exam = [r for r in rows if r.get("split") == "change" and key[r["request_id"]].exam_change]
     if not exam:
         return {}
-    rounds = sorted({r.get("round") or "own" for r in exam}, key=lambda x: (x != "own", x))
-    out: dict = {"all": {rd: accuracy([r for r in exam if (r.get("round") or "own") == rd], key) for rd in rounds},
+    rounds = sorted({exam_round(r) for r in exam}, key=lambda x: (x != "own", x))
+    out: dict = {"all": {rd: accuracy_range([r for r in exam if exam_round(r) == rd], key, seed) for rd in rounds},
                  "changes": {}}  # fmt: skip
     names = [c for c in CHANGE_EXAMS if any(key[r["request_id"]].exam_change == c for r in exam)]
     names += sorted({key[r["request_id"]].exam_change for r in exam} - set(names))
@@ -254,14 +282,16 @@ def change_exam_scores(rows: list[dict], key: dict[str, Key]) -> dict:
         mine = [r for r in exam if key[r["request_id"]].exam_change == c]
         per = {}
         for rd in rounds:
-            rs = [r for r in mine if (r.get("round") or "own") == rd]
+            rs = [r for r in mine if exam_round(r) == rd]
             if not rs:
                 continue
             dec = [r for r in rs if not key[r["request_id"]].control]
+            ctl = [r for r in rs if key[r["request_id"]].control]
             per[rd] = {
-                "decides": accuracy(dec, key),
-                "control": accuracy([r for r in rs if key[r["request_id"]].control], key),
-                "decides_single": accuracy([r for r in dec if key[r["request_id"]].deciding == [c]], key),
+                "decides": accuracy_range(dec, key, seed),
+                "decides_single": accuracy_range([r for r in dec if key[r["request_id"]].deciding == [c]], key, seed),
+                "control": accuracy_range(ctl, key, seed),
+                "control_clean": accuracy_range([r for r in ctl if not key[r["request_id"]].deciding], key, seed),
             }
         out["changes"][c] = {"label": CHANGE_EXAMS.get(c, c), "rounds": per}
     return out
@@ -391,24 +421,22 @@ def paired_bootstrap(rows_a: list[dict], rows_b: list[dict], key: dict[str, Key]
 
 def score_rows(cfg: dict, rows: list[dict], key: dict[str, Key], weeks: dict[str, int | None], seed: int = 1) -> dict:
     dec = decisions(rows)
-    splits = sorted({r["split"] for r in dec})
     out: dict = {k: cfg.get(k) for k in ("run_id", "system", "tier", "model", "git_commit", "config_hash", "data_version")}
     out["finished"] = cfg.get("finished")
     out["n_decisions"] = len(dec)
     out["splits"] = {}
-    for s in splits:
-        rs = decisions(rows, s)
+    for s in split_keys(dec):  # change exams: "change@own" and "change@end", never one merged "change"
+        rs = rows_of(dec, s)
         asked = [r for r in rs if not r.get("automatic")]
-        hits = [r["choice"] == key[r["request_id"]].correct for r in rs]
         out["splits"][s] = {
-            "all": accuracy(rs, key) | {"range": bootstrap_range(hits, seed)},
+            "all": accuracy_range(rs, key, seed),
             "without_automatic": accuracy(asked, key),
             "by_week": by_week(rs, key),
             "rule_mistakes": rule_mistakes(rs, key),
             "changes": change_scores(rs, key, weeks),
             "money_lost": money_lost(rs, key),
         }
-    exams = change_exam_scores(dec, key)
+    exams = change_exam_scores(dec, key, seed)
     if exams:
         out["change_exams"] = exams
     out["change_weeks"] = weeks

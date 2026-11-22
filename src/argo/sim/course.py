@@ -7,6 +7,9 @@ and model code get only the public types this module builds.
 
 Extended worlds may have the change exam split "change" (probes/change_*). Its extra label fields (change, control,
 deciding_changes) are hidden: only the harness and the metrics read them, through `change_info`.
+The file ids of change exam emails ("CHG-0001") would tell a system that an email is an exam, so every public view
+uses a neutral id instead ("REQ-90001", `public_change_id`, collision-free with every other id of the world). Logs
+carry the public id; `hidden_id` maps it back (eval side). Every method here accepts either id.
 
 Rules kept here (docs/NIGHT_RUN.md B4.1, P1, version-1 fallback):
 * table numbers come from the label's `ship_evals` through the fixed allow-list `QUOTE_FIELDS` only;
@@ -65,6 +68,15 @@ QUOTE_FIELDS = (
 )  # fmt: skip
 """The only ship_evals fields that may leave this module. Never hidden_exclusion, score, econ_score, ets_cost_usd."""
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVW"  # 'X' is the no-ship line
+CHANGE_ID_PREFIX = "CHG-"
+PUBLIC_CHANGE_PREFIX = "REQ-9"
+
+
+def public_change_id(file_id: str) -> str:
+    """The neutral public id of a change exam email: 'CHG-0001' -> 'REQ-90001' (a fixed mapping)."""
+    if not file_id.startswith(CHANGE_ID_PREFIX):
+        raise ValueError(f"not a change exam id: {file_id!r}")
+    return f"{PUBLIC_CHANGE_PREFIX}{int(file_id[len(CHANGE_ID_PREFIX):]):04d}"
 
 
 def ts(s: str) -> datetime:
@@ -133,6 +145,13 @@ class Course:
             for r, lab in zip(reqs, labs, strict=True):
                 self._req[r["request_id"]] = r
                 self._lab[r["request_id"]] = lab | {"_split": name}
+        self._hidden: dict[str, str] = {}  # public id -> file id, change exam emails only
+        self._public: dict[str, str] = {}  # file id -> public id, change exam emails only
+        for rid in self._split_ids.get("change", []):
+            pub = public_change_id(rid)
+            if pub in self._lab or pub in self._hidden:
+                raise ValueError(f"public id {pub} of {rid} collides with another request id")
+            self._hidden[pub], self._public[rid] = rid, pub
         self._docs = _jsonl(self.data / "world/documents.jsonl")
         self._news = _jsonl(self.data / "world/news.jsonl")
         self._lexicon = _jsonl(self.data / "probes/lexicon_probes.jsonl")
@@ -182,12 +201,24 @@ class Course:
         v = self.vessels[vessel_id]
         return ts(v["owned_from"]) <= at and (v["owned_until"] is None or at < ts(v["owned_until"]))
 
+    # ------------------------------------------------------------------ ids
+    def public_id(self, rid: str) -> str:
+        """The id public views use: the neutral id for change exam emails, else the file id."""
+        rid = self.hidden_id(rid)
+        return self._public.get(rid, rid)
+
+    def hidden_id(self, rid: str) -> str:
+        """Eval side: the file id (label row key) of a public or file id."""
+        return self._hidden.get(rid, rid)
+
     # ------------------------------------------------------------------ public views
     def ids(self, split: str) -> list[str]:
-        return list(self._split_ids[split])
+        """Public ids of a split, in file order."""
+        return [self._public.get(rid, rid) for rid in self._split_ids[split]]
 
     def _quotes(self, rid: str) -> list[ShipQuote]:
         """All feasible ships, best money first, labelled A, B, ... (the table is the first max_rows)."""
+        rid = self.hidden_id(rid)
         r, lab = self._req[rid], self._lab[rid]
         at = ts(r["received_at"])
         cancelling = datetime.combine(date.fromisoformat(lab["cargo"]["laycan_end"]), time(23, 59, 59), UTC)
@@ -225,6 +256,7 @@ class Course:
         return self._quotes(rid)
 
     def request(self, rid: str) -> Request:
+        rid = self.hidden_id(rid)
         r, lab = self._req[rid], self._lab[rid]
         c = lab["cargo"]
         table = self._quotes(rid)[: self.max_rows]
@@ -239,7 +271,7 @@ class Course:
             stowage_factor_m3t=c["stowage_factor_m3t"], freight_usd_t=c["freight"], freight_type=c["freight_type"],
         )  # fmt: skip
         return Request(
-            request_id=rid,
+            request_id=self.public_id(rid),
             received_at=ts(r["received_at"]),
             week=r["week"],
             email=Email(sender=r["sender"], subject=r["subject"], body=r["body"]),
@@ -251,7 +283,7 @@ class Course:
         )
 
     def requests(self, split: str) -> list[Request]:
-        return [self.request(rid) for rid in self._split_ids[split]]
+        return [self.request(rid) for rid in self._split_ids[split]]  # request() puts the public id
 
     def history(self, split: str = "train") -> list[HistoryRecord]:
         """Training view: public view, the operator's final choice, and the operator note (history only)."""
@@ -324,7 +356,7 @@ class Course:
 
     # ------------------------------------------------------------------ hidden: harness only
     def truth(self, rid: str) -> Truth:
-        lab = self._lab[rid]
+        lab = self._lab[self.hidden_id(rid)]
         has_freight = lab["cargo"]["freight"] is not None
         ets = {}
         for e in lab["ship_evals"]:
@@ -332,7 +364,7 @@ class Course:
                 # Paul's `score` is econ_score minus ETS; econ_score is result (freight) or minus break-even.
                 ets[e["vessel_id"]] = e["score"] if has_freight else -e["score"]
         return Truth(
-            request_id=rid,
+            request_id=self.public_id(rid),
             split=lab["_split"],
             correct=lab["correct_ship"] if lab["correct_action"] == "offer" else NO_SHIP,
             decline_reason=lab["decline_reason"],
@@ -343,8 +375,8 @@ class Course:
 
     def change_info(self, rid: str) -> dict:
         """Hidden, harness and metrics only: which change a change exam email tests, whether it is a control email,
-        and every change that decides it. Empty dict for emails of other splits."""
-        lab = self._lab[rid]
+        and every change that decides it. Empty dict for emails of other splits. Takes the public or the file id."""
+        lab = self._lab[self.hidden_id(rid)]
         if lab["_split"] != "change":
             return {}
         return {"change": lab["change"], "control": lab["control"], "deciding_changes": list(lab["deciding_changes"])}

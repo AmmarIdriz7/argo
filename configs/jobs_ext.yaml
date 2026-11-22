@@ -1,0 +1,44 @@
+# Jobs for scripts/queue.py on our extended worlds (docs/DATA_EXT.md), all tier full (stream, weekly, retention,
+# and the 600 change exam emails).
+#
+#     PYTHONPATH=src nohup .venv/bin/python scripts/queue.py --jobs configs/jobs_ext.yaml --log runs/ext/queue.log > /dev/null 2>&1 &
+#
+# Every job is a cmd entry that runs scripts/guard.py with the shared model lock of the laptop
+# (/Users/ammaridriz/argo/runs/night/model.lock, B1a: one model process at a time, also across worktrees) and the
+# guard log runs/ext-guard.log. queue.py wraps it in one more guard (its own default lock in this worktree, a
+# different file, so there is no deadlock). The queue skips a job once runs/<id>/done.json or scores.json exists.
+#
+# Order: no-model baselines, then inference-only model runs, then the weekly retrain runs (V4b, V4c, V4c-move),
+# then the seed2 replication at the very end.
+# Configs: ext.yaml = no rank column, old adapter paths (only B0-B5 and V1, the base model, are run with it).
+#          ext_r.yaml / seed2_r.yaml = brain.prompt_rank on, plain brain runs/brain2/try5/best,
+#          notebook brain runs/brain2/try4/best ("r" in the run id).
+# V2 with the night adapter (runs/brain/v2-final) is NOT here: that folder does not exist in this worktree.
+jobs:
+  # ext-1, no model (seconds each)
+  - {id: ext1-b0-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-b0-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, B0, --tier, full, --run-id, ext1-b0-full, --config, configs/ext.yaml]}
+  - {id: ext1-b1-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-b1-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, B1, --tier, full, --run-id, ext1-b1-full, --config, configs/ext.yaml]}
+  - {id: ext1-b2-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-b2-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, B2, --tier, full, --run-id, ext1-b2-full, --config, configs/ext.yaml]}
+  - {id: ext1-b3-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-b3-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, B3, --tier, full, --run-id, ext1-b3-full, --config, configs/ext.yaml]}
+  - {id: ext1-b4-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-b4-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, B4, --tier, full, --run-id, ext1-b4-full, --config, configs/ext.yaml]}
+  - {id: ext1-b5-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-b5-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, B5, --tier, full, --run-id, ext1-b5-full, --config, configs/ext.yaml]}
+  # ext-1, base model, no rank column: the 'start' point
+  - {id: ext1-v1-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-v1-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V1, --tier, full, --run-id, ext1-v1-full, --config, configs/ext.yaml]}
+  # ext-1, brain2 adapters + rank column, no retrain
+  - {id: ext1-v2r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-v2r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V2, --tier, full, --run-id, ext1-v2r-full, --config, configs/ext_r.yaml]}
+  - {id: ext1-v3r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-v3r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V3, --tier, full, --run-id, ext1-v3r-full, --config, configs/ext_r.yaml]}
+  - {id: ext1-v4a-r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-v4a-r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V4a, --tier, full, --run-id, ext1-v4a-r-full, --config, configs/ext_r.yaml]}
+  - {id: ext1-v4a-filter-r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-v4a-filter-r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V4a-filter, --tier, full, --run-id, ext1-v4a-filter-r-full, --config, configs/ext_r.yaml]}
+  - {id: ext1-v3-filter-r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-v3-filter-r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V3-filter, --tier, full, --run-id, ext1-v3-filter-r-full, --config, configs/ext_r.yaml]}
+  # ext-1, weekly retrain (8 trainings each)
+  - {id: ext1-v4b-replay-r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-v4b-replay-r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V4b-replay, --tier, full, --run-id, ext1-v4b-replay-r-full, --config, configs/ext_r.yaml]}
+  - {id: ext1-v4b-noreplay-r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-v4b-noreplay-r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V4b-no-replay, --tier, full, --run-id, ext1-v4b-noreplay-r-full, --config, configs/ext_r.yaml]}
+  - {id: ext1-v4c-r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-v4c-r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V4c, --tier, full, --run-id, ext1-v4c-r-full, --config, configs/ext_r.yaml]}
+  - {id: ext1-v4c-move-r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, ext1-v4c-move-r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V4c-move, --tier, full, --run-id, ext1-v4c-move-r-full, --config, configs/ext_r.yaml]}
+  # ext-seed2 replication (new emails, same company and rules)
+  - {id: seed2-b3-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, seed2-b3-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, B3, --tier, full, --run-id, seed2-b3-full, --config, configs/ext_seed2.yaml]}
+  - {id: seed2-b4-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, seed2-b4-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, B4, --tier, full, --run-id, seed2-b4-full, --config, configs/ext_seed2.yaml]}
+  - {id: seed2-v2r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, seed2-v2r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V2, --tier, full, --run-id, seed2-v2r-full, --config, configs/seed2_r.yaml]}
+  - {id: seed2-v4a-r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, seed2-v4a-r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V4a, --tier, full, --run-id, seed2-v4a-r-full, --config, configs/seed2_r.yaml]}
+  - {id: seed2-v4a-filter-r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, seed2-v4a-filter-r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V4a-filter, --tier, full, --run-id, seed2-v4a-filter-r-full, --config, configs/seed2_r.yaml]}
+  - {id: seed2-v4c-r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, seed2-v4c-r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V4c, --tier, full, --run-id, seed2-v4c-r-full, --config, configs/seed2_r.yaml]}

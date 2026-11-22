@@ -82,7 +82,7 @@ def main() -> int:
 
         out = Path(a.out or REPO / "runs" / "night" / "filter-fake") / f"{a.fake.lower()}-{a.tier}"
         system = make_system(a.fake, course, cfg, ranker=FirstLine())
-        play(system, course, OperatorDoor(), out, a.tier, out.name, model="fake first-line", cfg_path=a.config)
+        play(system, course, OperatorDoor.for_course(course), out, a.tier, out.name, model="fake first-line", cfg_path=a.config)
         dirs.append(out)
     for d in dirs:
         print(json.dumps(stats(d, course), indent=1))

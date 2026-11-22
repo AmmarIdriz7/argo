@@ -30,9 +30,9 @@ class V4bSystem(V2System):
     def __init__(self, ranker=None, model: str | None = None, adapter: str | Path | None = None, replay: bool = True,
                  work_dir: str | Path = "runs/brain/v4b", retrain_every: int = 1, replay_per_new: int = 2,
                  seed: int = 2, settings: LoraSettings | None = None, epochs: float = 1.0,
-                 trainer=None, loader=None):  # fmt: skip
+                 trainer=None, loader=None, rank_column: bool = False):  # fmt: skip
         kw = {"model": model} if model else {}
-        super().__init__(ranker=ranker, adapter=adapter, **kw)
+        super().__init__(ranker=ranker, adapter=adapter, rank_column=rank_column, **kw)
         self.name = "V4b-replay" if replay else "V4b-no-replay"
         self.replay = replay
         self.work_dir = Path(work_dir)
@@ -50,7 +50,7 @@ class V4bSystem(V2System):
 
     def start(self, handbook: str, history: list[HistoryRecord], documents, news) -> None:
         self.handbook = handbook
-        self.history_pool = history_examples(history, handbook)
+        self.history_pool = history_examples(history, handbook, rank_column=self.rank_column)  # same shape as test time
         if self.ranker is None:
             if not self.adapter or not (Path(self.adapter) / "adapters.safetensors").exists():
                 raise FileNotFoundError(f"{self.name}: no V2 adapter at {self.adapter}; run scripts/train_v2.py first")
@@ -59,7 +59,7 @@ class V4bSystem(V2System):
             self.ranker = self.loader(self.current_adapter)
 
     def learn(self, request: Request, feedback: Feedback) -> None:
-        ex = make_example(request, feedback.correct, self.handbook)
+        ex = make_example(request, feedback.correct, self.handbook, rank_column=self.rank_column)
         if ex is not None:
             self.pending.append(ex)
 

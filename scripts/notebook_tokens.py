@@ -21,7 +21,7 @@ from collections import Counter  # noqa: E402
 
 from transformers import AutoTokenizer  # noqa: E402
 
-from argo.config import load_config  # noqa: E402
+from argo.config import DEFAULT_CONFIG, load_config  # noqa: E402
 from argo.eval.harness import play  # noqa: E402
 from argo.eval.systems import make_system  # noqa: E402
 from argo.models.ranker import ANSWER_PREFIX  # noqa: E402
@@ -54,14 +54,15 @@ def main() -> None:
     ap.add_argument("--system", default="V4a")
     ap.add_argument("--tier", default="full")
     ap.add_argument("--model", default="mlx-community/Qwen2.5-3B-Instruct-4bit")
+    ap.add_argument("--config", default=str(DEFAULT_CONFIG), help="config whose data block names the world")
     a = ap.parse_args()
     tok = AutoTokenizer.from_pretrained(a.model)
-    cfg = load_config()
+    cfg = load_config(a.config)
     course = Course.from_config(cfg)
     ranker = FirstLine(tok)
     system = make_system(a.system, course, cfg, ranker=ranker)
     with tempfile.TemporaryDirectory() as d:
-        play(system, course, OperatorDoor(), d, a.tier, "tokens")
+        play(system, course, OperatorDoor.for_course(course), d, a.tier, "tokens", cfg_path=a.config)
         rows = [json.loads(x) for x in open(os.path.join(d, "log.jsonl"))]
     n = []
     chars = []

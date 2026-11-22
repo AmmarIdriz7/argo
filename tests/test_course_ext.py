@@ -21,7 +21,7 @@ from argo.eval.harness import play, quick_scores
 from argo.eval.metrics import Key, change_exam_scores
 from argo.eval.systems import B3FirstLine
 from argo.schemas import NO_SHIP, Decision
-from argo.sim.course import EXT_DIR, SIM_DIR, Course, code_dir_for
+from argo.sim.course import EXT_DIR, SIM_DIR, Course, code_dir_for, public_change_id
 from argo.sim.operator import OperatorDoor
 
 EXT1 = REPO / "data" / "worlds" / "ext-1"
@@ -113,6 +113,36 @@ def test_change_labels_stay_hidden(course):
     assert course.change_info(course.ids("stream")[0]) == {}
 
 
+def test_no_public_view_says_change_exam(course):
+    """The file ids CHG-xxxx would tell a system that an email is an exam: no public view of any split has them."""
+    assert "change" in course.splits
+    for split in course.splits:
+        ids = course.ids(split)
+        assert not any("CHG-" in rid for rid in ids)
+        for q in course.requests(split):
+            assert "CHG-" not in q.model_dump_json()
+    for split in ("train", "dev"):
+        assert not any("CHG-" in h.model_dump_json() for h in course.history(split))
+    for day in course.days():
+        assert "CHG-" not in day.model_dump_json()
+    docs, news = course.before_stream()
+    assert not any("CHG-" in x.model_dump_json() for x in [*docs, *news])
+
+
+def test_change_exam_public_ids_map_back(course):
+    pub = course.ids("change")
+    assert pub[0] == "REQ-90001" and public_change_id("CHG-0001") == "REQ-90001"
+    others = {rid for s in course.splits if s != "change" for rid in course.ids(s)}
+    assert len(set(pub)) == 600 and not set(pub) & others  # collision-free
+    for p in pub[:20]:
+        hid = course.hidden_id(p)
+        assert hid.startswith("CHG-") and course.public_id(hid) == p
+        assert course.change_info(p) == course.change_info(hid) and course.change_info(p)
+        assert course.truth(p).correct == course.truth(hid).correct
+        assert course.request(hid).request_id == p
+    assert course.hidden_id("REQ-01475") == "REQ-01475"  # other ids are unchanged
+
+
 def test_change_periods_match_the_exam_dates(course):
     periods = course.change_periods()
     for rid in course.ids("change"):
@@ -186,8 +216,11 @@ def test_full_tier_asks_change_exams_own_and_end(course, b3_run):
     assert all(r["week"] == course.request(r["request_id"]).week for r in own)
     last_week = max(i for i, r in enumerate(log) if r["kind"] == "end_week")
     assert all(log.index(r) > last_week and r["week"] == 8 for r in end)
-    # exams never get feedback
-    assert not any(r["kind"] == "feedback" and r["request_id"].startswith("CHG-") for r in log)
+    # exams never get feedback; the log has only public ids
+    change_ids = {r["request_id"] for r in ch}
+    assert not any(r["kind"] == "feedback" and r["request_id"] in change_ids for r in log)
+    assert "CHG-" not in (b3_run / "log.jsonl").read_text()
+    assert all(r["request_id"].startswith("REQ-9") for r in ch)
 
 
 def test_smoke_and_dev_tiers_have_no_change_exams(course, tmp_path):
@@ -212,6 +245,7 @@ def test_change_exam_scores_by_hand():
         "a": Key(correct="S1", exam_change="eu_ets", control=False, deciding=["eu_ets"]),
         "b": Key(correct="S2", exam_change="eu_ets", control=False, deciding=["eu_ets", "lindqvist_ships"]),
         "c": Key(correct="S3", exam_change="eu_ets", control=True, deciding=[]),
+        "d": Key(correct="S4", exam_change="eu_ets", control=True, deciding=["lindqvist_ships"]),
         "x": Key(correct=NO_SHIP),
     }
 
@@ -219,16 +253,35 @@ def test_change_exam_scores_by_hand():
         return {"kind": "decision", "split": "change", "request_id": rid, "choice": choice, "ranking": [choice],
                 "week": 5, "round": rd}  # fmt: skip
 
-    rs = [dec("a", "S1", "own"), dec("b", "S9", "own"), dec("c", "S3", "own"), dec("a", "S9", "end"),
+    rs = [dec("a", "S1", "own"), dec("b", "S9", "own"), dec("c", "S3", "own"), dec("d", "S9", "own"), dec("a", "S9", "end"),
           {"kind": "decision", "split": "stream", "request_id": "x", "choice": NO_SHIP, "ranking": [NO_SHIP]}]  # fmt: skip
     out = change_exam_scores(rs, key)
-    assert out["all"]["own"]["n"] == 3 and out["all"]["end"]["n"] == 1
+    assert out["all"]["own"]["n"] == 4 and out["all"]["end"]["n"] == 1
     own = out["changes"]["eu_ets"]["rounds"]["own"]
     assert (own["decides"]["n"], own["decides"]["top1"]) == (2, 50.0)
-    assert (own["control"]["n"], own["control"]["top1"]) == (1, 100.0)
+    assert (own["control"]["n"], own["control"]["top1"]) == (2, 50.0)  # all controls
+    assert (own["control_clean"]["n"], own["control_clean"]["top1"]) == (1, 100.0)  # deciding_changes == []
     assert (own["decides_single"]["n"], own["decides_single"]["top1"]) == (1, 100.0)
+    assert own["control_clean"]["range"] == [100.0, 100.0] and own["decides"]["range"] is not None
     assert out["changes"]["eu_ets"]["rounds"]["end"]["decides"]["top1"] == 0.0
     assert change_exam_scores(rs[-1:], key) == {}
+
+
+def test_scores_keep_change_rounds_apart():
+    """splits never has one merged "change" number: change@own and change@end, each with its own n and range."""
+    key = {"a": Key(correct="S1", exam_change="eu_ets", control=False, deciding=["eu_ets"]),
+           "b": Key(correct="S2", exam_change="eu_ets", control=True, deciding=[])}  # fmt: skip
+
+    def dec(rid, choice, rd):
+        return {"kind": "decision", "split": "change", "request_id": rid, "choice": choice, "ranking": [choice],
+                "week": 8, "round": rd}  # fmt: skip
+
+    rs = [dec("a", "S1", "own"), dec("b", "S2", "own"), dec("a", "S9", "end")]
+    s = metrics.score_rows({}, rs, key, {})
+    assert set(s["splits"]) == {"change@own", "change@end"}
+    own, end = s["splits"]["change@own"]["all"], s["splits"]["change@end"]["all"]
+    assert (own["n"], own["top1"], own["range"]) == (2, 100.0, [100.0, 100.0])
+    assert (end["n"], end["top1"], end["range"]) == (1, 0.0, [0.0, 0.0])
 
 
 def test_scores_use_the_run_world(course, b3_run, vreport):
@@ -240,6 +293,17 @@ def test_scores_use_the_run_world(course, b3_run, vreport):
     for c, v in ce.items():
         assert v["rounds"]["own"]["decides"]["top1"] == paul[f"{c}/decides"]
         assert v["rounds"]["own"]["control"]["top1"] == paul[f"{c}/control"]
+    assert "change" not in s["splits"]
+    assert (s["splits"]["change@own"]["all"]["n"], s["splits"]["change@end"]["all"]["n"]) == (600, 500)
+    assert s["splits"]["change@own"]["all"]["top1"] == vreport["baselines_accuracy_pct"]["calculator_only_no_rules"]["probes/change"]
+    # clean controls: counted from the labels (deciding_changes == [])
+    labs = [json.loads(x) for x in (course.data / "probes/change_labels.jsonl").read_text().splitlines() if x.strip()]
+    for c, v in ce.items():
+        clean = sum(lab["change"] == c and lab["control"] and not lab["deciding_changes"] for lab in labs)
+        single = sum(lab["change"] == c and not lab["control"] and lab["deciding_changes"] == [c] for lab in labs)
+        assert v["rounds"]["own"]["control_clean"]["n"] == clean
+        assert v["rounds"]["own"]["decides_single"]["n"] == single
+    assert ce["parana_no_scrubber"]["rounds"]["own"]["control_clean"]["top1"] == 100.0
 
 
 def test_report_has_change_exams_only_for_runs_with_the_split(course, b3_run, tmp_path):
@@ -250,14 +314,22 @@ def test_report_has_change_exams_only_for_runs_with_the_split(course, b3_run, tm
     out = report.build_all(runs, tmp_path / "results", tmp_path / "viewer", course=paul)
     table = (tmp_path / "results/table.md").read_text()
     assert "## Change exams" in table
-    assert "| ext1-b3-full | B3 | argo-ext-1.0 | Alexandria closes | own | 0.0 (50) | 86.0 (50) | 0.0 (50) |" in table
+    assert ("| ext1-b3-full | B3 | argo-ext-1.0 | Alexandria closes | own | 0.0 (50) | 0.0 (50) | 87.5 (32) | "
+            "86.0 (50) |") in table  # decides, decides only this change, clean controls, all controls
+    assert "| change@own | 600 |" in table and "| change@end | 500 |" in table and "| full | - | change |" not in table
     assert "| b3-smoke | B3 | smoke | - | stream | 85 |" in table  # Paul's run, old row format
     assert "world argo-ext-1.0" in table and "b3-smoke | B3 | course-1.0" not in table
     assert tmp_path / "results/figures/change_exams.png" in out["figures"]
     viewer = (tmp_path / "viewer/data.js").read_text()
     assert '"run_id":"b3-smoke"' in viewer and '"run_id":"ext1-b3-full"' not in viewer
+    ext = (tmp_path / "viewer/data_ext.js").read_text()
+    assert out["viewer_data_ext"] == tmp_path / "viewer/data_ext.js"
+    assert '"run_id":"ext1-b3-full"' in ext and '"run_id":"b3-smoke"' not in ext
+    assert '"world":"argo-ext-1.0"' in ext and '"world":"course-1.0"' in viewer
+    assert "CHG-" not in ext
     # no change exam run: no table, no figure
     shutil.rmtree(runs / "ext1-b3-full")
     out = report.build_all(runs, tmp_path / "r2", tmp_path / "v2", course=paul)
+    assert "viewer_data_ext" not in out and not (tmp_path / "v2/data_ext.js").exists()
     assert "## Change exams" not in (tmp_path / "r2/table.md").read_text()
     assert not any(p.name == "change_exams.png" for p in out["figures"])

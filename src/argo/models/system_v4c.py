@@ -71,9 +71,9 @@ class V4cSystem(V4aSystem):
                  adapter_note: str = "", router: Router | None = None, model_router: bool = False,
                  work_dir: str | Path = "runs/v4c-brain/v4c", retrain_every: int = 1, replay_per_new: int = 2,
                  seed: int = 2, settings: LoraSettings | None = None, epochs: float = 1.0,
-                 trainer=None, loader=None, max_seq_length: int = 1024):  # fmt: skip
+                 trainer=None, loader=None, max_seq_length: int = 1024, rank_column: bool = False):  # fmt: skip
         super().__init__(ranker=ranker, model=model, adapter_path=adapter_path, adapter_note=adapter_note,
-                         router=router)  # fmt: skip
+                         router=router, rank_column=rank_column)  # fmt: skip
         if model_router:  # not the frozen setting; see scripts/score_context_llm.py
             from argo.models.llm_ask import router_ask
 
@@ -111,7 +111,7 @@ class V4cSystem(V4aSystem):
         self.ranker = ranker or _NotYet()  # the parent start must not build a ranker; we do it below
         super().start(handbook, history, documents, news)
         at = NotebookAt(documents, news, handbook, limit=self.lines)
-        self.history_pool = history_examples(history, handbook, notebook_for=at.lines)
+        self.history_pool = history_examples(history, handbook, notebook_for=at.lines, rank_column=self.rank_column)
         if ranker is None:
             if self.current_adapter:  # work on a copy, so the start adapter stays as it is
                 self.current_adapter = str(copy_adapter(Path(self.current_adapter), self.work_dir / "week00"))
@@ -161,7 +161,7 @@ class V4cSystem(V4aSystem):
         label = target_label(request, chosen)
         if label is None:
             return None
-        text = build_prompt(request, self.handbook, lines).text
+        text = build_prompt(request, self.handbook, lines, rank_column=self.rank_column).text
         count = self.count_tokens()
         if count is not None and count(text) + ANSWER_TOKENS > self.max_seq_length:
             self.dropped_long += 1
@@ -191,7 +191,7 @@ class V4cSystem(V4aSystem):
             cases = self.move_cases(eid)
             right = 0
             for req, lines, correct in cases:
-                prompt = build_prompt(req, self.handbook, lines)
+                prompt = build_prompt(req, self.handbook, lines, rank_column=self.rank_column)
                 right += ranking_from_labels(self.ranker.rank(prompt), prompt)[0] == correct
             entry = self.notebook.get(eid)
             retire = bool(cases) and right == len(cases)

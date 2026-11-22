@@ -24,7 +24,7 @@ import json
 import subprocess
 from collections import Counter
 
-from argo.config import REPO, config_hash, load_config
+from argo.config import DEFAULT_CONFIG, REPO, config_hash, load_config
 from argo.context.librarian import KeywordLibrarian, file_item, from_document, from_news
 from argo.context.notebook import Notebook
 from argo.context.router import KeywordRouter, Router
@@ -177,7 +177,7 @@ def paraphrase_cases() -> list[tuple[str, str]]:
 
 def stream_cases(course: Course) -> tuple[list[tuple[str, str]], int]:
     """Real corrections from our operator wrapper on the stream, for B3-like and B1-like answers."""
-    door = OperatorDoor(course.sim_dir)
+    door = OperatorDoor.for_course(course)  # the operator of the course's own world
     cases, accepted = [], 0
     for req in course.requests("stream"):
         if req.automatic:
@@ -205,8 +205,9 @@ def git_commit() -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(REPO / "results" / "context_scores.json"))
+    ap.add_argument("--config", default=str(DEFAULT_CONFIG), help="config whose data block names the world")
     args = ap.parse_args()
-    cfg = load_config()
+    cfg = load_config(args.config)
     course = Course.from_config(cfg)
     router = KeywordRouter()
     real, n_acc = stream_cases(course)
@@ -217,7 +218,7 @@ def main() -> None:
     )
     out = {
         "git_commit": git_commit(),
-        "config_hash": config_hash(),
+        "config_hash": config_hash(args.config),
         "data_version": cfg["data"]["version"],
         "tier": "full",
         "librarian": {"keyword": score_librarian(course)},

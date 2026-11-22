@@ -19,9 +19,10 @@ class V1System:
     name = "V1"
     brain_changes = False  # retention is asked once, at the start
 
-    def __init__(self, ranker=None, model: str = V1_MODEL):
+    def __init__(self, ranker=None, model: str = V1_MODEL, rank_column: bool = False):
         self.ranker = ranker
         self.model = model
+        self.rank_column = rank_column  # configs brain.prompt_rank: money rank column in the table
         self.handbook = ""
         self.last_notebook_ids: list[str] = []
 
@@ -36,7 +37,7 @@ class V1System:
         pass
 
     def decide(self, request: Request) -> Decision:
-        prompt = build_prompt(request, self.handbook)
+        prompt = build_prompt(request, self.handbook, rank_column=self.rank_column)
         order = self.ranker.rank(prompt)
         return Decision(request_id=request.request_id, system=self.name, ranking=ranking_from_labels(order, prompt))
 

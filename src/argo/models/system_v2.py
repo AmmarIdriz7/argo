@@ -19,10 +19,12 @@ class V2System:
     name = "V2"
     brain_changes = False
 
-    def __init__(self, ranker=None, model: str = V1_MODEL, adapter: str | Path | None = None):
+    def __init__(self, ranker=None, model: str = V1_MODEL, adapter: str | Path | None = None, rank_column: bool = False):
         self.ranker = ranker
         self.model = model
+        self.rank_column = rank_column  # configs brain.prompt_rank: money rank column in the table
         self.adapter = str(adapter) if adapter else None
+        self.model_desc = model + (f"+{self.adapter}" if self.adapter else "")  # written to config.json
         self.handbook = ""
         self.last_notebook_ids: list[str] = []
 
@@ -42,7 +44,7 @@ class V2System:
         pass
 
     def decide(self, request: Request) -> Decision:
-        prompt = build_prompt(request, self.handbook)
+        prompt = build_prompt(request, self.handbook, rank_column=self.rank_column)
         order = self.ranker.rank(prompt)
         return Decision(request_id=request.request_id, system=self.name, ranking=ranking_from_labels(order, prompt))
 

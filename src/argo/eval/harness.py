@@ -14,6 +14,8 @@ Order of calls (argo.interfaces.System):
              in time order with the stream and weekly emails (round "own"); after the last week, the emails of the
              changes that still hold at the end are asked once more (round "end"). Alexandria closed is not
              asked again: the port reopens in week 6, so its old answer no longer holds.
+             The system and the log see only the public id of a change exam email (REQ-9xxxx, never the file id
+             CHG-xxxx, which would tell it is an exam); the eval side maps it back with Course.hidden_id.
 
 Visibility (lead decision): a news item or document is visible to an email when available_at <= received_at.
 So begin_day can be called more than once per date: first before the day's first email with the items available

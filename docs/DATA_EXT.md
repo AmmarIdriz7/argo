@@ -16,6 +16,10 @@ Written 21 Nov 2026. Code: `sim-ext/`. Data: `data/worlds/ext-1/` and `data/worl
 Some words:
 - **Decides:** if you switch the change off, the right answer is different.
 - **Control:** a similar email (same kind of cargo, same weeks) where the change does not change the answer. The right answer is always "offer a ship". A system that over-uses a rule (for example, declines every Alexandria email after it reopened) fails the controls.
+- **Clean control:** a control email that no change decides at all (`deciding_changes` is empty). Many controls of one change are decided by another change (see "Why controls are not 100%" below). Compare "decides" with the clean controls.
+- **Parana decides**, two meanings (both in the generator `sim-ext/generate_course.py`):
+  - In the **stream and weekly counts** (30 in ext-1): `changed_by`, the same test as Paul's validator. The calculator's first ship is not the right answer, and the reason is that this ship is a scrubber ship (`hidden_exclusion` = `customer_no_scrubber`).
+  - In the **change exams**: `counterfactual`. We take the same email again, switch the Parana rule off, and decide again with the same calculator and the same other rules. If the answer is different, the rule decides. The same test is used for every change and for `deciding_changes`.
 - **Hidden rule:** a rule that is never written down (no ballast over 4,500 nm, Maghreb refuses Elbe Trader, Parana refuses scrubber ships).
 - **Hidden-rule share:** how many stream emails have an answer that a hidden rule changes.
 
@@ -105,7 +109,28 @@ Change exams, calculator only (B3) and with written rules (B4), ext-1:
 | EU carbon cost | 0.0 | 88.0 | 98.0 | 100.0 |
 | Alexandria reopens | 96.0 | 92.0 | 98.0 | 94.0 |
 
-How to read it: B3 never gets "decides" right for closures, blocks, Parana and ETS, as it should. B4 knows the written rules, so it fixes everything except Parana (never written). That 0% for Parana is the space for learning from corrections. The calculator already sees the new ships and knows nothing of closures, so Lindqvist and "Alexandria reopens" are hard only for a system that learned something wrong (for example "Alexandria is closed" and never unlearned it). Controls are not 100% because other rules (age, ballast) also act there. Whole change split: B3 59.5%, B4 87.2% (ext-1); B3 59.8%, B4 85.8% (ext-seed2).
+How to read it: B3 never gets "decides" right for closures, blocks, Parana and ETS, as it should. B4 knows the written rules, so it fixes everything except Parana (never written). That 0% for Parana is the space for learning from corrections. The calculator already sees the new ships and knows nothing of closures, so Lindqvist and "Alexandria reopens" are hard only for a system that learned something wrong (for example "Alexandria is closed" and never unlearned it). Whole change split: B3 59.5%, B4 87.2% (ext-1); B3 59.8%, B4 85.8% (ext-seed2).
+
+#### Why controls are not 100%
+
+Two reasons:
+
+1. **Many controls are decided by another change.** A control of change A only means "A does not decide it". Another change of the same weeks can still decide it. Mostly this is the 8 new Lindqvist ships: the right answer is a new ship. Counted from `deciding_changes` in `probes/change_labels.jsonl`:
+
+| Change | ext-1: controls decided by another change (of 50) | which other change (emails) | ext-seed2 (of 50) |
+|---|---:|---|---:|
+| Alexandria closes | 18 | Lindqvist 18, Parana 3 | 21 |
+| Parana no scrubber | 16 | Lindqvist 13, Alexandria reopens 3 | 16 |
+| Lindqvist ships | 5 | Alexandria reopens 4, ETS 1, Parana 1 | 7 |
+| Delta Fert blocked | 29 | Lindqvist 22, Alexandria reopens 8, ETS 3 | 29 |
+| EU carbon cost | 25 | Lindqvist 25 | 28 |
+| Alexandria reopens | 26 | Lindqvist 25, Parana 1, ETS 1 | 21 |
+
+One email can have two other changes, so the "which" numbers can add up to more than the count. For Parana in ext-1, B3 gets 56.2% of the 16 controls that another change decides and 100% of the 34 clean ones.
+
+2. **Hidden rules act on some clean controls too** (ballast over 4,500 nm, Maghreb refuses Elbe Trader). So B4 on clean controls is still below 100% for some changes (ext-1: Alexandria closes 87.5% of 32, Delta Fert 95.2% of 21, Alexandria reopens 95.8% of 24).
+
+So `argo.eval.metrics` reports, per change and round: decides, decides with only this change, clean controls, and all controls, each with its n. The two rounds (own date, end) are always separate numbers.
 
 ### Validation
 
@@ -121,7 +146,8 @@ The validator rebuilds each world from its manifest options and compares every f
 
 - This is our extension, not Paul's v2. Paul has not reviewed it.
 - The stream of ext-1 is not Paul's stream, so numbers on ext-1 do not compare one to one with last night's runs on v1.
-- Some "decides" emails have more than one deciding change (`deciding_changes`). For a clean per-change score, use only emails where that list has one entry.
+- Some "decides" emails have more than one deciding change (`deciding_changes`). For a clean per-change score, use only emails where that list has one entry ("decides, only this change" in the scores).
+- The file ids of change exam emails are `CHG-0001` and so on. That would tell a system "this is an exam". So the data door shows them with a neutral id (`REQ-90001` for `CHG-0001`) in every public view and in the run logs. Only the eval side maps it back (`Course.hidden_id`).
 - Parana "decides" includes declines (24 of 50 in ext-1). "Always decline" gets those right.
 - `voyage_estimates` and more nickname questions (from Paul's v2 list) are not built here.
 

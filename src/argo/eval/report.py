@@ -8,12 +8,16 @@ scores.json is missing or older than its log (argo.eval.metrics). Writes:
 * results/table.md            all runs: tier, n, top-1, noise range, top-3, without automatic, vs the B3 run
 * results/figures/*.png       learning curve, bars with ranges, change-decided emails, retention, router placement,
                               and change_exams.png (only when a run has the change exam split)
-* viewer/data.js              `window.ARGO_DATA = {...}` for viewer/index.html (works from file://)
+* viewer/data.js              `window.ARGO_DATA = {...}` for viewer/index.html, runs of Paul's world (works from file://)
+* viewer/data_ext.js          the same for viewer/ext.html, runs of our extended world ext-1 (EXT_VIEW_VERSION)
 
 Runs can come from different worlds (Paul's argo-sim/data or our data/worlds/*, docs/DATA_EXT.md). Each run is
 scored against its own world; the table names the world in the note column for runs not on Paul's world; a run
-is compared only with the B3 run of the same tier and world; the play page shows only runs of Paul's world (the
-request ids of different worlds overlap).
+is compared only with the B3 run of the same tier and world; each play page shows the runs of one world only (the
+request ids of different worlds overlap): index.html Paul's, ext.html ext-1.
+
+Change exams: the rounds own and end are separate rows (split change@own, change@end), never one merged number.
+The change exam table and figure put "decides" next to the clean controls (no change decides them).
 
 Every number comes from a file in runs/ (or results/context_scores.json for the router). n < 20 is marked.
 Missing runs are skipped with a note. Fake runs (run id 'fake-...') are left out unless --fake is given; then the table and figures go to
@@ -33,6 +37,7 @@ from argo.eval import metrics
 TOO_FEW_MARK = "too few to trust"
 REFERENCE_SYSTEM = "B3"  # the calculator: the bar every model version must beat (B4.1)
 DEFAULT_VERSION = "course-1.0"  # Paul's world
+EXT_VIEW_VERSION = "argo-ext-1.0"  # the extended world shown on viewer/ext.html (data/worlds/ext-1)
 
 
 # ---------------------------------------------------------------- loading
@@ -108,20 +113,24 @@ def reference_runs(scores: list[dict]) -> dict[tuple, dict]:
 
 
 def change_exam_lines(scores: list[dict]) -> list[str]:
-    """The 'change exams' table: per run, change and round, top-1 on decides vs control emails (n), and on the
-    decides emails that only this change decides. Empty when no run has the change exam split."""
+    """The 'change exams' table: per run, change and round, top-1 on decides emails, decides emails of this change
+    only, clean controls (no change decides them) and all controls, each with n. Empty when no run has the split."""
     runs = [s for s in scores if s.get("change_exams")]
     if not runs:
         return []
     lines = ["", "## Change exams", "",
              "Each change exam email is asked on its own date (round own) and, for changes that still hold at the end, "
-             "once more after week 8 (round end). No feedback, no learning. Decides = the change decides the answer; "
-             "control = a similar email where it does not. Decides, only this change = the decides emails that no "
-             "other change also decides.", "",
-             "| run | system | world | change | round | decides % (n) | control % (n) | decides, only this change % (n) |",
-             "|---|---|---|---|---|---|---|---|"]  # fmt: skip
+             "once more after week 8 (round end). The two rounds are never added together. No feedback, no learning. "
+             "Decides = the change decides the answer. Decides, only this change = no other change also decides it. "
+             "Clean control = a similar email that no change decides (compare this with decides). All controls = "
+             "every control email, including the ones another change of the stream decides.", "",
+             "| run | system | world | change | round | decides % (n) | decides, only this change % (n) | "
+             "clean control % (n) | all controls % (n) |",
+             "|---|---|---|---|---|---|---|---|---|"]  # fmt: skip
 
-    def cell(a: dict) -> str:
+    def cell(a: dict | None) -> str:
+        if not a:
+            return "-"
         mark = f", {TOO_FEW_MARK}" if a["n"] and a["n"] < metrics.TOO_FEW else ""
         return f"{fmt(a['top1'])} ({a['n']}{mark})"
 
@@ -129,11 +138,12 @@ def change_exam_lines(scores: list[dict]) -> list[str]:
         ce = s["change_exams"]
         for rd, a in ce["all"].items():
             lines.append(f"| {s['run_id']} | {s.get('system')} | {world(s)} | all change exam emails | {rd} | "
-                         f"{cell(a)} | | |")  # fmt: skip
+                         f"{cell(a)} | | | |")  # fmt: skip
         for c in ce["changes"].values():
             for rd, v in c["rounds"].items():
                 lines.append(f"| {s['run_id']} | {s.get('system')} | {world(s)} | {c['label']} | {rd} | "
-                             f"{cell(v['decides'])} | {cell(v['control'])} | {cell(v['decides_single'])} |")  # fmt: skip
+                             f"{cell(v['decides'])} | {cell(v.get('decides_single'))} | {cell(v.get('control_clean'))} | "
+                             f"{cell(v.get('control'))} |")  # fmt: skip
     return lines
 
 
@@ -288,12 +298,13 @@ def fig_changes(scores: list[dict], out: Path, split: str = "weekly") -> Path | 
     return out
 
 
-EXAM_COLORS = {"decides": "#2a78d6", "control": "#eb6834"}  # categorical slots 1 and 2 (dataviz default palette)
+EXAM_COLORS = {"decides": "#2a78d6", "control_clean": "#eb6834"}  # categorical slots 1 and 2 (dataviz default palette)
+EXAM_NAMES = {"decides": "decides", "control_clean": "clean control"}
 
 
 def fig_change_exams(scores: list[dict], out: Path) -> Path | None:
-    """One panel per run with change exams: per change, top-1 on decides vs control emails; round own solid,
-    round end hatched. n under each bar, '*' = n below 20."""
+    """One panel per run with change exams: per change, top-1 on decides vs clean control emails (no change decides
+    them); round own solid, round end hatched. n above each bar, '*' = n below 20."""
     runs = [s for s in scores if s.get("change_exams")]
     if not runs:
         return None
@@ -301,13 +312,13 @@ def fig_change_exams(scores: list[dict], out: Path) -> Path | None:
     fig, axes = plt.subplots(len(runs), 1, figsize=(9, 3.6 * len(runs) + 0.6), squeeze=False)
     for ax, s in zip(axes[:, 0], runs, strict=True):
         changes = list(s["change_exams"]["changes"].values())
-        bars = [(kind, rd) for rd in ("own", "end") for kind in ("decides", "control")]
+        bars = [(kind, rd) for rd in ("own", "end") for kind in ("decides", "control_clean")]
         width = 0.8 / len(bars)
         for i, (kind, rd) in enumerate(bars):
             xs, ys, ns = [], [], []
             for j, c in enumerate(changes):
                 v = c["rounds"].get(rd)
-                if v is None or not v[kind]["n"]:
+                if v is None or not v.get(kind, {}).get("n"):
                     continue
                 xs.append(j + i * width)
                 ys.append(v[kind]["top1"])
@@ -315,7 +326,7 @@ def fig_change_exams(scores: list[dict], out: Path) -> Path | None:
             if not xs:
                 continue
             ax.bar(xs, ys, width * 0.92, color=EXAM_COLORS[kind], hatch="//" if rd == "end" else None,
-                   edgecolor="white", linewidth=0.5, label=f"{kind}, round {rd}")  # fmt: skip
+                   edgecolor="white", linewidth=0.5, label=f"{EXAM_NAMES[kind]}, round {rd}")  # fmt: skip
             for x, y, n in zip(xs, ys, ns, strict=True):
                 ax.text(x, y + 1.5, f"{n}" + ("*" if n < metrics.TOO_FEW else ""), ha="center", fontsize=6,
                         color="#555555")  # fmt: skip
@@ -328,7 +339,7 @@ def fig_change_exams(scores: list[dict], out: Path) -> Path | None:
         ax.grid(axis="y", color="#e5e5e5", lw=0.6)
         ax.set_axisbelow(True)
         ax.legend(fontsize=7, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.32), frameon=False)
-    fig.suptitle("Change exams: emails the change decides vs control emails (number on a bar = n, * = below 20)",
+    fig.suptitle("Change exams: emails the change decides vs clean controls (number on a bar = n, * = below 20)",
                  fontsize=10)  # fmt: skip
     fig.tight_layout()
     fig.savefig(out)
@@ -504,6 +515,7 @@ def build_viewer_data(scores: list[dict], course=None) -> dict:
     weeks = scores[0].get("change_weeks", {}) if scores else metrics.change_weeks(course)
     return {
         "generated": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
+        "world": version,
         "changes": [{"key": k, "label": metrics.CHANGES[k], "week": w} for k, w in weeks.items() if w is not None],
         "vessels": {vid: v["name"] for vid, v in course.vessels.items()},
         "requests": {rid: request_view(course, rid) for rid in rids},
@@ -534,11 +546,15 @@ def build_all(runs_dir: Path, results_dir: Path, viewer_dir: Path, include_fake:
     table.write_text(build_table(scores, notes, course))
     figs = build_figures(scores, results_dir / "figures", results_dir / "context_scores.json")
     data = write_viewer_data(build_viewer_data(scores, course), viewer_dir / "data.js")
-    return {"runs": [s["run_id"] for s in scores], "skipped": notes, "table": table, "figures": figs, "viewer_data": data}
+    out = {"runs": [s["run_id"] for s in scores], "skipped": notes, "table": table, "figures": figs, "viewer_data": data}
+    if any(world(s) == EXT_VIEW_VERSION for s in scores):
+        out["viewer_data_ext"] = write_viewer_data(build_viewer_data(scores, metrics.course_for_run(
+            {"data_version": EXT_VIEW_VERSION})), viewer_dir / "data_ext.js")  # fmt: skip
+    return out
 
 
 def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(description="Build results/table.md, results/figures and viewer/data.js.")
+    ap = argparse.ArgumentParser(description="Build results/table.md, results/figures, viewer/data.js and data_ext.js.")
     ap.add_argument("--runs", default=str(REPO / "runs"))
     ap.add_argument("--results", default=None, help="default results/, or runs/fake-results with --fake")
     ap.add_argument("--viewer", default=str(REPO / "viewer"))
@@ -550,7 +566,8 @@ def main(argv: list[str] | None = None) -> None:
     print(f"runs: {', '.join(out['runs']) or 'none'}")
     for n in out["skipped"]:
         print(f"skipped: {n}")
-    print(f"wrote {out['table']}, {len(out['figures'])} figures, {out['viewer_data']}")
+    print(f"wrote {out['table']}, {len(out['figures'])} figures, {out['viewer_data']}"
+          + (f", {out['viewer_data_ext']}" if out.get("viewer_data_ext") else ""))
 
 
 if __name__ == "__main__":

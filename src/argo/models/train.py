@@ -61,21 +61,23 @@ class Example:
 
 
 def make_example(request: Request, chosen: str, handbook: str, notebook: Sequence[str] = (),
-                 kind: str = "real") -> Example | None:  # fmt: skip
+                 kind: str = "real", rank_column: bool = False) -> Example | None:  # fmt: skip
+    """rank_column: the test-time prompt has the money rank column (configs brain.prompt_rank)."""
     label = target_label(request, chosen)
     if label is None:
         return None
-    text = build_prompt(request, handbook, notebook).text
+    text = build_prompt(request, handbook, notebook, rank_column=rank_column).text
     return Example(request.request_id, label, text, kind)
 
 
 def history_examples(records: Iterable[HistoryRecord], handbook: str,
-                     notebook_for: Callable[[Request], Sequence[str]] | None = None) -> list[Example]:  # fmt: skip
+                     notebook_for: Callable[[Request], Sequence[str]] | None = None,
+                     rank_column: bool = False) -> list[Example]:  # fmt: skip
     """One example per history email with a feasible ship. `notebook_for(request)` gives its notebook lines."""
     out = []
     for r in records:
         lines = notebook_for(r.request) if notebook_for else ()
-        ex = make_example(r.request, r.chosen, handbook, lines)
+        ex = make_example(r.request, r.chosen, handbook, lines, rank_column=rank_column)
         if ex is not None:
             out.append(ex)
     return out

@@ -114,10 +114,11 @@ def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=N
     """A fresh system by name. `ranker` replaces the model in tests."""
     if name in BASELINES:
         return BASELINES[name](course, seed=cfg["seeds"]["global"])
+    rank = prompt_rank(cfg)
     if name == "V1":
         from argo.models.system_v1 import V1_MODEL, V1System
 
-        return V1System(ranker=ranker, model=model or V1_MODEL)
+        return V1System(ranker=ranker, model=model or V1_MODEL, rank_column=rank)
     if name in ("V2", "V4b-replay", "V4b-no-replay"):
         return make_brain_system(name, cfg, model=model, ranker=ranker)
     if name in ("V3", "V4a"):
@@ -126,7 +127,8 @@ def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=N
 
         adapter, note = notebook_adapter(cfg, REPO)
         cls = V3System if name == "V3" else V4aSystem
-        return cls(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note)
+        return cls(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note,
+                   rank_column=rank)  # fmt: skip
     if name in ("V3-filter", "V4a-filter"):  # extra after the results: notebook as a filter (system_filter)
         from argo.config import REPO
         from argo.models.system_filter import V3FilterSystem, V4aFilterSystem
@@ -134,7 +136,8 @@ def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=N
 
         adapter, note = notebook_adapter(cfg, REPO)
         cls = V3FilterSystem if name == "V3-filter" else V4aFilterSystem
-        return cls(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note)
+        return cls(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note,
+                   rank_column=rank)  # fmt: skip
     if name in ("V4c", "V4c-move"):
         return make_v4c_system(name, cfg, model=model, ranker=ranker)
     if name in ("V1-shuffled", "V2-shuffled"):  # B6 job 9: rows in a seeded random order (system_v2_shuffled)
@@ -149,6 +152,18 @@ def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=N
     raise ValueError(f"unknown system {name!r}; known: {', '.join(SYSTEMS)}")
 
 
+def prompt_rank(cfg: dict) -> bool:
+    """configs `brain.prompt_rank` (default false): the model systems show the calculator's money rank column in the
+    table (argo.models.prompt.table_lines), as the brain2 adapters were trained (scripts/train_brain2.py --rank)."""
+    return bool(((cfg or {}).get("brain") or {}).get("prompt_rank", False))
+
+
+def work_subdir(cfg: dict) -> str:
+    """configs `brain.work_subdir` (default ""): a sub folder for the retrain work dirs of V4b and V4c, so runs on
+    different worlds do not share (and overwrite) week adapters and moves.jsonl. Empty keeps the old folders."""
+    return str(((cfg or {}).get("brain") or {}).get("work_subdir", "") or "")
+
+
 def make_brain_system(name: str, cfg: dict, model: str | None = None, ranker=None):
     """V2 and V4b from configs/night.yaml `brain` (adapter paths relative to the repo)."""
     from argo.config import REPO
@@ -160,11 +175,12 @@ def make_brain_system(name: str, cfg: dict, model: str | None = None, ranker=Non
     brain = cfg.get("brain", {})
     model = model or brain.get("model", V1_MODEL)
     adapter = REPO / brain.get("v2_adapter", "runs/brain/v2-final")
+    rank = prompt_rank(cfg)
     if name == "V2":
-        return V2System(ranker=ranker, model=model, adapter=adapter)
+        return V2System(ranker=ranker, model=model, adapter=adapter, rank_column=rank)
     replay = name == "V4b-replay"
-    return V4bSystem(ranker=ranker, model=model, adapter=adapter, replay=replay,
-                     work_dir=REPO / "runs" / "brain" / name.lower(), retrain_every=brain.get("retrain_every_weeks", 1),
+    return V4bSystem(ranker=ranker, model=model, adapter=adapter, replay=replay, rank_column=rank,
+                     work_dir=REPO / "runs" / "brain" / work_subdir(cfg) / name.lower(), retrain_every=brain.get("retrain_every_weeks", 1),
                      replay_per_new=brain.get("replay_per_new", 2), seed=cfg["seeds"]["replay"],
                      settings=LoraSettings.from_config(brain, model=model,
                                                      learning_rate=brain.get("retrain_learning_rate", 2e-5)),
@@ -184,8 +200,8 @@ def make_v4c_system(name: str, cfg: dict, model: str | None = None, ranker=None,
     nb, _ = notebook_adapter(cfg, REPO)
     adapter, note = start_adapter(nb, REPO / brain.get("v2_adapter", "runs/brain/v2-final"))
     cls = V4cSystem if name == "V4c" else V4cMoveSystem
-    return cls(ranker=ranker, model=model, adapter_path=adapter, adapter_note=note,
-               work_dir=REPO / "runs" / "v4c-brain" / name.lower(), retrain_every=brain.get("retrain_every_weeks", 1),
+    return cls(ranker=ranker, model=model, adapter_path=adapter, adapter_note=note, rank_column=prompt_rank(cfg),
+               work_dir=REPO / "runs" / "v4c-brain" / work_subdir(cfg) / name.lower(), retrain_every=brain.get("retrain_every_weeks", 1),
                replay_per_new=brain.get("replay_per_new", 2), seed=cfg["seeds"]["replay"],
                settings=LoraSettings.from_config(brain, model=model,
                                                  learning_rate=brain.get("retrain_learning_rate", 2e-5)),

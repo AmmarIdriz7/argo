@@ -70,8 +70,9 @@ class NotebookKeeper:
     """The notebook, the librarian that writes news and documents into it, and the selection for one prompt."""
 
     def __init__(self, handbook: str = "", librarian: Librarian | None = None, lines: int = PROMPT_LINES,
-                 line_chars: int = LINE_CHARS):  # fmt: skip
+                 line_chars: int = LINE_CHARS, rank_column: bool = False):  # fmt: skip
         self.handbook = handbook
+        self.rank_column = rank_column  # configs brain.prompt_rank: money rank column in the table
         self.librarian = librarian or KeywordLibrarian()
         self.notebook = Notebook()
         self.lines = lines
@@ -139,7 +140,7 @@ class NotebookKeeper:
         `count_tokens(text)` counts the full model input (MlxRanker.encode); without it a rough chars/3 is used."""
         count = count_tokens or estimate_tokens
         chosen: list[Entry] = []
-        prompt = build_prompt(request, handbook)
+        prompt = build_prompt(request, handbook, rank_column=self.rank_column)
         if count(prompt.text) > budget:
             return [], prompt
         order = {e.id: i for i, e in enumerate(self.notebook.entries)}
@@ -147,7 +148,7 @@ class NotebookKeeper:
             if len(chosen) == self.lines:
                 break
             trial = sorted([*chosen, e], key=lambda x: order[x.id])
-            p = build_prompt(request, handbook, [self.line(x) for x in trial])
+            p = build_prompt(request, handbook, [self.line(x) for x in trial], rank_column=self.rank_column)
             if count(p.text) <= budget:
                 chosen, prompt = trial, p
         return chosen, prompt
@@ -173,15 +174,17 @@ class NotebookSystem:
     brain_changes = False  # the brain is frozen; retention is asked once, at the start
 
     def __init__(self, ranker=None, model: str = NOTEBOOK_MODEL, adapter_path: str | None = None,
-                 adapter_note: str = "", lines: int = PROMPT_LINES, line_chars: int = LINE_CHARS):  # fmt: skip
+                 adapter_note: str = "", lines: int = PROMPT_LINES, line_chars: int = LINE_CHARS,
+                 rank_column: bool = False):  # fmt: skip
         self.ranker = ranker
+        self.rank_column = rank_column  # configs brain.prompt_rank: money rank column in the table
         self.model = model
         self.adapter_path = adapter_path
         self.adapter_note = adapter_note or (f"notebook adapter {adapter_path}" if adapter_path else "base model")
         self.model_desc = model + (f"+{adapter_path}" if adapter_path else "")
         self.lines, self.line_chars = lines, line_chars
         self.handbook = ""
-        self.keeper = NotebookKeeper(lines=lines, line_chars=line_chars)
+        self.keeper = NotebookKeeper(lines=lines, line_chars=line_chars, rank_column=rank_column)
         self.last_notebook_ids: list[str] = []
         self._asked: dict[str, tuple[str, list[str]]] = {}  # request id -> (our first choice, entry ids used)
         self.bins: Counter = Counter()
@@ -194,7 +197,8 @@ class NotebookSystem:
         self, handbook: str, history: list[HistoryRecord], documents: list[Document], news: list[NewsItem]
     ) -> None:
         self.handbook = handbook
-        self.keeper = NotebookKeeper(handbook=handbook, lines=self.lines, line_chars=self.line_chars)
+        self.keeper = NotebookKeeper(handbook=handbook, lines=self.lines, line_chars=self.line_chars,
+                                     rank_column=self.rank_column)
         self.keeper.file_public(news, documents)
         if self.ranker is None:
             print(f"[{self.name}] {self.adapter_note}", file=sys.stderr, flush=True)
