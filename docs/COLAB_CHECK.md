@@ -274,4 +274,29 @@ compute units (a T4 showed 1.15 units/hour, about 0.12 USD), which changes the "
 
 ## 9. Night 21 to 22 Nov: the 7B try 1 again
 
-**Status: running.** This section is filled in when results arrive.
+**Status on 22 Nov, 08:05: no result yet, because Colab gave no free T4 all night.**
+
+What is ready (commit `f41f22a`):
+- `brain_check.py train --save-every N --resume DIR`: saves the adapter, the Adam state and the step number every
+  N steps. `--resume` goes on from there with the same data order. It first checks that the checkpoint is whole and
+  that the run settings match (file, steps, lr, seed, model).
+- `scripts/colab/night_7b.py` (runs on the laptop, loads no model): asks for a free T4 every 20 minutes. When it
+  gets one, it sets the runtime up, uploads only the approved files, and runs these steps: a small resume test
+  (8 steps in one go against 4 + 4 with a stop, same losses expected), the 7B try 1 training with a checkpoint
+  every 100 steps, dev sorted and dev shuffled with that adapter, and the untrained 7B on all 238 dev emails. Every
+  10 minutes it copies new checkpoints and results to `runs/colab/results/`. If Colab stops the runtime, the next
+  runtime goes on from the last checkpoint. At the end it always stops the runtime. Log:
+  `runs/colab/results/night7b.log`.
+- Checked: unit tests (`tests/test_colab_night.py`), and a full rehearsal on a free CPU runtime (setup, upload, job
+  start, the `.done` marker, download, stop) with a dummy step (`hw`, no model).
+
+What happened in the night (`runs/colab/results/night7b.log`): 24 requests for a T4 from 23:34 to 07:08, all
+refused: `ColabRequestError: ... &variant=GPU&accelerator=T4: Service Unavailable` (once `connection without
+response`). Balance 0.00 compute units, 0 active assignments (`colab usage`, 04:42). Our guess, not confirmed by
+Google: the free quota comes back about a day after the first use (runtime 1 started 21 Nov 11:38). The script asks
+until 22 Nov 18:00.
+
+Also: the laptop slept from 06:31 to 08:00 (`pmset -g log`: `Idle Sleep`), because the `caffeinate -dimsu` from the
+evening was gone (ended by someone else, not by the night script). This did not cost a Colab result (no GPU was
+given), but the job on the other branch may have paused. Now `caffeinate -dimsu -w <pid>` is tied to the night
+script, so the laptop stays awake as long as it runs.
