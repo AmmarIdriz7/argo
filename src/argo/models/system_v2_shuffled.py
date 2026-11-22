@@ -6,6 +6,11 @@ the same prompt builder (argo.models.prompt.build_prompt), the same adapter. Eac
 "N | no ship" stays last. The prompt text is unchanged otherwise, including the header line "best money first"
 (the adapter was trained on that text; changing it would test two things at once).
 
+configs `brain.prompt_rank` (default off): with it on, the shuffled rows also carry the calculator's money rank
+column (argo.models.prompt.money_ranks), computed per vessel, so each row keeps its true rank wherever it is shown.
+This is the shuffle test for the brain2 adapters, which were trained with that column (critique item 5a). With the
+flag off (the night configs) the prompt is byte for byte the night one.
+
 The permutation is a pure function of (seed, request_id, vessel ids in table order), so a rerun gives the same order
 and an analysis can rebuild which label each ship had (`shown_order`). The harness still logs the original table
 order, so "picked the calculator's best" = choice == logged table[0], and "picked label A" = choice == shown_order[0].
@@ -54,14 +59,14 @@ class _Shuffled:
 class V2ShuffledSystem(_Shuffled, V2System):
     name = "V2-shuffled"
 
-    def __init__(self, *args, seed: int = 0, **kw):
-        super().__init__(*args, **kw)
+    def __init__(self, *args, seed: int = 0, rank_column: bool = False, **kw):
+        super().__init__(*args, rank_column=rank_column, **kw)
         self.seed = seed
 
 
 class V1ShuffledSystem(_Shuffled, V1System):
     name = "V1-shuffled"
 
-    def __init__(self, *args, seed: int = 0, **kw):
-        super().__init__(*args, **kw)
+    def __init__(self, *args, seed: int = 0, rank_column: bool = False, **kw):
+        super().__init__(*args, rank_column=rank_column, **kw)
         self.seed = seed

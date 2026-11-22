@@ -111,3 +111,32 @@ def test_position_scores_on_hand_made_rows():
     assert out["calc_best"] == (100.0 if shown[0] == "AB-00" else 0.0)
     plain = mod.position_scores({"system": "V2"}, rows, key, 7)
     assert plain["chance_A_is_best"] == 100.0
+
+
+def test_prompt_rank_off_keeps_the_night_prompt_and_on_ranks_each_shown_row():
+    """configs brain.prompt_rank (critique item 5a). Off (missing or false): the prompt is exactly the night one,
+    build_prompt on the shuffled request without a rank column. On: every shown row carries its own money rank."""
+    from argo.models.prompt import build_prompt, money_ranks
+
+    r = big_request()
+    night = build_prompt(shuffle_table(r, 7), "").text
+    for brain in ({"v2_adapter": "runs/brain/v2-final"}, {"v2_adapter": "runs/brain/v2-final", "prompt_rank": False}):
+        fake = FirstLabel()
+        sys = make_system("V2-shuffled", None, {"seeds": {"global": 7}, "brain": brain}, ranker=fake)
+        assert sys.rank_column is False
+        d = sys.decide(r)
+        assert fake.prompts[0].text == night and "money rank" not in night
+        assert d.ranking == shown_order(r.request_id, [q.vessel_id for q in r.table], 7) + [s.NO_SHIP]
+    fake = FirstLabel()
+    cfg = {"seeds": {"global": 7}, "brain": {"v2_adapter": "runs/brain/v2-final", "prompt_rank": True}}
+    sys = make_system("V2-shuffled", None, cfg, ranker=fake)
+    d = sys.decide(r)
+    p = fake.prompts[0]
+    assert sys.rank_column is True and "money rank (1 = best)" in p.text
+    ranks = money_ranks(r)
+    for lab, vid in p.options.items():
+        if lab != "N":
+            row = next(x for x in p.text.splitlines() if x.startswith(f"{lab} | "))
+            assert row.rsplit(" | ", 1)[1] == str(ranks[vid])  # the true rank travels with the ship
+    assert d.ranking[0] == shown_order(r.request_id, [q.vessel_id for q in r.table], 7)[0]  # mapping unchanged
+    assert make_system("V1-shuffled", None, cfg, ranker=FirstLabel()).rank_column is True

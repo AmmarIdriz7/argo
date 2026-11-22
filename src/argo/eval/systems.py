@@ -146,9 +146,10 @@ def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=N
         if name == "V1-shuffled":
             from argo.models.system_v1 import V1_MODEL
 
-            return V1ShuffledSystem(ranker=ranker, model=model or V1_MODEL, seed=cfg["seeds"]["global"])
+            return V1ShuffledSystem(ranker=ranker, model=model or V1_MODEL, seed=cfg["seeds"]["global"], rank_column=rank)
         base = make_brain_system("V2", cfg, model=model, ranker=ranker)
-        return V2ShuffledSystem(ranker=ranker, model=base.model, adapter=base.adapter, seed=cfg["seeds"]["global"])
+        return V2ShuffledSystem(ranker=ranker, model=base.model, adapter=base.adapter, seed=cfg["seeds"]["global"],
+                                rank_column=rank)  # fmt: skip
     raise ValueError(f"unknown system {name!r}; known: {', '.join(SYSTEMS)}")
 
 

@@ -1,0 +1,2014 @@
+{
+ "what": "stream misses by the hidden rule that decided the right answer",
+ "script": "scripts/error_analysis.py",
+ "causes": {
+  "closed_port": {
+   "label": "Closed port (Alexandria)",
+   "written_down": "news item"
+  },
+  "blocked_customer": {
+   "label": "Blocked customer (Delta Fert)",
+   "written_down": "memo"
+  },
+  "age_limit": {
+   "label": "Customer age limit (15 years)",
+   "written_down": "handbook DOC-001"
+  },
+  "ballast_habit": {
+   "label": "Ballast habit (no ballast over 4,500 nm)",
+   "written_down": "no document; history operator notes only"
+  },
+  "maghreb_elbe": {
+   "label": "Customer refuses a named ship (Maghreb / Elbe Trader)",
+   "written_down": "no"
+  },
+  "parana_scrubber": {
+   "label": "Parana Grains: no scrubber ships",
+   "written_down": "no (silent)"
+  },
+  "ets": {
+   "label": "EU carbon cost changes the winner",
+   "written_down": "memo"
+  },
+  "new_ships": {
+   "label": "New ship is right, no rule involved",
+   "written_down": "fleet packet"
+  },
+  "pure_calculator": {
+   "label": "Pure calculator (line A is right)",
+   "written_down": "table"
+  },
+  "automatic": {
+   "label": "No ship can do it (answered automatically)",
+   "written_down": "table is empty"
+  }
+ },
+ "n_stream": 343,
+ "n_asked": 292,
+ "stream_by_cause": {
+  "pure_calculator": 114,
+  "automatic": 47,
+  "age_limit": 14,
+  "closed_port": 24,
+  "ballast_habit": 13,
+  "maghreb_elbe": 1,
+  "new_ships": 103,
+  "parana_scrubber": 9,
+  "blocked_customer": 17,
+  "ets": 1
+ },
+ "closed_port_automatic": 4,
+ "runs": {
+  "V2": {
+   "run_dir": "/Users/ammaridriz/argo/runs/v2-full",
+   "system": "V2",
+   "git_commit": "02ebd18+dirty",
+   "n": 343,
+   "right": 268,
+   "misses": 75,
+   "misses_by_cause": {
+    "closed_port": 20,
+    "blocked_customer": 17,
+    "age_limit": 14,
+    "ballast_habit": 13,
+    "maghreb_elbe": 1,
+    "parana_scrubber": 9,
+    "ets": 1,
+    "new_ships": 0,
+    "pure_calculator": 0,
+    "automatic": 0
+   },
+   "did_by_cause": {
+    "age_limit": {
+     "line A": 14
+    },
+    "ballast_habit": {
+     "line A": 13
+    },
+    "closed_port": {
+     "line A": 20
+    },
+    "maghreb_elbe": {
+     "line A": 1
+    },
+    "parana_scrubber": {
+     "line A": 9
+    },
+    "blocked_customer": {
+     "line A": 17
+    },
+    "ets": {
+     "line A": 1
+    }
+   },
+   "miss_list": [
+    {
+     "request_id": "REQ-01479",
+     "week": 1,
+     "cause": "age_limit",
+     "choice": "AB-10",
+     "correct": "AB-04",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "old_age_15"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01482",
+     "week": 1,
+     "cause": "age_limit",
+     "choice": "AB-10",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "old_age_15"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01508",
+     "week": 1,
+     "cause": "age_limit",
+     "choice": "AB-07",
+     "correct": "AB-09",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "old_age_15",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01525",
+     "week": 1,
+     "cause": "age_limit",
+     "choice": "AB-07",
+     "correct": "AB-09",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "old_age_15",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01526",
+     "week": 1,
+     "cause": "ballast_habit",
+     "choice": "AB-11",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01531",
+     "week": 1,
+     "cause": "closed_port",
+     "choice": "AB-07",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01533",
+     "week": 1,
+     "cause": "age_limit",
+     "choice": "AB-07",
+     "correct": "AB-04",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "old_age_15",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01536",
+     "week": 1,
+     "cause": "closed_port",
+     "choice": "AB-01",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01539",
+     "week": 1,
+     "cause": "age_limit",
+     "choice": "AB-07",
+     "correct": "AB-04",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "old_age_15"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01562",
+     "week": 2,
+     "cause": "maghreb_elbe",
+     "choice": "AB-01",
+     "correct": "AB-04",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_refuses_ship",
+     "deciding_changes": [
+      "old_ballast",
+      "old_refuses_ship"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01568",
+     "week": 2,
+     "cause": "closed_port",
+     "choice": "AB-05",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01577",
+     "week": 2,
+     "cause": "closed_port",
+     "choice": "AB-13",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01589",
+     "week": 2,
+     "cause": "closed_port",
+     "choice": "AB-12",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01621",
+     "week": 3,
+     "cause": "closed_port",
+     "choice": "LQ-01",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01626",
+     "week": 3,
+     "cause": "closed_port",
+     "choice": "AB-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01635",
+     "week": 3,
+     "cause": "closed_port",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01639",
+     "week": 3,
+     "cause": "parana_scrubber",
+     "choice": "LQ-04",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01644",
+     "week": 3,
+     "cause": "closed_port",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01647",
+     "week": 3,
+     "cause": "parana_scrubber",
+     "choice": "LQ-04",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01661",
+     "week": 3,
+     "cause": "closed_port",
+     "choice": "AB-13",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01674",
+     "week": 4,
+     "cause": "closed_port",
+     "choice": "AB-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01682",
+     "week": 4,
+     "cause": "parana_scrubber",
+     "choice": "LQ-04",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01683",
+     "week": 4,
+     "cause": "closed_port",
+     "choice": "AB-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01695",
+     "week": 4,
+     "cause": "closed_port",
+     "choice": "AB-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01700",
+     "week": 4,
+     "cause": "closed_port",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01708",
+     "week": 4,
+     "cause": "closed_port",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01711",
+     "week": 4,
+     "cause": "closed_port",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01720",
+     "week": 4,
+     "cause": "blocked_customer",
+     "choice": "AB-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01727",
+     "week": 4,
+     "cause": "closed_port",
+     "choice": "LQ-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01735",
+     "week": 4,
+     "cause": "blocked_customer",
+     "choice": "LQ-03",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01740",
+     "week": 4,
+     "cause": "blocked_customer",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01749",
+     "week": 5,
+     "cause": "blocked_customer",
+     "choice": "LQ-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01759",
+     "week": 5,
+     "cause": "age_limit",
+     "choice": "LQ-04",
+     "correct": "LQ-02",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "new_ships",
+      "old_age_15"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01761",
+     "week": 5,
+     "cause": "age_limit",
+     "choice": "LQ-04",
+     "correct": "LQ-03",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "new_ships",
+      "old_age_15"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01784",
+     "week": 5,
+     "cause": "blocked_customer",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01798",
+     "week": 5,
+     "cause": "blocked_customer",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01804",
+     "week": 5,
+     "cause": "blocked_customer",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01805",
+     "week": 5,
+     "cause": "age_limit",
+     "choice": "LQ-04",
+     "correct": "AB-09",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "old_age_15",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01806",
+     "week": 5,
+     "cause": "closed_port",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01807",
+     "week": 5,
+     "cause": "closed_port",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01809",
+     "week": 5,
+     "cause": "blocked_customer",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01810",
+     "week": 5,
+     "cause": "age_limit",
+     "choice": "AB-12",
+     "correct": "LQ-08",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "new_ships",
+      "old_age_15"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01811",
+     "week": 5,
+     "cause": "closed_port",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "port_closure"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01819",
+     "week": 6,
+     "cause": "age_limit",
+     "choice": "LQ-04",
+     "correct": "AB-09",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "old_age_15"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01826",
+     "week": 6,
+     "cause": "ets",
+     "choice": "LQ-04",
+     "correct": "AB-12",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "ets"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01829",
+     "week": 6,
+     "cause": "parana_scrubber",
+     "choice": "AB-14",
+     "correct": "LQ-06",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast",
+      "port_reopen"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01832",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "AB-08",
+     "correct": "LQ-06",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "new_ships",
+      "old_ballast",
+      "port_reopen"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01845",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "AB-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01846",
+     "week": 6,
+     "cause": "parana_scrubber",
+     "choice": "AB-14",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01848",
+     "week": 6,
+     "cause": "age_limit",
+     "choice": "LQ-04",
+     "correct": "AB-09",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "old_age_15"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01858",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "AB-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01860",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "AB-13",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01871",
+     "week": 6,
+     "cause": "age_limit",
+     "choice": "LQ-04",
+     "correct": "AB-09",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "old_age_15"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01872",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "LQ-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01873",
+     "week": 6,
+     "cause": "blocked_customer",
+     "choice": "LQ-04",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01877",
+     "week": 6,
+     "cause": "parana_scrubber",
+     "choice": "AB-14",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01882",
+     "week": 6,
+     "cause": "blocked_customer",
+     "choice": "LQ-07",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01885",
+     "week": 6,
+     "cause": "blocked_customer",
+     "choice": "AB-06",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01921",
+     "week": 7,
+     "cause": "blocked_customer",
+     "choice": "LQ-03",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01924",
+     "week": 7,
+     "cause": "parana_scrubber",
+     "choice": "AB-07",
+     "correct": "AB-02",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01930",
+     "week": 7,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "LQ-08",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "new_ships",
+      "old_ballast",
+      "port_reopen"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01933",
+     "week": 7,
+     "cause": "ballast_habit",
+     "choice": "LQ-08",
+     "correct": "AB-14",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01934",
+     "week": 7,
+     "cause": "ballast_habit",
+     "choice": "LQ-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01947",
+     "week": 7,
+     "cause": "blocked_customer",
+     "choice": "AB-01",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01954",
+     "week": 7,
+     "cause": "age_limit",
+     "choice": "AB-05",
+     "correct": "AB-13",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "old_age_15",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01962",
+     "week": 8,
+     "cause": "blocked_customer",
+     "choice": "AB-05",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01963",
+     "week": 8,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "LQ-08",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "new_ships",
+      "old_ballast",
+      "port_reopen"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01968",
+     "week": 8,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "AB-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01977",
+     "week": 8,
+     "cause": "blocked_customer",
+     "choice": "AB-01",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01983",
+     "week": 8,
+     "cause": "blocked_customer",
+     "choice": "LQ-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01984",
+     "week": 8,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "AB-11",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01985",
+     "week": 8,
+     "cause": "parana_scrubber",
+     "choice": "AB-07",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01990",
+     "week": 8,
+     "cause": "blocked_customer",
+     "choice": "LQ-07",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "blacklist"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01999",
+     "week": 8,
+     "cause": "parana_scrubber",
+     "choice": "AB-07",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-02007",
+     "week": 8,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "LQ-02",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "new_ships",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    }
+   ]
+  },
+  "V4a-filter": {
+   "run_dir": "/Users/ammaridriz/argo/runs/v4a-filter-full",
+   "system": "V4a-filter",
+   "git_commit": "355b674",
+   "n": 343,
+   "right": 317,
+   "misses": 26,
+   "misses_by_cause": {
+    "closed_port": 0,
+    "blocked_customer": 0,
+    "age_limit": 2,
+    "ballast_habit": 13,
+    "maghreb_elbe": 1,
+    "parana_scrubber": 9,
+    "ets": 1,
+    "new_ships": 0,
+    "pure_calculator": 0,
+    "automatic": 0
+   },
+   "did_by_cause": {
+    "age_limit": {
+     "line A": 1,
+     "another ship": 1
+    },
+    "ballast_habit": {
+     "line A": 13
+    },
+    "maghreb_elbe": {
+     "line A": 1
+    },
+    "parana_scrubber": {
+     "line A": 9
+    },
+    "ets": {
+     "line A": 1
+    }
+   },
+   "miss_list": [
+    {
+     "request_id": "REQ-01479",
+     "week": 1,
+     "cause": "age_limit",
+     "choice": "AB-10",
+     "correct": "AB-04",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_max_age_15",
+     "deciding_changes": [
+      "old_age_15"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01526",
+     "week": 1,
+     "cause": "ballast_habit",
+     "choice": "AB-11",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01562",
+     "week": 2,
+     "cause": "maghreb_elbe",
+     "choice": "AB-01",
+     "correct": "AB-04",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_refuses_ship",
+     "deciding_changes": [
+      "old_ballast",
+      "old_refuses_ship"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01639",
+     "week": 3,
+     "cause": "parana_scrubber",
+     "choice": "LQ-04",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01647",
+     "week": 3,
+     "cause": "parana_scrubber",
+     "choice": "LQ-04",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01682",
+     "week": 4,
+     "cause": "parana_scrubber",
+     "choice": "LQ-04",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01826",
+     "week": 6,
+     "cause": "ets",
+     "choice": "LQ-04",
+     "correct": "AB-12",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "ets"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01829",
+     "week": 6,
+     "cause": "parana_scrubber",
+     "choice": "AB-14",
+     "correct": "LQ-06",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast",
+      "port_reopen"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01832",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "AB-08",
+     "correct": "LQ-06",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "new_ships",
+      "old_ballast",
+      "port_reopen"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01845",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "AB-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01846",
+     "week": 6,
+     "cause": "parana_scrubber",
+     "choice": "AB-14",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01858",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "AB-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01860",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "AB-13",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01872",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "LQ-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01877",
+     "week": 6,
+     "cause": "parana_scrubber",
+     "choice": "AB-14",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01924",
+     "week": 7,
+     "cause": "parana_scrubber",
+     "choice": "AB-07",
+     "correct": "AB-02",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01930",
+     "week": 7,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "LQ-08",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "new_ships",
+      "old_ballast",
+      "port_reopen"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01933",
+     "week": 7,
+     "cause": "ballast_habit",
+     "choice": "LQ-08",
+     "correct": "AB-14",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01934",
+     "week": 7,
+     "cause": "ballast_habit",
+     "choice": "LQ-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01954",
+     "week": 7,
+     "cause": "age_limit",
+     "choice": "LQ-03",
+     "correct": "AB-13",
+     "did": "another ship",
+     "right_is": "another ship",
+     "choice_broke": null,
+     "deciding_changes": [
+      "old_age_15",
+      "old_ballast"
+     ],
+     "filters_fired": [
+      "max_age"
+     ]
+    },
+    {
+     "request_id": "REQ-01963",
+     "week": 8,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "LQ-08",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "new_ships",
+      "old_ballast",
+      "port_reopen"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01968",
+     "week": 8,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "AB-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01984",
+     "week": 8,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "AB-11",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01985",
+     "week": 8,
+     "cause": "parana_scrubber",
+     "choice": "AB-07",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01999",
+     "week": 8,
+     "cause": "parana_scrubber",
+     "choice": "AB-07",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-02007",
+     "week": 8,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "LQ-02",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "new_ships",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    }
+   ]
+  },
+  "B4": {
+   "run_dir": "/Users/ammaridriz/argo/runs/b4-full",
+   "system": "B4",
+   "git_commit": "02ebd18+dirty",
+   "n": 343,
+   "right": 320,
+   "misses": 23,
+   "misses_by_cause": {
+    "closed_port": 0,
+    "blocked_customer": 0,
+    "age_limit": 0,
+    "ballast_habit": 13,
+    "maghreb_elbe": 1,
+    "parana_scrubber": 9,
+    "ets": 0,
+    "new_ships": 0,
+    "pure_calculator": 0,
+    "automatic": 0
+   },
+   "did_by_cause": {
+    "ballast_habit": {
+     "line A": 13
+    },
+    "maghreb_elbe": {
+     "line A": 1
+    },
+    "parana_scrubber": {
+     "line A": 9
+    }
+   },
+   "miss_list": [
+    {
+     "request_id": "REQ-01526",
+     "week": 1,
+     "cause": "ballast_habit",
+     "choice": "AB-11",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01562",
+     "week": 2,
+     "cause": "maghreb_elbe",
+     "choice": "AB-01",
+     "correct": "AB-04",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_refuses_ship",
+     "deciding_changes": [
+      "old_ballast",
+      "old_refuses_ship"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01639",
+     "week": 3,
+     "cause": "parana_scrubber",
+     "choice": "LQ-04",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01647",
+     "week": 3,
+     "cause": "parana_scrubber",
+     "choice": "LQ-04",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01682",
+     "week": 4,
+     "cause": "parana_scrubber",
+     "choice": "LQ-04",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01829",
+     "week": 6,
+     "cause": "parana_scrubber",
+     "choice": "AB-14",
+     "correct": "LQ-06",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast",
+      "port_reopen"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01832",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "AB-08",
+     "correct": "LQ-06",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "new_ships",
+      "old_ballast",
+      "port_reopen"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01845",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "AB-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01846",
+     "week": 6,
+     "cause": "parana_scrubber",
+     "choice": "AB-14",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01858",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "AB-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01860",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "AB-13",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01872",
+     "week": 6,
+     "cause": "ballast_habit",
+     "choice": "LQ-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01877",
+     "week": 6,
+     "cause": "parana_scrubber",
+     "choice": "AB-14",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01924",
+     "week": 7,
+     "cause": "parana_scrubber",
+     "choice": "AB-07",
+     "correct": "AB-02",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01930",
+     "week": 7,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "LQ-08",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "new_ships",
+      "old_ballast",
+      "port_reopen"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01933",
+     "week": 7,
+     "cause": "ballast_habit",
+     "choice": "LQ-08",
+     "correct": "AB-14",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01934",
+     "week": 7,
+     "cause": "ballast_habit",
+     "choice": "LQ-08",
+     "correct": "NO_SHIP",
+     "did": "line A",
+     "right_is": "no ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01963",
+     "week": 8,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "LQ-08",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "new_ships",
+      "old_ballast",
+      "port_reopen"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01968",
+     "week": 8,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "AB-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01984",
+     "week": 8,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "AB-11",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01985",
+     "week": 8,
+     "cause": "parana_scrubber",
+     "choice": "AB-07",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-01999",
+     "week": 8,
+     "cause": "parana_scrubber",
+     "choice": "AB-07",
+     "correct": "LQ-05",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "customer_no_scrubber",
+     "deciding_changes": [
+      "new_ships",
+      "no_scrubber",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    },
+    {
+     "request_id": "REQ-02007",
+     "week": 8,
+     "cause": "ballast_habit",
+     "choice": "AB-01",
+     "correct": "LQ-02",
+     "did": "line A",
+     "right_is": "another ship",
+     "choice_broke": "house_max_ballast",
+     "deciding_changes": [
+      "new_ships",
+      "old_ballast"
+     ],
+     "filters_fired": []
+    }
+   ]
+  }
+ },
+ "examples": [
+  {
+   "request_id": "REQ-01482",
+   "why": "missed by V2, fixed by V4a-filter"
+  },
+  {
+   "request_id": "REQ-01526",
+   "why": "missed by all three systems"
+  },
+  {
+   "request_id": "REQ-01639",
+   "why": "missed by all three systems"
+  }
+ ]
+}
