@@ -1,5 +1,7 @@
 # Tuesday 24 Nov: text for 2 slides
 
+The deck itself (built 22 Nov in the proposal's design): https://claude.ai/artifact/79itsVXW7r5WGXXGhs1gu7 (private until shared from its Share menu). This file is the text source and the speaker notes.
+
 Very simple English. Every number names its file. Data: our extended world ext-1 (`docs/DATA_EXT.md`, built from Paul's version 1 code; Paul's version 2 never arrived). Model: Qwen2.5 3B, 4-bit, on a laptop. Full report: `docs/STATUS_EXT.md`.
 
 Rule for the slides: **3 result numbers, no more.** The numbers inside the email and the ship table are data, not results.
@@ -48,17 +50,21 @@ Speaker note (not on the slide): this is a good email for the notebook brain, no
 
 **Figure:** `results/paper/ext1_F1_stream_top1.png` (right answers per version on ext-1, with noise ranges; extras are hatched).
 
-**Three numbers** (same emails, paired comparison; updated 22 Nov after the replication run):
-1. **+15.8 and +12.8 points, in both worlds:** the notebook used as a simple code filter, against the calculator, on the change exams (600 emails per world). We built the filter after seeing the first results. We **wrote down predictions before the runs**, but for the stream and single changes, not for this exact number; our stream prediction ("clear in both worlds") held only in the first world (+11.5 vs +3.9, not clear). This is our strongest result that **holds in both worlds**. So the notebook holds the right information.
-2. **90% (first world only; we did not run this test in the second world):** with the table rows shuffled, the trained brain still finds the best-money ship. It no longer just takes the first row; it follows the money rank column we added (1 = best). But it still only copies the calculator, so no planned version beats the calculator.
-3. **−6.3 points, but only once:** in our first world, retraining every week **without** replaying old emails broke for one week (the brain picked the second line almost always, then recovered). **In the second world it did not happen again** (+0.6, not clear). So this is one event, not a proven effect. We keep replay as cheap insurance.
+**Title:** The notebook holds the right knowledge. Our 3B model does not use it reliably yet.
 
-**Next steps:**
-- Measure forgetting every week, not only at weeks 4 and 8.
-- ~~Replicate the replay result on our second world.~~ Done 22 Nov: it did not replicate.
-- Expert calls to check the pretend data.
+**Three numbers** (one short line each on the slide; caveats are in the speaker notes below):
+1. **+15.8 pts**, notebook as a filter, over the calculator on change exams. Second world: +12.8. Clear in both. (Built after our first results.)
+2. **90%**, shuffled ship table: best-money ship found. The model reads the numbers, but still only copies the calculator. (First world only.)
+3. **−6.3 pts**, retraining without replay: one bad week in the first world. Second world: +0.6, no effect. (One event, not a proven effect.)
 
-**Our questions:** `docs/tuesday/questions.md` (top 3: can the filter count as learning? how to report predictions that missed? how do we report an effect that did not replicate?).
+**Next:** measure forgetting every week; expert calls on our simulated data; full comparison and paper, 11 Dec.
+
+**Questions for you (top 3 only, the rest stay in `docs/tuesday/questions.md` as backup):**
+1. Can a code filter on a learned notebook count as learning?
+2. How should we report predictions that missed?
+3. How should we report an effect that did not replicate?
+
+The figure `results/paper/ext1_F1_stream_top1.png` is backup only, if she asks.
 
 Speaker notes (not on the slide), with n and ranges:
 - 1: Change exams, round own, V4a-filter-r vs calculator: ext-1 +15.8 (range 12.0 to 19.7), ext-seed2 +12.8 (range 9.0 to 16.7), n=600 each, both clear (`docs/STATUS_EXT.md`, sections 4 and 6; `results/extra_analyses.json`, `paired`). On the stream: V4a-filter-r 81.3% vs calculator 69.8%, +11.5 (range 6.3 to 16.6), n=331. Predicted: 79.0 (73 to 85), about +9. On the second world (ext-seed2, n=308): +3.9 (range −0.6 to 8.4), not clear. Ceiling B4: 87.0%. Predictions: `docs/writeup/PREDICTIONS_EXT.md`, commit `666a7ad`.
