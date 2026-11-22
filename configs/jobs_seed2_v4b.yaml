@@ -1,0 +1,5 @@
+# Replication of the forgetting result (re-grade 22 Nov, step 2): V4b with and without replay on ext-seed2.
+# Started from clean commit 90227c6. Same settings as ext1-v4b-*-r-full.
+jobs:
+  - {id: seed2-v4b-replay-r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, seed2-v4b-replay-r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V4b-replay, --tier, full, --run-id, seed2-v4b-replay-r-full, --config, configs/seed2_r.yaml]}
+  - {id: seed2-v4b-noreplay-r-full, cmd: [scripts/guard.py, --lock, /Users/ammaridriz/argo/runs/night/model.lock, --log, runs/ext-guard.log, --name, seed2-v4b-noreplay-r-full, --, env, PYTHONPATH=src, HF_HUB_OFFLINE=1, .venv/bin/python, scripts/run.py, --system, V4b-no-replay, --tier, full, --run-id, seed2-v4b-noreplay-r-full, --config, configs/seed2_r.yaml]}
