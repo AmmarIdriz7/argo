@@ -1,0 +1,39 @@
+Figure F3_brain2_tries
+
+Training tries for a brain that reads the table and its notebook (docs/plans/brain-reads-numbers.md). Each panel is one gate; the red dashed line is the bar the gate needs. Filled bars pass the gate, open bars fail. R1 and R2: top-1 on the 238 history dev emails with the table sorted by money or shuffled. R3: share of made-up notebook notes that change the answer and are followed (n = 42, 78 cases). R4: share of distractor notes (about other ports, customers or ships) that wrongly change the answer (n = 18, 39). Try 1 shuffles the rows in training; try 1b adds the calculator's money rank as a column; tries 2 to 5 add made-up notes (2: lr 2e-5; 3: lr 5e-5; 4: notes x2; 5: 1,800 notes, 3 epochs, larger obey test). Whiskers are 95% Wilson ranges computed from the rate and n in each gates file. The dash-dotted line is the night V2 brain on the same dev emails (sorted 89.1%, shuffled 56.3%; runs/v2-dev and runs/v2-shuffled-dev of the night run). Passed, per gate: R1 tries 1b, 2, 3, 4, 5; R2 tries 1b, 2, 5; R3 tries none; R4 tries none.
+
+Source files:
+- /Users/ammaridriz/argo-brain2/results/brain2_try1_gates.json
+- /Users/ammaridriz/argo-brain2/results/brain2_try1b_gates.json
+- /Users/ammaridriz/argo-brain2/results/brain2_try2_gates.json
+- /Users/ammaridriz/argo-brain2/results/brain2_try3_gates.json
+- /Users/ammaridriz/argo-brain2/results/brain2_try4_gates.json
+- /Users/ammaridriz/argo-brain2/results/brain2_try5_gates.json
+- /Users/ammaridriz/argo/runs/v2-dev/position.json
+- /Users/ammaridriz/argo/runs/v2-shuffled-dev/position.json
+
+Plotted values:
+- try 1 R1_dev_sorted: 71.0% (n=238), Wilson [64.9, 76.4], fail (bar >= 87.1)
+- try 1b R1_dev_sorted: 89.5% (n=238), Wilson [85.0, 92.8], pass (bar >= 87.1)
+- try 2 R1_dev_sorted: 89.1% (n=238), Wilson [84.5, 92.4], pass (bar >= 87.1)
+- try 3 R1_dev_sorted: 89.1% (n=238), Wilson [84.5, 92.4], pass (bar >= 87.1)
+- try 4 R1_dev_sorted: 88.7% (n=238), Wilson [84.0, 92.1], pass (bar >= 87.1)
+- try 5 R1_dev_sorted: 89.5% (n=238), Wilson [85.0, 92.8], pass (bar >= 87.1)
+- try 1 R2_dev_shuffled: 73.1% (n=238), Wilson [67.1, 78.3], fail (bar >= 85.0)
+- try 1b R2_dev_shuffled: 89.5% (n=238), Wilson [85.0, 92.8], pass (bar >= 85.0)
+- try 2 R2_dev_shuffled: 87.8% (n=238), Wilson [83.0, 91.4], pass (bar >= 85.0)
+- try 3 R2_dev_shuffled: 59.2% (n=238), Wilson [52.9, 65.3], fail (bar >= 85.0)
+- try 4 R2_dev_shuffled: 81.1% (n=238), Wilson [75.6, 85.6], fail (bar >= 85.0)
+- try 5 R2_dev_shuffled: 88.2% (n=238), Wilson [83.5, 91.7], pass (bar >= 85.0)
+- try 1 R3_obey: 14.3% (n=42), Wilson [6.7, 27.8], fail (bar >= 80.0)
+- try 1b R3_obey: 2.4% (n=42), Wilson [0.4, 12.3], fail (bar >= 80.0)
+- try 2 R3_obey: 19.0% (n=42), Wilson [10.0, 33.3], fail (bar >= 80.0)
+- try 3 R3_obey: 2.4% (n=42), Wilson [0.4, 12.3], fail (bar >= 80.0)
+- try 4 R3_obey: 54.8% (n=42), Wilson [39.9, 68.8], fail (bar >= 80.0)
+- try 5 R3_obey: 26.9% (n=78), Wilson [18.3, 37.7], fail (bar >= 80.0)
+- try 1 R4_fooled: 61.1% (n=18), Wilson [38.6, 79.7], fail (bar <= 10.0)
+- try 1b R4_fooled: 11.1% (n=18), Wilson [3.1, 32.8], fail (bar <= 10.0)
+- try 2 R4_fooled: 16.7% (n=18), Wilson [5.8, 39.2], fail (bar <= 10.0)
+- try 3 R4_fooled: 11.1% (n=18), Wilson [3.1, 32.8], fail (bar <= 10.0)
+- try 4 R4_fooled: 16.7% (n=18), Wilson [5.8, 39.2], fail (bar <= 10.0)
+- try 5 R4_fooled: 10.3% (n=39), Wilson [4.1, 23.6], fail (bar <= 10.0)

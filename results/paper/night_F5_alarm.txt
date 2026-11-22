@@ -1,0 +1,25 @@
+Figure night_F5_alarm
+
+Drift alarm on the night run on Paul's simulated company, data version 1. For each stream week, the share of the system's suggestions that the operator accepted, with a 95% Wilson band. The alarm needs no hidden labels: it uses only the operator's replies. A week is flagged (red circle) when its share is clearly below the weeks before it (one-sided binomial test, p < 0.05, stored in scores.json under alarm). Flagged weeks: V2 trained brain: week 6; V4a-filter: week 6, 8. Dotted lines mark the changes (closes = week 1; no scrubber = week 2; new ships = week 3; blocked = week 4; EU carbon = week 5; reopens = week 6). V4a-filter is extra (post-hoc) (built after the night results were seen, not tuned, one run). In the night run, week 6 is the week Alexandria reopens and the ship Alster Bay is sold (memo DOC-006; docs/STATUS.md, section 7).
+
+Source files:
+- /Users/ammaridriz/argo/runs/v2-full/scores.json
+- /Users/ammaridriz/argo/runs/v4a-filter-full/scores.json
+
+Plotted values:
+- V2 trained brain week 1: accepted 70.0% (21/30), p=None, flag=False, Wilson [52.1, 83.3]
+- V2 trained brain week 2: accepted 88.6% (31/35), p=0.9976, flag=False, Wilson [74.0, 95.5]
+- V2 trained brain week 3: accepted 80.6% (29/36), p=0.5993, flag=False, Wilson [65.0, 90.2]
+- V2 trained brain week 4: accepted 75.0% (33/44), p=0.243, flag=False, Wilson [60.6, 85.4]
+- V2 trained brain week 5: accepted 72.7% (32/44), p=0.2165, flag=False, Wilson [58.2, 83.7]
+- V2 trained brain week 6: accepted 51.6% (16/31), p=0.0015, flag=True, Wilson [34.8, 68.0]
+- V2 trained brain week 7: accepted 82.5% (33/40), p=0.9323, flag=False, Wilson [68.0, 91.3]
+- V2 trained brain week 8: accepted 68.8% (22/32), p=0.2633, flag=False, Wilson [51.4, 82.0]
+- V4a-filter [extra (post-hoc)] week 1: accepted 93.3% (28/30), p=None, flag=False, Wilson [78.7, 98.2]
+- V4a-filter [extra (post-hoc)] week 2: accepted 97.1% (34/35), p=0.9106, flag=False, Wilson [85.5, 99.5]
+- V4a-filter [extra (post-hoc)] week 3: accepted 94.4% (34/36), p=0.4996, flag=False, Wilson [81.9, 98.5]
+- V4a-filter [extra (post-hoc)] week 4: accepted 97.7% (43/44), p=0.8929, flag=False, Wilson [88.2, 99.6]
+- V4a-filter [extra (post-hoc)] week 5: accepted 100.0% (44/44), p=1.0, flag=False, Wilson [92.0, 100.0]
+- V4a-filter [extra (post-hoc)] week 6: accepted 71.0% (22/31), p=0.0, flag=True, Wilson [53.4, 83.9]
+- V4a-filter [extra (post-hoc)] week 7: accepted 87.5% (35/40), p=0.1342, flag=False, Wilson [73.9, 94.5]
+- V4a-filter [extra (post-hoc)] week 8: accepted 81.2% (26/32), p=0.0331, flag=True, Wilson [64.7, 91.1]

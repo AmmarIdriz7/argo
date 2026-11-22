@@ -1,0 +1,33 @@
+Figure night_F1_stream_top1
+
+Stream top-1 accuracy per system on the night run on Paul's simulated company, data version 1. Top-1 is the share of stream emails where the system's first choice is the right ship, or "no ship" when no ship is right. Bars show the point value; whiskers show the 95% bootstrap range over emails stored in each run's scores.json (splits.stream.all.range). The dashed line is the calculator B3 (78.1%); the dotted line is the ceiling B4, the calculator plus the written rules taken from the hidden truth (93.3%). Colours mark the system family: baselines grey, plain brain blue, notebook orange, weekly retrain green. Hatched bars marked * are extra (post-hoc): the notebook used as a keyword filter in code, built after the night results were seen, not tuned, one run each. They are not part of the planned comparison. N = 343 emails per system.
+
+Source files:
+- /Users/ammaridriz/argo/runs/b1-full/scores.json
+- /Users/ammaridriz/argo/runs/b2-full/scores.json
+- /Users/ammaridriz/argo/runs/b3-full/scores.json
+- /Users/ammaridriz/argo/runs/b4-full/scores.json
+- /Users/ammaridriz/argo/runs/v1-full/scores.json
+- /Users/ammaridriz/argo/runs/v2-full/scores.json
+- /Users/ammaridriz/argo/runs/v3-full/scores.json
+- /Users/ammaridriz/argo/runs/v4a-full/scores.json
+- /Users/ammaridriz/argo/runs/v4b-replay-full/scores.json
+- /Users/ammaridriz/argo/runs/v4c-full/scores.json
+- /Users/ammaridriz/argo/runs/v4c-move-full/scores.json
+- /Users/ammaridriz/argo/runs/v3-filter-full/scores.json
+- /Users/ammaridriz/argo/runs/v4a-filter-full/scores.json
+
+Plotted values:
+- B1 always no ship: top-1 28.3% (97/343), 95% bootstrap range [23.3, 32.9], run b1-full
+- B2 cheapest ship: top-1 43.7% (150/343), 95% bootstrap range [38.8, 49.0], run b2-full
+- B3 calculator: top-1 78.1% (268/343), 95% bootstrap range [73.5, 82.2], run b3-full
+- B4 ceiling: top-1 93.3% (320/343), 95% bootstrap range [90.7, 95.9], run b4-full
+- V1 base model: top-1 28.6% (98/343), 95% bootstrap range [23.9, 33.2], run v1-full
+- V2 trained brain: top-1 78.1% (268/343), 95% bootstrap range [73.5, 82.2], run v2-full
+- V3 notebook: top-1 28.3% (97/343), 95% bootstrap range [23.6, 32.9], run v3-full
+- V4a notebook + corr.: top-1 28.6% (98/343), 95% bootstrap range [23.6, 33.2], run v4a-full
+- V4b retrain + replay: top-1 78.1% (268/343), 95% bootstrap range [73.5, 82.2], run v4b-replay-full
+- V4c retrain + notebook: top-1 78.1% (268/343), 95% bootstrap range [73.5, 82.2], run v4c-full
+- V4c-move: top-1 79.0% (271/343), 95% bootstrap range [74.3, 83.1], run v4c-move-full
+- V3-filter [extra (post-hoc)]: top-1 88.9% (305/343), 95% bootstrap range [85.4, 92.1], run v3-filter-full
+- V4a-filter [extra (post-hoc)]: top-1 92.4% (317/343), 95% bootstrap range [89.5, 95.0], run v4a-filter-full

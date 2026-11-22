@@ -1,0 +1,17 @@
+Figure night_F2_position_test
+
+Position test for the trained brain V2. The same adapter answers the stream twice: once with the ship table sorted by money (best first, as in training) and once with the rows in a seeded random order (V2-shuffled). Left: top-1 accuracy on all 343 stream emails, with the 95% bootstrap range from scores.json. Middle and right: on the 292 stream emails that need a model decision (not answered automatically), the share of choices that are the first row shown (label A) and the share that are the calculator's best ship, with 95% Wilson ranges. With sorted rows both shares are the same thing. With shuffled rows V2 still takes the first row shown in 100.0% of emails, but that row is the calculator's best in only 19.9%. V2 learned the position of the answer, not the numbers in the table. The shares are recomputed from log.jsonl with the rules of scripts/shuffle_position.py (shuffle seed 20261120); nothing is written to the run folders.
+
+Source files:
+- /Users/ammaridriz/argo/runs/v2-full/scores.json
+- /Users/ammaridriz/argo/runs/v2-shuffled-full/scores.json
+- /Users/ammaridriz/argo/runs/v2-full/log.jsonl
+- /Users/ammaridriz/argo/runs/v2-shuffled-full/log.jsonl
+
+Plotted values:
+- sorted: top-1 78.1% (268/343), bootstrap [73.5, 82.2]
+- sorted: label_A 100.0% (292/292 non-automatic stream emails), Wilson [98.7, 100.0]
+- sorted: calc_best 100.0% (292/292 non-automatic stream emails), Wilson [98.7, 100.0]
+- shuffled: top-1 26.2% (90/343), bootstrap [21.6, 30.9]
+- shuffled: label_A 100.0% (292/292 non-automatic stream emails), Wilson [98.7, 100.0]
+- shuffled: calc_best 19.9% (58/292 non-automatic stream emails), Wilson [15.7, 24.8]
