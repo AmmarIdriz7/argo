@@ -18,3 +18,4 @@ data/expert/
 
 # raw deliveries (unpacked into argo-sim/)
 drive-download-*.zip
+.venv

@@ -1,0 +1,90 @@
+{
+ "steel_scrap": {
+  "default_sf_m3t": 1.45,
+  "example_words": [
+   "HMS 1/2 80:20",
+   "steel scrap HMS 1&2 80/20",
+   "scrap HMS1/2 (80:20) in bulk"
+  ]
+ },
+ "wheat": {
+  "default_sf_m3t": 1.3,
+  "example_words": [
+   "wheat in bulk",
+   "milling wheat",
+   "wheat"
+  ]
+ },
+ "gypsum": {
+  "default_sf_m3t": 0.85,
+  "example_words": [
+   "gypsum in bulk",
+   "gypsum rock",
+   "gypsum"
+  ]
+ },
+ "cement": {
+  "default_sf_m3t": 0.75,
+  "example_words": [
+   "cement in bulk",
+   "bulk cement",
+   "cement clinker"
+  ]
+ },
+ "soybeans": {
+  "default_sf_m3t": 1.36,
+  "example_words": [
+   "soybeans in bulk",
+   "soya beans",
+   "SBS"
+  ]
+ },
+ "maize": {
+  "default_sf_m3t": 1.38,
+  "example_words": [
+   "maize in bulk",
+   "corn",
+   "yellow maize"
+  ]
+ },
+ "raw_sugar": {
+  "default_sf_m3t": 1.25,
+  "example_words": [
+   "raw sugar in bulk",
+   "bulk raw sugar",
+   "VHP sugar"
+  ]
+ },
+ "urea": {
+  "default_sf_m3t": 1.33,
+  "example_words": [
+   "urea in bulk",
+   "granular urea",
+   "urea"
+  ]
+ },
+ "dap": {
+  "default_sf_m3t": 1.1,
+  "example_words": [
+   "DAP in bulk",
+   "DAP fertilizer",
+   "diammonium phosphate"
+  ]
+ },
+ "phosphate_rock": {
+  "default_sf_m3t": 0.9,
+  "example_words": [
+   "phosphate rock in bulk",
+   "rock phosphate",
+   "phosrock"
+  ]
+ },
+ "steel_coils": {
+  "default_sf_m3t": 0.45,
+  "example_words": [
+   "HRC steel coils",
+   "hot rolled coils",
+   "steel coils"
+  ]
+ }
+}

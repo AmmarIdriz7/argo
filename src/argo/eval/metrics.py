@@ -8,6 +8,13 @@ Every score stores its n. Percentages are rounded to one decimal, like Paul's va
 
     python -m argo.eval.metrics runs/<run_id> [runs/<run_id> ...]       # writes scores.json in each
     python -m argo.eval.metrics --compare runs/<a> runs/<b> [--split stream]
+
+Each run is scored against its own world: config.json names it (`data_dir`, `sim_dir`, `data_version`); runs from
+before the extended worlds have no `data_dir` and use Paul's argo-sim/data (`course_for_run`).
+
+Change exams (split "change", extended worlds only, docs/DATA_EXT.md): `change_exam_scores` gives, per change and
+round ("own" = asked at its date, "end" = asked again after the last week), top-1 on the emails the change decides
+and on the control emails side by side, plus "decides_single" (only emails that this one change decides).
 """
 
 from __future__ import annotations
@@ -42,6 +49,15 @@ CHANGES = {
     "old_ballast": "Old: no ballast over 4,500 nm",
     "old_refuses_ship": "Old: customer refuses a ship",
 }
+CHANGE_EXAMS = {
+    "alexandria_closed": "Alexandria closes",
+    "parana_no_scrubber": "Parana Grains takes no scrubber ships",
+    "lindqvist_ships": "8 new ships (Lindqvist)",
+    "delta_fert_blocked": "Delta Fert blocked",
+    "eu_ets": "EU carbon cost",
+    "alexandria_reopens": "Alexandria reopens",
+}
+"""The changes of the change exams (names as in sim-ext labels), in time order."""
 EVENT_OF_CHANGE = {"port_closure": "closure", "no_scrubber": "no_scrubber_rule", "new_ships": "acquisition",
                    "blacklist": "blacklist", "ets": "ets", "port_reopen": "reopen"}  # fmt: skip
 CHANGE_OF_RULE = {"customer_no_scrubber": "no_scrubber", "ets_changes_winner": "ets",
@@ -59,6 +75,9 @@ class Key:
     freight: bool = False
     ships: dict[str, dict] = field(default_factory=dict)  # vid -> {"feasible", "excluded_by", "money"}
     changes: list[str] = field(default_factory=list)  # change keys that decide this email
+    exam_change: str | None = None  # change exam emails only: the change this email tests (sim-ext name)
+    control: bool | None = None  # change exam emails only: True = a control email (the change does not decide)
+    deciding: list[str] = field(default_factory=list)  # change exam emails only: every change that decides it
 
 
 def pct(a: int, n: int) -> float | None:
@@ -131,9 +150,12 @@ def answer_key(course, request_ids) -> dict[str, Key]:
                 "excluded_by": e.get("hidden_exclusion"),
                 "money": e.get("result_after_hire_usd") if freight else None,
             }
+        info = course.change_info(rid) if hasattr(course, "change_info") else {}
         out[rid] = Key(correct=truth.correct, decline_reason=lab["decline_reason"], naive_best=lab["naive_best"],
                        freight=freight, ships=ships,
-                       changes=decided_changes(lab, truth.correct, new_ships, reopen))  # fmt: skip
+                       changes=decided_changes(lab, truth.correct, new_ships, reopen),
+                       exam_change=info.get("change"), control=info.get("control"),
+                       deciding=info.get("deciding_changes", []))  # fmt: skip
     return out
 
 
@@ -213,6 +235,35 @@ def change_scores(rows: list[dict], key: dict[str, Key], weeks: dict[str, int | 
             "by_week": by_week(mine, key),
             "by_weeks_since": {str(g): accuracy(v, key) for g, v in sorted(since.items())},
         }
+    return out
+
+
+def change_exam_scores(rows: list[dict], key: dict[str, Key]) -> dict:
+    """Change exams: per change and round, top-1 on 'decides' and 'control' emails side by side (B4.7), and
+    'decides_single' = the decides emails where this change is the only deciding change (a clean per-change
+    score, docs/DATA_EXT.md). 'all' per round = every change exam email of that round."""
+    exam = [r for r in rows if r.get("split") == "change" and key[r["request_id"]].exam_change]
+    if not exam:
+        return {}
+    rounds = sorted({r.get("round") or "own" for r in exam}, key=lambda x: (x != "own", x))
+    out: dict = {"all": {rd: accuracy([r for r in exam if (r.get("round") or "own") == rd], key) for rd in rounds},
+                 "changes": {}}  # fmt: skip
+    names = [c for c in CHANGE_EXAMS if any(key[r["request_id"]].exam_change == c for r in exam)]
+    names += sorted({key[r["request_id"]].exam_change for r in exam} - set(names))
+    for c in names:
+        mine = [r for r in exam if key[r["request_id"]].exam_change == c]
+        per = {}
+        for rd in rounds:
+            rs = [r for r in mine if (r.get("round") or "own") == rd]
+            if not rs:
+                continue
+            dec = [r for r in rs if not key[r["request_id"]].control]
+            per[rd] = {
+                "decides": accuracy(dec, key),
+                "control": accuracy([r for r in rs if key[r["request_id"]].control], key),
+                "decides_single": accuracy([r for r in dec if key[r["request_id"]].deciding == [c]], key),
+            }
+        out["changes"][c] = {"label": CHANGE_EXAMS.get(c, c), "rounds": per}
     return out
 
 
@@ -309,7 +360,9 @@ def bootstrap_range(hits: list[bool], seed: int = 1, b: int = BOOTSTRAP_B) -> li
 
 
 def _hit_map(rows: list[dict], key: dict[str, Key]) -> dict[tuple, bool]:
-    return {(r["split"], r["request_id"], r.get("week")): r["choice"] == key[r["request_id"]].correct for r in rows}
+    """Emails by (split, request id, week, change exam round): the same email asked in two rounds counts twice."""
+    return {(r["split"], r["request_id"], r.get("week"), r.get("round")): r["choice"] == key[r["request_id"]].correct
+            for r in rows}  # fmt: skip
 
 
 def paired_bootstrap(rows_a: list[dict], rows_b: list[dict], key: dict[str, Key], seed: int = 1,
@@ -355,6 +408,9 @@ def score_rows(cfg: dict, rows: list[dict], key: dict[str, Key], weeks: dict[str
             "changes": change_scores(rs, key, weeks),
             "money_lost": money_lost(rs, key),
         }
+    exams = change_exam_scores(dec, key)
+    if exams:
+        out["change_exams"] = exams
     out["change_weeks"] = weeks
     out["costs"] = costs(rows)
     out["notebook_by_week"] = notebook_sizes(rows)
@@ -362,14 +418,41 @@ def score_rows(cfg: dict, rows: list[dict], key: dict[str, Key], weeks: dict[str
     return out
 
 
+_COURSES: dict[str, object] = {}
+
+
+def course_for_run(cfg: dict, course=None):
+    """The world a run was played on. `course` is used when it is that world (same data version), else the world
+    is loaded from config.json `data_dir`/`sim_dir`, else found by `data_version`; runs without either are
+    Paul's argo-sim/data. Loaded worlds are kept for the next run."""
+    from argo.config import REPO
+    from argo.sim.course import Course, find_world
+
+    version = cfg.get("data_version")
+    if course is not None and (version is None or course.manifest.get("version") == version):
+        return course
+    if version is None and not cfg.get("data_dir"):
+        version = "course-1.0"
+    if version in _COURSES:
+        return _COURSES[version]
+    if cfg.get("data_dir"):
+        loaded = Course(REPO / cfg["sim_dir"] if cfg.get("sim_dir") else None, data_dir=REPO / cfg["data_dir"])
+    else:
+        world = find_world(version)
+        if world is None:
+            raise ValueError(f"no world with data version {version!r} (argo-sim/data or data/worlds/*)")
+        loaded = Course.from_world(world)
+    if version is not None and loaded.manifest.get("version") != version:
+        raise ValueError(f"run says data version {version!r}, but {loaded.data} has {loaded.manifest.get('version')!r}")
+    _COURSES[loaded.manifest.get("version")] = loaded
+    return loaded
+
+
 def score_run(run_dir: Path | str, course=None, seed: int = 1) -> dict:
-    """Score one run folder and write scores.json next to its log."""
+    """Score one run folder against its own world (`course_for_run`) and write scores.json next to its log."""
     run_dir = Path(run_dir)
     cfg, rows = read_run(run_dir)
-    if course is None:
-        from argo.sim.course import Course
-
-        course = Course()
+    course = course_for_run(cfg, course)
     key = answer_key(course, [r["request_id"] for r in decisions(rows)])
     scores = score_rows(cfg, rows, key, change_weeks(course), seed)
     (run_dir / "scores.json").write_text(json.dumps(scores, indent=1))
@@ -377,12 +460,13 @@ def score_run(run_dir: Path | str, course=None, seed: int = 1) -> dict:
 
 
 def compare_runs(dir_a: Path | str, dir_b: Path | str, split: str = "stream", course=None, seed: int = 1) -> dict:
-    if course is None:
-        from argo.sim.course import Course
-
-        course = Course()
-    _, ra = read_run(dir_a)
-    _, rb = read_run(dir_b)
+    """Paired bootstrap of two runs on the same world (ValueError when their data versions differ)."""
+    ca, ra = read_run(dir_a)
+    cb, rb = read_run(dir_b)
+    va, vb = ca.get("data_version"), cb.get("data_version")
+    if va and vb and va != vb:
+        raise ValueError(f"cannot compare runs on different worlds: {va!r} vs {vb!r}")
+    course = course_for_run(ca or cb, course)
     ra, rb = decisions(ra, split), decisions(rb, split)
     key = answer_key(course, [r["request_id"] for r in ra + rb])
     return paired_bootstrap(ra, rb, key, seed)
@@ -395,9 +479,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--split", default="stream")
     ap.add_argument("--seed", type=int, default=1)
     a = ap.parse_args(argv)
-    from argo.sim.course import Course
-
-    course = Course()
+    course = None
     for r in a.runs:
         s = score_run(r, course, a.seed)
         for split, v in s["splits"].items():

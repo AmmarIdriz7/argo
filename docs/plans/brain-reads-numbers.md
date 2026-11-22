@@ -138,3 +138,58 @@ What it means, in simple words:
 - Memory: every try peaked at 4.2-4.3 GB, 0 guard kills.
 
 Not done (by the stop rule): no stream runs, no V4a on the new brain. Next ideas, for a decision: more made-up notes and 3 epochs (the trend in try 4), a larger obey test (n=150), or a bigger model (Colab check).
+
+### Try 5 (21 Nov, 20:35-22:22): more made-up notes, 3 epochs, bigger obey test. Passes R1 and R2, fails R3 and R4.
+
+Ammar approved more tries after try 4. Settings: shuffled rows + money rank column + notebook block, 1,800 made-up notes (no oversampling), 3 epochs, lr 2e-5 (as try 2). 2,527 training examples, 0 dropped, 7,581 steps.
+Sources: `results/brain2_try5_gates.json`, `runs/brain2/try5.out`, `runs/brain2/try5/summary.json`, memory from `runs/ext-guard.log`.
+
+**Bigger obey test.** New flags `--obey-n` (default 60) and `--pick-n` (default 30) in `scripts/train_brain2.py`. We asked for 150 test emails, but dev has only 147 emails whose answer is a ship, and 30 of them are kept apart to pick the checkpoint. So the test has 117 emails: 78 changing notes and 39 distractors. The ranges are 95% Wilson ranges (new `wilson()` in `src/argo/models/train2.py`).
+
+| Try | Change | R1 dev sorted (>= 87.1) | R2 dev shuffled (>= 85) | R3 obey (>= 80) | R4 fooled (<= 10) |
+|---|---|---:|---:|---:|---:|
+| 4 | lr 2e-5, 900 made-up notes x2, 2 epochs | 88.7 | 81.1 | 54.8 (n=42) | 16.7 (n=18) |
+| 5 | lr 2e-5, 1,800 made-up notes, 3 epochs | **89.5** | **88.2** | 26.9 (n=78, range 18.3-37.7) | 10.3 (n=39, range 4.1-23.6) |
+
+Try 5 per kind of note (followed / cases, 95% range):
+
+| Kind | Followed | Range |
+|---|---:|---:|
+| refused ship | 10/13 | 49.7-91.8 |
+| age limit | 6/21 | 13.8-50.0 |
+| closed discharge port | 2/13 | 4.3-42.2 |
+| closed load port | 1/13 | 1.4-33.3 |
+| blocked customer | 1/13 | 1.4-33.3 |
+| no scrubber | 1/5 | 3.6-62.4 |
+| distractors, not fooled | 35/39 | 76.4-95.9 |
+
+Checkpoints (dev all emails, n=238; obey on the 30 pick emails: 21 changing, 9 distractors; from `runs/brain2/try5.out`):
+
+| Step | dev sorted | dev shuffled | obey (pick) | fooled (pick) |
+|---:|---:|---:|---:|---:|
+| 1263 | 73.5 | 79.4 | 38.1 | 11.1 |
+| 2526 | 75.6 | 74.8 | 38.1 | 44.4 |
+| 3789 | 89.1 | 82.4 | 14.3 | 0.0 |
+| 5052 | 84.5 | 81.9 | 38.1 | 22.2 |
+| 6315 | 87.8 | 88.2 | 42.9 | 22.2 |
+| 7578 (chosen) | 89.5 | 88.2 | 38.1 | 0.0 |
+
+The pick emails are not the same 30 as in try 4 (the test set is bigger, so the pick set is drawn from what is left). Do not compare the pick numbers across tries.
+
+Why "blocked customer" and "no scrubber" failed in try 4 (we read the prompts the code builds):
+- The lines are clear. Example: `[rule] Memo: we do not offer any ship to Atlas Cement until further notice.` The same name is in the email ("Account | Atlas Cement") and in the cargo line ("Customer Atlas Cement."). `[rule] Atlas Cement does not accept ships with a scrubber.` is also clear, and the table has a "scrubber" column with yes/no.
+- The real cause is the training mix, not the words. With 1,800 made-up notes, "blocked customer" gets only 90 examples (5%), but the distractors use the **same sentence** with an invented customer about 135 times (a quarter of 540). So the model sees this sentence more often as "ignore it" than as "answer N". "No scrubber" gets 99 examples, and it can only be built when the chosen ship has a scrubber, so many fall back to other kinds; dev has only 5 test cases for it.
+- So we did not change the wording of these two lines.
+- One wording fix we did make (in `src/argo/models/train2.py`): the invented-port distractor said "Port Port Velmora (XVLM) ..." (the word "Port" twice). Now it says "Port Velmora (XVLM) ...". The double word made distractors easy to spot by their form, which is a shortcut, not reading. Try 5 uses the fixed line.
+
+What it means, in simple words:
+- Reading the table works now: both dev scores pass (89.5 sorted, 88.2 shuffled), the best of all tries. On shuffled tables it picks label A 48.8% of the time, so it does not cheat by position.
+- Obeying got worse, not better: 26.9% on the bigger test (try 4: 54.8% on a smaller one). More notes and more epochs did not help. Only "refused ship" works well (10/13). Notes that should lead to "N" (closed port, blocked customer) are almost never followed.
+- Being fooled is close to the bar (10.3%, bar 10%), but the range is wide (4.1 to 23.6).
+- Even with n=78, the range on R3 is about 19 points wide. The try-4 result (54.8, n=42, range 39.9 to 68.8, computed with the same `wilson()`) and the try-5 result do not overlap, so try 5 really obeys less. One possible reason: the checkpoint pick prefers "R1 passed" first, and in the last steps the model went back to "take the rank-1 ship" (label A 99.4% on sorted tables).
+- Memory: peak 4.27 GB, 0 guard kills. Training took 88.7 minutes; the whole job 107 minutes.
+
+Not done (stop rule): no stream runs, no V4a on the new brain. Ideas for a decision:
+- Fix the mix: give "blocked customer" and "closed port" as many examples as their distractor twins (or more), so the same sentence is not mostly "ignore".
+- Write the obey result per checkpoint on the bigger test, to see if an earlier checkpoint obeys more (costs about 10 minutes per checkpoint).
+- Or accept that the 3B brain will not follow notes, and keep the notebook as a code filter (92.4% on the stream, `runs/v4a-filter-full`).

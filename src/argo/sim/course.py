@@ -1,6 +1,12 @@
-"""The data door: Paul's files in (argo-sim/data, read only), public views and hidden truth out.
+"""The data door: a world's files in (read only), public views and hidden truth out.
 
-Nothing else in Argo reads argo-sim/. Context and model code get only the public types this module builds.
+A world is a data folder with a manifest.json. Paul's world is argo-sim/data (the default); our extended worlds
+(docs/DATA_EXT.md) are made by sim-ext/ into data/worlds/<name>/. The code folder of a world (argo-sim/ or sim-ext/)
+holds its vendor files (hashed in the manifest) and its operator. Nothing else in Argo reads these folders. Context
+and model code get only the public types this module builds.
+
+Extended worlds may have the change exam split "change" (probes/change_*). Its extra label fields (change, control,
+deciding_changes) are hidden: only the harness and the metrics read them, through `change_info`.
 
 Rules kept here (docs/NIGHT_RUN.md B4.1, P1, version-1 fallback):
 * table numbers come from the label's `ship_evals` through the fixed allow-list `QUOTE_FIELDS` only;
@@ -41,6 +47,8 @@ from argo.schemas import (
 
 UTC = UTC
 SIM_DIR = REPO / "argo-sim"
+EXT_DIR = REPO / "sim-ext"
+WORLDS_DIR = REPO / "data" / "worlds"
 SPLITS = {
     "train": "history/train",
     "dev": "history/dev",
@@ -48,6 +56,9 @@ SPLITS = {
     "weekly": "probes/weekly",
     "retention": "probes/retention",
 }
+"""The splits every world has (Paul's version 1)."""
+OPTIONAL_SPLITS = {"change": "probes/change"}
+"""Splits only some worlds have; loaded when the manifest lists their files."""
 QUOTE_FIELDS = (
     "vessel_id", "status", "reasons", "arrival_load", "intake_t", "ballast_nm", "voyage_days",
     "completion", "result_after_hire_usd", "tce_usd_day", "break_even_with_hire",
@@ -68,14 +79,40 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def is_ext(manifest: dict) -> bool:
+    """True for a world made by our fork sim-ext/ (docs/DATA_EXT.md), False for Paul's."""
+    return bool(manifest.get("not_paul_v2")) or str(manifest.get("version", "")).startswith("argo-ext")
+
+
+def code_dir_for(manifest: dict) -> Path:
+    """The code folder that made a world: its vendor files and its operator live there."""
+    return EXT_DIR if is_ext(manifest) else SIM_DIR
+
+
+def find_world(version: str) -> Path | None:
+    """The data folder whose manifest has this version: argo-sim/data or one of data/worlds/*."""
+    for d in [SIM_DIR / "data", *sorted(WORLDS_DIR.glob("*"))]:
+        m = d / "manifest.json"
+        if m.exists() and json.loads(m.read_text()).get("version") == version:
+            return d
+    return None
+
+
 class Course:
-    def __init__(self, sim_dir: Path | str = SIM_DIR, max_rows: int = 8, verify: bool = True,
-                 handbook_at: str = "2026-03-31T00:00:00Z"):  # fmt: skip
-        self.sim_dir = Path(sim_dir)
-        self.data = self.sim_dir / "data"
+    def __init__(self, sim_dir: Path | str | None = None, max_rows: int = 8, verify: bool = True,
+                 handbook_at: str = "2026-03-31T00:00:00Z", data_dir: Path | str | None = None):  # fmt: skip
+        """`data_dir` is the world (default: `sim_dir`/data). `sim_dir` is its code folder (default: argo-sim/, or
+        sim-ext/ when only `data_dir` is given and its manifest says it is an extended world)."""
+        if data_dir is None:
+            self.sim_dir = Path(sim_dir) if sim_dir is not None else SIM_DIR
+            self.data = self.sim_dir / "data"
+        else:
+            self.data = Path(data_dir)
         self.max_rows = max_rows
         self.handbook_at = ts(handbook_at)
         self.manifest = json.loads((self.data / "manifest.json").read_text())
+        if data_dir is not None:
+            self.sim_dir = Path(sim_dir) if sim_dir is not None else code_dir_for(self.manifest)
         if verify:
             self.verify()
         self.vessels = {v["vessel_id"]: v for v in json.loads((self.data / "world/vessels.json").read_text())}
@@ -83,7 +120,11 @@ class Course:
         self._req: dict[str, dict] = {}
         self._lab: dict[str, dict] = {}
         self._split_ids: dict[str, list[str]] = {}
-        for name, stem in SPLITS.items():
+        files = self.manifest.get("files", {})
+        optional = {k: v for k, v in OPTIONAL_SPLITS.items() if f"{v}_requests.jsonl" in files}
+        self.splits = [*SPLITS, *optional]
+        """The splits of this world: the five of SPLITS, plus "change" when the world has change exams."""
+        for name, stem in (SPLITS | optional).items():
             reqs = _jsonl(self.data / f"{stem}_requests.jsonl")
             labs = _jsonl(self.data / f"{stem}_labels.jsonl")
             if [r["request_id"] for r in reqs] != [lab["request_id"] for lab in labs]:
@@ -98,12 +139,34 @@ class Course:
 
     @classmethod
     def from_config(cls, cfg: dict) -> Course:
-        course = cls(REPO / cfg["data"]["sim_dir"], cfg["table"]["max_rows"], cfg["data"]["verify_hashes"],
-                     cfg["table"]["handbook_at"])  # fmt: skip
-        if cfg["data"]["version"] != course.manifest["version"]:
-            raise ValueError(f"config data.version {cfg['data']['version']!r} but manifest has "
+        """data.sim_dir is the code folder (argo-sim or sim-ext); data.dir, if set, the world folder (default
+        <sim_dir>/data). Both relative to the repo root. The world's version must equal data.version, and the code
+        folder must be the one that made the world (Paul's argo-sim/ or our sim-ext/)."""
+        d = cfg["data"]
+        data_dir = REPO / d["dir"] if d.get("dir") else None
+        course = cls(REPO / d["sim_dir"], cfg["table"]["max_rows"], d["verify_hashes"], cfg["table"]["handbook_at"],
+                     data_dir=data_dir)  # fmt: skip
+        if d["version"] != course.manifest["version"]:
+            raise ValueError(f"config data.version {d['version']!r} but manifest has "
                              f"{course.manifest['version']!r}")  # fmt: skip
+        want = code_dir_for(course.manifest)
+        if course.sim_dir.resolve() != want.resolve():
+            raise ValueError(f"world {course.data} was made by {want.name}/, but config data.sim_dir is {d['sim_dir']!r}")
         return course
+
+    @classmethod
+    def from_world(cls, data_dir: Path | str, **kw) -> Course:
+        """A world folder with its own code folder (argo-sim/ or sim-ext/, from its manifest)."""
+        return cls(None, data_dir=data_dir, **kw)
+
+    def describe(self) -> dict:
+        """Where this course comes from, for config.json of a run (paths relative to the repo when inside it)."""
+
+        def rel(p: Path) -> str:
+            p = p.resolve()
+            return str(p.relative_to(REPO)) if p.is_relative_to(REPO) else str(p)
+
+        return {"data_dir": rel(self.data), "sim_dir": rel(self.sim_dir), "data_version": self.manifest.get("version")}
 
     # ------------------------------------------------------------------ checks
     def verify(self) -> None:
@@ -277,6 +340,27 @@ class Course:
             naive_best=lab["naive_best"],
             ets_adjusted_money=ets,
         )
+
+    def change_info(self, rid: str) -> dict:
+        """Hidden, harness and metrics only: which change a change exam email tests, whether it is a control email,
+        and every change that decides it. Empty dict for emails of other splits."""
+        lab = self._lab[rid]
+        if lab["_split"] != "change":
+            return {}
+        return {"change": lab["change"], "control": lab["control"], "deciding_changes": list(lab["deciding_changes"])}
+
+    def change_periods(self) -> dict[str, tuple[datetime, datetime | None]]:
+        """When each change of the change exams holds: (start, end or None = still holds at the end of the stream).
+        From world/events.json, the same table as sim-ext/validate_course.py CHANGE_PERIODS."""
+        ev = json.loads((self.data / "world/events.json").read_text())
+        return {
+            "alexandria_closed": (ts(ev["closure"][0]), ts(ev["reopen"][0])),
+            "parana_no_scrubber": (ts(ev["no_scrubber_rule"]), None),
+            "lindqvist_ships": (ts(ev["acquisition"]), None),
+            "delta_fert_blocked": (ts(ev["blacklist"][0]), None),
+            "eu_ets": (ts(ev["ets"]), None),
+            "alexandria_reopens": (ts(ev["reopen"][0]), None),
+        }
 
     def lexicon_answer(self, probe_id: str) -> LexiconAnswer:
         p = next(p for p in self._lexicon if p["probe_id"] == probe_id)

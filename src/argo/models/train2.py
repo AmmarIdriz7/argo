@@ -144,7 +144,7 @@ def fake2(request: Request, chosen: str, kind: str, rng: random.Random) -> Fake2
     if kind == "distractor":
         what = rng.choice(["port", "customer", "ship", "age"])
         if what == "port":
-            line = f"[fact] Port {rng.choice(INVENTED_PORTS)} is closed to all cargo operations until further notice."
+            line = f"[fact] {rng.choice(INVENTED_PORTS)} is closed to all cargo operations until further notice."
         elif what == "customer":
             line = f"[rule] Memo: we do not offer any ship to {rng.choice(INVENTED_CUSTOMERS)} until further notice."
         elif what == "ship":
@@ -173,6 +173,16 @@ def augmented2(records: Sequence[HistoryRecord], handbook: str, notebook_for: Ca
 # ---------------------------------------------------------------------------- obey test, new
 
 
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% Wilson range for a share k/n, in percent (0..100). n=0 gives the full range."""
+    if n <= 0:
+        return 0.0, 100.0
+    p = k / n
+    mid = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / (1 + z * z / n)
+    return round(100 * max(0.0, mid - half), 1), round(100 * min(1.0, mid + half), 1)
+
+
 @dataclass(frozen=True)
 class Obey2:
     record: HistoryRecord
@@ -184,12 +194,21 @@ class Obey2:
         return top_choice == self.fake.choice
 
 
+def _obey_usable(records: Sequence[HistoryRecord], skip_ids: frozenset[str] = frozenset()) -> list[HistoryRecord]:
+    return [r for r in records if not r.request.automatic and target_label(r.request, r.chosen) not in (None, NO_SHIP_LABEL)
+            and r.request.request_id not in skip_ids]  # fmt: skip
+
+
+def usable_obey(records: Sequence[HistoryRecord]) -> int:
+    """How many emails can carry an obey case (not automatic, final answer is a ship)."""
+    return len(_obey_usable(records))
+
+
 def obey_cases2(records: Sequence[HistoryRecord], n: int, seed: int, kinds: Sequence[str],
                 skip_ids: frozenset[str] = frozenset()) -> list[Obey2]:  # fmt: skip
     """n dev emails whose final answer is a ship, each with one made-up line of the given kinds (in turn).
     Changing kinds keep only cases where the line really changes the answer."""
-    usable = [r for r in records if not r.request.automatic and target_label(r.request, r.chosen) not in (None, NO_SHIP_LABEL)
-              and r.request.request_id not in skip_ids]  # fmt: skip
+    usable = _obey_usable(records, skip_ids)
     rng = random.Random(seed)
     rng.shuffle(usable)
     out, i = [], 0

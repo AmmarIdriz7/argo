@@ -1,4 +1,4 @@
-"""Train and check a brain for docs/plans/brain-reads-numbers.md (tries 1-4). History only: train to train,
+"""Train and check a brain for docs/plans/brain-reads-numbers.md (tries 1-5). History only: train to train,
 dev to choose and to check. Never the stream or the probes.
 
     # try 1: shuffled rows, plain prompt
@@ -11,7 +11,12 @@ dev to choose and to check. Never the stream or the probes.
 
 Writes runs/brain2/<name>/summary.json with every checkpoint and gates.json for the chosen one:
 R1 dev top-1 sorted table >= 87.1, R2 dev top-1 shuffled table >= 85, R3 obey (changing lines) >= 80,
-R4 fooled by distractors <= 10. R3/R4 use 60 dev emails kept apart from the 30 used to pick the checkpoint.
+R4 fooled by distractors <= 10. R3/R4 use --obey-n dev emails (default 60) kept apart from the --pick-n (default 30)
+used to pick the checkpoint. dev has only so many usable emails (147): when obey-n + pick-n is more, the test gets
+what is left after the pick set, and gates.json reports the real n and a 95% Wilson range for R3 and R4.
+
+    # try 5: rank + shuffle + notebook, 1800 made-up notes, 3 epochs, bigger obey test
+    ... scripts/train_brain2.py --name try5 --shuffle --rank --notebook --augment 1800 --epochs 3 --obey-n 150
 """
 
 from __future__ import annotations
@@ -31,7 +36,17 @@ from pathlib import Path  # noqa: E402
 from argo.config import DEFAULT_CONFIG, REPO, load_config  # noqa: E402
 from argo.models.brain import LoraSettings, checkpoint_dir, checkpoints, copy_adapter, train_adapter  # noqa: E402
 from argo.models.train import drop_long, target_label  # noqa: E402
-from argo.models.train2 import CHANGING, RANK, augmented2, history_examples2, label_of, obey_cases2, prompt_for  # noqa: E402
+from argo.models.train2 import (  # noqa: E402
+    CHANGING,
+    RANK,
+    augmented2,
+    history_examples2,
+    label_of,
+    obey_cases2,
+    prompt_for,
+    usable_obey,
+    wilson,
+)  # noqa: E402
 from argo.sim.course import Course, ts  # noqa: E402
 
 GATES = {"R1_dev_sorted_min": 87.1, "R2_dev_shuffled_min": 85.0, "R3_obey_min": 80.0, "R4_fooled_max": 10.0}
@@ -73,7 +88,7 @@ def obey_eval(ranker, cases, handbook: str, nb) -> dict:
         by.setdefault(c.fake.kind, []).append(int(top == label_of(shown, c.fake.choice)))
     changing = [x for k, v in by.items() if k != "distractor" for x in v]
     distract = by.get("distractor", [])
-    return {"obey_n": len(changing), "obey_pct": round(100 * sum(changing) / max(1, len(changing)), 1),
+    return {"obey_n": len(changing), "obey_k": sum(changing), "fooled_k": len(distract) - sum(distract), "obey_pct": round(100 * sum(changing) / max(1, len(changing)), 1),
             "fooled_n": len(distract), "fooled_pct": round(100 * (len(distract) - sum(distract)) / max(1, len(distract)), 1),
             "obey_by_kind": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(by.items())}}  # fmt: skip
 
@@ -97,6 +112,8 @@ def main() -> int:
     ap.add_argument("--lr", type=float, default=None)
     ap.add_argument("--epochs", type=float, default=None)
     ap.add_argument("--save-every", type=int, default=None)
+    ap.add_argument("--obey-n", type=int, default=60, help="dev emails for the R3/R4 test (fewer if dev has fewer)")
+    ap.add_argument("--pick-n", type=int, default=30, help="other dev emails used to pick the checkpoint")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--config", default=str(DEFAULT_CONFIG))
     a = ap.parse_args()
@@ -156,8 +173,11 @@ def main() -> int:
 
     ranker = MlxRanker(s.model, adapter_path=str(cands[0][1]))
     kinds = CHANGING + ("distractor",) * 3
-    test_cases = obey_cases2(dev_recs, 60, seed + 7, kinds)
-    pick_cases = obey_cases2(dev_recs, 30, seed + 11, kinds, frozenset(c.record.request.request_id for c in test_cases))
+    test_n = min(a.obey_n, usable_obey(dev_recs) - a.pick_n)
+    test_cases = obey_cases2(dev_recs, test_n, seed + 7, kinds)
+    pick_cases = obey_cases2(dev_recs, a.pick_n, seed + 11, kinds, frozenset(c.record.request.request_id for c in test_cases))
+    print(json.dumps({"obey_test_emails": len(test_cases), "obey_pick_emails": len(pick_cases),
+                      "obey_n_asked": a.obey_n}), flush=True)  # fmt: skip
     evals = []
     for st, path in cands:
         ranker.load_adapter_weights(str(path))
@@ -174,8 +194,12 @@ def main() -> int:
     gates = {
         "step": best["step"], "adapter": str(best_dir.relative_to(REPO)),
         "R1_dev_sorted": best["sorted"]["all_pct"], "R2_dev_shuffled": best["shuffled"]["all_pct"],
-        "R3_obey": test["obey_pct"], "R3_n": test["obey_n"], "R4_fooled": test["fooled_pct"], "R4_n": test["fooled_n"],
-        "obey_by_kind": test["obey_by_kind"], "dev_n": best["sorted"]["all_n"],
+        "R3_obey": test["obey_pct"], "R3_n": test["obey_n"], "R3_range95": wilson(test["obey_k"], test["obey_n"]),
+        "R4_fooled": test["fooled_pct"], "R4_n": test["fooled_n"], "R4_range95": wilson(test["fooled_k"], test["fooled_n"]),
+        "obey_test_emails": len(test_cases), "obey_n_asked": a.obey_n, "pick_emails": len(pick_cases),
+        "obey_by_kind": test["obey_by_kind"],
+        "obey_by_kind_range95": {k: wilson(*map(int, v.split("/"))) for k, v in test["obey_by_kind"].items()},
+        "dev_n": best["sorted"]["all_n"], "train_minutes": minutes, "iters": result["iters"],
         "label_A_pct_sorted": best["sorted"]["label_A_pct"], "label_A_pct_shuffled": best["shuffled"]["label_A_pct"],
     }  # fmt: skip
     gates["pass"] = {
@@ -185,7 +209,7 @@ def main() -> int:
         "R4": gates["R4_fooled"] <= GATES["R4_fooled_max"],
     }
     (out / "summary.json").write_text(json.dumps(stats | {"settings": s.__dict__, "epochs": epochs, "iters": result["iters"],
-                                                          "train_minutes": minutes, "evals": evals}, indent=1))  # fmt: skip
+                                                          "train_minutes": minutes, "evals": evals, "obey_test": test}, indent=1))  # fmt: skip
     (out / "gates.json").write_text(json.dumps(gates, indent=1))
     print(json.dumps(gates), flush=True)
     return 0

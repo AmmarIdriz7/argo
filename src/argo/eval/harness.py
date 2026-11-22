@@ -10,6 +10,10 @@ Order of calls (argo.interfaces.System):
     per day: begin_day -> per email in received_at order: decide -> log -> (stream only) operator -> learn
              -> end_day; after the last day of a week: end_week, then retention after weeks 4 and 8
              (only for systems with brain_changes = True)
+    full tier on a world with change exams (docs/DATA_EXT.md): every change exam email is asked on its own date,
+             in time order with the stream and weekly emails (round "own"); after the last week, the emails of the
+             changes that still hold at the end are asked once more (round "end"). Alexandria closed is not
+             asked again: the port reopens in week 6, so its old answer no longer holds.
 
 Visibility (lead decision): a news item or document is visible to an email when available_at <= received_at.
 So begin_day can be called more than once per date: first before the day's first email with the items available
@@ -17,7 +21,7 @@ by then (and the day's request lists), then again with only the newly available 
 before the first email that may see them, and once more before end_day for items after the last email.
 
 An email with no feasible ship is answered NO_SHIP by the harness, the system is not asked (automatic=true), and
-there is no feedback. Exams (weekly, retention, dev) never get feedback. The hidden reason code never leaves the
+there is no feedback. Exams (weekly, retention, change, dev) never get feedback and never reach learn(). The hidden reason code never leaves the
 operator wrapper: only accepted, final choice and message are logged and passed on.
 
 Optional system hooks, read with getattr so that simple systems need nothing:
@@ -45,6 +49,8 @@ TIERS = {
     "dev": {"splits": ["dev"], "weeks": 0},
     "full": {"splits": ["stream", "weekly", "retention"], "weeks": 8},
 }
+CHANGE_TIERS = ("full",)
+"""Tiers that ask the change exams when the world has them (B4.7)."""
 RETENTION_AFTER = (4, 8)
 TRAIN_EXTRA = ("new", "routed_copies", "replay", "train_seconds", "error", "moved_examples", "moves", "dropped_long", "notebook_size")
 
@@ -101,7 +107,7 @@ class Harness:
                             "seconds": ev["seconds"], "adapter": ev["adapter"], **extra})  # fmt: skip
 
     # ------------------------------------------------------------------ one email
-    def ask(self, request: Request, split: str, week: int | None) -> Decision:
+    def ask(self, request: Request, split: str, week: int | None, round_: str | None = None) -> Decision:
         """Decide one email and log the decision. The system is not asked when no ship can do it."""
         self.log.clock = request.received_at
         t0 = time.perf_counter()
@@ -114,12 +120,15 @@ class Harness:
             if decision.request_id != request.request_id:
                 raise ValueError(f"{self.system.name} answered {decision.request_id} for {request.request_id}")
         seconds = time.perf_counter() - t0
-        self.log.write({
+        rec = {
             "kind": "decision", "split": split, "request_id": request.request_id,
             "received_at": request.received_at.isoformat(), "week": week, "choice": decision.ranking[0],
             "ranking": list(decision.ranking), "table": [q.vessel_id for q in request.table],
             "automatic": request.automatic, "seconds": round(seconds, 4), "notebook_ids": notebook_ids,
-        })  # fmt: skip
+        }  # fmt: skip
+        if round_ is not None:  # change exams: "own" (at its date) or "end" (after the last week)
+            rec["round"] = round_
+        self.log.write(rec)
         self._drain()
         return decision
 
@@ -134,11 +143,14 @@ class Harness:
         self._drain()
 
     # ------------------------------------------------------------------ one day
-    def play_day(self, day: Day, stream_split: str | None, probe_split: str | None) -> None:
-        """Emails of the day in received_at order (stream before a probe at the same second), items released by
-        available_at <= received_at."""
+    def play_day(self, day: Day, stream_split: str | None, probe_split: str | None,
+                 changes: Sequence[Request] = ()) -> None:  # fmt: skip
+        """Emails of the day in received_at order (stream, then probe, then change exam at the same second), items
+        released by available_at <= received_at. `changes` are this day's change exam emails (round "own"); they
+        are not in the Day the system gets, so systems see them only through decide()."""
         emails = [(q.received_at, 0, i, q, stream_split) for i, q in enumerate(day.requests)]
         emails += [(q.received_at, 1, i, q, probe_split) for i, q in enumerate(day.probes)]
+        emails += [(q.received_at, 2, i, q, "change") for i, q in enumerate(changes)]
         emails.sort(key=lambda e: e[:3])
         news: list[NewsItem] = sorted(day.news, key=lambda n: n.available_at)
         docs: list[Document] = sorted(day.documents, key=lambda d: d.available_at)
@@ -163,6 +175,8 @@ class Harness:
             release(at)
             if split == "stream":
                 self.stream_email(q)
+            elif split == "change":
+                self.ask(q, "change", day.week, "own")
             else:
                 self.ask(q, split, day.week if split == "weekly" else None)
         release(None)
@@ -170,9 +184,30 @@ class Harness:
         self.system.end_day(day.date)
         self._drain()
 
-    def exam(self, requests: Sequence[Request], split: str, week: int | None) -> None:
+    def exam(self, requests: Sequence[Request], split: str, week: int | None, round_: str | None = None) -> None:
         for r in requests:
-            self.ask(r, split, week)
+            self.ask(r, split, week, round_)
+
+
+def change_exam_plan(course, days: Sequence[Day]) -> tuple[dict, list[Request]]:
+    """The change exam emails by date (round "own") and the ones asked again after the last week (round "end":
+    changes whose period has no end, from Course.change_periods). Eval side: reads the hidden change names."""
+    if "change" not in getattr(course, "splits", []):
+        return {}, []
+    played = {d.date: d.week for d in days}
+    holds_at_end = {name for name, (_, end) in course.change_periods().items() if end is None}
+    by_date: dict = {}
+    end_round = []
+    for q in course.requests("change"):
+        d = q.received_at.date()
+        if d not in played:
+            raise ValueError(f"{q.request_id}: change exam on {d}, outside the played stream days")
+        if q.week != played[d]:
+            raise ValueError(f"{q.request_id}: week {q.week} but day {d} is week {played[d]}")
+        by_date.setdefault(d, []).append(q)
+        if course.change_info(q.request_id)["change"] in holds_at_end:
+            end_round.append(q)
+    return by_date, end_round
 
 
 def dev_days(course) -> list[Day]:
@@ -197,13 +232,20 @@ def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model:
     if tier not in TIERS:
         raise ValueError(f"tier must be one of {sorted(TIERS)}")
     spec = TIERS[tier]
+    splits = list(spec["splits"])
+    if tier in CHANGE_TIERS and "change" in getattr(course, "splits", []):
+        splits.append("change")
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
     config = {
         "run_id": run_id, "system": system.name, "tier": tier, "git_commit": git_commit(),
         "config_hash": config_hash(cfg_path), "model": model, "data_version": course.manifest["version"],
-        "splits": list(spec["splits"]), "started": now_iso(), "finished": None,
+        "splits": splits, "started": now_iso(), "finished": None,
     }  # fmt: skip
+    describe = getattr(course, "describe", None)
+    if callable(describe):  # which world: argo.eval.metrics scores the run against this same world
+        d = describe()
+        config["data_dir"], config["sim_dir"] = d["data_dir"], d["sim_dir"]
     (run_dir / "config.json").write_text(json.dumps(config, indent=1))
     log = RunLog(run_dir / "log.jsonl")
     h = Harness(system, course, operator, log)
@@ -224,8 +266,9 @@ def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model:
         if retention:
             h.exam(retention, "retention", 0)
         days = [d for d in course.days() if d.week <= spec["weeks"]]
+        changes, change_end = change_exam_plan(course, days) if "change" in splits else ({}, [])
         for i, day in enumerate(days):
-            h.play_day(day, stream_split="stream", probe_split="weekly")
+            h.play_day(day, stream_split="stream", probe_split="weekly", changes=changes.get(day.date, []))
             last_of_week = i + 1 == len(days) or days[i + 1].week != day.week
             if last_of_week:
                 system.end_week(day.week)
@@ -233,6 +276,8 @@ def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model:
                 log.write({"kind": "end_week", "week": day.week, "at": log.clock.isoformat()})
                 if retention and day.week in RETENTION_AFTER and getattr(system, "brain_changes", False):
                     h.exam(retention, "retention", day.week)
+        if change_end:
+            h.exam(change_end, "change", days[-1].week, "end")
 
     config["finished"] = now_iso()
     (run_dir / "config.json").write_text(json.dumps(config, indent=1))
@@ -247,7 +292,11 @@ def quick_scores(run_dir: Path, course) -> dict:
         rec = json.loads(line)
         if rec["kind"] != "decision":
             continue
-        key = rec["split"] if rec["split"] != "retention" else f"retention@{rec['week']}"
+        key = rec["split"]
+        if key == "retention":
+            key = f"retention@{rec['week']}"
+        elif key == "change":
+            key = f"change@{rec.get('round')}"
         a = hits.setdefault(key, [0, 0])
         a[0] += rec["choice"] == course.truth(rec["request_id"]).correct
         a[1] += 1

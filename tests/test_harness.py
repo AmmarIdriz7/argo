@@ -179,3 +179,11 @@ def test_dev_tier_has_no_feedback(course, operator, tmp_path):
     assert {r["kind"] for r in log} == {"decision"}
     assert len(log) == 238
     assert quick_scores(tmp_path, course)["dev"]["pct"] == 89.1  # docs/NIGHT_RUN.md G4: B3 on dev
+
+
+def test_full_tier_on_pauls_world_has_no_change_split(course, operator, tmp_path):
+    """Paul's world has no change exams: the full tier keeps its three splits, and config.json names the world."""
+    cfg = play(Recorder(), course, operator, tmp_path, "full", "t-paul")
+    assert cfg["splits"] == ["stream", "weekly", "retention"]
+    assert (cfg["data_dir"], cfg["sim_dir"], cfg["data_version"]) == ("argo-sim/data", "argo-sim", "course-1.0")
+    assert not any(r.get("split") == "change" or "round" in r for r in rows(tmp_path))

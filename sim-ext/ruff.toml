@@ -1,0 +1,7 @@
+# sim-ext/ is a fork of Paul's course simulator (argo-sim/). We keep his code style so the diff to his
+# version stays small and easy to review. vendor/ holds unchanged copies of the v2 oracle: never lint or edit it.
+extend = "../pyproject.toml"
+extend-exclude = ["vendor"]
+
+[lint]
+ignore = ["E501", "E701", "E702", "E741", "E401", "E731", "I001", "B905", "UP017", "B007", "F841", "F541"]

@@ -88,3 +88,19 @@ def test_rank_column_survives_shuffle():
     row_v0 = next(line for line in text.splitlines() if line.split(" | ")[1:2] == ["Ship 0"])
     assert row_v0.endswith(" | 1")
     assert "money rank" not in build_prompt(r, "hb").text
+
+
+def test_wilson_range():
+    from argo.models.train2 import wilson
+
+    lo, hi = wilson(23, 42)  # try 4 R3: 54.8%
+    assert lo < 54.8 < hi and 38 < lo < 41 and 68 < hi < 71
+    assert wilson(0, 7)[0] == 0.0 and wilson(7, 7)[1] == 100.0
+    assert wilson(0, 0) == (0.0, 100.0)
+
+
+def test_distractor_port_line_says_port_once():
+    r = req(3)
+    for i in range(40):
+        line = fake2(r, "V0", "distractor", random.Random(i)).line
+        assert "Port Port" not in line

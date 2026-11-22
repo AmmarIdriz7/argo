@@ -6,8 +6,14 @@ Reads every runs/<run_id>/ that has config.json with `finished` set and a log.js
 scores.json is missing or older than its log (argo.eval.metrics). Writes:
 
 * results/table.md            all runs: tier, n, top-1, noise range, top-3, without automatic, vs the B3 run
-* results/figures/*.png       learning curve, bars with ranges, change-decided emails, retention, router placement
+* results/figures/*.png       learning curve, bars with ranges, change-decided emails, retention, router placement,
+                              and change_exams.png (only when a run has the change exam split)
 * viewer/data.js              `window.ARGO_DATA = {...}` for viewer/index.html (works from file://)
+
+Runs can come from different worlds (Paul's argo-sim/data or our data/worlds/*, docs/DATA_EXT.md). Each run is
+scored against its own world; the table names the world in the note column for runs not on Paul's world; a run
+is compared only with the B3 run of the same tier and world; the play page shows only runs of Paul's world (the
+request ids of different worlds overlap).
 
 Every number comes from a file in runs/ (or results/context_scores.json for the router). n < 20 is marked.
 Missing runs are skipped with a note. Fake runs (run id 'fake-...') are left out unless --fake is given; then the table and figures go to
@@ -26,6 +32,7 @@ from argo.eval import metrics
 
 TOO_FEW_MARK = "too few to trust"
 REFERENCE_SYSTEM = "B3"  # the calculator: the bar every model version must beat (B4.1)
+DEFAULT_VERSION = "course-1.0"  # Paul's world
 
 
 # ---------------------------------------------------------------- loading
@@ -91,9 +98,43 @@ def fmt_range(r) -> str:
     return "-" if not r else f"{r[0]} to {r[1]}"
 
 
-def reference_runs(scores: list[dict]) -> dict[str, dict]:
-    """The B3 run per tier (the last one by run id, if there are several)."""
-    return {s.get("tier"): s for s in scores if s.get("system") == REFERENCE_SYSTEM}
+def world(s: dict) -> str:
+    return s.get("data_version") or DEFAULT_VERSION
+
+
+def reference_runs(scores: list[dict]) -> dict[tuple, dict]:
+    """The B3 run per (tier, world) (the last one by run id, if there are several)."""
+    return {(s.get("tier"), world(s)): s for s in scores if s.get("system") == REFERENCE_SYSTEM}
+
+
+def change_exam_lines(scores: list[dict]) -> list[str]:
+    """The 'change exams' table: per run, change and round, top-1 on decides vs control emails (n), and on the
+    decides emails that only this change decides. Empty when no run has the change exam split."""
+    runs = [s for s in scores if s.get("change_exams")]
+    if not runs:
+        return []
+    lines = ["", "## Change exams", "",
+             "Each change exam email is asked on its own date (round own) and, for changes that still hold at the end, "
+             "once more after week 8 (round end). No feedback, no learning. Decides = the change decides the answer; "
+             "control = a similar email where it does not. Decides, only this change = the decides emails that no "
+             "other change also decides.", "",
+             "| run | system | world | change | round | decides % (n) | control % (n) | decides, only this change % (n) |",
+             "|---|---|---|---|---|---|---|---|"]  # fmt: skip
+
+    def cell(a: dict) -> str:
+        mark = f", {TOO_FEW_MARK}" if a["n"] and a["n"] < metrics.TOO_FEW else ""
+        return f"{fmt(a['top1'])} ({a['n']}{mark})"
+
+    for s in runs:
+        ce = s["change_exams"]
+        for rd, a in ce["all"].items():
+            lines.append(f"| {s['run_id']} | {s.get('system')} | {world(s)} | all change exam emails | {rd} | "
+                         f"{cell(a)} | | |")  # fmt: skip
+        for c in ce["changes"].values():
+            for rd, v in c["rounds"].items():
+                lines.append(f"| {s['run_id']} | {s.get('system')} | {world(s)} | {c['label']} | {rd} | "
+                             f"{cell(v['decides'])} | {cell(v['control'])} | {cell(v['decides_single'])} |")  # fmt: skip
+    return lines
 
 
 def build_table(scores: list[dict], notes: list[str], course=None) -> str:
@@ -113,25 +154,25 @@ def build_table(scores: list[dict], notes: list[str], course=None) -> str:
         for split, v in sorted(s.get("splits", {}).items()):
             a, w = v["all"], v["without_automatic"]
             note = TOO_FEW_MARK if a["n"] < metrics.TOO_FEW else ""
+            if world(s) != DEFAULT_VERSION:
+                note = "; ".join(x for x in (note, f"world {world(s)}") if x)
             lines.append(
                 f"| {s['run_id']} | {s.get('system')} | {s.get('tier')} | {s.get('model') or '-'} | {split} | {a['n']} | "
                 f"{fmt(a['top1'])} | {fmt_range(a.get('range'))} | {fmt(a['top3'])} | {fmt(w['top1'])} ({w['n']}) | {note} |"
             )
     refs = reference_runs(scores)
-    pairs = [(s, refs[s.get("tier")]) for s in scores if s.get("tier") in refs and s is not refs[s.get("tier")]]
+    pairs = [(s, refs[(s.get("tier"), world(s))]) for s in scores
+             if (s.get("tier"), world(s)) in refs and s is not refs[(s.get("tier"), world(s))]]  # fmt: skip
     if pairs:
-        if course is None:
-            from argo.sim.course import Course
-
-            course = Course()
         lines += ["", f"## Against the calculator ({REFERENCE_SYSTEM}) on the same stream emails", "",
                   "| run | system | tier | n | points better than B3 | range | share of resamples not better |",
                   "|---|---|---|---:|---:|---|---:|"]  # fmt: skip
         for s, ref in pairs:
-            c = metrics.compare_runs(s["_dir"], ref["_dir"], "stream", course)
+            c = metrics.compare_runs(s["_dir"], ref["_dir"], "stream", course)  # each run's own world
             note = f" ({TOO_FEW_MARK})" if c["too_few"] else ""
             lines.append(f"| {s['run_id']} | {s.get('system')} | {s.get('tier')} | {c['n']}{note} | {fmt(c['diff'])} | "
                          f"{fmt_range(c['range'])} | {fmt(c['p_a_not_better'])} |")  # fmt: skip
+    lines += change_exam_lines(scores)
     lines += ["", "## Alarm (share of suggestions the person accepted, per stream week)", "",
               "A week is flagged (!) when it is clearly below the weeks before (one-sided binomial, p < 0.05).", ""]  # fmt: skip
     for s in scores:
@@ -247,6 +288,54 @@ def fig_changes(scores: list[dict], out: Path, split: str = "weekly") -> Path | 
     return out
 
 
+EXAM_COLORS = {"decides": "#2a78d6", "control": "#eb6834"}  # categorical slots 1 and 2 (dataviz default palette)
+
+
+def fig_change_exams(scores: list[dict], out: Path) -> Path | None:
+    """One panel per run with change exams: per change, top-1 on decides vs control emails; round own solid,
+    round end hatched. n under each bar, '*' = n below 20."""
+    runs = [s for s in scores if s.get("change_exams")]
+    if not runs:
+        return None
+    plt = _plt()
+    fig, axes = plt.subplots(len(runs), 1, figsize=(9, 3.6 * len(runs) + 0.6), squeeze=False)
+    for ax, s in zip(axes[:, 0], runs, strict=True):
+        changes = list(s["change_exams"]["changes"].values())
+        bars = [(kind, rd) for rd in ("own", "end") for kind in ("decides", "control")]
+        width = 0.8 / len(bars)
+        for i, (kind, rd) in enumerate(bars):
+            xs, ys, ns = [], [], []
+            for j, c in enumerate(changes):
+                v = c["rounds"].get(rd)
+                if v is None or not v[kind]["n"]:
+                    continue
+                xs.append(j + i * width)
+                ys.append(v[kind]["top1"])
+                ns.append(v[kind]["n"])
+            if not xs:
+                continue
+            ax.bar(xs, ys, width * 0.92, color=EXAM_COLORS[kind], hatch="//" if rd == "end" else None,
+                   edgecolor="white", linewidth=0.5, label=f"{kind}, round {rd}")  # fmt: skip
+            for x, y, n in zip(xs, ys, ns, strict=True):
+                ax.text(x, y + 1.5, f"{n}" + ("*" if n < metrics.TOO_FEW else ""), ha="center", fontsize=6,
+                        color="#555555")  # fmt: skip
+        ax.set_xticks([j + 0.4 - width / 2 for j in range(len(changes))], [c["label"] for c in changes],
+                      rotation=20, ha="right", fontsize=7)  # fmt: skip
+        ax.set_ylim(0, 108)
+        ax.set_ylabel("right answer first (%)")
+        ax.set_title(f"{label(s)}, world {world(s)}", fontsize=9)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.grid(axis="y", color="#e5e5e5", lw=0.6)
+        ax.set_axisbelow(True)
+        ax.legend(fontsize=7, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.32), frameon=False)
+    fig.suptitle("Change exams: emails the change decides vs control emails (number on a bar = n, * = below 20)",
+                 fontsize=10)  # fmt: skip
+    fig.tight_layout()
+    fig.savefig(out)
+    plt.close(fig)
+    return out
+
+
 def fig_retention(scores: list[dict], out: Path) -> Path | None:
     runs = [s for s in scores if split_of(s, "retention")]
     if not runs:
@@ -317,6 +406,7 @@ def build_figures(scores: list[dict], fig_dir: Path, context_scores: Path) -> li
         fig_changes(scores, fig_dir / "changes.png", "weekly"),
         fig_changes(scores, fig_dir / "changes_stream.png", "stream"),
         fig_retention(scores, fig_dir / "retention.png"),
+        fig_change_exams(scores, fig_dir / "change_exams.png"),
         fig_router(context_scores, fig_dir / "router.png"),
     ]
     return [p for p in made if p]
@@ -397,10 +487,13 @@ def run_view(s: dict, rows: list[dict]) -> dict:
 
 
 def build_viewer_data(scores: list[dict], course=None) -> dict:
+    """Play-page data for the runs of one world (default Paul's; request ids of different worlds overlap)."""
     if course is None:
         from argo.sim.course import Course
 
         course = Course()
+    version = course.manifest.get("version")
+    scores = [s for s in scores if world(s) == version]
     runs, rids = [], {}
     for s in scores:
         _, rows = metrics.read_run(s["_dir"])
