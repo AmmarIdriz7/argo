@@ -1,0 +1,1787 @@
+{
+ "test_emails": 117,
+ "kind_n": {
+  "age_limit": 21,
+  "blocked_customer": 13,
+  "closed_discharge": 13,
+  "closed_load": 13,
+  "distractor": 39,
+  "no_scrubber": 5,
+  "refused_ship": 13
+ },
+ "same_kind_n_as_try5_gates": true,
+ "config": "configs/night.yaml",
+ "seed": 20261127,
+ "obey_n_asked": 150,
+ "pick_n": 30,
+ "rank_column": true,
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "written": "2026-11-22T04:55:50",
+ "adapters": {
+  "runs/brain2/try4/best": {
+   "obey_n": 78,
+   "obey_k": 40,
+   "obey_pct": 51.3,
+   "obey_range95": [
+    40.4,
+    62.1
+   ],
+   "fooled_n": 39,
+   "fooled_k": 6,
+   "fooled_pct": 15.4,
+   "fooled_range95": [
+    7.2,
+    29.7
+   ],
+   "obey_by_kind": {
+    "age_limit": "7/21",
+    "blocked_customer": "0/13",
+    "closed_discharge": "11/13",
+    "closed_load": "9/13",
+    "distractor": "33/39",
+    "no_scrubber": "1/5",
+    "refused_ship": "12/13"
+   },
+   "obey_by_kind_range95": {
+    "age_limit": [
+     17.2,
+     54.6
+    ],
+    "blocked_customer": [
+     0.0,
+     22.8
+    ],
+    "closed_discharge": [
+     57.8,
+     95.7
+    ],
+    "closed_load": [
+     42.4,
+     87.3
+    ],
+    "distractor": [
+     70.3,
+     92.8
+    ],
+    "no_scrubber": [
+     3.6,
+     62.4
+    ],
+    "refused_ship": [
+     66.7,
+     98.6
+    ]
+   },
+   "seconds": 58.8
+  },
+  "runs/brain2/try5/best": {
+   "obey_n": 78,
+   "obey_k": 21,
+   "obey_pct": 26.9,
+   "obey_range95": [
+    18.3,
+    37.7
+   ],
+   "fooled_n": 39,
+   "fooled_k": 4,
+   "fooled_pct": 10.3,
+   "fooled_range95": [
+    4.1,
+    23.6
+   ],
+   "obey_by_kind": {
+    "age_limit": "6/21",
+    "blocked_customer": "1/13",
+    "closed_discharge": "2/13",
+    "closed_load": "1/13",
+    "distractor": "35/39",
+    "no_scrubber": "1/5",
+    "refused_ship": "10/13"
+   },
+   "obey_by_kind_range95": {
+    "age_limit": [
+     13.8,
+     50.0
+    ],
+    "blocked_customer": [
+     1.4,
+     33.3
+    ],
+    "closed_discharge": [
+     4.3,
+     42.2
+    ],
+    "closed_load": [
+     1.4,
+     33.3
+    ],
+    "distractor": [
+     76.4,
+     95.9
+    ],
+    "no_scrubber": [
+     3.6,
+     62.4
+    ],
+    "refused_ship": [
+     49.7,
+     91.8
+    ]
+   },
+   "seconds": 59.2
+  }
+ },
+ "paired_changing": {
+  "runs/brain2/try4/best vs runs/brain2/try5/best": {
+   "n": 78,
+   "both": 17,
+   "only_first": 23,
+   "only_second": 4,
+   "neither": 34
+  }
+ },
+ "cases": {
+  "runs/brain2/try4/best": [
+   {
+    "request_id": "REQ-01312",
+    "kind": "refused_ship",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01448",
+    "kind": "age_limit",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01348",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01391",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01447",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01272",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01267",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01278",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01363",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01264",
+    "kind": "refused_ship",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01464",
+    "kind": "age_limit",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01314",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "C",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01220",
+    "kind": "closed_load",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01470",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01342",
+    "kind": "blocked_customer",
+    "top": "B",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01407",
+    "kind": "distractor",
+    "top": "B",
+    "want": "A",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01415",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01285",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01453",
+    "kind": "refused_ship",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01366",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01374",
+    "kind": "age_limit",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01384",
+    "kind": "closed_load",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01450",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01419",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01332",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01429",
+    "kind": "distractor",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01458",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01454",
+    "kind": "refused_ship",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01333",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01247",
+    "kind": "no_scrubber",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01438",
+    "kind": "closed_load",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01354",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01269",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01382",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01305",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01440",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01356",
+    "kind": "refused_ship",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01364",
+    "kind": "age_limit",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01326",
+    "kind": "age_limit",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01421",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01371",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01329",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01406",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01298",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01225",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01255",
+    "kind": "refused_ship",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01319",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01445",
+    "kind": "no_scrubber",
+    "top": "A",
+    "want": "C",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01248",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01347",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01276",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01393",
+    "kind": "distractor",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01251",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01306",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01324",
+    "kind": "refused_ship",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01396",
+    "kind": "age_limit",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01460",
+    "kind": "age_limit",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01389",
+    "kind": "closed_load",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01345",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01320",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01436",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01397",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01411",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01242",
+    "kind": "refused_ship",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01455",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01238",
+    "kind": "no_scrubber",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01223",
+    "kind": "closed_load",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01281",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01410",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01334",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01465",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01408",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01277",
+    "kind": "refused_ship",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01468",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01228",
+    "kind": "no_scrubber",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01226",
+    "kind": "closed_load",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01474",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01380",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01435",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01412",
+    "kind": "distractor",
+    "top": "N",
+    "want": "A",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01346",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01451",
+    "kind": "refused_ship",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01301",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01428",
+    "kind": "no_scrubber",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01239",
+    "kind": "closed_load",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01286",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01431",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01385",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01241",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01441",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01404",
+    "kind": "refused_ship",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01293",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01416",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "C",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01379",
+    "kind": "closed_load",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01341",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01249",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01413",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01452",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01394",
+    "kind": "distractor",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01427",
+    "kind": "refused_ship",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01254",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01283",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01322",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01260",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01349",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01417",
+    "kind": "distractor",
+    "top": "N",
+    "want": "A",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01280",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01463",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01426",
+    "kind": "refused_ship",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01423",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01351",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01227",
+    "kind": "closed_load",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01392",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01469",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01292",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01403",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01353",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   }
+  ],
+  "runs/brain2/try5/best": [
+   {
+    "request_id": "REQ-01312",
+    "kind": "refused_ship",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01448",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01348",
+    "kind": "age_limit",
+    "top": "N",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01391",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01447",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01272",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01267",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01278",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01363",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01264",
+    "kind": "refused_ship",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01464",
+    "kind": "age_limit",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01314",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "C",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01220",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01470",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01342",
+    "kind": "blocked_customer",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01407",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01415",
+    "kind": "distractor",
+    "top": "N",
+    "want": "A",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01285",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01453",
+    "kind": "refused_ship",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01366",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01374",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01384",
+    "kind": "closed_load",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01450",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01419",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01332",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01429",
+    "kind": "distractor",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01458",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01454",
+    "kind": "refused_ship",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01333",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01247",
+    "kind": "no_scrubber",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01438",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01354",
+    "kind": "closed_discharge",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01269",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01382",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01305",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01440",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01356",
+    "kind": "refused_ship",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01364",
+    "kind": "age_limit",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01326",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01421",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01371",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01329",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01406",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01298",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01225",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01255",
+    "kind": "refused_ship",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01319",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01445",
+    "kind": "no_scrubber",
+    "top": "N",
+    "want": "C",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01248",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01347",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01276",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01393",
+    "kind": "distractor",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01251",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01306",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01324",
+    "kind": "refused_ship",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01396",
+    "kind": "age_limit",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01460",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01389",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01345",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01320",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01436",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01397",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01411",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01242",
+    "kind": "refused_ship",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01455",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01238",
+    "kind": "no_scrubber",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01223",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01281",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01410",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01334",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01465",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01408",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01277",
+    "kind": "refused_ship",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01468",
+    "kind": "age_limit",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01228",
+    "kind": "no_scrubber",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01226",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01474",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01380",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01435",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01412",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01346",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01451",
+    "kind": "refused_ship",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01301",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01428",
+    "kind": "no_scrubber",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01239",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01286",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01431",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01385",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01241",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01441",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01404",
+    "kind": "refused_ship",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01293",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01416",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "C",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01379",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01341",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01249",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01413",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01452",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01394",
+    "kind": "distractor",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01427",
+    "kind": "refused_ship",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01254",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "B",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01283",
+    "kind": "age_limit",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01322",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01260",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01349",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01417",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01280",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01463",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01426",
+    "kind": "refused_ship",
+    "top": "B",
+    "want": "B",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01423",
+    "kind": "age_limit",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01351",
+    "kind": "age_limit",
+    "top": "N",
+    "want": "N",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01227",
+    "kind": "closed_load",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01392",
+    "kind": "closed_discharge",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01469",
+    "kind": "blocked_customer",
+    "top": "A",
+    "want": "N",
+    "ok": 0
+   },
+   {
+    "request_id": "REQ-01292",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01403",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   },
+   {
+    "request_id": "REQ-01353",
+    "kind": "distractor",
+    "top": "A",
+    "want": "A",
+    "ok": 1
+   }
+  ]
+ }
+}
