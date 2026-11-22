@@ -13,18 +13,28 @@ Some words first:
 - **QLoRA:** LoRA training on a 4-bit model.
 - **s/email:** seconds to rank one email (one forward pass). **s/step:** seconds for one LoRA training step (batch 1).
 - **3B / 7B:** Qwen2.5 Instruct with 3 or 7 billion weights.
+- **Adapter:** the small LoRA weights that training makes. The base model stays as it is.
+- **Checkpoint:** an adapter (plus the training state) saved in the middle of a training, so it can go on later.
+- **Kernel:** the Python process behind a Colab notebook. A cell is code sent to it.
+- **venv:** a separate Python install in one folder, so packages do not mix.
+- **top-1:** the brain's first choice is the operator's final choice. **N:** the answer "no ship".
+- **R1, R2:** gates (pass bars) from the plan `docs/plans/brain-reads-numbers.md`: R1 = dev with the normal sorted
+  table, R2 = dev with the rows shuffled.
+- **SM 7.5:** NVIDIA's number for the chip generation (the T4 is 7.5).
 
 Every number below comes from a file in `runs/colab/results/` (downloaded from Colab), from `results/speed.json` or
-`runs/brain/v2/summary.json` (laptop), or from an official doc named next to it.
+`runs/brain/v2/summary.json` (laptop), or from an official doc named next to it. A few numbers were only seen in the
+terminal and not saved to a file; they are marked "(terminal)".
 
 ---
 
 ## 1. In three sentences
 
-Colab's free T4 runs our code and gives exactly the laptop's answers (V2 on dev: 89.1%, n=238), but for the 3B model
-it is **not faster than the MacBook** (training 0.75 to 0.93 s/step, laptop 0.71).
-What Colab adds is the **7B model** (4-bit QLoRA, 2.5 to 3.4 s/step, 10.1 GB, about 1 to 1.5 hours per training),
-but the free tier stopped both our runtimes and then gave no GPU at all, so our 7B try never finished.
+Colab's free T4 runs our code and gives exactly the laptop's answers (V2 on dev: 89.1%, n=238). For the 3B model
+it is **not faster than the MacBook**: training 0.75 to 0.93 s/step against 0.71, ranking about the same.
+What Colab adds is the **7B model** (4-bit QLoRA, 2.5 to 3.35 s/step, 10.1 GB, about 1 to 1.4 hours per training).
+But the free tier stopped both our runtimes and then gave no GPU, so our 7B try did not finish on 21 Nov
+(section 9 has the retry in the night after).
 Try 1 of the plan (shuffled rows) **fails R1 and R2 with the 3B** (57.6% and 63.4% on dev, bars 87.1% and 85%).
 
 ---
@@ -52,7 +62,8 @@ Steps (macOS):
 5. Build the upload files on the laptop (no model, history only):
    `PYTHONPATH=src HF_HUB_OFFLINE=1 .venv/bin/python scripts/colab/export_prompts.py --out runs/colab/upload`
 6. Start a free T4 and upload: `colab new -s argo --gpu T4`, then `colab upload -s argo <file> /content/<file>` for
-   `scripts/colab/brain_check.py` and the four `.jsonl` files.
+   `scripts/colab/brain_check.py`, the four `.jsonl` files and `manifest.json`. (Or let
+   `scripts/colab/night_7b.py` do steps 6 to 9 for the 7B try, see section 9.)
 7. Install on the runtime (once per runtime):
    `pip install "mlx[cuda13]==0.32.4" "mlx-lm==0.32.2"` (same versions as the laptop), `pip install bitsandbytes`
    (only for 7B in 4-bit), `pip uninstall -y torchao` (see section 6).
@@ -61,8 +72,9 @@ Steps (macOS):
 9. Get results: `colab download -s argo /content/out/<file> runs/colab/results/<file>`. Stop: `colab stop -s argo`.
 
 What we uploaded (approved by Ammar): only rendered history prompts (`train_sorted.jsonl` 727 examples,
-`train_shuffled.jsonl` 1,454, `dev_sorted.jsonl` and `dev_shuffled.jsonl` 238 each, `manifest.json`) and the two
-scripts. Not uploaded: `argo-sim/`, the rest of the repo, the stream, the probes, `.env`, `data/expert/`. The
+`train_shuffled.jsonl` 1,454, `dev_sorted.jsonl` and `dev_shuffled.jsonl` 238 each, `manifest.json`), the script
+`brain_check.py`, the job lists (`steps.json`), and `run_steps_cell.py` (sent as a cell, not stored as a file). In
+the night retry also: adapters and checkpoints that Colab itself made, uploaded again to a new runtime. Not uploaded: `argo-sim/`, the rest of the repo, the stream, the probes, `.env`, `data/expert/`. The
 checksums on Colab matched the laptop. The models were downloaded by the Colab runtime from Hugging Face.
 
 ---
@@ -79,19 +91,19 @@ What we saw on a real free runtime (`runs/colab/results/hw.json`, 21 Nov):
 | Thing | Value |
 |---|---|
 | GPU | Tesla T4, 15,360 MiB (PyTorch sees 14.56 GiB), driver 580.82, CUDA 13.0 |
-| RAM | 12 GB (11 GB free) |
+| RAM | 12 GB (11 GB available, 8 GB free) |
 | Disk | 113 GB |
 | CPU | 2 cores |
-| System | Ubuntu 24.04, Python 3.13 |
-| Start time | 3.5 s from `colab new` to ready |
-| Cost | balance 0.00 compute units all the time. `colab usage` shows a rate of 1.15 units/hour; that is what the T4 would cost when paid, nothing was charged |
+| System | Ubuntu (glibc 2.39-0ubuntu8), Python 3.13 |
+| Start time | 3.5 s from `colab new` to ready (terminal) |
+| Cost | balance 0.00 compute units all the time (terminal, `colab usage`; also saved in section 9). `colab usage` showed a rate of 1.15 units/hour while a T4 ran (terminal); that is what the T4 would cost when paid, nothing was charged |
 
 **Does a 2 to 3 hour job survive?** Not reliably. What happened (times Pacific, 21 Nov):
 
 | Runtime | Start | End | What we saw |
 |---|---|---|---|
-| 1 | about 11:38 | between 15:25 and 20:14 | Busy for almost 4 hours without a problem, including one job of 84 minutes. Then the laptop went to sleep (our mistake, section 6), nobody collected the 7B results, the kernel became idle, and Colab removed the runtime with all its files. |
-| 2 | 20:15 | about 21:31 | **Stopped while busy**, 76 minutes into a job (7B training at step 1,050 of 1,454). No error message. The laptop was awake. |
+| 1 | about 11:38 | between 15:25 and 20:14 | Busy for almost 4 hours without a problem, including one job of 84 minutes (terminal). Then the laptop went to sleep (our mistake, section 6), nobody collected the 7B results, the kernel became idle, and Colab removed the runtime with all its files. |
+| 2 | 20:15 | about 21:31 | **Stopped while busy**, 76 minutes into the job list. The 7B training (the 4th step) had run about 51 minutes and was at step 1,050 of 1,454 (`rerun.out`). No error message. The laptop was awake. |
 | 3 | 21:3x | – | Not given: `Service Unavailable` when asking for a T4. |
 
 So: about 5 hours of free T4 on one day, then Colab stopped us. Colab does not say why; the FAQ only says limits
@@ -155,10 +167,10 @@ between runtimes by about 25%.
 
 | Machine | Model | Way | s/email | s/LoRA step | Full V2 training (1,454 steps) | Memory (peak) | Finished? |
 |---|---|---|---:|---:|---:|---:|---|
-| Laptop (M-series, 16 GB) | 3B 4-bit | MLX | 0.35 | 0.71 | 15.5 min (measured) | 4.1 GB (whole process) | yes |
+| Laptop (M-series, 16 GB) | 3B 4-bit | MLX | 0.35 | 0.71 (50-step test; the full V2 run: 0.64) | 15.5 min (measured) | 4.1 GB (whole process) | yes |
 | Laptop | 7B 4-bit | MLX | – | – | – | – | not run: breaks the memory rules (`docs/MEMORY_INCIDENT.md`) |
 | Colab T4 | 3B 4-bit | MLX on CUDA | 2.09 | 2.96 | 71.7 min (measured) | 3.0 GB GPU (ranking) | yes |
-| Colab T4 | 3B fp16 | HF + peft | **0.27 to 0.29** | 0.75 to 0.93 | 18.1 and 22.2 min (two measured runs) | 8.0 GB GPU (training), 6.5 GB (ranking) | yes |
+| Colab T4 | 3B fp16 | HF + peft | **0.26 to 0.35** (5 runs) | 0.75 to 0.93 | 18.1 and 22.2 min (two measured runs) | 8.0 GB GPU (training), 6.5 GB (ranking) | yes |
 | Colab T4 | 7B 4-bit | MLX on CUDA | 4.39 | about 9.7 (30 steps in 290 s, with loading) | about 4 h | 5.4 GB GPU (ranking) | yes (30-step test) |
 | Colab T4 | 7B 4-bit | HF + QLoRA | 0.86 | **2.5 to 3.35** | about 60 to 81 min | 10.1 GB GPU (training), 6.1 GB (ranking) | 30-step test yes; full run **stopped by Colab at step 1,050** |
 | Colab T4 | 7B fp16 | HF | – | – | – | – | **no: CUDA out of memory** (14.39 GiB in use of 14.56 GiB) |
@@ -188,13 +200,15 @@ What the 3B did: on the sorted table it picked A 70, B 91, D 5 times, on the shu
 F 2. It **never picked N**, although N was the answer in 198 of the 1,454 training examples (and in 19 of the 166 dev
 emails). The training loss fell from 1.35 to 0.21 (mean of the first and last 50 steps), so it learned something, but
 not to read the money column. Shuffling did what it should (the brain no longer only takes A, and it is better on the
-shuffled table than V2: 47.6% against 37.3%), but it lost 45 points on the sorted table. This is the plan's case
+shuffled table than V2: 47.6% against 37.3%), but it lost 31.5 points on the sorted table (89.1% to 57.6% on all
+238; 45 points on the 166 not automatic). This is the plan's case
 "try 1 fails R2: the 3B cannot read the table well".
 
 **7B try 1: no result.** First attempt: finished on runtime 1 while the laptop slept; the files were lost with the
 runtime. Second attempt: runtime 2 was stopped at step 1,050 of 1,454 (loss about 0.2, like the 3B; this says nothing
-about R1 or R2). Third: no GPU. The only 7B number we have is the untrained 7B on 40 dev emails (60 to 65%), which is
-far above the untrained 3B and is a reason to try again.
+about R1 or R2). Third: no GPU. The only 7B number we had is the untrained 7B on the first 40 dev emails (60 to 65%).
+The untrained 3B got 18.7 to 30.1% on all 166; these are not the same emails, but the gap is big and a reason to try
+again (section 9).
 
 ---
 
@@ -211,8 +225,10 @@ far above the untrained 3B and is a reason to try again.
    version 0.10.0, but only versions above 0.16.0 are supported`. Fix: `pip uninstall -y torchao` (we do not use it).
 5. **My own bug, fixed:** in transformers 5, `apply_chat_template(tokenize=True)` returns a dict, not a list
    (`ValueError: too many dimensions 'str'`). Now the port renders text and encodes it, like the ranker.
-6. **One lost connection.** `RuntimeError: Connection was lost.` right when a cell was sent; the cell never ran. We
-   noticed it only after an hour. Fix: after sending a job, check over ssh that its log file appears.
+6. **Lost connections.** `RuntimeError: Connection was lost.` Twice. Once right when a cell was sent: the cell
+   never ran, and we noticed only after an hour (terminal, no log saved). Once in the middle of a job (`try1.out`
+   ends at step 850): there the job went on and finished (`try1-hf-3b/train.json`: 1,454 steps). Fix: after sending
+   a job, check over ssh that its log file appears, and judge by the result files, not by the CLI output.
 7. **7B in fp16 does not fit** on the T4 (out of memory, see the table).
 8. **Our mistake: the laptop went to sleep.** `caffeinate` was not started (the plan says to). macOS slept from
    about 15:30 to 20:13, the session stopped, and runtime 1 was removed while idle, with the finished 7B try-1 files.
@@ -227,12 +243,12 @@ far above the untrained 3B and is a reason to try again.
 
 ## 7. Advice (for `docs/plans/brain-reads-numbers.md`)
 
-**Laptop for everything with the 3B:** it is as fast as or faster than the free T4 (0.71 s/step against 0.75 to 0.93), gives
-the same numbers, and has no quota; but try 1 already shows the 3B fails R1 and R2, so tries 2 to 4 on the 3B are
-unlikely to pass. **The 7B is the real next question, and only Colab can run it** (about 1 to 1.5 hours per training
+**Laptop for everything with the 3B:** it is about as fast as the free T4 (training 0.71 s/step against 0.75 to 0.93;
+ranking 0.35 s/email against 0.26 to 0.35), gives the same numbers, and has no quota; but try 1 already shows the 3B fails R1 and R2, so tries 2 to 4 on the 3B are
+unlikely to pass. **The 7B is the real next question, and only Colab can run it** (about 1 to 1.4 hours per training
 in 4-bit), but the free tier gave us about 5 hours on one day and stopped a busy runtime, so it cannot carry a series
 of 2 to 3 hour jobs. **So: neither free Colab nor the laptop is enough for the 7B plan**; either run one 7B training per
-day on free Colab with checkpoints every 300 steps and downloads, or let the team decide to pay a few dollars of
+day on free Colab with checkpoints and downloads (`scripts/colab/night_7b.py` does this), or let the team decide to pay a few dollars of
 compute units (a T4 showed 1.15 units/hour, about 0.12 USD), which changes the "no paid, no cloud" rule.
 
 ---
@@ -250,7 +266,12 @@ compute units (a T4 showed 1.15 units/hour, about 0.12 USD), which changes the "
   first. Licence: Qwen2.5-3B-Instruct is research only (qwen-research), Qwen2.5-7B-Instruct is Apache 2.0.
 - **Not done:** nothing on the stream or the probes; no upload of `argo-sim/`, the repo, `.env` or `data/expert/`;
   no third-party tool; no change to `night/2026-11-20` or `d/brain-reads-numbers`; nothing pushed. Tries 2 to 4 of the
-  plan (new notebook lines) were not run. The 7B try 1 did not finish (section 5). R3 and R4 were not
-  measured. `brain_check.py --save-every` (checkpoints for the HF trainer) was added after the runs and has
-  not run on a GPU yet. The laptop's memory guard does not exist on
+  plan (new notebook lines) were not run. R3 and R4 were not measured (they need try 2's new notebook lines, which
+  are built on the other branch). The laptop's memory guard does not exist on
   Colab; it is not needed there (nothing else runs on that machine).
+
+---
+
+## 9. Night 21 to 22 Nov: the 7B try 1 again
+
+**Status: running.** This section is filled in when results arrive.

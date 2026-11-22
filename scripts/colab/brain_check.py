@@ -161,11 +161,53 @@ def hf_tokens(tok, messages) -> tuple[list[int], int]:
     return full[: LORA["max_len"]], len(prompt)
 
 
+def save_checkpoint(model, opt, path: Path, step: int, losses: list, step_times: list, run: dict) -> None:
+    """Adapter + optimizer state + step, so a stopped run can go on (--resume) as if it never stopped."""
+    import torch
+
+    tmp = path.with_name(path.name + ".tmp")
+    for old in (tmp, path):
+        shutil.rmtree(old, ignore_errors=True)
+    model.save_pretrained(tmp)
+    torch.save(opt.state_dict(), tmp / "optimizer.pt")
+    (tmp / "state.json").write_text(json.dumps({"step": step, "losses": losses, "step_times": step_times, **run}))
+    tmp.rename(path)  # a half-written checkpoint never has the final name
+    print(f"checkpoint {path}", flush=True)
+
+
+def check_checkpoint(path) -> None:
+    """Before the (slow) model load: is this a whole checkpoint from save_checkpoint()?"""
+    missing = [f for f in ("adapter_model.safetensors", "optimizer.pt", "state.json") if not (Path(path) / f).is_file()]
+    if missing:
+        raise SystemExit(f"--resume {path}: not a whole checkpoint, missing {missing}")
+
+
+def load_checkpoint(model, opt, path, run: dict) -> tuple[int, list, list]:
+    import torch
+    from peft import set_peft_model_state_dict
+    from safetensors.torch import load_file
+
+    path = Path(path)
+    st = json.loads((path / "state.json").read_text())
+    for k, v in run.items():  # same file, steps, lr and seed, else "skip the first `step` steps" is wrong
+        assert st.get(k) == v, f"checkpoint {k}={st.get(k)!r}, this run {v!r}"
+    res = set_peft_model_state_dict(model, load_file(path / "adapter_model.safetensors"))
+    assert not res.unexpected_keys, res.unexpected_keys
+    lora_missing = [k for k in res.missing_keys if "lora_" in k]
+    assert not lora_missing, lora_missing[:5]
+    # map to cpu: load_state_dict moves exp_avg/exp_avg_sq to the GPU and keeps Adam's `step` on the cpu, as fresh
+    opt.load_state_dict(torch.load(path / "optimizer.pt", map_location="cpu"))
+    assert st["step"] < run["iters"], st
+    return st["step"], st["losses"], st["step_times"]
+
+
 def hf_train(a) -> dict:
     import torch
     from peft import LoraConfig, get_peft_model
 
     torch.manual_seed(SEED)
+    if a.resume:
+        check_checkpoint(a.resume)
     model, tok = hf_load(a.model, a.load_4bit)
     n_layers = model.config.num_hidden_layers
     if a.load_4bit:
@@ -185,6 +227,12 @@ def hf_train(a) -> dict:
     rows = read_jsonl(a.train_file)
     data = [hf_tokens(tok, r["messages"]) for r in rows]
     iters = a.max_iters or max(1, round(len(rows) * a.epochs))
+    run = {"train_file": Path(a.train_file).name, "rows": len(rows), "iters": iters, "lr": a.lr, "seed": SEED,
+           "model": a.model, "load_4bit": a.load_4bit}  # fmt: skip
+    start, done_losses, done_times = 0, [], []
+    if a.resume:  # go on from a checkpoint (Colab stopped the runtime): same order, skip the steps already done
+        start, done_losses, done_times = load_checkpoint(model, opt, a.resume, run)
+        print(f"resumed from {a.resume} at step {start}", flush=True)
     order, rng = [], random.Random(SEED)
     while len(order) < iters:  # whole passes over the file, a new order each pass
         p = list(range(len(data)))
@@ -193,8 +241,10 @@ def hf_train(a) -> dict:
     order = order[:iters]
     model.train()
     torch.cuda.reset_peak_memory_stats()
-    t0, step_times, losses = time.time(), [], []
+    t0, step_times, losses = time.time(), done_times, done_losses
     for i, j in enumerate(order):
+        if i < start:
+            continue
         ts = time.time()
         toks, off = data[j]
         ids = torch.tensor([toks], device="cuda")
@@ -209,17 +259,21 @@ def hf_train(a) -> dict:
         losses.append(float(loss.detach()))
         if not math.isfinite(losses[-1]):
             raise RuntimeError(f"loss is {losses[-1]} at step {i}")
-        if a.save_every and (i + 1) % a.save_every == 0:  # Colab can stop a busy runtime: keep checkpoints
-            model.save_pretrained(Path(a.out) / f"checkpoint-{i + 1:05d}")
+        if a.save_every and (i + 1) % a.save_every == 0 and i + 1 < iters:  # Colab can stop a busy runtime
+            save_checkpoint(model, opt, Path(a.out) / f"checkpoint-{i + 1:05d}", i + 1, losses, step_times, run)
         if (i + 1) % 50 == 0:
             print(f"step {i + 1}/{iters} loss {sum(losses[-50:]) / 50:.4f} {sum(step_times[-50:]) / 50:.3f}s/step", flush=True)
-    sec = time.time() - t0
+    wall = time.time() - t0
+    sec = sum(step_times)  # training time = the summed step times (no saves, no loading), same with or without resume
     model.save_pretrained(Path(a.out) / "adapter")
-    warm = step_times[5:] or step_times
+    warm = (step_times[5:start] + step_times[start + 5 :]) if start else step_times[5:]  # drop 5 cold steps per run
+    warm = warm or step_times
     res = {"backend": "hf", "model": a.model, "load_4bit": a.load_4bit, "iters": iters, "exit": 0,
+           "resumed_at": start, "seconds_this_run": round(wall, 1),
            "seconds": round(sec, 1), "minutes": round(sec / 60, 2), "sec_per_step": round(sum(warm) / len(warm), 3),
            "loss_first_last50": [round(sum(losses[:50]) / min(50, len(losses)), 3), round(sum(losses[-50:]) / min(50, len(losses)), 3)],
            "peak_gb_gpu": round(torch.cuda.max_memory_allocated() / 1e9, 2)}  # fmt: skip
+    (Path(a.out) / "losses.json").write_text(json.dumps({"losses": losses, "step_times": step_times}))
     save(Path(a.out) / "train.json", res)
     return res
 
@@ -312,6 +366,7 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0, help="eval: only the first N non-automatic emails (speed test)")
     ap.add_argument("--max-iters", type=int, default=0, help="stop after this many steps (speed test)")
     ap.add_argument("--save-every", type=int, default=0, help="hf train: save the adapter every N steps")
+    ap.add_argument("--resume", default=None, help="hf train: checkpoint folder to go on from (same file and seed)")
     ap.add_argument("--lr", type=float, default=LORA["lr"])
     ap.add_argument("--out", default="out/run")
     a = ap.parse_args()

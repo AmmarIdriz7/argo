@@ -39,4 +39,5 @@ for i, args in enumerate(STEPS):
         print(open(log).read()[-3000:], flush=True)
         if not JOB.get("keep_going"):  # independent steps (speed tests) set keep_going
             break
+open(f"/content/out/{JOB['name']}.done", "w").write("done")  # the laptop side (night_7b.py) looks for this
 print("done", flush=True)
