@@ -1,0 +1,29 @@
+{
+ "name": "speed_hf_3b",
+ "steps": [
+  [
+   "eval",
+   "--backend",
+   "hf",
+   "--model",
+   "Qwen/Qwen2.5-3B-Instruct",
+   "--dev-file",
+   "dev_sorted.jsonl",
+   "--out",
+   "out/v1-hf-3b/dev_sorted.json"
+  ],
+  [
+   "train",
+   "--backend",
+   "hf",
+   "--model",
+   "Qwen/Qwen2.5-3B-Instruct",
+   "--train-file",
+   "train_sorted.jsonl",
+   "--max-iters",
+   "60",
+   "--out",
+   "out/speed-hf-3b"
+  ]
+ ]
+}

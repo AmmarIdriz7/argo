@@ -1,0 +1,44 @@
+{
+ "name": "v2_mlx_3b",
+ "steps": [
+  [
+   "train",
+   "--backend",
+   "mlx",
+   "--model",
+   "mlx-community/Qwen2.5-3B-Instruct-4bit",
+   "--train-file",
+   "train_sorted.jsonl",
+   "--epochs",
+   "2",
+   "--out",
+   "out/v2-mlx-3b"
+  ],
+  [
+   "eval",
+   "--backend",
+   "mlx",
+   "--model",
+   "mlx-community/Qwen2.5-3B-Instruct-4bit",
+   "--adapter",
+   "out/v2-mlx-3b/adapter",
+   "--dev-file",
+   "dev_sorted.jsonl",
+   "--out",
+   "out/v2-mlx-3b/dev_sorted.json"
+  ],
+  [
+   "eval",
+   "--backend",
+   "mlx",
+   "--model",
+   "mlx-community/Qwen2.5-3B-Instruct-4bit",
+   "--adapter",
+   "out/v2-mlx-3b/adapter",
+   "--dev-file",
+   "dev_shuffled.jsonl",
+   "--out",
+   "out/v2-mlx-3b/dev_shuffled.json"
+  ]
+ ]
+}

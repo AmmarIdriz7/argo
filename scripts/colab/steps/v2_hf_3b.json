@@ -1,0 +1,46 @@
+{
+ "name": "v2_hf_3b",
+ "keep_going": false,
+ "note": "control: V2 (sorted rows) through the HF port, to compare with the laptop's MLX V2",
+ "steps": [
+  [
+   "train",
+   "--backend",
+   "hf",
+   "--model",
+   "Qwen/Qwen2.5-3B-Instruct",
+   "--train-file",
+   "train_sorted.jsonl",
+   "--epochs",
+   "2",
+   "--out",
+   "out/v2-hf-3b"
+  ],
+  [
+   "eval",
+   "--backend",
+   "hf",
+   "--model",
+   "Qwen/Qwen2.5-3B-Instruct",
+   "--adapter",
+   "out/v2-hf-3b/adapter",
+   "--dev-file",
+   "dev_sorted.jsonl",
+   "--out",
+   "out/v2-hf-3b/dev_sorted.json"
+  ],
+  [
+   "eval",
+   "--backend",
+   "hf",
+   "--model",
+   "Qwen/Qwen2.5-3B-Instruct",
+   "--adapter",
+   "out/v2-hf-3b/adapter",
+   "--dev-file",
+   "dev_shuffled.jsonl",
+   "--out",
+   "out/v2-hf-3b/dev_shuffled.json"
+  ]
+ ]
+}

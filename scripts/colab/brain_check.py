@@ -143,7 +143,7 @@ def hf_load(model: str, load_4bit: bool):
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(model)
-    kw = {"torch_dtype": torch.float16, "device_map": {"": 0}}
+    kw = {"dtype": torch.float16, "device_map": {"": 0}}
     if load_4bit:
         from transformers import BitsAndBytesConfig
 
@@ -154,9 +154,11 @@ def hf_load(model: str, load_4bit: bool):
 
 def hf_tokens(tok, messages) -> tuple[list[int], int]:
     """(tokens, offset) as mlx-lm's ChatDataset with mask_prompt: the loss starts at `offset`."""
-    full = tok.apply_chat_template(messages, tokenize=True)
-    offset = len(tok.apply_chat_template(messages[:-1], tokenize=True, add_generation_prompt=True))
-    return list(full)[: LORA["max_len"]], offset
+    full = tok.encode(tok.apply_chat_template(messages, tokenize=False), add_special_tokens=False)
+    prompt = tok.encode(tok.apply_chat_template(messages[:-1], tokenize=False, add_generation_prompt=True),
+                        add_special_tokens=False)  # fmt: skip
+    assert full[: len(prompt)] == prompt, "chat template: prompt is not a prefix of the full chat"
+    return full[: LORA["max_len"]], len(prompt)
 
 
 def hf_train(a) -> dict:
@@ -204,9 +206,11 @@ def hf_train(a) -> dict:
         opt.zero_grad(set_to_none=True)
         torch.cuda.synchronize()
         step_times.append(time.time() - ts)
-        losses.append(float(loss))
+        losses.append(float(loss.detach()))
         if not math.isfinite(losses[-1]):
             raise RuntimeError(f"loss is {losses[-1]} at step {i}")
+        if a.save_every and (i + 1) % a.save_every == 0:  # Colab can stop a busy runtime: keep checkpoints
+            model.save_pretrained(Path(a.out) / f"checkpoint-{i + 1:05d}")
         if (i + 1) % 50 == 0:
             print(f"step {i + 1}/{iters} loss {sum(losses[-50:]) / 50:.4f} {sum(step_times[-50:]) / 50:.3f}s/step", flush=True)
     sec = time.time() - t0
@@ -267,6 +271,8 @@ def evaluate(a) -> dict:
     r = MlxRank(a.model, a.adapter) if a.backend == "mlx" else HfRank(a.model, a.adapter, a.load_4bit)
     load_s = time.time() - t_load
     rows = read_jsonl(a.dev_file)
+    if a.limit:  # speed test: the first `limit` non-automatic emails only
+        rows = [r for r in rows if not r["automatic"]][: a.limit]
     right = n = auto_right = 0
     picks: dict[str, int] = {}
     times = []
@@ -303,7 +309,9 @@ def main() -> int:
     ap.add_argument("--dev-file")
     ap.add_argument("--adapter", default=None)
     ap.add_argument("--epochs", type=float, default=2.0)
+    ap.add_argument("--limit", type=int, default=0, help="eval: only the first N non-automatic emails (speed test)")
     ap.add_argument("--max-iters", type=int, default=0, help="stop after this many steps (speed test)")
+    ap.add_argument("--save-every", type=int, default=0, help="hf train: save the adapter every N steps")
     ap.add_argument("--lr", type=float, default=LORA["lr"])
     ap.add_argument("--out", default="out/run")
     a = ap.parse_args()
