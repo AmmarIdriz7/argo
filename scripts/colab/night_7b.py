@@ -78,12 +78,31 @@ def log(msg: str) -> None:
 
 
 def colab(*args, stdin: str | None = None, timeout: float = 300) -> tuple[int, str]:
-    try:
-        p = subprocess.run([COLAB, *args], input=stdin, stdin=None if stdin is not None else subprocess.DEVNULL,
-                           capture_output=True, text=True, timeout=timeout)  # fmt: skip
-        return p.returncode, (p.stdout + p.stderr)
-    except subprocess.TimeoutExpired:
-        return 124, "timeout"
+    """One CLI call with a hard timeout. Output goes to a file, not a pipe, and on timeout the whole process group
+    is killed: with subprocess.run(capture_output=True) a child the CLI left behind kept the pipe open, and the
+    script hung for 2 h 20 min on 22 Nov (no sync, no log) until Colab stopped the runtime."""
+    import os
+    import signal
+    import tempfile
+
+    with tempfile.TemporaryFile("w+") as out, tempfile.TemporaryFile("w+") as inp:
+        if stdin is not None:
+            inp.write(stdin)
+            inp.seek(0)
+        p = subprocess.Popen([COLAB, *args], stdin=inp if stdin is not None else subprocess.DEVNULL, stdout=out,
+                             stderr=subprocess.STDOUT, text=True, start_new_session=True)  # fmt: skip
+        try:
+            code = p.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            p.wait()
+            code = 124
+        out.seek(0)
+        text = out.read()
+    return code, text + ("timeout" if code == 124 else "")
 
 
 def session_line(out: str, s: str) -> str | None:
@@ -244,8 +263,8 @@ def start_job(s: str, name: str) -> subprocess.Popen | None:
     upload(s, jf, "/content/steps.json")
     log(f"send job {name}: {len(steps)} steps: {[a[-1] for a in steps]}")
     out = open(LOCAL / "night7b" / f"{name}.out", "a")
-    proc = subprocess.Popen([COLAB, "exec", "-s", s, "-f", str(CELL), "--timeout", "900"],
-                            stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT)  # fmt: skip
+    proc = subprocess.Popen([COLAB, "exec", "-s", s, "-f", str(CELL), "--timeout", "900"], stdin=subprocess.DEVNULL,
+                            stdout=out, stderr=subprocess.STDOUT, start_new_session=True)  # fmt: skip
     for _ in range(6):  # the first log file must appear (once a sent cell never ran: COLAB_CHECK.md section 6)
         time.sleep(60)
         if f"{name}_step0.log" in ssh(s, "ls /content/out"):
@@ -260,6 +279,7 @@ def watch(s: str, name: str, proc: subprocess.Popen | None, until: dt.datetime) 
     """Until the job ends or the deadline: copy files every 10 min. Gone goes up to the caller."""
     while dt.datetime.now() < until:
         time.sleep(WATCH)
+        log("look")  # a heartbeat: a missing line means a call hangs
         try:
             sync(s)
             done = f"{name}.done" in ssh(s, "ls /content/out")
