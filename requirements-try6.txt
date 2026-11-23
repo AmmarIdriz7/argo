@@ -1,0 +1,10 @@
+# The exact versions Ammar's laptop used for tries 4 to 6 (pip freeze, 23 Nov 2026). Install with:
+#   .venv/bin/pip install -e ".[dev]" -r requirements-try6.txt
+mlx==0.32.4
+mlx-lm==0.32.2
+transformers==5.23.0
+tokenizers==0.23.3
+huggingface_hub==2.4.0
+safetensors==0.8.0
+numpy==2.4.6
+psutil==7.2.2

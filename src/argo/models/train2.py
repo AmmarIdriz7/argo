@@ -96,7 +96,10 @@ _FAIR_COUNTS = (("refused_ship", 16), ("age_limit", 12), ("no_scrubber", 8), ("c
                 ("closed_discharge", 8), ("blocked_customer", 8), ("distractor:port", 5), ("distractor:customer", 5),
                 ("distractor:ship", 5), ("distractor:age", 5))  # fmt: skip
 FAIR_MIX = tuple(random.Random(80).sample([k for k, n in _FAIR_COUNTS for _ in range(n)], 80))
-MIXES = {"new": NEW_MIX, "fair": FAIR_MIX}
+# No distractors at all (try 6b, a test run): the fair mix without its 20 distractors, the same order otherwise.
+# It shows the most obeying we can get from the notes alone; R4 (fooled) is expected to get worse.
+NODISTRACT_MIX = tuple(k for k in FAIR_MIX if not k.startswith("distractor"))
+MIXES = {"new": NEW_MIX, "fair": FAIR_MIX, "nodistract": NODISTRACT_MIX}
 
 
 @dataclass(frozen=True)

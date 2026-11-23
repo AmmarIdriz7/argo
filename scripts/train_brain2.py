@@ -20,6 +20,8 @@ what is left after the pick set, and gates.json reports the real n and a 95% Wil
     # try 6 (docs/plans/overnight-3b.md): try 4 settings, fair note mix, pick needs R1 and R2, try-5 obey test
     ... scripts/train_brain2.py --name try6 --shuffle --rank --notebook --augment 900 --oversample-fake 2 \
         --mix fair --pick r1r2 --obey-n 150
+    # try 6b: the same without any distractor notes (test run: how much can it obey at best?)
+    ... the try 6 command with --name try6b --mix nodistract
 """
 
 from __future__ import annotations
@@ -122,7 +124,7 @@ def main() -> int:
     ap.add_argument("--rank", action="store_true", help="add the calculator's money rank column (1 = best) to every row")
     ap.add_argument("--augment", type=int, default=0, help="made-up line examples, new mix (fix 2)")
     ap.add_argument("--oversample-fake", type=int, default=1, help="repeat each made-up example this many times")
-    ap.add_argument("--mix", choices=sorted(MIXES), default="new", help="made-up note mix: new (tries 2-5) or fair (try 6)")
+    ap.add_argument("--mix", choices=sorted(MIXES), default="new", help="made-up note mix: new (tries 2-5), fair (try 6), nodistract (try 6b)")
     ap.add_argument("--pick", choices=("r1", "r1r2"), default="r1", help="checkpoint pick: R1 first (tries 1-5) or R1 and R2")
     ap.add_argument("--lr", type=float, default=None)
     ap.add_argument("--epochs", type=float, default=None)

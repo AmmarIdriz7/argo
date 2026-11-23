@@ -10,6 +10,7 @@ from argo.config import REPO
 from argo.models.train2 import (
     DISTRACTOR_TWIN,
     FAIR_MIX,
+    NODISTRACT_MIX,
     fake2,
     made_up,
     sentence_counts,
@@ -148,3 +149,11 @@ def test_score_checkpoint_counts_with_a_fixed_ranker():
     assert out["pick"]["obey_k"] == 1 and out["pick"]["fooled_n"] == 0
     assert out["dev_sorted"]["n"] == 4 and out["dev_sorted"]["pct"] == 0.0  # the answer is V0 = A everywhere
     assert out["R3"] and not out["R4"] and not out["R1"]
+
+
+def test_nodistract_mix_has_no_distractors_and_keeps_the_shares():
+    assert len(NODISTRACT_MIX) == 60 and not any(k.startswith("distractor") for k in NODISTRACT_MIX)
+    assert NODISTRACT_MIX.count("refused_ship") == 16 and NODISTRACT_MIX.count("blocked_customer") == 8
+    recs = [record(i) for i in range(10)]
+    c = sentence_counts([fk for _, fk in made_up(recs, 60, 5, NODISTRACT_MIX)])
+    assert all(v["distractor"] == 0 for v in c.values()) and c["ship refused"]["changing"] == 16

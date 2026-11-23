@@ -172,3 +172,8 @@ Ranges are 95% Wilson ranges.
        --shuffle --rank --notebook --augment 900 --oversample-fake 2 --mix fair --pick r1r2 --obey-n 150
    ```
 4. Run try 7 (the same with `--epochs 3 --name try7`) only if try 6 beats 51.3%. Stream runs only as step 5 says.
+
+### Added 23 Nov (day): try 6b and runs on the team's laptops
+
+- **Try 6b** (`--mix nodistract`): the fair mix without any distractor notes. Ammar asked for it, as a test run. It answers: how much can the 3B brain obey at best? If even try 6b stays far under 80% obey, the mix was not the problem, and the stop rule holds. R4 (fooled) is expected to get worse, so try 6b cannot be the brain we use. Dry run: 2527 examples, 0 dropped, longest 951 tokens, 0 distractors, label N 1335 of 2527.
+- **Other laptops:** `bash scripts/run_try.sh try6|try6b`, guide in `docs/RUN_TRY6.md`, pinned versions in `requirements-try6.txt`. Same seed and the same obey test (117 dev emails), so the numbers compare with try 4's 51.3%.

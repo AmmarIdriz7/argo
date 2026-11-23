@@ -80,3 +80,4 @@ Source: `runs/night/STATE.md`. "Lead" means the main Claude session that ran the
 | ID | Date | Decision | Who |
 |---|---|---|---|
 | O1 | 23 Nov 2026 | Ammar approves tries 6 and 7 for the 3B brain, beyond the stop rule of 4 tries (`docs/plans/overnight-3b.md`). After try 7 the stop rule of that plan holds: no 80% obey, no more tuning of the 3B brain. | Ammar |
+| O2 | 23 Nov 2026 | Try 6b (no distractor notes) as a test run, beside try 6. Tries 6 and 6b may run on other team laptops (Apple silicon, 16 GB), through the guard. | Ammar |
