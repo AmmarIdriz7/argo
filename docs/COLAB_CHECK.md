@@ -33,9 +33,9 @@ terminal and not saved to a file; they are marked "(terminal)".
 Colab's free T4 runs our code and gives exactly the laptop's answers (V2 on dev: 89.1%, n=238). For the 3B model
 it is **not faster than the MacBook**: training 0.75 to 0.93 s/step against 0.71, ranking about the same.
 What Colab adds is the **7B model** (4-bit QLoRA, 2.5 to 3.35 s/step, 10.1 GB, about 1 to 1.4 hours per training).
-But the free tier stopped both our runtimes and then gave no GPU, so our 7B try did not finish on 21 Nov
-(section 9 has the retry in the night after).
-Try 1 of the plan (shuffled rows) **fails R1 and R2 with the 3B** (57.6% and 63.4% on dev, bars 87.1% and 85%).
+The free tier is unreliable (stopped runtimes, no GPU for 12 hours), but with checkpoints the 7B try finished on 22 Nov.
+Try 1 of the plan (shuffled rows) **fails R1 and R2 with the 3B and with the 7B** (on all 238 dev emails: 3B 57.6%
+and 63.4%, 7B 68.9% and 73.1%; bars 87.1% and 85%).
 
 ---
 
@@ -194,7 +194,8 @@ Score = top-1 against the operator's final choice.
 |---|---|---|---|---|---|---|
 | V2 (sorted training), laptop, for comparison | 89.1% (84.3%) | | 56.3% (37.3%) | | 15.5 min | `runs/brain/v2`, `runs/v2-shuffled-dev` |
 | 3B fp16, HF | 57.6% (39.2%, 65 right) | **fail** | 63.4% (47.6%, 79 right) | **fail** | 22.2 min | `runs/colab/results/try1-hf-3b/` |
-| 7B 4-bit, HF QLoRA | not measured | – | not measured | – | did not finish | – |
+| 7B 4-bit, HF QLoRA (22 Nov) | 68.9% (55.4%, 92 right) | **fail** | 73.1% (61.4%, 102 right) | **fail** | 79.1 min | `runs/colab/results/try1-hf4-7b/` |
+| 7B 4-bit, HF, untrained, for comparison | 59.7% (42.2%) | | 58.4% (40.4%) | | – | `runs/colab/results/v1-hf4-7b/` |
 
 What the 3B did: on the sorted table it picked A 70, B 91, D 5 times, on the shuffled table A 54, B 93, C 5, D 12,
 F 2. It **never picked N**, although N was the answer in 198 of the 1,454 training examples (and in 19 of the 166 dev
@@ -204,11 +205,13 @@ shuffled table than V2: 47.6% against 37.3%), but it lost 31.5 points on the sor
 238; 45 points on the 166 not automatic). This is the plan's case
 "try 1 fails R2: the 3B cannot read the table well".
 
-**7B try 1: no result.** First attempt: finished on runtime 1 while the laptop slept; the files were lost with the
-runtime. Second attempt: runtime 2 was stopped at step 1,050 of 1,454 (loss about 0.2, like the 3B; this says nothing
-about R1 or R2). Third: no GPU. The only 7B number we had is the untrained 7B on the first 40 dev emails (60 to 65%).
-The untrained 3B got 18.7 to 30.1% on all 166; these are not the same emails, but the gap is big and a reason to try
-again (section 9).
+**7B try 1 (finished 22 Nov, section 9): also fails R1 and R2**, but it is better than the 3B everywhere: 68.9%
+against 57.6% on the sorted table, 73.1% against 63.4% on the shuffled table (all 238). Training helped the 7B: +9.2
+points sorted and +14.7 points shuffled against the untrained 7B (59.7% and 58.4%). It is still 20 points under V2
+on the sorted table (89.1%). Like the 3B, the trained 7B **never picked N** (sorted: A 112, B 41, C 7, D 5, E 1;
+shuffled: A 71, B 44, C 32, D 14, E 3, F 2); the untrained 7B did pick N (18 and 10 times). Training loss fell from
+1.02 to 0.18 (mean of the first and last 50 steps). Earlier attempts on 21 Nov did not finish (lost files, a stopped
+runtime, no GPU).
 
 ---
 
@@ -245,11 +248,12 @@ again (section 9).
 
 **Laptop for everything with the 3B:** it is about as fast as the free T4 (training 0.71 s/step against 0.75 to 0.93;
 ranking 0.35 s/email against 0.26 to 0.35), gives the same numbers, and has no quota; but try 1 already shows the 3B fails R1 and R2, so tries 2 to 4 on the 3B are
-unlikely to pass. **The 7B is the real next question, and only Colab can run it** (about 1 to 1.4 hours per training
-in 4-bit), but the free tier gave us about 5 hours on one day and stopped a busy runtime, so it cannot carry a series
-of 2 to 3 hour jobs. **So: neither free Colab nor the laptop is enough for the 7B plan**; either run one 7B training per
-day on free Colab with checkpoints and downloads (`scripts/colab/night_7b.py` does this), or let the team decide to pay a few dollars of
-compute units (a T4 showed 1.15 units/hour, about 0.12 USD), which changes the "no paid, no cloud" rule.
+unlikely to pass. **The 7B does not rescue try 1 either** (68.9% and 73.1%, bars 87.1% and 85%), so a bigger model
+alone is not the fix; the prompt or the training target has to change (tries 2 to 4 of the plan). Only Colab can run
+the 7B (about 1.3 hours per training in 4-bit), and the free tier gives about one such job per day, if any. With
+`scripts/colab/night_7b.py` (checkpoints, resume, downloads) one 7B try per day is possible. More than that needs
+paid compute units (a T4 showed 1.15 units/hour, about 0.12 USD), which changes the "no paid, no cloud" rule and is
+the team's decision.
 
 ---
 
@@ -274,7 +278,8 @@ compute units (a T4 showed 1.15 units/hour, about 0.12 USD), which changes the "
 
 ## 9. Night 21 to 22 Nov: the 7B try 1 again
 
-**Status on 22 Nov, 08:05: no result yet, because Colab gave no free T4 all night.**
+**Result (22 Nov, 15:59): the 7B try 1 finished and fails R1 and R2** (68.9% and 73.1% on all 238 dev emails,
+section 5). No T4 all night; a T4 came at 11:46, and the run that counts went from 14:09 to 15:59.
 
 What is ready (commit `f41f22a`):
 - `brain_check.py train --save-every N --resume DIR`: saves the adapter, the Adam state and the step number every
@@ -300,3 +305,24 @@ Also: the laptop slept from 06:31 to 08:00 (`pmset -g log`: `Idle Sleep`), becau
 evening was gone (ended by someone else, not by the night script). This did not cost a Colab result (no GPU was
 given), but the job on the other branch may have paused. Now `caffeinate -dimsu -w <pid>` is tied to the night
 script, so the laptop stays awake as long as it runs.
+
+What happened on 22 Nov (`runs/colab/results/night7b.log`):
+- 11:46: a free T4 again (runtime 3), about 24 hours after the first use on 21 Nov. Setup and job start worked.
+- 11:48 to 14:09: **our laptop script hung** inside one `colab` call, so it copied nothing and logged nothing. Our
+  guess: the `colab` tool left a child process that kept the output pipe open, and Python's `timeout` waits for the
+  pipe. At 14:09 Colab stopped the runtime (about 2 h 20 min after it started) and its files were lost. Fix (commit
+  `0fb011b`): every call writes its output to a file, runs in its own process group, and the whole group is killed
+  on timeout; the log gets a "look" line every 10 minutes.
+- 14:09: Colab gave the next T4 at once (runtime 4). The script sent the job again; it started from step 0, because
+  no checkpoint had reached the laptop.
+- Resume test (8 steps in one go against 4 steps, stop, resume, 4 steps): losses of steps 1 to 5 equal, steps 6 to 8
+  differ by at most 0.0014 (`resume-test-a/losses.json`, `resume-test-b/losses.json`). That is normal GPU noise in
+  4-bit. So resume works; it was not needed in the end.
+- About 14:11 to 15:31 (from the 79.1 min in `train.json`, not logged to the minute): 7B training, 1,454 steps, 79.1 min, 3.26 s/step, 10.1 GB GPU (`try1-hf4-7b/train.json`).
+  Checkpoints every 100 steps were copied to the laptop.
+- About 15:31 to 15:59: four rankings, 0.73 to 0.92 s/email (`try1-hf4-7b/dev_*.json`, `v1-hf4-7b/dev_*.json`). Then the
+  script stopped the runtime. Cost: 0.00 compute units.
+
+What this means: the 7B learns more than the 3B from the shuffled training (+9 to +15 points over the untrained 7B),
+but it is still far from V2 on the sorted table, and neither model ever answers N after training. The bigger model
+is not the missing piece for try 1. R3 and R4 need try 2 (other branch) and were not run here.
