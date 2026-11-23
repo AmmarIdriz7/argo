@@ -9,6 +9,7 @@ __pycache__/
 # generated: reproducible from config + seed
 data/worlds/
 runs/
+results/demo_shots/
 
 # never commit: real or expert data, model weights
 data/expert/

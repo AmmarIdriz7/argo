@@ -6,10 +6,11 @@ export PYTHONPATH := src
 export HF_HUB_OFFLINE := 1
 GUARD := $(VPY) scripts/guard.py --max-gb 8 --min-free-gb 1.5
 SYSTEM ?= B3
+DEMO_RUNS ?= runs
 TIER ?= full
 RUN_ID ?= $(shell echo $(SYSTEM)-$(TIER) | tr A-Z a-z)
 
-.PHONY: setup test lint check data smoke run report queue night
+.PHONY: setup test lint check data smoke run report queue night demo-map demo demo-shots
 
 setup:
 	$(PY) -m venv .venv
@@ -47,3 +48,14 @@ queue:
 	$(VPY) scripts/queue.py
 
 night: data queue report
+
+# the clickable map demo (docs/plans/demo-map.md): a replay of finished runs, no model
+demo-map:
+	$(VPY) -m argo.eval.demo_map
+
+demo:
+	$(VPY) -m argo.eval.demo --runs $(DEMO_RUNS)
+
+# screenshots of every story beat; waits for free memory first (a model job may run beside it)
+demo-shots:
+	$(VPY) scripts/polite.py -- $(VPY) scripts/demo_shots.py

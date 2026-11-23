@@ -1,0 +1,92 @@
+"""Planning aid only: find story emails in ext-1. Reads run logs and the data door. Loads no model."""
+import json, sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from argo.sim.course import Course
+R = Path("runs")
+course = Course.from_world("data/worlds/ext-1")
+def load(run):
+    rows = [json.loads(l) for l in (R / run / "log.jsonl").open()]
+    dec, fb, filt, nb = {}, {}, {}, []
+    for r in rows:
+        if r["kind"] == "decision" and r["split"] == "stream": dec[r["request_id"]] = r
+        elif r["kind"] == "feedback": fb[r["request_id"]] = r
+        elif r["kind"] == "notebook":
+            if r["entry"].get("type") == "filter":
+                if r["op"] == "add": filt[r["entry"]["source"]] = r["entry"]
+            else: nb.append(r)
+    return dec, fb, filt, nb
+runs = {k: load(v) for k, v in dict(b3="ext1-b3-full", v2="ext1-v2r-full", hero="ext1-v4a-filter-r-full", v4a="ext1-v4a-r-full",
+        norep="ext1-v4b-noreplay-r-full", rep="ext1-v4b-replay-r-full", v1="ext1-v1-full", b4="ext1-b4-full").items()}
+ids = course.ids("stream")
+T = {rid: course.truth(rid) for rid in ids}
+Q = {rid: course.request(rid) for rid in ids}
+def name(v): return "NO_SHIP" if v == "NO_SHIP" else course.vessels[v]["name"]
+def line(rid, v):
+    for q in Q[rid].table:
+        if q.vessel_id == v: return q.label
+    return "X"
+def show(rid, extra=""):
+    q, t = Q[rid], T[rid]; c = q.cargo
+    ch = {k: runs[k][0][rid]["choice"] for k in ("b3", "v2", "hero", "norep", "rep", "v1") if rid in runs[k][0]}
+    f = runs["hero"][2].get(rid)
+    fb = runs["hero"][1].get(rid)
+    print(f"{rid} w{q.week} {q.received_at:%d %b %H:%M} {q.customer} | {c.quantity_t} {c.commodity} {c.load_port}->{'+'.join(c.discharge_ports)} | rows={len(q.table)} auto={q.automatic}"
+          f" | right={name(t.correct)}({line(rid,t.correct)}) rules={t.rules_applied} dr={t.decline_reason}"
+          f" | b3={line(rid,ch['b3'])} v2={line(rid,ch['v2'])} hero={line(rid,ch['hero'])} norep={line(rid,ch['norep'])} rep={line(rid,ch['rep'])} v1={line(rid,ch['v1'])}"
+          + (f" | FILTER {f['filters']} removed={list(f['removed'])} no_ship={f['no_ship']}" if f else "")
+          + (f" | FB ok={fb['accepted']} final={name(fb['final'])} msg={fb['message']!r}" if fb else "") + extra)
+print("rules_applied counts:", Counter(r for rid in ids for r in T[rid].rules_applied))
+print("decline reasons:", Counter(T[rid].decline_reason for rid in ids))
+ok = lambda k, rid: runs[k][0][rid]["choice"] == T[rid].correct
+for k in runs: print(k, sum(ok(k, rid) for rid in ids), len(ids))
+mode = sys.argv[1] if len(sys.argv) > 1 else "all"
+if mode == "rule":
+    for rid in ids:
+        if sys.argv[2] in T[rid].rules_applied or sys.argv[2] == str(T[rid].decline_reason): show(rid)
+elif mode == "week":
+    for rid in ids:
+        if Q[rid].week == int(sys.argv[2]): show(rid)
+elif mode == "cust":
+    for rid in ids:
+        if sys.argv[2].lower() in Q[rid].customer.lower(): show(rid)
+elif mode == "nb":
+    for r in runs["hero"][3]:
+        e = r["entry"]; print(r["op"], e["id"], e["type"], e["created"], "| replaces", e.get("replaces"), "|", " ".join(e["text"].split())[:230])
+if mode == "story":
+    for rid in ["REQ-01475", "REQ-01479", "REQ-01539", "REQ-01531", "REQ-01616", "REQ-01630"]:
+        show(rid); q = Q[rid]
+        for r in q.table: print("    ", r.label, r.name, r.size_class, r.build_year, "scr" if r.scrubber else "-", q.port_names.get(r.open_port), round(r.ballast_nm), r.margin_days, round(r.money))
+    par = [rid for rid in ids if "customer_no_scrubber" in T[rid].rules_applied]
+    print("PARANA decides n", len(par), {k: sum(ok(k, r) for r in par) for k in runs})
+    silent = [rid for rid in ids if rid in runs["hero"][1] and runs["hero"][1][rid]["message"].startswith("No. Take")]
+    print("silent corrections to hero:", len(silent), silent[:6], "...", silent[-2:])
+    for k in ("b3", "v2", "hero"):
+        s2 = [rid for rid in ids if rid in runs[k][1] and runs[k][1][rid]["message"].startswith("No. Take")]
+        print("  silent corrections to", k, len(s2))
+    print("WEEK 6:")
+    w6 = [rid for rid in ids if Q[rid].week == 6]
+    print(" n", len(w6), "nonauto", sum(not Q[r].automatic for r in w6), {k: sum(ok(k, r) for r in w6) for k in runs})
+    print(" norep lines:", Counter(line(r, runs['norep'][0][r]['choice']) for r in w6 if not Q[r].automatic), " rep lines:", Counter(line(r, runs['rep'][0][r]['choice']) for r in w6 if not Q[r].automatic))
+    for rid in w6[:14]: show(rid)
+    print("ALEX after reopen:")
+    for rid in ids:
+        c = Q[rid].cargo
+        if "EGALY" in [c.load_port, *c.discharge_ports] and Q[rid].received_at.isoformat() >= "2026-11-05": show(rid)
+    print("by week right/n:")
+    for k in runs:
+        print(" ", k, [f"{sum(ok(k, r) for r in ids if Q[r].week == w)}/{sum(1 for r in ids if Q[r].week == w)}" for w in range(1, 9)])
+    lq = [rid for rid in ids if T[rid].correct.startswith("LQ")]
+    print("first LQ-right emails:"); [show(r) for r in lq[:3]]
+if mode == "detail":
+    for rid in sys.argv[2:]:
+        q, t = Q[rid], T[rid]
+        print("=" * 100); print(rid, q.received_at, "week", q.week, "|", q.customer, "| from", q.email.sender); print("SUBJECT:", q.email.subject); print(q.email.body)
+        c = q.cargo; print("cargo:", c.quantity_t, c.commodity, c.load_port, "->", c.discharge_ports, c.laycan_start, c.laycan_end, "freight", c.freight_usd_t, c.freight_type)
+        for r in q.table: print("   ", r.label, r.vessel_id, r.name, r.size_class, r.build_year, "scrubber" if r.scrubber else "-", "free at", q.port_names.get(r.open_port), f"{r.open_at:%d %b}", "ballast", round(r.ballast_nm), "spare", r.margin_days, "money", round(r.money, 2))
+        print("RIGHT:", name(t.correct), line(rid, t.correct), t.rules_applied, t.decline_reason)
+        for k in runs:
+            d = runs[k][0][rid]; fb = runs[k][1].get(rid)
+            print(f"   {k:6s} -> {line(rid, d['choice'])} {name(d['choice']):16s} top3={[line(rid, v) for v in d['ranking'][:3]]} nb_ids={len(d.get('notebook_ids', []))}" + (f" | fb ok={fb['accepted']} {fb['message']!r}" if fb else ""))
+        f = runs["hero"][2].get(rid)
+        if f: print("   hero filter:", f["text"], f["filters"])
