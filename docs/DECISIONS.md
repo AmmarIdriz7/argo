@@ -74,3 +74,9 @@ Source: `runs/night/STATE.md`. "Lead" means the main Claude session that ran the
 | N12 | 01:24 | The guard holds one lock file: only one model job at a time on the laptop. | One model at a time (16 GB). |
 | N13 | 04:45 | V2 adapter = step 364, learning rate 2e-5. | Best on `history/dev` (`runs/brain/CHOICE.json`). |
 | N14 | 04:45 | V3 and V4a run on the base model. Also a second variant on the V2 adapter. | The notebook adapters did not follow notebook lines (obey test under 80%, `runs/brain/CHOICE.json`). The variant keeps V4a vs V4c fair. |
+
+## Decided on 23 Nov 2026 (overnight run of the 3B brain)
+
+| ID | Date | Decision | Who |
+|---|---|---|---|
+| O1 | 23 Nov 2026 | Ammar approves tries 6 and 7 for the 3B brain, beyond the stop rule of 4 tries (`docs/plans/overnight-3b.md`). After try 7 the stop rule of that plan holds: no 80% obey, no more tuning of the 3B brain. | Ammar |

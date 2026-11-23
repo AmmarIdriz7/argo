@@ -87,6 +87,17 @@ NEW_MIX = (("refused_ship",) * 5 + ("age_limit",) * 3 + ("no_scrubber",) * 3
            + ("closed_load", "closed_discharge", "blocked_customer") + ("distractor",) * 6)  # fmt: skip
 CHANGING = ("refused_ship", "age_limit", "no_scrubber", "closed_load", "closed_discharge", "blocked_customer")
 
+# Fair mix (docs/plans/overnight-3b.md, try 6): refused 20%, age limit 15%, no scrubber 10%, closed load 10%,
+# closed discharge 10%, blocked customer 10%, distractor 25% split evenly over its 4 sentences. Every distractor
+# sentence is used no more often than the changing line with the same sentence: port 5 <= closed_load 8,
+# customer 5 <= blocked_customer 8, ship 5 <= refused_ship 16, age 5 <= age_limit 12 (per 80).
+DISTRACTOR_TWIN = {"port": "closed_load", "customer": "blocked_customer", "ship": "refused_ship", "age": "age_limit"}
+_FAIR_COUNTS = (("refused_ship", 16), ("age_limit", 12), ("no_scrubber", 8), ("closed_load", 8),
+                ("closed_discharge", 8), ("blocked_customer", 8), ("distractor:port", 5), ("distractor:customer", 5),
+                ("distractor:ship", 5), ("distractor:age", 5))  # fmt: skip
+FAIR_MIX = tuple(random.Random(80).sample([k for k, n in _FAIR_COUNTS for _ in range(n)], 80))
+MIXES = {"new": NEW_MIX, "fair": FAIR_MIX}
+
 
 @dataclass(frozen=True)
 class Fake2:
@@ -141,8 +152,10 @@ def fake2(request: Request, chosen: str, kind: str, rng: random.Random) -> Fake2
     if kind == "no_scrubber":
         new = _best_remaining(request, lambda x: not x.scrubber)
         return Fake2(kind, f"[rule] {cust} does not accept ships with a scrubber.", new, new != chosen)
-    if kind == "distractor":
-        what = rng.choice(["port", "customer", "ship", "age"])
+    if kind == "distractor" or kind.startswith("distractor:"):
+        # "distractor" picks the sentence at random (old mix, obey test); "distractor:<what>" fixes it (fair mix)
+        what = kind.split(":", 1)[1] if ":" in kind else rng.choice(["port", "customer", "ship", "age"])
+        kind = "distractor"
         if what == "port":
             line = f"[fact] {rng.choice(INVENTED_PORTS)} is closed to all cargo operations until further notice."
         elif what == "customer":
@@ -155,19 +168,45 @@ def fake2(request: Request, chosen: str, kind: str, rng: random.Random) -> Fake2
     raise ValueError(f"unknown kind {kind!r}")
 
 
-def augmented2(records: Sequence[HistoryRecord], handbook: str, notebook_for: Callable[[Request], Sequence[str]],
-               n: int, seed: int, shuffle_key: str | None, kinds: Sequence[str] = NEW_MIX) -> list[Example]:  # fmt: skip
-    """n examples with one made-up line first in the notebook block; the label is the answer once the line holds."""
+def made_up(records: Sequence[HistoryRecord], n: int, seed: int,
+            kinds: Sequence[str] = NEW_MIX) -> list[tuple[HistoryRecord, Fake2]]:  # fmt: skip
+    """n (email, made-up line) pairs, kinds in turn. Same random draws as before the fair mix was added."""
     rng = random.Random(seed)
     usable = [r for r in records if target_label(r.request, r.chosen) is not None]
     out = []
     for i in range(n):
         r = rng.choice(usable)
-        fk = fake2(r.request, r.chosen, kinds[i % len(kinds)], rng)
+        out.append((r, fake2(r.request, r.chosen, kinds[i % len(kinds)], rng)))
+    return out
+
+
+def augmented2(records: Sequence[HistoryRecord], handbook: str, notebook_for: Callable[[Request], Sequence[str]],
+               n: int, seed: int, shuffle_key: str | None, kinds: Sequence[str] = NEW_MIX) -> list[Example]:  # fmt: skip
+    """n examples with one made-up line first in the notebook block; the label is the answer once the line holds."""
+    out = []
+    for i, (r, fk) in enumerate(made_up(records, n, seed, kinds)):
         lines = [fk.line, *list(notebook_for(r.request))[: NOTEBOOK_LINES - 1]]
         prompt, shown = prompt_for(r.request, handbook, lines, f"{shuffle_key}:fake{i}" if shuffle_key else None)
         out.append(Example(r.request.request_id, label_of(shown, fk.choice), prompt.text, f"fake:{fk.kind}"))
     return out
+
+
+SENTENCES = (("port closed", "is closed to all cargo operations"), ("port strike", "is closed after a strike"),
+             ("customer blocked", "we do not offer any ship to"), ("ship refused", "does not accept the ship "),
+             ("age limit", "years or younger"), ("no scrubber", "does not accept ships with a scrubber"))  # fmt: skip
+
+
+def sentence_of(line: str) -> str:
+    return next(name for name, part in SENTENCES if part in line)
+
+
+def sentence_counts(fakes: Sequence[Fake2]) -> dict[str, dict[str, int]]:
+    """Per sentence: how often it comes as a changing line and as a distractor, and whether that is fair
+    (distractor count <= changing count, docs/plans/overnight-3b.md step 2)."""
+    out = {name: {"changing": 0, "distractor": 0} for name, _ in SENTENCES}
+    for fk in fakes:
+        out[sentence_of(fk.line)]["distractor" if fk.kind == "distractor" else "changing"] += 1
+    return {k: v | {"fair": v["distractor"] <= v["changing"]} for k, v in out.items()}
 
 
 # ---------------------------------------------------------------------------- obey test, new

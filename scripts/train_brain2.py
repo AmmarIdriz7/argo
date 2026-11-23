@@ -17,6 +17,9 @@ what is left after the pick set, and gates.json reports the real n and a 95% Wil
 
     # try 5: rank + shuffle + notebook, 1800 made-up notes, 3 epochs, bigger obey test
     ... scripts/train_brain2.py --name try5 --shuffle --rank --notebook --augment 1800 --epochs 3 --obey-n 150
+    # try 6 (docs/plans/overnight-3b.md): try 4 settings, fair note mix, pick needs R1 and R2, try-5 obey test
+    ... scripts/train_brain2.py --name try6 --shuffle --rank --notebook --augment 900 --oversample-fake 2 \
+        --mix fair --pick r1r2 --obey-n 150
 """
 
 from __future__ import annotations
@@ -38,12 +41,15 @@ from argo.models.brain import LoraSettings, checkpoint_dir, checkpoints, copy_ad
 from argo.models.train import drop_long, target_label  # noqa: E402
 from argo.models.train2 import (  # noqa: E402
     CHANGING,
+    MIXES,
     RANK,
     augmented2,
     history_examples2,
     label_of,
+    made_up,
     obey_cases2,
     prompt_for,
+    sentence_counts,
     usable_obey,
     wilson,
 )  # noqa: E402
@@ -93,12 +99,19 @@ def obey_eval(ranker, cases, handbook: str, nb) -> dict:
             "obey_by_kind": {k: f"{sum(v)}/{len(v)}" for k, v in sorted(by.items())}}  # fmt: skip
 
 
-def score(ev: dict) -> tuple:
-    """Pick: checkpoints passing R1 first; then the higher of (obey - fooled) if measured, then min(sorted, shuffled)."""
+def passes(ev: dict, rule: str) -> bool:
+    """Does this checkpoint pass the gates the pick rule needs on dev? r1: R1 only. r1r2: R1 and R2."""
     r1 = ev["sorted"]["all_pct"] >= GATES["R1_dev_sorted_min"]
+    r2 = ev["shuffled"]["all_pct"] >= GATES["R2_dev_shuffled_min"]
+    return r1 and (r2 or rule == "r1")
+
+
+def score(ev: dict, rule: str = "r1") -> tuple:
+    """Pick: checkpoints passing the rule's gates first (r1 = R1, tries 1-5; r1r2 = R1 and R2, try 6 on); then the
+    higher of (obey - fooled) on the pick set if measured, then min(sorted, shuffled), then the earlier step."""
     both = min(ev["sorted"]["all_pct"], ev["shuffled"]["all_pct"])
     nb = ev.get("obey", {})
-    return (r1, nb.get("obey_pct", 0) - nb.get("fooled_pct", 0), both, -ev["step"])
+    return (passes(ev, rule), nb.get("obey_pct", 0) - nb.get("fooled_pct", 0), both, -ev["step"])
 
 
 def main() -> int:
@@ -109,6 +122,8 @@ def main() -> int:
     ap.add_argument("--rank", action="store_true", help="add the calculator's money rank column (1 = best) to every row")
     ap.add_argument("--augment", type=int, default=0, help="made-up line examples, new mix (fix 2)")
     ap.add_argument("--oversample-fake", type=int, default=1, help="repeat each made-up example this many times")
+    ap.add_argument("--mix", choices=sorted(MIXES), default="new", help="made-up note mix: new (tries 2-5) or fair (try 6)")
+    ap.add_argument("--pick", choices=("r1", "r1r2"), default="r1", help="checkpoint pick: R1 first (tries 1-5) or R1 and R2")
     ap.add_argument("--lr", type=float, default=None)
     ap.add_argument("--epochs", type=float, default=None)
     ap.add_argument("--save-every", type=int, default=None)
@@ -131,7 +146,8 @@ def main() -> int:
     key = "train" if a.shuffle else None
 
     examples = history_examples2(train_recs, handbook, key, notebook_for)
-    fakes = augmented2(train_recs, handbook, nb.lines, a.augment, seed, key) if a.augment else []
+    fakes = augmented2(train_recs, handbook, nb.lines, a.augment, seed, key, MIXES[a.mix]) if a.augment else []
+    sentences = sentence_counts([fk for _, fk in made_up(train_recs, a.augment, seed, MIXES[a.mix])]) if a.augment else {}
     examples += [ex for ex in fakes for _ in range(a.oversample_fake)]
 
     from transformers import AutoTokenizer
@@ -144,8 +160,9 @@ def main() -> int:
     labels: dict[str, int] = {}
     for ex in kept:
         labels[ex.label] = labels.get(ex.label, 0) + 1
-    stats = {"name": a.name, "rank": a.rank, "shuffle": a.shuffle, "notebook": a.notebook, "augment": a.augment,
-             "oversample_fake": a.oversample_fake, "examples": len(examples), "kept": len(kept),
+    stats = {"name": a.name, "rank": a.rank, "shuffle": a.shuffle, "notebook": a.notebook, "augment": a.augment, "mix": a.mix, "pick": a.pick,
+             "made_up_kinds": {k: sum(1 for ex in fakes if ex.kind == k) for k in sorted({ex.kind for ex in fakes})},
+             "made_up_sentences": sentences, "oversample_fake": a.oversample_fake, "examples": len(examples), "kept": len(kept),
              "dropped_for_length": dropped, "dropped_pct": round(100 * dropped / max(1, len(examples)), 2),
              "longest_tokens": longest, "labels": dict(sorted(labels.items()))}  # fmt: skip
     print(json.dumps(stats), flush=True)
@@ -187,7 +204,8 @@ def main() -> int:
             ev["obey"] = obey_eval(ranker, pick_cases, handbook, nb)
         evals.append(ev)
         print(json.dumps(ev), flush=True)
-    best = max(evals, key=score)
+    best = max(evals, key=lambda ev: score(ev, a.pick))
+    passed = [ev["step"] for ev in evals if passes(ev, a.pick)]
     best_dir = copy_adapter(Path(best["adapter"]), out / "best")
     ranker.load_adapter_weights(str(best_dir))
     test = obey_eval(ranker, test_cases, handbook, nb)
@@ -200,6 +218,8 @@ def main() -> int:
         "obey_by_kind": test["obey_by_kind"],
         "obey_by_kind_range95": {k: wilson(*map(int, v.split("/"))) for k, v in test["obey_by_kind"].items()},
         "dev_n": best["sorted"]["all_n"], "train_minutes": minutes, "iters": result["iters"],
+        "pick_rule": a.pick, "pick_passing_steps": passed,
+        "pick_note": "" if passed else f"no checkpoint passes {a.pick} on dev: took the best obey - fooled on the pick set",
         "label_A_pct_sorted": best["sorted"]["label_A_pct"], "label_A_pct_shuffled": best["shuffled"]["label_A_pct"],
     }  # fmt: skip
     gates["pass"] = {

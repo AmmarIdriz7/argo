@@ -2,7 +2,7 @@
 
 With a weak charger (27 W) the battery drains slowly under GPU load even on AC power. Every 60 s this reads
 `pmset -g batt`. At or below --low percent it sends SIGSTOP to the running job processes (scripts/run.py,
-scripts/train_brain2.py, scripts/obey_compare.py and their children), so the idle laptop can charge. At or above
+scripts/train_brain2.py, scripts/obey_compare.py, scripts/obey_checkpoints.py and their children), so the idle laptop can charge. At or above
 --high percent it sends SIGCONT. A paused job loses nothing; it continues where it stopped. Logs to
 runs/ext/battery.log.
 
@@ -23,7 +23,8 @@ from pathlib import Path
 import psutil
 
 ROOT = Path(__file__).resolve().parents[1]
-JOB_MARKERS = ("scripts/run.py", "scripts/train_brain2.py", "scripts/obey_compare.py", "mlx_lora.py")
+JOB_MARKERS = ("scripts/run.py", "scripts/train_brain2.py", "scripts/obey_compare.py", "scripts/obey_checkpoints.py",
+               "mlx_lora.py")
 
 
 def battery() -> tuple[int, bool]:
