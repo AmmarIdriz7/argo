@@ -24,14 +24,21 @@
      ARGO.world.sail(ship, ["TRNEM", "NLRTM", "TRALI"]) -> Promise. The ship leaves its spot and sails along the
        sea paths (1.2 to 3 s), then the promise resolves. The state is not changed: the caller then renders the
        next state (for example the fleet of the next email). With ?static=1 or reduced motion it resolves at once.
+     With animate, a new cursor glides in from the top of the map (0.6 s), and a barrier that comes or goes
+       blinks first (0.9 s).
      ARGO.world.stop()   ends every animation now (a sail promise resolves) and draws the static picture.
+     ARGO.world.busy()   true while something moves (camera, ship, cursor, barrier).
      ARGO.world.start()  starts the slow sea shimmer and bobbing (twice a second). Never with ?static=1.
+
+   Two ports in one map cell (Aliaga and Nemrut Bay) that both get a label share one label: "Aliaga / Nemrut Bay".
 
    Questions to the data:
      ARGO.world.fleetAt(rid)  -> {ship: {port, free, busy}}   where each ship is free (the fleet table Argo sees)
      ARGO.world.closedAt(rid) -> ["EGALY"]                     ports closed by public news at that email
      ARGO.world.path(a, b)    -> [[x, y], ...]                 sea path from dock to dock (cached)
      ARGO.world.checkPaths()  -> {pairs, missing}              every pair the stream needs has a sea path
+     ARGO.world.screenOf(code) -> {x, y}   where a port is in the map box, for the camera the last render asked for
+     ARGO.world.cursorColor(system) -> "--gold"   the colour of the cursor of a system
    Mouse: ARGO.world.hitTest(x, y) -> {kind: "ship" | "port", id} or null. Hover shows a gold frame and the port
      name; a click opens a card (ship or port). ARGO.world.hooks.hover / .pick (functions of hit) let ui.js listen;
      if hooks.pick returns true, no card opens. ARGO.world.light(shipId) lights a ship from outside (table row).
@@ -191,6 +198,7 @@ ARGO.world = (function () {
   var cv, ctx, box, labelsEl, legendEl, S = 2, VW = 0, VH = 0;
   var cam = { cx: W / 2, cy: H / 2, z: 1 }, target = null, glide = null, sailing = null;
   var state = {}, frame = 0, timer = null, raf = 0, hits = [], hover = null, lit = null, cardEl = null;
+  var cursorIn = null, blink = null;   // the cursor glide and the barrier blink: {t0, ms, e} while they run
   var landImg = {}, C = {};
 
   function col(name) { return ARGO.sprites.color(name); }
@@ -420,12 +428,15 @@ ARGO.world = (function () {
       var mine = (state.cursors || []).filter(function (c) { return c.ship === sh.id; });
       mine.forEach(function (c, k) {
         var spr = ARGO.sprites.get('cursor', { swap: { C: c.color || CURSOR_COLORS[c.system] || '--gold' }, flip: sh.side > 0 });
-        var x = sh.side > 0 ? sh.x + sh.w + (1 + 9 * k) * S : sh.x - (9 + 9 * k) * S;
-        blit(spr, x, sh.y);
+        var x = sh.side > 0 ? sh.x + sh.w + (1 + 9 * k) * S : sh.x - (9 + 9 * k) * S, y = sh.y;
+        if (cursorIn) { var e = cursorIn.e; x = VW / 2 + (x - VW / 2) * e; y = -10 * S + (y + 10 * S) * e; }
+        blit(spr, x, y);
       });
     });
-    closed.forEach(function (code) {   // barriers on top of everything else
-      if (portRects[code]) { var p = portXY(code, o, z); blit(ARGO.sprites.get('barrier'), p.x - 6 * S, p.y - S); }
+    var bars = closed.slice(), on = !blink || Math.floor(blink.t / 150) % 2 === 1;
+    if (blink) bars = bars.filter(function (c) { return blink.codes.indexOf(c) < 0; }).concat(on ? blink.codes : []);
+    bars.forEach(function (code) {   // barriers on top of everything else
+      if (M.ports[code]) { var p = portXY(code, o, z); blit(ARGO.sprites.get('barrier'), p.x - 6 * S, p.y - S); }
     });
     var sel = state.selected || {};
     place.ships.forEach(function (sh) {
@@ -451,11 +462,14 @@ ARGO.world = (function () {
     var rank = { load: 0, discharge: 1 };
     var codes = Object.keys(focus).concat(closed.filter(function (c) { return !focus[c]; }));
     codes.sort(function (a, b) { return ((rank[focus[a]] !== undefined ? rank[focus[a]] : 2) - (rank[focus[b]] !== undefined ? rank[focus[b]] : 2)) || (a < b ? -1 : 1); });
+    var cellOf = function (c) { return M.ports[c].cell.join(','); }, joined = {};
     codes.forEach(function (code) {
-      if (!layout.portRects[code]) return;
+      if (!layout.portRects[code] || joined[code]) return;
+      var mates = codes.filter(function (c) { return c !== code && cellOf(c) === cellOf(code); });   // the same map cell
+      mates.forEach(function (c) { joined[c] = true; });
       var el = document.createElement('div');
       el.className = 'plabel ' + (closed.indexOf(code) >= 0 ? 'closed' : (focus[code] || ''));
-      el.textContent = portName(code) + (closed.indexOf(code) >= 0 ? ' (closed)' : '');
+      el.textContent = [code].concat(mates).map(portName).join(' / ') + (closed.indexOf(code) >= 0 ? ' (closed)' : '');
       labelsEl.appendChild(el);
       var w = el.offsetWidth, h = el.offsetHeight, p = portXY(code, layout.o, layout.z);
       var off = M.ports[code].label, side = seaDir(code).x >= 0 ? 1 : -1;
@@ -533,9 +547,20 @@ ARGO.world = (function () {
   // ---------- render, animation, timers ----------
   function render(st, how) {
     if (st !== state) closeCard();   // the same state again (after a resize or the fonts) keeps an open card
+    var before = state;
     state = st || {};
     target = cameraFor(state.camera);
     var go = how && how.animate && !reduced() && VW;
+    cursorIn = null; blink = null;
+    if (go) {
+      var had = (before.cursors || []).map(function (c) { return c.ship + c.system; }).join();
+      if ((state.cursors || []).length && (state.cursors || []).map(function (c) { return c.ship + c.system; }).join() !== had)
+        cursorIn = { t0: performance.now(), ms: 600, e: 0 };
+      var was = before.closed || [], now = state.closed || [];
+      var changed = now.filter(function (c) { return was.indexOf(c) < 0; }).concat(was.filter(function (c) { return now.indexOf(c) < 0; }));
+      if (changed.length) blink = { codes: changed, t0: performance.now(), ms: 900, t: 0 };
+    }
+    if (cursorIn || blink) loop();
     if (go && (target.z !== cam.z || Math.abs(target.cx - cam.cx) > 0.5 || Math.abs(target.cy - cam.cy) > 0.5)) {
       glide = { from: Object.assign({}, cam), t0: performance.now(), ms: 700 };
       loop();
@@ -552,6 +577,12 @@ ARGO.world = (function () {
         cam = { cx: f.cx + (target.cx - f.cx) * e, cy: f.cy + (target.cy - f.cy) * e, z: Math.exp(Math.log(f.z) + (Math.log(target.z) - Math.log(f.z)) * e) };
         if (t >= 1) { glide = null; cam = Object.assign({}, target); }
       }
+      if (cursorIn) {
+        var tc = Math.min(1, (now - cursorIn.t0) / cursorIn.ms);
+        cursorIn.e = 1 - Math.pow(1 - tc, 3);
+        if (tc >= 1) cursorIn = null;
+      }
+      if (blink) { blink.t = now - blink.t0; if (blink.t >= blink.ms) blink = null; }
       if (sailing) {
         var s = sailing, d = Math.min(s.total, (now - s.t0) / s.ms * s.total), k = 0;
         while (k < s.cum.length - 2 && s.cum[k + 1] < d) k++;
@@ -560,7 +591,7 @@ ARGO.world = (function () {
         if (d >= s.total) { sailing = null; s.done(); }
       }
       paint(!glide);
-      if (glide || sailing) raf = requestAnimationFrame(step);
+      if (glide || sailing || cursorIn || blink) raf = requestAnimationFrame(step);
     });
   }
   function sail(ship, stops) {
@@ -580,7 +611,7 @@ ARGO.world = (function () {
   }
   function stop() {
     cancelAnimationFrame(raf);
-    glide = null;
+    glide = null; cursorIn = null; blink = null;
     if (target) cam = Object.assign({}, target);
     if (sailing) { var s = sailing; sailing = null; s.done(); }
     paint(true);
@@ -588,7 +619,7 @@ ARGO.world = (function () {
   function start() {   // shimmer and bobbing, twice a second at most; never with ?static=1
     if (timer || opt('static')) return;
     timer = setInterval(function () {
-      if (document.hidden || glide || sailing) return;
+      if (document.hidden || glide || sailing || cursorIn || blink) return;
       frame ^= 1; paint(false);
     }, 500);
   }
@@ -665,6 +696,9 @@ ARGO.world = (function () {
     fleetAt: fleetAt, closedAt: closedAt, path: path, checkPaths: checkPaths,
     hitTest: hitTest, light: light, openCard: openCard, closeCard: closeCard,
     hooks: { hover: null, pick: null }, order: ORDER, fmtDay: fmtDay, portName: portName,
+    busy: function () { return !!(glide || sailing || cursorIn || blink); },
+    cursorColor: function (sys) { return CURSOR_COLORS[sys] || '--gold'; },
+    screenOf: function (code) { var c = target || cam, p = portXY(code, offset(c), c.z); return { x: p.x, y: p.y }; },
     camera: function () { return Object.assign({}, cam); }
   };
 })();

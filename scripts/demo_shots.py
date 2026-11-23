@@ -10,6 +10,7 @@ on this laptop at the same time, rule 13). Then open the pictures and look at th
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -53,7 +54,10 @@ SHOTS: list[tuple[str, str, tuple[int, int]]] = [
 EP = "mode=free&static=1&r=REQ-{}&s={}"
 BEATS = {"01479": ["mail", "table", "answer", "reply", "note"], "01539": ["mail", "table", "filter", "answer", "reply"]}
 for _rid, _kinds in BEATS.items():
-    SHOTS += [(f"ep-{_rid}-filter-{i + 1}-{k}", EP.format(_rid, "filter") + f"&p={k}", (1280, 720)) for i, k in enumerate(_kinds)]
+    SHOTS += [
+        (f"ep-{_rid}-filter-{i + 1}-{k}", EP.format(_rid, "filter") + f"&p={k}", (1280, 720))
+        for i, k in enumerate(_kinds)
+    ]
 SHOTS += [
     ("ep-01539-filter-done", EP.format("01539", "filter"), (1280, 720)),
     ("ep-01539-filter-done-email", EP.format("01539", "filter") + "&tab=email", (1280, 720)),
@@ -68,6 +72,20 @@ SHOTS += [
     ("ep-01539-filter-done-big", EP.format("01539", "filter"), (1920, 1080)),
     ("ep-01573-filter-filter-big", EP.format("01573", "filter") + "&p=filter", (1920, 1080)),
 ]
+
+
+# step 4: every story beat at 1280 x 720, named in story order (story-c2-b09), and three key beats at 1920 x 1080.
+# The list of beats is read from viewer/demo/data.js.
+def story_shots() -> list[tuple[str, str, tuple[int, int]]]:
+    js = (REPO / "viewer/demo/data.js").read_text()
+    chapters = json.loads(js[js.index("{") : js.rindex("}") + 1])["story"]["chapters"]
+    out = [(f"story-c{c}-b{b + 1:02d}", f"c={c}&b={b + 1}&static=1", (1280, 720))
+           for c, ch in enumerate(chapters) for b in range(len(ch["beats"]))]  # fmt: skip
+    return out + [(f"story-big-c{c}-b{b:02d}", f"c={c}&b={b}&static=1", (1920, 1080)) for c, b in BIG]
+
+
+BIG = [(2, 9), (3, 9), (6, 2)]  # the filter at work, the compare strip of the closed port, the bar chart
+SHOTS += story_shots()
 
 
 def chrome_cmd(url: str, size: tuple[int, int], png: Path) -> list[str]:

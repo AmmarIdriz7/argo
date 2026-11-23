@@ -8,6 +8,7 @@
 world: {key: ext-1, dir: data/worlds/ext-1, name: "Argo Bulk, world ext-1"}
 world2: {key: ext-seed2, dir: data/worlds/ext-seed2, name: "Argo Bulk, world ext-seed2 (the repeat world: same company, new emails)"}
 model_from: filter      # meta.model is the base model of this system's run
+story: configs/demo_story.yaml   # chapters, beats and glossary; numbers in its texts are filled by the builder
 
 # The systems of plan section 5.2. log: the page replays its log.jsonl (decisions, replies, notebook).
 systems:

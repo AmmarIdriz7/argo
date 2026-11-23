@@ -61,3 +61,14 @@ For Ammar: the demo build goes on anyway, it needs little memory. But the laptop
   - For the polish step: with 7 or 8 ships the chosen row can scroll out of view (the compare chip still names it); the labels of Aliaga and Nemrut Bay overlap (same map cell); notebook examples are shown word for word, so run words like "ballast" appear there.
   - Not checked: real key presses, the sailing animation by eye, Safari.
 - 03:04 step 4 start (story config and its checks, story player, charts, all 7 chapters; static first, then animation).
+- 03:37 step 4 done (agent took 30 minutes). **Step 4 gate passed: from here a demo exists.** Checked by the lead: `make demo` 276 checks passed and two builds give the same bytes; self-test `ok` for items 1 to 7; `make check` 351 passed; the lead looked at all 67 beat pictures (as 8 contact sheets of 9).
+  - Decision: the story has 67 beats, not "about 45". The beat list of the plan already has about 63, and two short "mail + answer + reply" beats became two beats each, so Argo's answer is on screen before the reply.
+  - Decision: counts in the story text are written as placeholders like `{a of b}`; they go through the too-few helper. Raw story text may not hold a `%` sign at all. The glossary is checked the same way.
+  - Decision: the story code is its own module, `src/argo/eval/demo_story.py` (226 lines). Python for the demo is now 841 lines (the aim was under 600).
+  - Decision: Aliaga and Nemrut Bay share one map cell, so they get one label, "Aliaga / Nemrut Bay".
+  - Decision: chart colours: the calculator is ink (the bar to beat), the others teal and orange; names and values are always text, because teal and orange alone have low contrast.
+  - Decision: the montage of chapter 4 shows all 16 replies at once, each with date, customer and the exact words.
+  - Wording changed against the plan's draft: chapter 6 says the cost of no replay "came from week 6" instead of "all in one week"; each chapter title got a short second line.
+  - For the polish step: title and end cards are small on a big empty screen; in chapter 5 the first beats show the fleet of 1 Oct ("14 ships") and an empty side panel; with 7 ships row A is half hidden under the table head (chapter 3); with 14 dots the dialogue text wraps early.
+  - **Not checked: that animations end by themselves.** Headless Chrome with virtual time does not run the frame timer. Step 6 adds a check for this.
+- 03:37 step 5 start (free play, scores, About, compare strip everywhere).

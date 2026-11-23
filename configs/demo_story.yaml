@@ -1,0 +1,263 @@
+# The story of the demo "Argo Harbor" (docs/plans/demo-map.md, sections 5.4, 5.5 and 6.8).
+# Read by src/argo/eval/demo_story.py, which writes it into viewer/demo/data.js with every text filled in.
+#
+# NO NUMBERS HERE. A result is always a placeholder, for example {calc.stream.top1} or {calc.change.port_closure}.
+# The builder fills it from the run files. A typed % or "12 of 30" stops the build. Dates and week numbers are fine.
+# Counts "a of n" are written {a of n} (or {x} when x has right and n): then n below 20 gets "too few to trust".
+# The list of placeholders is at the top of src/argo/eval/demo_story.py.
+#
+# A beat:
+#   kind:  title | say | mail | table | filter | answer | reply | note | event | compare | montage | chart | end
+#   text, small:  the words in the dialogue box (or on the card). For mail ... note without text, the words come
+#                 from the data (the episode builder in viewer/demo/js/episode.js), for example "I suggest X, line A."
+#                 A reply always shows the exact words of the person from the run log.
+#   who:   narrator | argo | person | calculator | robot | notebook | brain   (the face in the dialogue box)
+#   rid:   the email (kept for the next beats of the chapter);  system: who answers (default filter)
+#   news:  NEWS-... or DOC-... for event and note beats;  fit: ports for the camera
+#   systems: for compare, montage and chart;  lock: the narrator tells a hidden thing ("Argo cannot see this")
+# Every beat keeps what the earlier beats of its chapter put on the screen.
+
+chapters:
+  - id: start
+    title: "Argo Harbor"
+    beats:
+      - kind: title
+        title: "ARGO HARBOR"
+        text: "A replay of our experiments. Every answer here was given in a real run."
+        small: "Press → or click."
+      - kind: say
+        text: "This is Argo Bulk. A made-up shipping company with {fleet.start} ships."
+        small: "Each ship is drawn at the port where it is free."
+      - kind: say
+        tab: email
+        rid: REQ-01475
+        text: "Customers send cargo requests by email. Someone has to pick a ship for each one."
+      - kind: say
+        tab: ships
+        who: argo
+        text: "Argo is an AI assistant. It suggests the ship. A person accepts or corrects it."
+      - kind: say
+        text: "The world keeps changing. So Argo has to keep learning. It has two memories."
+      - kind: say
+        tab: notebook
+        text: "The notebook: notes it reads with every email. The brain: the model's weights. They change only by training."
+        faces:
+          - {face: notebook, label: "The notebook", text: "Notes Argo reads with every email. Easy to add, easy to retire."}
+          - {face: brain, label: "The brain", text: "The weights of the model. They change only by training."}
+
+  - id: job
+    title: "1 · The job"
+    beats:
+      - kind: title
+        title: "1 · The job"
+        text: "One email. One ship. One person who checks."
+      - kind: mail
+        rid: REQ-01475
+        text: "1 October. A broker writes for Maghreb Milling. Wheat from Gdansk to Rades and Damietta."
+      - kind: table
+        text: "A calculator lists the ships that can do it. Best money first. Line A earns most."
+      - kind: answer
+      - kind: reply
+      - kind: say
+        who: calculator
+        text: "Most days line A is right. Always taking line A is right on {calc.stream.top1} of the {calc.stream.n} emails."
+        small: "That is our bar to beat. We call it the calculator."
+      - kind: say
+        text: "Tip: you can click any ship or port on the map."
+        small: "Words with a dotted line have a short explanation. Point at them."
+
+  - id: correction
+    title: "2 · A correction"
+    beats:
+      - kind: title
+        title: "2 · A correction"
+        text: "The person explains why Argo was wrong. Does Argo learn it?"
+      - kind: mail
+        rid: REQ-01479
+        text: "The same day. Anatolia Steel wants scrap steel moved from Rotterdam to Turkey."
+      - kind: table
+      - kind: answer
+      - kind: reply
+      - kind: note
+        text: "Argo writes the rule into its notebook."
+      - kind: mail
+        rid: REQ-01539
+        text: "Six days later. The same customer asks again."
+      - kind: table
+      - kind: filter
+      - kind: answer
+      - kind: reply
+      - kind: compare
+        systems: [calc, reads]
+        text: "The calculator took {calc.ship}. {calc.verdict}. The small model had the same note in its prompt. It took {reads.ship}. {reads.verdict}."
+      - kind: say
+        who: robot
+        text: "This is our main finding. The notebook holds the right lesson. But our small model does not follow it reliably."
+        small: "In a separate test with made-up notes it followed the note in {obey} cases."
+      - kind: say
+        pulse: true
+        text: "So here simple code applies the notes before the model answers. We call this version notebook + simple code."
+        small: "We built it after our first results. That is why it is marked EXTRA."
+
+  - id: closure
+    title: "3 · A port closes"
+    beats:
+      - kind: title
+        title: "3 · A port closes"
+        text: "News changes the world overnight."
+      - kind: event
+        news: NEWS-0067
+        fit: [EGALY, EGDAM, TRMER, TRISK, TRALI]
+        text: "{event.closure.day}. The news says: Alexandria is closed."
+      - kind: note
+        news: NEWS-0067
+        text: "The news goes into the notebook as a fact."
+      - kind: mail
+        rid: REQ-01573
+        text: "13 October. Cement from Alexandria to Onne."
+      - kind: table
+      - kind: filter
+      - kind: answer
+      - kind: reply
+      - kind: compare
+        systems: [calc, once, reads]
+        text: "The calculator, the trained model and the small model with the notebook all took {calc.ship}. The person had to say:"
+        small: "\"{calc.reply}\""
+      - kind: say
+        text: "Emails where the closed port decides: {filter.change.port_closure.n}."
+        small: "Right answers: calculator {calc.change.port_closure}, small model with notebook {reads.change.port_closure}, notebook + simple code {filter.change.port_closure}."
+      - kind: event
+        news: NEWS-0076
+        fit: [EGALY, EGDAM, TRMER, TRISK, TRALI]
+        text: "{event.reopen.day}. The port opens again."
+      - kind: note
+        news: NEWS-0076
+        text: "Argo retires the old note. Forgetting on purpose is part of learning."
+      - kind: answer
+        rid: REQ-01811
+        small: "The same day: cement from Alexandria to Onne again. Argo offers a ship."
+      - kind: reply
+
+  - id: habit
+    title: "4 · The habit nobody says out loud"
+    beats:
+      - kind: title
+        title: "4 · The habit nobody says out loud"
+        text: "Some rules are never written down."
+      - kind: say
+        lock: true
+        fit: [BRSSZ, BRPNG, BRRIG]
+        tab: notebook
+        rid: REQ-01616
+        text: "From {event.no_scrubber.day}, Parana Grains takes no ships with a scrubber. Nobody writes it down."
+        small: "A scrubber is a cleaning system for the ship's exhaust."
+      - kind: mail
+        rid: REQ-01616
+      - kind: table
+        highlight: scrubber
+        small: "Look at the scrubber column."
+      - kind: answer
+      - kind: reply
+      - kind: note
+        text: "No reason given. Argo can only keep it as an example."
+      - kind: answer
+        rid: REQ-01630
+        small: "The same afternoon. Parana Grains again, soybeans this time."
+      - kind: reply
+      - kind: montage
+        montage: silent
+        system: filter
+        fit: [BRSSZ, BRPNG, BRRIG]
+        text: "It happens {silent.n} times in {meta.stream.weeks} weeks."
+        small: "Each card is one reply to notebook + simple code that only says \"No. Take ...\"."
+      - kind: say
+        text: "Emails where this habit decides: {filter.change.no_scrubber.n}."
+        small: "Right answers: calculator {calc.change.no_scrubber}, small model with notebook {reads.change.no_scrubber}, notebook + simple code {filter.change.no_scrubber}, retrained weekly {replay.change.no_scrubber}."
+      - kind: say
+        who: brain
+        text: "No version learned it. A habit like this is a pattern, not a rule. It should go into the brain."
+
+  - id: retrain
+    title: "5 · Retraining the brain"
+    beats:
+      - kind: title
+        title: "5 · Retraining the brain"
+        text: "Learning in the weights, and what it can break."
+      - kind: say
+        who: brain
+        text: "One version retrains the model every week on the new corrections."
+      - kind: say
+        who: brain
+        text: "The risk: training only on new emails can damage what the model already knew."
+        small: "The usual fix is replay: mix old emails into the training."
+        faces:
+          - {face: brain, label: "With replay", text: "Each week it trains on the new corrections and on old emails."}
+          - {face: brain, label: "No replay", text: "Each week it trains on the new corrections only."}
+      - kind: chart
+        chart: weeks
+        systems: [calc, replay, noreplay]
+        week: 6
+        text: "Right answers per week. Look at week 6."
+        small: "One point per week. Point at a dot for its numbers."
+      - kind: montage
+        montage: week6
+        requests: [REQ-01806, REQ-01812, REQ-01813]
+        systems: [noreplay, replay]
+        text: "Week {week6.week}. Without replay the model took line B on {week6.noreplay.line_b of week6.nonauto} emails."
+        small: "Three of them. The person had to correct it each time."
+      - kind: say
+        text: "That week: {week6.noreplay.right of week6.n} right without replay, {week6.replay.right of week6.n} with replay."
+        small: "One week later it was normal again."
+      - kind: say
+        text: "We ran everything again in a second world with new emails. There it did not happen: {world2.paired.replay_vs_noreplay.diff} points."
+        small: "Range {world2.paired.replay_vs_noreplay.range}, on {world2.paired.replay_vs_noreplay.n} emails: {world2.paired.replay_vs_noreplay.clear}. So we call it one event, not a proven effect."
+
+  - id: found
+    title: "6 · What we found"
+    beats:
+      - kind: title
+        title: "6 · What we found"
+        text: "Three findings and their limits."
+      - kind: chart
+        chart: bars
+        systems: [base, calc, once, reads, filter, replay, noreplay, both]
+        ceiling: ceiling
+        text: "Right answers on the {meta.n} stream emails of world 1."
+        small: "The thin line on each bar is its range. The dashed line is the ceiling."
+      - kind: say
+        focus: [filter, calc]
+        text: "One. The notebook collects the right lessons. Notebook + simple code gets {paired.filter_vs_calc.diff} points over the calculator."
+        small: "Range {paired.filter_vs_calc.range}, {paired.filter_vs_calc.clear}. In the second world: {world2.paired.filter_vs_calc.diff} (range {world2.paired.filter_vs_calc.range}), {world2.paired.filter_vs_calc.clear}."
+      - kind: say
+        who: robot
+        focus: [reads, calc]
+        text: "Two. Our small model does not follow its notebook. With the notebook in its prompt it gets {reads.stream.top1}. The calculator gets {calc.stream.top1}."
+        small: "Right answers: {reads.stream} and {calc.stream}. The difference: {paired.reads_vs_calc.diff} points (range {paired.reads_vs_calc.range})."
+      - kind: say
+        who: brain
+        focus: [replay, noreplay]
+        text: "Three. Retraining without replay cost {paired.replay_vs_noreplay.abs} points in world 1. It came from week 6. It did not repeat in world 2."
+        small: "Range {paired.replay_vs_noreplay.range}, on {paired.replay_vs_noreplay.n} emails."
+      - kind: say
+        text: "Limits: one made-up company. Pretend data, not yet checked by shipping experts. A small model ({meta.model}) on a laptop."
+      - kind: end
+        title: "Now try it yourself."
+        text: "Every email of the replay, every version of Argo, and where each number comes from."
+        buttons:
+          - {mode: free, label: "Free play"}
+          - {mode: person, label: "Play as the person"}
+          - {mode: about, label: "About the numbers"}
+
+# One sentence for each word of plan 6.8. The page shows it when you point at the word.
+glossary:
+  - {term: empty trip, text: "The trip a ship makes without cargo to the port where it loads (shipping people say ballast)."}
+  - {term: loading window, text: "The days in which the cargo must be loaded (shipping people say laycan)."}
+  - {term: the person, text: "The human who works with Argo and accepts or corrects each answer (the operator)."}
+  - {term: right answers, text: "How often the ship Argo chose first was the right ship (top-1 accuracy)."}
+  - {term: range, text: "Where the true value probably lies, from resampling the emails (a confidence interval)."}
+  - {term: too few to trust, text: "Fewer than 20 emails: the number can change a lot by chance."}
+  - {term: scrubber, text: "A cleaning system for the exhaust of a ship. Some customers do not want ships with one."}
+  - {term: line A, text: "The first line of the ship table: the ship with the best money for this cargo."}
+  - {term: replay, text: "Mixing old emails into each new training round, so the model does not forget what it knew."}
+  - {term: extra, text: "A version of Argo we built after our first results, so it was not in the plan."}
+  - {term: automatic email, text: "An email no ship of ours can do. The answer is \"no ship\" without asking Argo."}

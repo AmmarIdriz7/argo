@@ -358,8 +358,9 @@ def hidden_keys(x, path: str = "") -> list[str]:
 
 
 def build(runs_dir: Path | str, cfg: dict, config_hash: str = "", course: Course | None = None,
-          ids: list[str] | None = None) -> dict:  # fmt: skip
-    """All of data.js as one dict (plan section 7.2, without the story part). `ids`: a few stream emails (tests)."""
+          ids: list[str] | None = None, story: dict | None = None) -> dict:  # fmt: skip
+    """All of data.js as one dict (plan section 7.2). `ids`: a few stream emails (tests). `story`: the content of
+    configs/demo_story.yaml; its texts are filled from the data (src/argo/eval/demo_story.py)."""
     runs_dir = Path(runs_dir)
     course = course or Course.from_world(REPO / cfg["world"]["dir"])
     version = course.manifest["version"]
@@ -400,6 +401,10 @@ def build(runs_dir: Path | str, cfg: dict, config_hash: str = "", course: Course
         data["world2"] = {"name": cfg["world2"]["name"], "world": c2.manifest["version"], "n": len(c2.ids("stream")),
                           "scores": {k: score_data(r[1], r[3]) for k, r in runs2.items()},
                           "paired": paired_data({k: r[0] for k, r in runs2.items()}, cfg.get("world2_paired", []), c2)}  # fmt: skip
+    if story:
+        from argo.eval.demo_story import build_story  # it imports right_of from here
+
+        data["story"] = build_story(story, data)
     bad = hidden_keys(data)
     if bad:
         raise ValueError(f"hidden keys in the demo data: {bad[:5]}")
@@ -420,7 +425,8 @@ def main(argv: list[str] | None = None) -> None:
     a = ap.parse_args(argv)
     cfg_path = Path(a.config)
     cfg = yaml.safe_load(cfg_path.read_text())
-    data = build(a.runs, cfg, hashlib.sha256(cfg_path.read_bytes()).hexdigest()[:12])
+    story = yaml.safe_load((REPO / cfg["story"]).read_text()) if cfg.get("story") else None
+    data = build(a.runs, cfg, hashlib.sha256(cfg_path.read_bytes()).hexdigest()[:12], story=story)
     n = check(data, cfg.get("expect", {}))
     print(f"{n} checks passed")
     if not a.check_only:

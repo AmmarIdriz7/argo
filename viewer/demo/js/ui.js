@@ -29,8 +29,16 @@
              lamp: "off" | "green" | "red" (Argo only), name: text instead of the usual name,
              text, small (a smaller second line), lock: true (a lock and "Argo cannot see this")}
      dots:  {i: 2, n: 6} or null      progress dots in the dialogue box
-     card:  {title, text, small, icon: "newspaper" | "memo" | "lock" | "envelope"} or null   a card over the map
+     card:  {title, text, small, icon: "newspaper" | "memo" | "lock" | "envelope", place: "top" (a strip at the top
+             of the map), faces: [{face: "notebook", label, text}]} or null   a card over the map
+     cover: {title, text, small, buttons: [{mode, label}]} or null   a card over the whole screen (story title and
+             end; a button calls ARGO.ui.hooks.mode(mode))
+     chart: {type: "weeks" | "bars", systems: [...], week, ceiling} or null   a chart over the map (js/charts.js)
+     pops:  {title, items: [{head, text, mark: "RIGHT" | "WRONG" | null, lines: [...]}], counter} or null
+             small notes over the map (the montage of the story)
    }
+   The story adds to `say`: extra: ["Notebook + simple code"] (an EXTRA tag right after that name in the text),
+   and to the notebook state: retiredNow: [entry ids] (retired at this moment: shown first, struck through).
 
    Score before feedback (plan rule 6): every element that shows right or wrong has the class "verdict"
    (right row, WRONG tag, stamps ACCEPTED and CHANGED, compare chips, Argo's lamp in colour). Before a reply
@@ -42,6 +50,7 @@
      ARGO.ui.showTab("ships")                open a tab by hand (keys E, T, N)
      ARGO.ui.closeCard()                     close the card (Esc)
      ARGO.ui.hooks.mode = fn(name)           the mode buttons of the top bar call this ("story", "free", ...)
+     ARGO.ui.hooks.finish = fn() -> bool     next() calls it first: it ends running animations (true if there were)
      ARGO.ui.setMode(name)                   light the mode button
      ARGO.ui.current()                       the state on screen now
      ARGO.ui.tips(element)                   glossary tooltips for the words in an element
@@ -59,7 +68,7 @@ ARGO.ui = (function () {
   var SHORT = { calc: 'Calculator', once: 'Trained once', reads: 'Reads notebook', filter: 'Notebook + code', replay: 'Weekly, replay', noreplay: 'Weekly, no replay' };
   var WHY = { max_age: 'too old', named_ship: 'ship named in a note', port_closed: 'port closed', customer_blocked: 'customer blocked' };
   var GROUPS = [['fact', 'Facts'], ['rule', 'Rules'], ['example', 'Examples']];
-  var state = null, typing = null, control = { next: null, back: null }, hooks = { mode: null };
+  var state = null, typing = null, control = { next: null, back: null }, hooks = { mode: null, finish: null };
   var POS = {};
   W.order.forEach(function (rid, i) { POS[rid] = i; });
 
@@ -89,6 +98,8 @@ ARGO.ui = (function () {
     dialogue(state.say || {}, how.animate && !reduced());
     dots(state.dots);
     card(state.card);
+    cover(state.cover);
+    layers(state);
   }
 
   // ---------- top bar ----------
@@ -112,15 +123,22 @@ ARGO.ui = (function () {
   function panel(p) {
     p = p || {};
     var tab = p.tab || 'email', body = $('tabbody');
-    [].forEach.call(document.querySelectorAll('#side .tab'), function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
+    [].forEach.call(document.querySelectorAll('#side .tab'), function (b) { b.classList.toggle('on', !p.numbers && b.dataset.tab === tab); });
     body.textContent = '';
     body.scrollTop = 0;
+    if (p.numbers) {   // a chart is on the map: its numbers as a table here
+      $('nbcount').textContent = '-';
+      ARGO.charts.table(body, p.numbers);
+      compareStrip(null);
+      tips(body);
+      return;
+    }
     var nb = notebookLists(p.notebook);
     $('nbcount').textContent = nb ? String(nb.active.length) : '-';
     // the Notebook tab glows when a note fired or a new one came in, and the tab is not open
     var ping = p.notebook && ((p.notebook.fired || []).length || (p.notebook.fresh || []).length);
     document.querySelector('#side .tab[data-tab="notebook"]').classList.toggle('ping', !!ping && tab !== 'notebook');
-    if (!p.rid) add(body, 'p', 'hint', 'The email, the ship table and the notebook appear here.');
+    if (!p.rid && !(tab === 'notebook' && nb)) add(body, 'p', 'hint', 'The email, the ship table and the notebook appear here.');
     else if (tab === 'email') emailTab(body, p.rid);
     else if (tab === 'ships') shipsTab(body, p.rid, p.table || {});
     else notebookTab(body, p.notebook, nb);
@@ -132,6 +150,13 @@ ARGO.ui = (function () {
     if (!keys.length && body.querySelector('.srow.removed')) keys = [body.querySelector('.srow.removed')];
     var low = Math.max.apply(null, keys.map(function (k) { return k.offsetTop + k.offsetHeight; }).concat([0]));
     if (low > body.clientHeight) body.scrollTop = low - body.clientHeight + 2 * ARGO.S;
+    var fresh = body.querySelector('.note .badge-new, .note.fired, .note.now');   // the notebook: the new or used note in view
+    if (fresh) { var nt = fresh.closest('.note'); if (nt.offsetTop + nt.offsetHeight > body.clientHeight) body.scrollTop = nt.offsetTop - 30 * ARGO.S; }
+    var head = body.querySelector('.shiphead'), cut = null;   // no row half hidden under the sticky head: scroll to a row edge
+    if (body.scrollTop && head) {
+      [].some.call(body.querySelectorAll('.ships .srow'), function (r) { return r.offsetTop >= body.scrollTop + head.offsetHeight - 1 && (cut = r); });
+      if (cut) body.scrollTop = cut.offsetTop - head.offsetHeight;
+    }
   }
   function showTab(tab) {
     if (!state || !state.panel) return;
@@ -238,6 +263,16 @@ ARGO.ui = (function () {
   function notebookTab(body, nb, lists) {
     if (!lists) { add(body, 'p', 'nonote', 'This version has no notebook.'); return; }
     add(body, 'div', 'hint', 'Argo reads these notes with every email. Newest first.');
+    var now = nb.retiredNow || [];
+    lists.retired.filter(function (e) { return now.indexOf(e.id) >= 0; }).forEach(function (e) {
+      add(body, 'h4', 'group', 'Retired now');
+      var it = add(body, 'div', 'note gone now');
+      var meta = add(it, 'div', 'meta');
+      add(meta, 'span', 'usednow', 'RETIRED');
+      add(meta, 'span', null, 'from the ' + ARGO.episode.origin(e));
+      add(it, 'div', 'ntext', e.text);
+    });
+    lists.retired = lists.retired.filter(function (e) { return now.indexOf(e.id) < 0; });
     function entry(parent, e, gone) {
       var it = add(parent, 'div', 'note' + (gone ? ' gone' : '') + ((nb.fired || []).indexOf(e.id) >= 0 ? ' fired' : ''));
       var meta = add(it, 'div', 'meta');
@@ -271,6 +306,7 @@ ARGO.ui = (function () {
     list.forEach(function (c) {
       var chip = add(box, 'div', 'chip verdict ' + (c.right ? 'ok' : 'bad'));
       var l1 = add(chip, 'div', 'l1');
+      if (c.cursor) l1.appendChild(ARGO.sprites.big(ARGO.sprites.get('cursor', { swap: { C: W.cursorColor(c.system) } }), ARGO.S));
       add(l1, 'span', 'sn', SHORT[c.system] || D.systems[c.system].name);
       if (D.systems[c.system].extra) l1.appendChild(extraTag());
       var l2 = add(chip, 'div', 'l2');
@@ -294,9 +330,28 @@ ARGO.ui = (function () {
     var say = $('say'), small = $('small');
     small.textContent = s.small || '';
     small.hidden = !s.small;
+    say.dataset.extra = (s.extra || []).join('|');
     if (animate && s.text) type(say, s.text);
-    else { say.textContent = s.text || ''; tips(say); }
+    else { say.textContent = s.text || ''; tips(say); extraTags(say); }
     tips(small);
+    small.dataset.extra = say.dataset.extra;
+    extraTags(small);
+  }
+  // an EXTRA tag right after the name of an extra system (the first time it appears in the box)
+  function extraTags(target) {
+    var names = (target.dataset.extra || '').split('|').filter(Boolean);
+    if (!names.length || $('dialogue').querySelector('.tag-extra')) return;
+    names.forEach(function (name) {
+      var walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT), node;
+      while ((node = walker.nextNode())) {
+        var i = node.nodeValue.toLowerCase().indexOf(name.toLowerCase());
+        if (i < 0) continue;
+        var rest = node.splitText(i + name.length);
+        rest.parentNode.insertBefore(document.createTextNode(' '), rest);
+        rest.parentNode.insertBefore(extraTag(), rest);
+        return;
+      }
+    });
   }
   function dots(d) {
     var box = $('dots'), out = [];
@@ -321,9 +376,14 @@ ARGO.ui = (function () {
     var t = typing;
     typing = null;
     if (!silent) { t.el.textContent = t.text; tips(t.el); }
+    extraTags(t.el);
     return true;
   }
-  function next() { if (finishTyping()) return; if (control.next) control.next(); }
+  function next() {
+    var busy = finishTyping();
+    if (hooks.finish && hooks.finish()) busy = true;   // one press ends the typing and every animation
+    if (!busy && control.next) control.next();
+  }
   function back() { finishTyping(); if (control.back) control.back(); }
 
   // ---------- a card over the map (title cards, news, memos) ----------
@@ -331,12 +391,69 @@ ARGO.ui = (function () {
     var box = $('overlay');
     box.textContent = '';
     box.hidden = !c;
+    box.className = 'panel' + (c && c.place === 'top' ? ' strip' : '') + (c && c.faces ? ' faces' : '');
     if (!c) return;
     if (c.icon) box.appendChild(ARGO.sprites.big(ARGO.sprites.get(c.icon), 3 * ARGO.S));
-    if (c.title) add(box, 'h3', null, c.title);
-    if (c.text) add(box, 'p', 'ctext', c.text);
-    if (c.small) add(box, 'p', 'hint', c.small);
+    var words = c.place === 'top' ? add(box, 'div', 'words') : box;
+    if (c.title) add(words, 'h3', null, c.title);
+    if (c.text) add(words, 'p', 'ctext', c.text);
+    if (c.small) add(words, 'p', 'hint', c.small);
+    (c.faces || []).forEach(function (f) {
+      var fc = add(box, 'div', 'face');
+      fc.appendChild(ARGO.sprites.big(ARGO.sprites.face(f.face), 3 * ARGO.S));
+      add(fc, 'h3', null, f.label);
+      add(fc, 'p', 'ctext', f.text);
+    });
     tips(box);
+  }
+  // a card over the whole screen: the title of a chapter, the end of the story
+  function cover(c) {
+    var box = $('cover');
+    box.textContent = '';
+    box.hidden = !c;
+    if (!c) return;
+    var inner = add(box, 'div', 'panel coverbox');
+    add(inner, 'h1', null, c.title);
+    if (c.text) add(inner, 'p', 'ctext', c.text);
+    if (c.buttons) {
+      var row = add(inner, 'div', 'buttons');
+      c.buttons.forEach(function (b) {
+        var bt = add(row, 'button', 'btn big', b.label);
+        bt.dataset.mode = b.mode;
+        bt.addEventListener('click', function (e) { e.stopPropagation(); if (hooks.mode) hooks.mode(b.mode); });
+      });
+    }
+    if (c.small) add(inner, 'p', 'hint', c.small);
+  }
+  // the layers over the map: a chart, or the small notes of a montage
+  function layers(st) {
+    var cb = $('chart'), pb = $('pops');
+    cb.textContent = ''; cb.hidden = !st.chart;
+    if (st.chart) ARGO.charts[st.chart.type](cb, st.chart);
+    if (window.ResizeObserver && !cb.watched) {   // the chart is measured: draw it again when its box changes size
+      cb.watched = new ResizeObserver(function () { var c = state && state.chart; if (c && !cb.hidden) ARGO.charts[c.type](cb, c); });
+      cb.watched.observe(cb);
+    }
+    pb.textContent = ''; pb.hidden = !st.pops;
+    if (!st.pops) return;
+    if (st.pops.title) add(pb, 'div', 'pophead', st.pops.title);
+    var list = add(pb, 'div', 'poplist' + (st.pops.items.length > 6 ? ' two' : ''));
+    st.pops.items.forEach(function (it) {
+      var p = add(list, 'div', 'pop' + (it.mark ? ' verdict ' + (it.mark === 'RIGHT' ? 'ok' : 'bad') : ''));
+      add(p, 'div', 'ph', it.head);
+      if (it.text) add(p, 'div', 'pt', it.text);
+      (it.lines || []).forEach(function (l) {
+        var ln = add(p, 'div', 'pl');
+        add(ln, 'span', 'mark verdict ' + (l.right ? 'ok' : 'bad'), l.right ? 'RIGHT' : 'WRONG');
+        add(ln, 'span', null, l.text);
+        if (l.extra) ln.appendChild(extraTag());
+      });
+    });
+    if (st.pops.counter) {
+      var cn = add(pb, 'div', 'counter');
+      add(cn, 'b', 'num', String(st.pops.counter.n));
+      add(cn, 'span', null, ' ' + st.pops.counter.label);
+    }
   }
   function closeCard() { $('overlay').hidden = true; }
 
@@ -383,6 +500,7 @@ ARGO.ui = (function () {
       b.addEventListener('click', function () { if (hooks.mode) hooks.mode(b.dataset.mode); });
     });
     $('dialogue').addEventListener('click', function () { next(); });
+    $('cover').addEventListener('click', function () { next(); });
     $('backbtn').addEventListener('click', function (e) { e.stopPropagation(); back(); });
     $('nextbtn').addEventListener('click', function (e) { e.stopPropagation(); next(); });
     W.hooks.hover = function (h) {

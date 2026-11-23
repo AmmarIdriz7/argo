@@ -8,8 +8,10 @@
      ?sheet=1    the sprite sheet              ?pick=AB-04 or ?pick=NLRTM   open the card of this ship or port
      ?fit=NLRTM,BEANR   camera on these ports, all with labels (to check that each port sits on its coast)
      ?selftest=1&static=1   run the checks and write the result as JSON into <pre id="selftest">
-     Later steps: ?c=2&b=9 (story, js/story.js), ?mode=scores (js/modes.js).
-   Keys: → Space Enter next, ← back, E T N tabs, Esc closes a card.
+     ?c=2&b=9    the story at chapter 2, beat 9 (beats count from 1, as in the plan). No option: the story from the start.
+     Later steps: ?mode=scores (js/modes.js).
+   Keys: → Space Enter next, ← back, 0 to 6 chapters, E T N tabs, F S Q free play / scores / play as the person,
+         A or ? about, Esc closes a card.
    The pixel scale S: one game pixel is S screen pixels. S = 2 below 1600 px window width, 3 from 1600 px.
 */
 var ARGO = window.ARGO || (window.ARGO = {});
@@ -62,15 +64,12 @@ var ARGO = window.ARGO || (window.ARGO = {});
     ARGO.render(st, { animate: animate });
   }
 
-  // the first screen until the story exists (step 4 puts the story here)
-  function intro() {
-    ARGO.render({
-      top: { week: 1, day: ARGO.world.fmtDay(D.requests[ARGO.world.order[0]].t) + ' 2026' },
-      map: { camera: { whole: true }, at: ARGO.world.order[0] },
-      panel: { tab: 'email', rid: null },
-      say: { who: 'narrator', text: 'This is Argo Bulk. A made-up shipping company with ' + D.facts.fleet.start + ' ships.',
-        small: 'Try ?mode=free&r=REQ-01539&s=filter to see one email.' }
-    });
+  // the story: ?c=2&b=9 opens chapter 2, beat 9; a wrong number warns and opens the nearest beat
+  function story() {
+    var n = ARGO.story.chapters.length, c = Math.max(0, Math.min(n - 1, parseInt(ARGO.opts.c, 10) || 0));
+    var beats = ARGO.story.chapters[c].beats.length, b = Math.max(1, Math.min(beats, parseInt(ARGO.opts.b, 10) || 1));
+    if (ARGO.opts.c && (String(c) !== ARGO.opts.c || (ARGO.opts.b && String(b) !== ARGO.opts.b))) console.warn('no story beat c=' + ARGO.opts.c + ' b=' + ARGO.opts.b);
+    ARGO.story.open(c, b - 1, false);
   }
   function fitPorts() {   // ?fit=NLRTM,BEANR: the camera on these ports, each with its label (to check the coast)
     var codes = ARGO.opts.fit.split(',').filter(function (c) { return ARGO.map.ports[c]; }), ports = {};
@@ -86,7 +85,7 @@ var ARGO = window.ARGO || (window.ARGO = {});
       if (o.s && !D.decisions[o.s]) console.warn('no run log for system ' + o.s);
       return openEpisode(rid, sys, o.p);
     }
-    intro();
+    story();
   }
   // ?pick=AB-04 or ?pick=NLRTM opens the card of this ship or port (for the screenshots)
   function pick(id) {
@@ -99,10 +98,13 @@ var ARGO = window.ARGO || (window.ARGO = {});
 
   function keys(e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var k = e.key, tabs = { e: 'email', t: 'ships', n: 'notebook' };
+    var k = e.key, tabs = { e: 'email', t: 'ships', n: 'notebook' }, modes = { f: 'free', s: 'scores', q: 'person', a: 'about', '?': 'about' };
+    if (e.target.closest && e.target.closest('button') && (k === ' ' || k === 'Enter')) return;   // a focused button gets its own click
     if (k === 'ArrowRight' || k === ' ' || k === 'Enter') { e.preventDefault(); ARGO.ui.next(); }
     else if (k === 'ArrowLeft') { e.preventDefault(); ARGO.ui.back(); }
+    else if (/^[0-9]$/.test(k) && +k < ARGO.story.chapters.length) ARGO.story.open(+k, 0, true);
     else if (tabs[k.toLowerCase()]) ARGO.ui.showTab(tabs[k.toLowerCase()]);
+    else if (modes[k.toLowerCase()] && ARGO.ui.hooks.mode) ARGO.ui.hooks.mode(modes[k.toLowerCase()]);
     else if (k === 'Escape') ARGO.ui.closeCard();
   }
 
@@ -128,7 +130,8 @@ var ARGO = window.ARGO || (window.ARGO = {});
       if (size) return;
       var before = ARGO.S;
       applyScale(); sizeMap();
-      if (ARGO.S !== before) ARGO.render(ARGO.ui.current()); else ARGO.world.render(ARGO.ui.current().map || {});
+      var cur = ARGO.ui.current();   // a chart is measured: draw everything again when one is on screen
+      if (ARGO.S !== before || cur.chart) ARGO.render(cur); else ARGO.world.render(cur.map || {});
     });
     // labels are measured, so draw again once both fonts are really loaded
     if (document.fonts && document.fonts.load) {
@@ -193,8 +196,46 @@ var ARGO = window.ARGO || (window.ARGO = {});
       });
     });
     r2.ms = Math.round(performance.now() - t0);
+    storyChecks(r5, r6, measure, over);
     [r2, r5, r6].forEach(function (r) { r.ok = !r.problems.length; r.problems = r.problems.slice(0, 20); });
     return { 2: r2, 5: r5, 6: r6 };
+  }
+  // items 5 and 6 for the story: every beat of every chapter, with the map, at 1280 x 720
+  function storyChecks(r5, r6, measure, over) {
+    var box = $('mapbox').getBoundingClientRect();
+    function inside(a, b) { return a.left >= b.left - 1 && a.top >= b.top - 1 && a.right <= b.right + 1 && a.bottom <= b.bottom + 1; }
+    ARGO.story.chapters.forEach(function (ch, c) {
+      var replied = {};
+      ch.beats.forEach(function (beat, b) {
+        var tag = 'story c' + c + ' b' + (b + 1) + ' ' + beat.kind, st = ARGO.story.stateAt(c, b);
+        ARGO.render(st);
+        measure(st, tag);
+        // cards, the full-screen card, the chart and the montage: nothing cut off, and over the map they stay inside it
+        ['overlay', 'chart', 'pops', 'cover'].forEach(function (id) {
+          var e = $(id);
+          if (e.hidden) return;
+          r5.measured++;
+          if (over(e, 'y') || over(e, 'x')) r5.problems.push(tag + ': #' + id + ' is cut off');
+          [].forEach.call(e.querySelectorAll('*'), function (k) { if (k.scrollWidth > k.clientWidth + 1 && getComputedStyle(k).overflow === 'hidden') r5.problems.push(tag + ': text cut off in #' + id); });
+          if (id !== 'cover' && !inside(e.getBoundingClientRect(), box)) r5.problems.push(tag + ': #' + id + ' does not fit on the map');
+        });
+        // the thing the beat is about is in view: in the Ships tab the chosen row, the right row and the NO SHIP stamp
+        if (st.panel && (st.panel.tab === 'ships' || st.panel.tab === 'notebook') && !st.cover) {
+          var tb = $('tabbody').getBoundingClientRect();
+          ['.srow.chosen', '.srow.isright', '.noship', '.note .badge-new', '.note.fired', '.note.now'].forEach(function (q) {
+            var k = $('tabbody').querySelector(q);
+            if (k && !inside(k.getBoundingClientRect(), tb)) r5.problems.push(tag + ': ' + q + ' is out of view');
+          });
+        }
+        // score before feedback: before the reply beat of an email nothing shows right or wrong
+        if (beat.kind === 'reply') replied[beat.rid] = true;
+        if (beat.rid && !replied[beat.rid] && beat.kind !== 'compare') {
+          r6.checked++;
+          var v = document.querySelectorAll('.verdict').length;
+          if (v) r6.problems.push(tag + ': ' + v + ' verdict elements before the reply of ' + beat.rid);
+        }
+      });
+    });
   }
   var walk = null;
   function walked() { return walk || (walk = episodeChecks()); }

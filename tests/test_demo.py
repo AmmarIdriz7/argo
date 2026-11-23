@@ -11,7 +11,7 @@ import json
 
 import pytest
 
-from argo.eval import demo, metrics
+from argo.eval import demo, demo_story, metrics
 from argo.sim.course import Course
 
 COURSE = Course()
@@ -79,12 +79,24 @@ CFG = {
 }  # fmt: skip
 
 
+STORY = {
+    "chapters": [{"id": "one", "title": "1 · One", "beats": [
+        {"kind": "say", "text": "A takes line A on {a.stream.top1} of the {a.stream.n} emails: {a.stream}."},
+        {"kind": "mail", "rid": "REQ-01479", "system": "b"},  # b answers: an extra system
+        {"kind": "answer"},  # still b, still REQ-01479
+        {"kind": "compare", "systems": ["a"], "text": "A took {a.ship}. {a.verdict}. The person: {a.final}."},
+        {"kind": "say", "text": "B is {paired.b_vs_a.diff} points ahead (range {paired.b_vs_a.range})."},
+        {"kind": "say", "text": "Week 1: {facts.week6.a.right of facts.week6.n} right."}]}],
+    "glossary": [{"term": "range", "text": "Where the true value probably lies."}],
+}  # fmt: skip
+
+
 @pytest.fixture(scope="module")
 def data(tmp_path_factory):
     runs = tmp_path_factory.mktemp("runs")
     write_run(runs, "a-run", "B3", A_ROWS)
     write_run(runs, "b-run", "X", B_ROWS)
-    return demo.build(runs, CFG, "cfg", course=COURSE, ids=IDS)
+    return demo.build(runs, CFG, "cfg", course=COURSE, ids=IDS, story=STORY)
 
 
 def test_decisions_replies_and_filters_land_on_the_right_email(data):
@@ -98,7 +110,12 @@ def test_decisions_replies_and_filters_land_on_the_right_email(data):
                               "removed": {"AB-10": ["max_age"]}, "no_ship": False}  # fmt: skip
     assert data["decisions"]["b"]["REQ-01479"]["fired"] == []
     view = demo.episode_view(data, "a", "REQ-01479")
-    assert (view["line"], view["right"], view["final"], view["fired"]) == ("A", False, "Kehrwieder", ["max_age from rule-REQ-01475"])
+    assert (view["line"], view["right"], view["final"], view["fired"]) == (
+        "A",
+        False,
+        "Kehrwieder",
+        ["max_age from rule-REQ-01475"],
+    )
 
 
 def test_notebook_entries_and_what_is_active_at_three_emails(data):
@@ -130,11 +147,23 @@ def test_scores_paired_and_facts_by_hand(data):
     p = data["paired"]["b_vs_a"]
     assert (p["n"], p["diff"]) == (3, 33.3)  # B right on all 3, A on 2: (0 + 0 + 1) / 3
     w = data["facts"]["week6"]
-    assert (w["n"], w["nonauto"], w["a"]["right"], w["b"]["right"], w["a"]["line_b"], w["b"]["line_b"]) == (3, 2, 2, 3, 0, 1)
+    assert (w["n"], w["nonauto"], w["a"]["right"], w["b"]["right"], w["a"]["line_b"], w["b"]["line_b"]) == (
+        3,
+        2,
+        2,
+        3,
+        0,
+        1,
+    )
     assert data["facts"]["silent"] == {"system": "a", "n": 1, "requests": ["REQ-01479"]}
     assert data["meta"]["n"] == 3 and data["meta"]["model"] == "base" and data["quiz"] == ["REQ-01479"]
     ev = data["events"][0]
-    assert (ev["day"], ev["week"], ev["public"], ev["text"]) == ("2026-09-29", 0, True, "Turkish steel mills slow scrap purchases.")
+    assert (ev["day"], ev["week"], ev["public"], ev["text"]) == (
+        "2026-09-29",
+        0,
+        True,
+        "Turkish steel mills slow scrap purchases.",
+    )
 
 
 def test_only_correct_comes_from_the_truth_and_no_hidden_key(data):
@@ -173,5 +202,52 @@ def test_building_twice_gives_the_same_bytes(data, tmp_path_factory):
     runs = tmp_path_factory.mktemp("runs2")
     write_run(runs, "a-run", "B3", A_ROWS)
     write_run(runs, "b-run", "X", B_ROWS)
-    again = demo.to_js(demo.build(runs, CFG, "cfg", course=COURSE, ids=IDS))
+    again = demo.to_js(demo.build(runs, CFG, "cfg", course=COURSE, ids=IDS, story=STORY))
     assert again == demo.to_js(data) and again.startswith("window.ARGO_DEMO = {") and again.endswith("};\n")
+    assert '"story":{"chapters":' in again
+
+
+def test_story_texts_are_filled_from_the_data(data):
+    beats = data["story"]["chapters"][0]["beats"]
+    # A is right on 2 of the 3 emails: 66.7 %, and 3 is below 20
+    assert beats[0]["text"] == "A takes line A on 66.7% of the 3 emails: 2 of 3 (too few to trust)."
+    assert (beats[2]["rid"], beats[2]["system"]) == ("REQ-01479", "b")
+    assert beats[3]["text"] == "A took Wilhelmsburg. Wrong. The person: Kehrwieder."  # AB-10 is Wilhelmsburg
+    assert (
+        beats[4]["text"]
+        == "B is +33.3 points ahead (range "
+        + demo_story.points(data["paired"]["b_vs_a"]["lo"])
+        + " to "
+        + demo_story.points(data["paired"]["b_vs_a"]["hi"])
+        + ")."
+    )
+    assert beats[5]["text"] == "Week 1: 2 of 3 (too few to trust) right."
+    assert data["story"]["glossary"] == [{"term": "range", "text": "Where the true value probably lies."}]
+
+
+def test_story_unknown_placeholder_fails_and_names_it(data):
+    bad = {"chapters": [{"id": "x", "title": "X", "beats": [{"kind": "say", "text": "Look: {a.stream.nope}."}]}]}
+    with pytest.raises(demo_story.StoryError, match=r"chapter 0 \(x\) beat 1: unknown placeholder \{a.stream.nope\}"):
+        demo_story.build_story(bad, data)
+
+
+@pytest.mark.parametrize(
+    "text", ["Right on 12.3% of them.", "Right on 12 of 30.", "Right on {a.stream.right} of {a.stream.n}."]
+)
+def test_story_typed_result_fails(data, text):
+    bad = {"chapters": [{"id": "x", "title": "X", "beats": [{"kind": "say", "text": text}]}]}
+    with pytest.raises(demo_story.StoryError, match="typed result"):
+        demo_story.build_story(bad, data)
+    ok = {"chapters": [{"id": "x", "title": "X", "beats": [{"kind": "say", "text": "On 1 October, week 6."}]}]}
+    assert demo_story.build_story(ok, data)["chapters"][0]["beats"][0]["text"] == "On 1 October, week 6."
+
+
+def test_story_extra_system_keeps_its_tag_in_every_beat_that_names_it(data):
+    beats = data["story"]["chapters"][0]["beats"]
+    # 0 names only A; 1 and 2: B answers; 3: compare (B still answers the email); 4: B named by name and placeholder
+    assert [b["extra"] for b in beats] == [[], ["b"], ["b"], ["b"], ["b"], []]
+
+
+def test_story_count_below_20_gets_the_mark():
+    assert demo_story.fmt("x", {"right": 7, "n": 20}) == "7 of 20"
+    assert demo_story.fmt("x", {"k": 14, "n": 14}) == "14 of 14 (too few to trust)"
