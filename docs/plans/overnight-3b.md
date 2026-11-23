@@ -117,3 +117,58 @@ If neither try 6 nor try 7 reaches 80% obey, **stop tuning the 3B brain.** In th
 - No 7B (see the Colab check).
 - No change to the router, the librarian or the filter.
 - No new data worlds.
+
+## Results (night of 22 to 23 Nov 2026)
+
+**Short version: the code is built and checked, but no model job ran.** The laptop never had enough free memory.
+
+### What was done
+
+- **Approval:** written as O1 in `docs/DECISIONS.md` (23 Nov 2026), before any other change.
+- **Code for steps 1 to 3** (commit `c9c26e5`), `make check` passes (321 tests):
+  - Step 1: `scripts/obey_checkpoints.py`. For every checkpoint: the full obey test (the same 117 dev emails as `results/brain2_obey_compare.json`, seed + 7), the 30 pick emails, dev sorted and dev shuffled. It writes `results/brain2_checkpoints.json` after every checkpoint.
+  - Step 2: `--mix fair` in `scripts/train_brain2.py` (`FAIR_MIX` in `src/argo/models/train2.py`). The old mix stays the default.
+  - Step 3: `--pick r1r2`: only checkpoints that pass R1 and R2 on dev, then the best obey − fooled on the pick set. If none passes, it takes the best obey − fooled and writes that into `gates.json` (`pick_note`).
+  - `scripts/battery_pause.py` now also pauses `obey_checkpoints.py`.
+- **Dry runs (no model):**
+  - Checkpoint scan: 10 checkpoints (try 4: 1263, 2526, 3789, 5052; try 5: 1263 to 7578), 117 test emails with the same kinds as the try-5 gates (`same_kind_n_as_try5_gates: true`), 30 pick emails.
+  - Try 6: 2527 examples, 0 dropped for length, longest 947 tokens. Every distractor sentence is used less often than its changing twin: port closed 55 vs 89, customer blocked 57 vs 89, ship refused 56 vs 209, age limit 57 vs 163.
+  - Check that the change broke nothing: try 4's data built again is the same as before (labels A 802 … N 877, 2527 kept, `runs/brain2/try4/summary.json`).
+
+### Why nothing ran
+
+- The rule: no model job before `polite.py --ready` says READY, and stop if it is still NOT READY one hour after the code is done.
+- **Code done at 02:00. Checked every minute until 03:00 (60 checks, in `runs/brain2/ready_wait.log`, which is only on this laptop: `runs/` is not in git): always NOT READY.**
+- Free memory was 4.1 to 4.7 GB. The check needs 8 GB (plan section "Sharing the laptop with the demo build").
+- Everything else was OK: on the charger (27 W, battery 68% → 92%), caffeinate running, no other model job, nothing holding the lock.
+- About 19 Claude processes plus Chrome, WhatsApp and Office were open. I did not close any of them: that is Ammar's call.
+- The battery guard ran from 02:00 to 03:00 and was stopped at 03:00, because no job needed it. I did not stop any caffeinate.
+
+### Decisions made tonight
+
+- **Try 6 and try 7 use `--obey-n 150`, not the default 60.** Then their obey test is the same 117 emails as `results/brain2_obey_compare.json`, and the numbers are comparable with try 4's 51.3% (40/78).
+- **The scan scores the saved checkpoints only, not the final adapter.** Try 4's final adapter (step 5054) is 2 steps after checkpoint 5052, and it was already scored in `results/brain2_obey_compare.json`. That means 10 checkpoints, as the plan says.
+- **The "no scrubber" share in the fair mix is lower than planned: 32 instead of about 90.** A no-scrubber note only changes the answer when the chosen ship has a scrubber. Otherwise the code falls back to an age limit or refused ship note (the old behaviour of `fake2()`, unchanged). This is why "age limit" (163) and "refused ship" (209) are above their planned share.
+- **More "no ship" answers in try 6:** 1101 of 2527 examples have label N, against 877 in try 4. This is because closed ports and blocked customers are now 30% of the notes, against 15% before. It is worth watching: it could cost R1.
+
+### Obey numbers
+
+None new tonight. The last measured ones (unchanged, `results/brain2_obey_compare.json`, 117 dev emails):
+| Adapter | Obey (R3, bar ≥ 80%) | Fooled (R4, bar ≤ 10%) |
+|---|---|---|
+| Try 4 best | 51.3% (40/78, range 40.4 to 62.1) | 15.4% (6/39, range 7.2 to 29.7) |
+| Try 5 best | 26.9% (21/78, range 18.3 to 37.7) | 10.3% (4/39, range 4.1 to 23.6) |
+
+Ranges are 95% Wilson ranges.
+
+### Open: how to run it
+
+1. Close sessions or apps until `polite.py --ready` says READY (8 GB free).
+2. Run step 1, the checkpoint scan, through the guard. The command is at the top of `scripts/obey_checkpoints.py`.
+3. Run try 6 through the guard:
+   ```
+   .venv/bin/python scripts/guard.py --lock /Users/ammaridriz/argo/runs/night/model.lock --log runs/brain2/guard.log \
+       --name b2-try6 -- env PYTHONPATH=src HF_HUB_OFFLINE=1 .venv/bin/python scripts/train_brain2.py --name try6 \
+       --shuffle --rank --notebook --augment 900 --oversample-fake 2 --mix fair --pick r1r2 --obey-n 150
+   ```
+4. Run try 7 (the same with `--epochs 3 --name try7`) only if try 6 beats 51.3%. Stream runs only as step 5 says.
