@@ -305,7 +305,9 @@ def test_hand_checked_money():
 
 
 def test_argo_sim_is_byte_identical_to_git():
-    """Paul's folder: no change against HEAD and no untracked file."""
+    """Paul's folder: no change against HEAD and no untracked file. Skipped in a copy without git (the zip)."""
+    if not (REPO / ".git").exists():
+        pytest.skip("not a git checkout")
     diff = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "argo-sim"], cwd=REPO)
     assert diff.returncode == 0, "argo-sim/ differs from HEAD"
     untracked = subprocess.run(["git", "ls-files", "--others", "--", "argo-sim"], cwd=REPO, capture_output=True,
