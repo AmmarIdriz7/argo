@@ -39,6 +39,8 @@
    }
    The story adds to `say`: extra: ["Notebook + simple code"] (an EXTRA tag right after that name in the text),
    and to the notebook state: retiredNow: [entry ids] (retired at this moment: shown first, struck through).
+   js/modes.js adds: mode: "free" | "scores" | "about" | "person" (no mode: the story), with free: {rid, sys, beat}
+   or person: {q, pick, picks}. It draws these parts itself (ARGO.ui.hooks.before, called first by render).
 
    Score before feedback (plan rule 6): every element that shows right or wrong has the class "verdict"
    (right row, WRONG tag, stamps ACCEPTED and CHANGED, compare chips, Argo's lamp in colour). Before a reply
@@ -51,6 +53,7 @@
      ARGO.ui.closeCard()                     close the card (Esc)
      ARGO.ui.hooks.mode = fn(name)           the mode buttons of the top bar call this ("story", "free", ...)
      ARGO.ui.hooks.finish = fn() -> bool     next() calls it first: it ends running animations (true if there were)
+     ARGO.ui.hooks.before = fn(state)        render() calls it first (modes.js: layout of the mode, timeline, pages)
      ARGO.ui.setMode(name)                   light the mode button
      ARGO.ui.current()                       the state on screen now
      ARGO.ui.tips(element)                   glossary tooltips for the words in an element
@@ -68,7 +71,7 @@ ARGO.ui = (function () {
   var SHORT = { calc: 'Calculator', once: 'Trained once', reads: 'Reads notebook', filter: 'Notebook + code', replay: 'Weekly, replay', noreplay: 'Weekly, no replay' };
   var WHY = { max_age: 'too old', named_ship: 'ship named in a note', port_closed: 'port closed', customer_blocked: 'customer blocked' };
   var GROUPS = [['fact', 'Facts'], ['rule', 'Rules'], ['example', 'Examples']];
-  var state = null, typing = null, control = { next: null, back: null }, hooks = { mode: null, finish: null };
+  var state = null, typing = null, control = { next: null, back: null }, hooks = { mode: null, finish: null, before: null };
   var POS = {};
   W.order.forEach(function (rid, i) { POS[rid] = i; });
 
@@ -89,6 +92,7 @@ ARGO.ui = (function () {
     how = how || {};
     finishTyping(true);
     state = st || {};
+    if (hooks.before) hooks.before(state);   // modes.js: the timeline, the Scores and About page (may resize the map)
     top(state.top);
     if (!how.noMap) {
       W.render(state.map || {}, { animate: how.animate });
@@ -155,7 +159,13 @@ ARGO.ui = (function () {
     var head = body.querySelector('.shiphead'), cut = null;   // no row half hidden under the sticky head: scroll to a row edge
     if (body.scrollTop && head) {
       [].some.call(body.querySelectorAll('.ships .srow'), function (r) { return r.offsetTop >= body.scrollTop + head.offsetHeight - 1 && (cut = r); });
-      if (cut) body.scrollTop = cut.offsetTop - head.offsetHeight;
+      var want = cut ? cut.offsetTop - head.offsetHeight : 0;
+      if (cut) body.scrollTop = want;
+      if (cut && body.scrollTop < want - 1) {   // the end of the table: it cannot scroll that far, a row stays cut
+        var prev = cut.previousElementSibling;
+        if (prev && low <= prev.offsetTop - head.offsetHeight + body.clientHeight) body.scrollTop = prev.offsetTop - head.offsetHeight;
+        else { cut.parentNode.style.paddingBottom = Math.ceil(want - body.scrollTop) + 'px'; body.scrollTop = want; }
+      }
     }
   }
   function showTab(tab) {
@@ -312,7 +322,8 @@ ARGO.ui = (function () {
       var l2 = add(chip, 'div', 'l2');
       add(l2, 'span', 'mark', c.right ? 'RIGHT' : 'WRONG');
       var line = c.choice === 'NO_SHIP' ? 'X' : (r.table.filter(function (x) { return x[1] === c.choice; })[0] || ['?'])[0];
-      add(l2, 'span', 'ch', c.choice === 'NO_SHIP' ? 'X · no ship' : line + ' · ' + shipName(c.choice));
+      add(l2, 'span', 'ch', c.choice === 'NO_SHIP' ? 'X' : line);   // free play shows only the line (less room there)
+      add(l2, 'span', 'shipn', c.choice === 'NO_SHIP' ? ' · no ship' : ' · ' + shipName(c.choice));
     });
   }
 

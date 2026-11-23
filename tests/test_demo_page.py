@@ -43,4 +43,4 @@ def test_page_selftest_is_ok():
     assert m, "the page wrote no self-test result"
     res = json.loads(m.group(1).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
     assert res["ok"], json.dumps(res["problems"], indent=1)
-    assert {"2", "3", "4", "5", "6", "7"} <= set(res["items"])
+    assert {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10"} <= set(res["items"])

@@ -22,6 +22,7 @@ Rules (the build stops with StoryError and names the beat):
 - a typed result in a raw text: a % sign, or "of" between two numbers or placeholders (use `{a of b}`, which adds
   the mark "too few to trust" when n is below 20). Dates and week numbers are fine.
 Every beat gets `extra`: the extra systems (EXTRA tag) it names, in its words or in `system` / `systems`.
+The parts `about` (the About panel) and `scores` (the Scores page) are filled the same way (fill_tree).
 """
 
 from __future__ import annotations
@@ -223,4 +224,19 @@ def build_story(story: dict, data: dict) -> dict:
         if not g.get("term") or not g.get("text"):
             raise StoryError(f"glossary: every word needs a term and a text: {g!r}")
         glossary.append({"term": g["term"], "text": fill(g["text"], view, None, f"glossary {g['term']}")})
-    return {"chapters": chapters, "glossary": glossary}
+    out = {"chapters": chapters, "glossary": glossary}
+    for part in ("about", "scores"):  # the About panel and the Scores page (plan 5.6, 5.7): the same rules
+        if story.get(part):
+            out[part] = fill_tree(story[part], view, part)
+    return out
+
+
+def fill_tree(x, view: dict, where: str):
+    """Fill every text in a nested part of the story file (lists and dicts), with the same checks as a beat."""
+    if isinstance(x, str):
+        return fill(x, view, None, where)
+    if isinstance(x, list):
+        return [fill_tree(v, view, f"{where}[{i}]") for i, v in enumerate(x)]
+    if isinstance(x, dict):
+        return {k: fill_tree(v, view, f"{where}.{k}") for k, v in x.items()}
+    return x

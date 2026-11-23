@@ -261,3 +261,77 @@ glossary:
   - {term: replay, text: "Mixing old emails into each new training round, so the model does not forget what it knew."}
   - {term: extra, text: "A version of Argo we built after our first results, so it was not in the plan."}
   - {term: automatic email, text: "An email no ship of ours can do. The answer is \"no ship\" without asking Argo."}
+
+# ---------------------------------------------------------------- after the story (plan 5.6, 5.7, 6.7)
+# The Scores page and the About panel. The same rules as the story: no typed result, numbers are placeholders.
+# Every text here is filled by src/argo/eval/demo_story.py (build_story, the `about` and `scores` parts).
+# Tables of numbers (runs, scores, changes) are made by viewer/demo/js/modes.js straight from data.js.
+
+scores:
+  title: "Scores"
+  intro: "Right answers of every version of Argo on the {meta.n} stream emails of world 1. Every number comes from the run files and shows its n."
+  changes_title: "Right answers per change"
+  changes_hint: "Only the emails where this change decides the right answer. Each cell: right answers of n."
+  # the rows of the table "per change", in time order, then the old rules (they hold all the time)
+  changes:
+    - {key: port_closure, label: "Alexandria is closed"}
+    - {key: no_scrubber, label: "Parana Grains takes no scrubber ships (silent)"}
+    - {key: new_ships, label: "New ships join (Lindqvist)"}
+    - {key: blacklist, label: "Delta Fert is blocked"}
+    - {key: ets, label: "EU carbon cost"}
+    - {key: port_reopen, label: "Alexandria opens again"}
+    - {key: old_age_15, label: "Old rule: a customer takes only young ships"}
+    - {key: old_ballast, label: "Old rule: no very long empty trip"}
+    - {key: old_refuses_ship, label: "Old rule: a customer refuses one ship"}
+  paired_title: "Two versions on the same emails"
+  paired_hint: "A minus B, in points. A difference is clear when its range does not include 0."
+  world2_title: "The repeat world"
+  world2_hint: "{world2.name}. {world2.n} stream emails. We ran four versions again there."
+
+about:
+  title: "About the numbers"
+  intro: "This page is a replay of finished runs. No model runs here. Every answer, reply, note and number comes from a file."
+  sections:
+    - title: "The world and its files"
+      text:
+        - "{meta.world_name}: a made-up shipping company with pretend emails. {meta.n} stream emails in {meta.stream.weeks} weeks."
+        - "The world is in `data/worlds/ext-1`. Each run is a folder in `runs/` with its `log.jsonl` (answers, replies, notes) and `scores.json`."
+        - "The repeat world: {world2.name}. {world2.n} stream emails. The page shows only its scores."
+    - title: "The model"
+      text:
+        - "{meta.model}: a small open language model. It runs on a laptop. No paid service, no cloud."
+    - title: "The runs"
+      text:
+        - "One run per version of Argo. The run id is its folder in `runs/`. The git commit and the config hash tell which code and which settings made it. n is the number of stream emails it was scored on."
+      table: runs
+    - title: "What EXTRA means"
+      text:
+        - "Notebook + simple code is marked EXTRA. Built after our first results, so it was not in the plan. Its results in this world were predicted before it ran (`docs/writeup/PREDICTIONS_EXT.md`)."
+    - title: "What a range is"
+      text:
+        - "A range shows where the true value probably lies. We draw the emails again at random many times (a bootstrap) and keep the middle 95 in 100 results."
+        - "Two versions are compared on the same emails. A difference is clear when its range does not include 0."
+        - "Fewer than 20 emails: the number is marked too few to trust."
+    - title: "Limits"
+      items:
+        - "One made-up company. Pretend data, not yet checked by shipping experts."
+        - "A small model ({meta.model}) on a laptop."
+        - "Notebook + simple code was built after our first results. In the repeat world it gets {world2.paired.filter_vs_calc.diff} points over the calculator (range {world2.paired.filter_vs_calc.range}): {world2.paired.filter_vs_calc.clear}."
+        - "The planned versions do not beat the calculator: trained once {paired.once_vs_calc.diff} points ({paired.once_vs_calc.clear}), model reads the notebook {paired.reads_vs_calc.diff} points ({paired.reads_vs_calc.clear})."
+        - "Forgetting: without replay the model lost {paired.replay_vs_noreplay.abs} points in world 1, all in one week. In the repeat world: {world2.paired.replay_vs_noreplay.diff} points (range {world2.paired.replay_vs_noreplay.range}), {world2.paired.replay_vs_noreplay.clear}. So it is one event, not a proven effect. Nobody wrote a prediction for the repeat-world runs of this pair before they ran."
+        - "No version that learns from corrections picked up the silent habit of Parana Grains."
+        - "Most predicted numbers landed inside their range, but many of the predicted calls clear or not clear were wrong (`docs/STATUS_EXT.md`, section 9)."
+    - title: "The map"
+      text:
+        - "Ship positions come from the fleet table Argo sees: each ship is drawn at the port where it is free or will be free. Sailing animations and sea routes are decoration."
+  keys_title: "Keys"
+  keys:
+    - ["→  Space  Enter", "next step. In free play: the next email"]
+    - ["←", "back one step. In free play: the email before"]
+    - ["0 to 6", "a chapter of the story"]
+    - ["F", "free play"]
+    - ["S", "scores"]
+    - ["Q", "play as the person"]
+    - ["A  or  ?", "this page"]
+    - ["E  T  N", "the tab Email, Ships or Notebook"]
+    - ["Esc", "close a card or this page"]

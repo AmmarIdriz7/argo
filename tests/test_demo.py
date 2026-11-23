@@ -248,6 +248,19 @@ def test_story_extra_system_keeps_its_tag_in_every_beat_that_names_it(data):
     assert [b["extra"] for b in beats] == [[], ["b"], ["b"], ["b"], ["b"], []]
 
 
+def test_about_and_scores_parts_are_filled_and_checked(data):
+    part = {"title": "About", "sections": [{"title": "Runs", "items": ["A: {a.stream}.", "{paired.b_vs_a.clear}."]}],
+            "keys": [["0 to 6", "a chapter"]]}  # fmt: skip
+    out = demo_story.build_story({"chapters": [], "about": part, "scores": {"intro": "{meta.n} emails."}}, data)
+    clear = demo_story.fmt("clear", data["paired"]["b_vs_a"]["clear"])
+    assert out["about"]["sections"][0]["items"] == ["A: 2 of 3 (too few to trust).", clear + "."]
+    assert out["about"]["keys"] == [["0 to 6", "a chapter"]] and out["scores"] == {"intro": "3 emails."}
+    bad = {"chapters": [], "about": {"sections": [{"items": ["ok", "Right on 12 of 30."]}]}}
+    with pytest.raises(demo_story.StoryError, match=r"about\.sections\[0\]\.items\[1\]: typed result"):
+        demo_story.build_story(bad, data)
+    assert "about" not in demo_story.build_story({"chapters": []}, data)
+
+
 def test_story_count_below_20_gets_the_mark():
     assert demo_story.fmt("x", {"right": 7, "n": 20}) == "7 of 20"
     assert demo_story.fmt("x", {"k": 14, "n": 14}) == "14 of 14 (too few to trust)"

@@ -72,3 +72,15 @@ For Ammar: the demo build goes on anyway, it needs little memory. But the laptop
   - For the polish step: title and end cards are small on a big empty screen; in chapter 5 the first beats show the fleet of 1 Oct ("14 ships") and an empty side panel; with 7 ships row A is half hidden under the table head (chapter 3); with 14 dots the dialogue text wraps early.
   - **Not checked: that animations end by themselves.** Headless Chrome with virtual time does not run the frame timer. Step 6 adds a check for this.
 - 03:37 step 5 start (free play, scores, About, compare strip everywhere).
+- 04:04 step 5 done, and "play as the person" (first stretch of step 7) with it (agent took 23 minutes). Gate checked by the lead: pictures of free play in week 6, the per-change table and "play as the person" after a pick; `make demo` 276 checks passed, same bytes twice; self-test `ok` for items 1 to 10; `make check` 352 passed.
+  - Decision: a fourth button in the top bar, "Play as the person" (otherwise it cannot be reached with clicks only).
+  - Decision: timeline squares: right is a filled square, wrong a hollow one, an automatic email a small grey dot. So right and wrong differ without colour.
+  - Decision: event flags sit in the header of their week (all 7 events fall on the first day of a week).
+  - Decision: scores and About are one scrolling page over map and side panel. Their text is in `configs/demo_story.yaml` and goes through the same placeholder and typed-result checks as the story.
+  - Decision: the limits text says "No version that learns from corrections picked up the silent habit", because the base model (no training) is right on 11 of 29 of those emails.
+  - Decision: play as the person shows the table before the notes are applied (struck rows would give the answer away). Picks are by click only (the letter keys are taken).
+  - New self-test items: 8 (timeline, scores, About), 9 (play as the person: no mark for right or wrong before the pick), 10 (every mode reaches every other mode with keys only and with clicks only).
+  - A real bug found by looking: the font joined "fi" into one sign, so "files" read "Ales". Fixed with one style line.
+  - Over the aim: JavaScript is 3,212 lines (the aim was about 2,800).
+  - Not checked: the play button with real timers, hover tooltips, Safari.
+- 04:04 step 6 start (polish at both sizes, a check that animations end in the static picture, reduced motion, idle redraws, link from the old play pages).

@@ -9,7 +9,8 @@
      ?fit=NLRTM,BEANR   camera on these ports, all with labels (to check that each port sits on its coast)
      ?selftest=1&static=1   run the checks and write the result as JSON into <pre id="selftest">
      ?c=2&b=9    the story at chapter 2, beat 9 (beats count from 1, as in the plan). No option: the story from the start.
-     Later steps: ?mode=scores (js/modes.js).
+     ?mode=scores (&scroll=tables: scrolled to the tables)   ?mode=about
+     ?mode=person&q=3   quiz email 3 (from 1) before the pick;  &pick=B (or X) after that pick   (js/modes.js)
    Keys: → Space Enter next, ← back, 0 to 6 chapters, E T N tabs, F S Q free play / scores / play as the person,
          A or ? about, Esc closes a card.
    The pixel scale S: one game pixel is S screen pixels. S = 2 below 1600 px window width, 3 from 1600 px.
@@ -22,7 +23,7 @@ var ARGO = window.ARGO || (window.ARGO = {});
   ARGO.opts = {
     static: q.get('static') === '1', scale: parseInt(q.get('scale'), 10) || 0, sheet: q.get('sheet') === '1',
     pick: q.get('pick'), fit: q.get('fit'), mode: q.get('mode'), r: q.get('r'), s: q.get('s'), p: q.get('p'),
-    tab: q.get('tab'), c: q.get('c'), b: q.get('b'), selftest: q.get('selftest') === '1'
+    tab: q.get('tab'), c: q.get('c'), b: q.get('b'), selftest: q.get('selftest') === '1', q: q.get('q'), scroll: q.get('scroll')
   };
   var D = ARGO.data, root = document.documentElement.style, size = null;
   function $(id) { return document.getElementById(id); }
@@ -45,25 +46,6 @@ var ARGO = window.ARGO || (window.ARGO = {});
     ARGO.world.resize(box.clientWidth, box.clientHeight, ARGO.S);
   }
 
-  // ---------- one email, stepped beat by beat (free play builds on this in step 5) ----------
-  var ep = null;   // {rid, sys, states, i}
-  function openEpisode(rid, sys, kind) {
-    var states = ARGO.episode.beats(rid, sys).concat([ARGO.episode.finished(rid, sys)]);
-    var i = kind ? states.map(function (s) { return s.kind; }).indexOf(kind) : states.length - 1;
-    if (i < 0) { console.warn('email ' + rid + ' has no beat ' + kind + ' for ' + sys); i = states.length - 1; }
-    ep = { rid: rid, sys: sys, states: states, i: i };
-    show(false);
-    ARGO.ui.control({
-      next: function () { if (ep.i < ep.states.length - 1) { ep.i++; show(true); } },
-      back: function () { if (ep.i > 0) { ep.i--; show(false); } }
-    });
-  }
-  function show(animate) {
-    var st = ep.states[ep.i];
-    if (ARGO.opts.tab && st.panel) st.panel.tab = ARGO.opts.tab;
-    ARGO.render(st, { animate: animate });
-  }
-
   // the story: ?c=2&b=9 opens chapter 2, beat 9; a wrong number warns and opens the nearest beat
   function story() {
     var n = ARGO.story.chapters.length, c = Math.max(0, Math.min(n - 1, parseInt(ARGO.opts.c, 10) || 0));
@@ -79,11 +61,13 @@ var ARGO = window.ARGO || (window.ARGO = {});
   function route() {
     var o = ARGO.opts;
     if (o.fit) return fitPorts();
+    if (o.mode === 'scores' || o.mode === 'about') return ARGO.modes.open(o.mode, { scroll: o.scroll });
+    if (o.mode === 'person') return ARGO.modes.open('person', { q: (parseInt(o.q, 10) || 1) - 1, pick: ARGO.opts.pick });
     if (o.mode === 'free' || o.r) {
       var rid = o.r && D.requests[o.r] ? o.r : ARGO.world.order[0], sys = o.s && D.decisions[o.s] ? o.s : 'filter';
       if (o.r && !D.requests[o.r]) console.warn('unknown email ' + o.r);
       if (o.s && !D.decisions[o.s]) console.warn('no run log for system ' + o.s);
-      return openEpisode(rid, sys, o.p);
+      return ARGO.modes.open('free', { rid: rid, sys: sys, kind: o.p, tab: o.tab });
     }
     story();
   }
@@ -105,7 +89,7 @@ var ARGO = window.ARGO || (window.ARGO = {});
     else if (/^[0-9]$/.test(k) && +k < ARGO.story.chapters.length) ARGO.story.open(+k, 0, true);
     else if (tabs[k.toLowerCase()]) ARGO.ui.showTab(tabs[k.toLowerCase()]);
     else if (modes[k.toLowerCase()] && ARGO.ui.hooks.mode) ARGO.ui.hooks.mode(modes[k.toLowerCase()]);
-    else if (k === 'Escape') ARGO.ui.closeCard();
+    else if (k === 'Escape' && !ARGO.modes.escape()) ARGO.ui.closeCard();
   }
 
   function start() {
@@ -124,21 +108,21 @@ var ARGO = window.ARGO || (window.ARGO = {});
     ARGO.ui.init();
     sizeMap();
     route();
-    if (ARGO.opts.pick) pick(ARGO.opts.pick);
+    if (ARGO.opts.pick && ARGO.opts.mode !== 'person') pick(ARGO.opts.pick);
     document.addEventListener('keydown', keys);
     window.addEventListener('resize', function () {
       if (size) return;
       var before = ARGO.S;
       applyScale(); sizeMap();
       var cur = ARGO.ui.current();   // a chart is measured: draw everything again when one is on screen
-      if (ARGO.S !== before || cur.chart) ARGO.render(cur); else ARGO.world.render(cur.map || {});
+      if (ARGO.S !== before || cur.chart || cur.mode) ARGO.render(cur); else ARGO.world.render(cur.map || {});
     });
     // labels are measured, so draw again once both fonts are really loaded
     if (document.fonts && document.fonts.load) {
       Promise.all([document.fonts.load('16px Pixelify'), document.fonts.load('16px VT323')]).then(function () {
         if (ARGO.opts.selftest) return;
         ARGO.render(ARGO.ui.current());
-        if (ARGO.opts.pick) pick(ARGO.opts.pick);
+        if (ARGO.opts.pick && ARGO.opts.mode !== 'person') pick(ARGO.opts.pick);
       });
     }
     ARGO.world.start();
@@ -149,7 +133,8 @@ var ARGO = window.ARGO || (window.ARGO = {});
 
   // ---------- the self-test (plan 10.2): items 2 to 7 here; other files add theirs with ARGO.selftest.add ----------
   function episodeChecks() {
-    // items 2, 5 and 6 share one walk: every beat of every stream email for each system with a log.
+    // items 2, 5 and 6 share one walk: every beat of every stream email for each system with a log, as free play
+    // shows it (ARGO.modes.freeState, with the timeline under the map).
     // The map is drawn only for the finished state of each pair (drawing it for every beat takes too long);
     // the map state of every beat is still built and checked.
     var r2 = { ok: true, problems: [], pairs: 0, states: 0, ms: 0 }, r5 = { ok: true, problems: [], measured: 0 }, r6 = { ok: true, problems: [], checked: 0 };
@@ -173,11 +158,11 @@ var ARGO = window.ARGO || (window.ARGO = {});
         if (over($('answering'), 'x') || over($('top'), 'x')) r5.problems.push(tag + ': top bar overflows');
       }
     }
-    ARGO.world.order.forEach(function (rid) {
-      ARGO.episode.LOG.forEach(function (sys) {
+    ARGO.episode.LOG.forEach(function (sys) {
+      ARGO.world.order.forEach(function (rid) {
         r2.pairs++;
         try {
-          var states = ARGO.episode.beats(rid, sys).concat([ARGO.episode.finished(rid, sys)]);
+          var states = ARGO.episode.kinds(rid, sys).map(function (k, i) { return ARGO.modes.freeState(rid, sys, i); }).concat([ARGO.modes.freeState(rid, sys, null)]);
           var replyAt = states.map(function (s) { return s.kind; }).indexOf('reply');
           if (replyAt < 0) replyAt = states.length;   // automatic: nothing ever shows right or wrong
           states.forEach(function (st, k) {
@@ -186,7 +171,8 @@ var ARGO = window.ARGO || (window.ARGO = {});
             r2.states++;
             if (k < replyAt) {
               r6.checked++;
-              var v = document.querySelectorAll('.verdict').length, routes = (st.map.routes || []).filter(function (x) { return x.kind === 'empty'; });
+              // the other squares of the timeline may show their verdict; the square of this email must not
+              var v = document.querySelectorAll('.verdict:not(.sq), .sq.now.verdict').length, routes = (st.map.routes || []).filter(function (x) { return x.kind === 'empty'; });
               if (v || routes.length || st.sail || st.panel.table.right || st.panel.compare || (st.say.lamp && st.say.lamp !== 'off'))
                 r6.problems.push(tag + ': shows the right answer before the reply (' + v + ' verdict elements)');
             }
@@ -202,13 +188,13 @@ var ARGO = window.ARGO || (window.ARGO = {});
   }
   // items 5 and 6 for the story: every beat of every chapter, with the map, at 1280 x 720
   function storyChecks(r5, r6, measure, over) {
-    var box = $('mapbox').getBoundingClientRect();
     function inside(a, b) { return a.left >= b.left - 1 && a.top >= b.top - 1 && a.right <= b.right + 1 && a.bottom <= b.bottom + 1; }
     ARGO.story.chapters.forEach(function (ch, c) {
       var replied = {};
       ch.beats.forEach(function (beat, b) {
         var tag = 'story c' + c + ' b' + (b + 1) + ' ' + beat.kind, st = ARGO.story.stateAt(c, b);
         ARGO.render(st);
+        var box = $('mapbox').getBoundingClientRect();   // after the render: the map box is smaller in free play
         measure(st, tag);
         // cards, the full-screen card, the chart and the montage: nothing cut off, and over the map they stay inside it
         ['overlay', 'chart', 'pops', 'cover'].forEach(function (id) {

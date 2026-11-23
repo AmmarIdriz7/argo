@@ -87,6 +87,25 @@ def story_shots() -> list[tuple[str, str, tuple[int, int]]]:
 BIG = [(2, 9), (3, 9), (6, 2)]  # the filter at work, the compare strip of the closed port, the bar chart
 SHOTS += story_shots()
 
+# step 5: the modes after the story. Free play (three emails, three systems; REQ-01812 is in week 6), one email
+# while stepping (before the reply), scores (top, and scrolled to the tables), About, play as the person.
+FREE = "mode=free&static=1&r=REQ-{}&s={}"
+SHOTS += [
+    ("mode-free-01539-filter", FREE.format("01539", "filter"), (1280, 720)),
+    ("mode-free-01616-calc", FREE.format("01616", "calc"), (1280, 720)),
+    ("mode-free-01812-noreplay", FREE.format("01812", "noreplay"), (1280, 720)),
+    ("mode-free-01539-reads-step", FREE.format("01539", "reads") + "&p=answer", (1280, 720)),
+    ("mode-scores", "mode=scores&static=1", (1280, 720)),
+    ("mode-scores-tables", "mode=scores&static=1&scroll=tables", (1280, 720)),
+    ("mode-about", "mode=about&static=1", (1280, 720)),
+    ("mode-about-keys", "mode=about&static=1&scroll=keys", (1280, 720)),
+    ("mode-person-before", "mode=person&static=1&q=4", (1280, 720)),
+    ("mode-person-after", "mode=person&static=1&q=4&pick=A", (1280, 720)),
+    ("mode-person-last", "mode=person&static=1&q=8&pick=B", (1280, 720)),
+    ("mode-free-01812-noreplay-big", FREE.format("01812", "noreplay"), (1920, 1080)),
+    ("mode-scores-big", "mode=scores&static=1", (1920, 1080)),
+]
+
 
 def chrome_cmd(url: str, size: tuple[int, int], png: Path) -> list[str]:
     return [CHROME, "--headless=new", "--disable-gpu", f"--window-size={size[0]},{size[1]}",
