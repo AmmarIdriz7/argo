@@ -48,9 +48,30 @@ SHOTS: list[tuple[str, str, tuple[int, int]]] = [
     ("route-rouen", "r=REQ-01813&static=1", (1280, 720)),
 ]
 
+# step 3b: the episode screens. Every beat of two emails (each opens its own tab), finished states, the three tabs,
+# an automatic email, a table with 8 ships, and two pictures at 1920 x 1080.
+EP = "mode=free&static=1&r=REQ-{}&s={}"
+BEATS = {"01479": ["mail", "table", "answer", "reply", "note"], "01539": ["mail", "table", "filter", "answer", "reply"]}
+for _rid, _kinds in BEATS.items():
+    SHOTS += [(f"ep-{_rid}-filter-{i + 1}-{k}", EP.format(_rid, "filter") + f"&p={k}", (1280, 720)) for i, k in enumerate(_kinds)]
+SHOTS += [
+    ("ep-01539-filter-done", EP.format("01539", "filter"), (1280, 720)),
+    ("ep-01539-filter-done-email", EP.format("01539", "filter") + "&tab=email", (1280, 720)),
+    ("ep-01539-filter-done-notebook", EP.format("01539", "filter") + "&tab=notebook", (1280, 720)),
+    ("ep-01539-calc-done-notebook", EP.format("01539", "calc") + "&tab=notebook", (1280, 720)),
+    ("ep-01573-filter-filter", EP.format("01573", "filter") + "&p=filter", (1280, 720)),
+    ("ep-01573-filter-done", EP.format("01573", "filter"), (1280, 720)),
+    ("ep-01573-calc-done", EP.format("01573", "calc"), (1280, 720)),
+    ("ep-01616-filter-done", EP.format("01616", "filter"), (1280, 720)),
+    ("ep-01476-auto", EP.format("01476", "filter"), (1280, 720)),
+    ("ep-01521-8ships", EP.format("01521", "reads"), (1280, 720)),
+    ("ep-01539-filter-done-big", EP.format("01539", "filter"), (1920, 1080)),
+    ("ep-01573-filter-filter-big", EP.format("01573", "filter") + "&p=filter", (1920, 1080)),
+]
+
 
 def chrome_cmd(url: str, size: tuple[int, int], png: Path) -> list[str]:
-    return [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--window-size={size[0]},{size[1]}",
+    return [CHROME, "--headless=new", "--disable-gpu", f"--window-size={size[0]},{size[1]}",
             "--virtual-time-budget=4000", f"--screenshot={png}", url]  # fmt: skip
 
 

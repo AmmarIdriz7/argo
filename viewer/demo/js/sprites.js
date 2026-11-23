@@ -466,7 +466,7 @@ ARGO.sprites = (function () {
     });
   }
 
-  var LAMPS = { green: '--right', red: '--wrong', off: '--gold' };
+  var LAMPS = { green: '--right', red: '--wrong', off: '--grey' };   // off is grey: no colour before the reply
   // who: compass, lighthouse, person, calculator, robot, notebook, brain. lamp: green, red or off (lighthouse only)
   function face(who, lamp) {
     return get('face_' + who, who === 'lighthouse' ? { swap: { L: LAMPS[lamp] || LAMPS.off } } : {});

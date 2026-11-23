@@ -9,6 +9,14 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script>
+  // catch every console warning, console error and page error from the very start (self-test item 7)
+  var ARGO = { caught: [] };
+  (function (c) {
+    ['warn', 'error'].forEach(function (k) { var f = c[k]; c[k] = function () { ARGO.caught.push(k + ': ' + [].join.call(arguments, ' ')); return f.apply(c, arguments); }; });
+    window.addEventListener('error', function (e) { ARGO.caught.push('page error: ' + e.message); });
+  })(console);
+</script>
 <div id="app">
   <header id="top">
     <span id="brand">ARGO HARBOR</span>
@@ -27,6 +35,7 @@
       <canvas id="map"></canvas>
       <div id="labels"></div>
       <div id="legend" class="panel" hidden></div>
+      <div id="overlay" class="panel" hidden></div>
     </section>
     <aside id="side" class="panel" aria-label="Side panel">
       <div class="tabs" role="tablist">
@@ -35,6 +44,7 @@
         <button class="tab" data-tab="notebook">Notebook<span class="count" id="nbcount">0</span></button>
       </div>
       <div id="tabbody"></div>
+      <div id="compare" hidden></div>
     </aside>
   </main>
 
@@ -43,15 +53,20 @@
     <div id="talk">
       <div id="who"></div>
       <div id="say"></div>
+      <div id="small" hidden></div>
     </div>
-    <div id="nav"><span>&#9664; back</span><span class="dots" id="dots"></span><span>next &#9654;</span></div>
+    <div id="nav"><button class="navbtn" id="backbtn">&#9664; back</button><span class="dots" id="dots"></span><button class="navbtn" id="nextbtn">next &#9654;</button></div>
   </footer>
 </div>
+<div id="tip" hidden></div>
 
 <script src="data.js"></script>
 <script src="mapdata.js"></script>
 <script src="js/sprites.js"></script>
 <script src="js/world.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/episode.js"></script>
+<!-- step 4 and 5 add here: js/charts.js, js/story.js, js/modes.js -->
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -51,3 +51,13 @@ For Ammar: the demo build goes on anyway, it needs little memory. But the laptop
   - Over the aim: `world.js` 670 lines, `sprites.js` 539. JavaScript so far 1,365 lines.
   - For the polish step: at whole-map zoom ships sit up to 60 px from their port and look like they are at sea; a thin dark strip right of the whole map; the letter D on the discharge flag is small; the "+n" badge never shows (no port ever holds more than 4 ships).
   - Not checked: hover, the shimmer timer in a real browser, Safari, window 1100 x 650.
+- 02:41 step 3b start (side panel, dialogue box, one screen state and one render, the walk through one email, self-test frame).
+- 03:04 step 3b done (agent took 21 minutes). **Step 3 gate passed.** Checked by the lead: pictures of the answer beat (lamp off, no mark for right or wrong), the filter beat (two ships struck through, with the note named), the note beat (NEW entry), a wrong answer with the compare strip. Self-test `ok` for items 2 to 7 (1,986 pairs of email and system, 9,516 screen states, about 5 s). `make check` 344 passed.
+  - Decision: the ship table has two lines per ship (ten columns do not fit in 470 px). "What they ask" sits above the email body, so it shows without scrolling.
+  - Decision: everything that shows right or wrong has the CSS class `verdict`. The self-test checks that no such element exists before the reply beat. Argo's lamp is grey until the reply.
+  - Decision: the compare strip is a fixed footer of the Ships tab, from the reply beat on.
+  - Decision: automatic emails have only the mail and table beats; the chip says "Answering: nobody (automatic email)".
+  - Decision: `?selftest=1` forces the page to 1280 x 720, so the overflow check means the same on every screen.
+  - For the polish step: with 7 or 8 ships the chosen row can scroll out of view (the compare chip still names it); the labels of Aliaga and Nemrut Bay overlap (same map cell); notebook examples are shown word for word, so run words like "ballast" appear there.
+  - Not checked: real key presses, the sailing animation by eye, Safari.
+- 03:04 step 4 start (story config and its checks, story player, charts, all 7 chapters; static first, then animation).
