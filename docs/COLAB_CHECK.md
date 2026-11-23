@@ -205,8 +205,11 @@ shuffled table than V2: 47.6% against 37.3%), but it lost 31.5 points on the sor
 238; 45 points on the 166 not automatic). This is the plan's case
 "try 1 fails R2: the 3B cannot read the table well".
 
-**7B try 1 (finished 22 Nov, section 9): also fails R1 and R2**, but it is better than the 3B everywhere: 68.9%
-against 57.6% on the sorted table, 73.1% against 63.4% on the shuffled table (all 238). Training helped the 7B: +9.2
+**7B try 1 (finished 22 Nov, section 9): also fails R1 and R2.** It beats the Colab 3B (HF fp16): 68.9%
+against 57.6% on the sorted table, 73.1% against 63.4% on the shuffled table (all 238). **But it does not beat the
+laptop 3B** with the same try 1 settings (MLX 4-bit): 71.0% sorted and 73.1% shuffled (branch `a/ext-data`,
+`results/brain2_try1_gates.json`). So the HF port of the 3B trains worse than MLX, and the 7B brings nothing over
+the laptop. Training helped the 7B: +9.2
 points sorted and +14.7 points shuffled against the untrained 7B (59.7% and 58.4%). It is still 20 points under V2
 on the sorted table (89.1%). Like the 3B, the trained 7B **never picked N** (sorted: A 112, B 41, C 7, D 5, E 1;
 shuffled: A 71, B 44, C 32, D 14, E 3, F 2); the untrained 7B did pick N (18 and 10 times). Training loss fell from
@@ -248,8 +251,8 @@ runtime, no GPU).
 
 **Laptop for everything with the 3B:** it is about as fast as the free T4 (training 0.71 s/step against 0.75 to 0.93;
 ranking 0.35 s/email against 0.26 to 0.35), gives the same numbers, and has no quota; but try 1 already shows the 3B fails R1 and R2, so tries 2 to 4 on the 3B are
-unlikely to pass. **The 7B does not rescue try 1 either** (68.9% and 73.1%, bars 87.1% and 85%), so a bigger model
-alone is not the fix; the prompt or the training target has to change (tries 2 to 4 of the plan). Only Colab can run
+unlikely to pass. **The 7B does not rescue try 1 either** (68.9% and 73.1%, bars 87.1% and 85%; the laptop 3B got 71.0% and
+73.1%), so a bigger model alone is not the fix; the prompt or the training target has to change (tries 2 to 4 of the plan). Only Colab can run
 the 7B (about 1.3 hours per training in 4-bit), and the free tier gives about one such job per day, if any. With
 `scripts/colab/night_7b.py` (checkpoints, resume, downloads) one 7B try per day is possible. More than that needs
 paid compute units (a T4 showed 1.15 units/hour, about 0.12 USD), which changes the "no paid, no cloud" rule and is
