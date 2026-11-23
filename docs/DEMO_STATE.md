@@ -2,6 +2,14 @@
 
 The night log of the build of "Argo Harbor" (`docs/plans/demo-map.md`). One line per step when it starts and when it ends, and every decision where the plan was silent or wrong. Times are local (PST).
 
+## State in the morning (written 04:43, Mon 23 Nov)
+
+- **The demo is built.** Open `viewer/demo/index.html` by double-click. What it is, how to present it and what is weak: `docs/DEMO.md`.
+- Steps 0 to 6 and 8 of the plan are done, and from step 7 "play as the person" and the drier land colour. Not done from step 7: busy ships drawn along their way by time.
+- The build took about 3 hours (01:56 to 04:43), not the planned 8. 9 commits on `e/demo-map`, nothing pushed, nothing published.
+- No model job was started by this build. `pgrep -fl guard.py` showed no model job at any gate, so the two-agents-at-once start (steps 1 and 2) broke no rule. From step 3 on one agent worked at a time.
+- **For Ammar to do:** click through it once by hand in Chrome, and once in Safari. Nobody has watched it with their eyes yet (see "Not checked" in `docs/DEMO.md`).
+
 ## How it is built
 
 - Started Mon 23 Nov 2026, 01:56, by Ammar ("run this") from the planning session.
@@ -95,3 +103,21 @@ For Ammar: the demo build goes on anyway, it needs little memory. But the laptop
   - Fixed weak points: the fleet and panel of the say beats in chapters 0, 4 and 5; half rows in the ship table; the D on the discharge flag; the dots no longer take reading room; dead code removed; tooltips for "ballast", "laycan", "operator" in the notebook examples.
   - Link line added to `viewer/index.html` and `viewer/ext.html`. 8 pictures copied to `results/demo/`.
   - Still weak: at 1100 x 650 the side panel is tight (in free play only the table head shows above the six compare chips; it scrolls). After sailing a ship jumps back to its port (the static picture of the reply beat). JavaScript is 3,482 lines (aim: about 2,800).
+- 04:43 extra check by the lead: `scripts/demo_real.js` runs the animation check in real time with the browser's own frame timer (headless Chrome, DevTools port on this machine). Result: ok, 146 steps, 0 problems, 124 s.
+- 04:43 step 7 (stretch): "play as the person" was built with step 5, the drier land colour with step 3a. **Cut:** busy ships placed along their way by time.
+- 04:43 step 8: `docs/DEMO.md` written by the lead, pointer in `README.md`, line in `docs/AI_USE_LOG.md`, the three planning scripts in `docs/plans/demo-map/` deleted (the two pictures and `shapes.md` stay).
+
+## The checklist of plan section 12
+
+- [x] Opens by double-click, offline; the story plays from chapter 0 to 6 with keys only. With clicks only: the click on the text box calls the same function as the key; the checks sent keys through all 67 beats and clicks through the modes. **Not done by a person by hand.**
+- [x] Back works on every beat (it draws the fixed picture of the beat before). Every chapter and beat opens by URL (`?c=&b=`).
+- [x] Free play reaches all 331 emails for all six systems (self-test items 2 and 8). Scores and About exist.
+- [x] `make check` green (354 passed). Self-test `ok`. `make demo` twice gives the same `data.js`.
+- [x] No number on screen without a file behind it; n visible; the too-few mark under n = 20. (No number is typed: the builder stops on a typed result in story, scores or About text.)
+- [x] `filter` is tagged EXTRA everywhere (self-test item 1 checks every beat that names it), and About explains it with the words of the plan.
+- [x] No hidden field on screen (the builder walks the data for 8 hidden keys). The right answer never shows before Argo's answer (self-test items 6 and 9).
+- [x] No network request (no `http`, `fetch` or module in the page files).
+- [x] All art is ours. Both font licence files are in `viewer/demo/fonts/`. `data/map/README.md` names the map source and says public domain.
+- [x] `argo-sim/`, `sim-ext/`, `schemas.py`, `interfaces.py`, `src/argo/context`, `src/argo/models` are unchanged (`git diff` against the start commit is empty for them). `argo-brain2`: every builder was told not to read or write there; the lead ran no command there. Not checked from inside that folder, on purpose.
+- [x] Every beat picture at 1280 x 720 was looked at (by the builders, and by the lead as contact sheets).
+- [x] `docs/DEMO.md` and `docs/DEMO_STATE.md` written, `docs/AI_USE_LOG.md` has its line.

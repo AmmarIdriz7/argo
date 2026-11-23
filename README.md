@@ -49,6 +49,8 @@ When Paul sends new data: put it in `argo-sim/`, then `make data && make queue &
 
 **Watch it:** open `viewer/index.html` in the browser (it works offline). Press play to see 8 pretend weeks: each email, the ship table, Argo's choice, the person's reply, what went into the notebook, and the score per week. `make report` must run first, it writes `viewer/data.js`.
 
+**The story as a clickable map:** open `viewer/demo/index.html` ("Argo Harbor", works offline, no model runs). It replays our finished runs of world ext-1 in 7 short chapters, then lets you open every email. How to present and rebuild it: `docs/DEMO.md`.
+
 ### The memory guard, and why
 
 On 20 Nov at 23:44 a model test filled all 16 GB of the laptop and it froze (see [docs/MEMORY_INCIDENT.md](docs/MEMORY_INCIDENT.md)). So now:
