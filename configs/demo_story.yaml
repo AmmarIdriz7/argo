@@ -15,6 +15,8 @@
 #   rid:   the email (kept for the next beats of the chapter);  system: who answers (default filter)
 #   news:  NEWS-... or DOC-... for event and note beats;  fit: ports for the camera
 #   systems: for compare, montage and chart;  lock: the narrator tells a hidden thing ("Argo cannot see this")
+#   list:  fleet (our fleet at the email on the map) or corrections (with system and week: the corrections of
+#          that week) in the side panel of a say beat;  big: the opening title card
 # Every beat keeps what the earlier beats of its chapter put on the screen.
 
 chapters:
@@ -22,10 +24,12 @@ chapters:
     title: "Argo Harbor"
     beats:
       - kind: title
+        big: true
         title: "ARGO HARBOR"
         text: "A replay of our experiments. Every answer here was given in a real run."
         small: "Press → or click."
       - kind: say
+        list: fleet
         text: "This is Argo Bulk. A made-up shipping company with {fleet.start} ships."
         small: "Each ship is drawn at the port where it is free."
       - kind: say
@@ -185,6 +189,9 @@ chapters:
         text: "Learning in the weights, and what it can break."
       - kind: say
         who: brain
+        list: corrections
+        system: replay
+        week: 5
         text: "One version retrains the model every week on the new corrections."
       - kind: say
         who: brain
@@ -261,6 +268,10 @@ glossary:
   - {term: replay, text: "Mixing old emails into each new training round, so the model does not forget what it knew."}
   - {term: extra, text: "A version of Argo we built after our first results, so it was not in the plan."}
   - {term: automatic email, text: "An email no ship of ours can do. The answer is \"no ship\" without asking Argo."}
+  # shipping words that stay in the exact texts (emails, the notes Argo wrote): explained, not replaced
+  - {term: ballast, text: "Shipping word for the empty trip: the trip without cargo to the port where a ship loads."}
+  - {term: laycan, text: "Shipping word for the loading window: the days in which the cargo must be loaded."}
+  - {term: operator, text: "Shipping word for the person who works with Argo and accepts or corrects each answer."}
 
 # ---------------------------------------------------------------- after the story (plan 5.6, 5.7, 6.7)
 # The Scores page and the About panel. The same rules as the story: no typed result, numbers are placeholders.

@@ -4,7 +4,7 @@
                                 A beat keeps what the earlier beats of its chapter put on the screen, so the state
                                 is made by walking the chapter from its first beat. Same input, same state.
    ARGO.story.open(c, b, animate)   shows that beat and takes over next and back (ARGO.ui.control)
-   ARGO.story.resume()       back to the story where it was left (the Story button, and modes in step 5)
+   ARGO.story.resume()       back to the story where it was left (the Story button, Esc on Scores or About)
    ARGO.story.chapters       the chapters of data.js;  ARGO.story.where() -> {c, b}
 
    Beat kinds: title and end (a card over the whole screen), say, the episode beats mail, table, filter, answer,
@@ -58,7 +58,7 @@ ARGO.story = (function () {
     var st = clone(prev), k = beat.kind;
     st.kind = k; st.card = null; st.cover = null; st.sail = null; st.pulse = !!beat.pulse;
     if (k === 'title' || k === 'end') {
-      st.cover = { title: beat.title, text: beat.text, small: beat.small, buttons: beat.buttons };
+      st.cover = { title: beat.title, text: beat.text, small: beat.small, buttons: beat.buttons, big: !!beat.big };
       st.say = sayOf({ text: beat.title });
       st.chart = null; st.pops = null;
       return st;
@@ -78,8 +78,9 @@ ARGO.story = (function () {
     }
     st.say = sayOf(beat);
     st.chart = null; st.pops = null;
-    if (k === 'say' && beat.fit) st.map = fitMap(beat.fit, st.map.at);
+    if (k === 'say' && beat.fit) st.map = fitMap(beat.fit, beat.rid || st.map.at);   // the fleet of the beat's own moment
     if (k === 'say' && beat.faces) st.card = { faces: beat.faces };
+    if (k === 'say' && beat.list) listBeat(st, beat);
     if (k === 'say' && beat.tab) {   // show one email, its table or the notebook at that email in the side panel
       var rid = beat.rid || st.panel.rid;
       st.panel = { tab: beat.tab, rid: rid, table: {}, compare: null, notebook: { system: 'filter', at: rid, fresh: [], fired: [] } };
@@ -92,11 +93,33 @@ ARGO.story = (function () {
     if (k === 'chart') {   // the chart over the map, its numbers as a table in the side panel
       st.chart = { type: beat.chart, systems: beat.systems, week: beat.week, ceiling: beat.ceiling };
       st.panel = { numbers: st.chart };
-      st.top = beat.chart === 'bars' ? streamTop() : st.top;
+      st.top = streamTop();
     }
     if (k === 'say' && prev.chart) st.chart = Object.assign({}, prev.chart, { focus: beat.focus || null });   // keep it, maybe lit
     if (k === 'say' && prev.pops) st.pops = prev.pops;
     return st;
+  }
+  // a list in the side panel: our fleet at the email on the map, or the corrections of one week (and that week's map)
+  function listBeat(st, beat) {
+    var at = st.map.at, rows;
+    if (beat.list === 'fleet') {
+      var fleet = W.fleetAt(at), ids = Object.keys(fleet);
+      rows = ids.map(function (s) {
+        var v = D.vessels[s], f = fleet[s];
+        return { head: v.name, text: v.size + ' · built ' + v.built + (v.scrubber ? ' · scrubber' : '') + ' · free at ' + W.portName(f.port) + (f.busy ? ' from ' + W.fmtDay(f.free).slice(4) : ' now') };
+      });
+      st.panel = { list: { title: 'Our fleet on ' + W.fmtDay(D.requests[at].t).slice(4) + ': ' + ids.length + ' ships', hint: 'Where each ship is free, from the fleet table Argo sees.', rows: rows } };
+      return;
+    }
+    var sys = beat.system, week = W.order.filter(function (r) { return D.requests[r].week === beat.week && D.decisions[sys][r].reply; });
+    at = week[week.length - 1];
+    st.map = { camera: { whole: true }, at: at };
+    st.top = { week: beat.week, day: day(D.requests[at].t), system: null };
+    rows = week.filter(function (r) { return !D.decisions[sys][r].reply.ok; }).map(function (r) {
+      return { head: W.fmtDay(D.requests[r].t).slice(4) + ' · ' + D.requests[r].customer, text: '"' + D.decisions[sys][r].reply.msg + '"' };
+    });
+    st.panel = { list: { title: 'Week ' + beat.week + ': ' + rows.length + ' corrections in ' + week.length + ' replies',
+      hint: 'The replies where the person changed the answer of ' + D.systems[sys].name + '. Each week the model is retrained on the new week.', rows: rows } };
   }
   function fitMap(codes, at) {
     var ports = {};
@@ -226,16 +249,9 @@ ARGO.story = (function () {
     later(800, function () { env.remove(); });
   }
 
-  // the Story button and the end card: modes come in step 5 (ARGO.modes.open); until then a short card
+  // next ends every running animation first; the mode buttons of the top bar and of the end card (js/modes.js)
   ARGO.ui.hooks.finish = finish;
-  ARGO.ui.hooks.mode = function (name) {
-    if (name === 'story') return resume();
-    if (ARGO.modes && ARGO.modes.open) return ARGO.modes.open(name);
-    var st = ARGO.ui.current();
-    st.cover = null;
-    st.card = { title: 'Coming soon', text: 'This part of the page is not built yet.', small: 'Press ← to go back to the story.' };
-    ARGO.render(st);
-  };
+  ARGO.ui.hooks.mode = function (name) { if (name === 'story') resume(); else ARGO.modes.open(name); };
   function resume() { open(pos.c, pos.b, false); }
 
   // ---------- self-test item 1: every beat of every chapter renders, and shows EXTRA when it names that system ----------
@@ -256,5 +272,6 @@ ARGO.story = (function () {
     return r;
   });
 
-  return { chapters: CH, stateAt: stateAt, open: open, resume: resume, where: function () { return { c: pos.c, b: pos.b }; } };
+  return { chapters: CH, stateAt: stateAt, open: open, resume: resume, where: function () { return { c: pos.c, b: pos.b }; },
+    busy: function () { return live.length > 0; } };
 })();

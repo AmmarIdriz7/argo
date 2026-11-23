@@ -24,6 +24,7 @@
        notebook: {system, at: rid, fresh: [entry ids with a NEW badge], fired: [entry ids that fired now],
                   showRetired: false} or {system, none: true}  (none: "This version has no notebook.")
        compare: [{system, choice, right}] or null    the compare strip under the table
+       numbers: a chart spec (its numbers as a table)  or  list: {title, hint, rows: [{head, text}]}  instead of a tab
      }
      say:   {who: "narrator" | "argo" | "person" | "calculator" | "robot" | "notebook" | "brain",
              lamp: "off" | "green" | "red" (Argo only), name: text instead of the usual name,
@@ -57,6 +58,7 @@
      ARGO.ui.setMode(name)                   light the mode button
      ARGO.ui.current()                       the state on screen now
      ARGO.ui.tips(element)                   glossary tooltips for the words in an element
+     ARGO.ui.tagExtra(element)               an EXTRA tag after the name of an extra system in an element
      ARGO.selftest.add(id, what, fn)         a self-test item; fn() returns {ok, problems: [...], ...}
 */
 var ARGO = window.ARGO || (window.ARGO = {});
@@ -127,12 +129,17 @@ ARGO.ui = (function () {
   function panel(p) {
     p = p || {};
     var tab = p.tab || 'email', body = $('tabbody');
-    [].forEach.call(document.querySelectorAll('#side .tab'), function (b) { b.classList.toggle('on', !p.numbers && b.dataset.tab === tab); });
+    [].forEach.call(document.querySelectorAll('#side .tab'), function (b) { b.classList.toggle('on', !p.numbers && !p.list && b.dataset.tab === tab); });
     body.textContent = '';
     body.scrollTop = 0;
-    if (p.numbers) {   // a chart is on the map: its numbers as a table here
+    if (p.numbers || p.list) {   // a chart is on the map: its numbers as a table here; or a plain list of the story
       $('nbcount').textContent = '-';
-      ARGO.charts.table(body, p.numbers);
+      if (p.numbers) ARGO.charts.table(body, p.numbers);
+      else {
+        add(body, 'h4', 'group', p.list.title);
+        add(body, 'p', 'hint', p.list.hint);
+        p.list.rows.forEach(function (x) { var it = add(body, 'div', 'note'); add(it, 'div', 'meta', x.head); add(it, 'div', 'ntext', x.text); });
+      }
       compareStrip(null);
       tips(body);
       return;
@@ -148,24 +155,22 @@ ARGO.ui = (function () {
     else notebookTab(body, p.notebook, nb);
     compareStrip(tab === 'ships' && p.rid ? p.compare : null);
     tips(body);
-    // what matters now (the NO SHIP stamp, right answer, choice, struck rows) must be in view: scroll the table if needed
-    // (the smallest scroll that shows the lowest of them; rows above stay in view when there is room)
+    // what matters now (the NO SHIP stamp, right answer, choice, else a struck row) must be in view. Scroll as little
+    // as needed, then on to a row edge, so no row sits half under the sticky table head.
     var keys = ['.noship', '.srow.isright', '.srow.chosen'].map(function (k) { return body.querySelector(k); }).filter(Boolean);
     if (!keys.length && body.querySelector('.srow.removed')) keys = [body.querySelector('.srow.removed')];
     var low = Math.max.apply(null, keys.map(function (k) { return k.offsetTop + k.offsetHeight; }).concat([0]));
-    if (low > body.clientHeight) body.scrollTop = low - body.clientHeight + 2 * ARGO.S;
+    if (low > body.clientHeight) {
+      var head = body.querySelector('.shiphead'), hh = head ? head.offsetHeight : 0, need = low - body.clientHeight + 2 * ARGO.S;
+      var edges = [].map.call(body.querySelectorAll('.ships .srow'), function (r) { return r.offsetTop - hh; }).filter(function (y) { return y >= need; });
+      var to = edges.length ? edges[0] : need, room = to + body.clientHeight - body.scrollHeight;
+      if (room > 0) add(body, 'div', 'room').style.height = room + 'px';   // at the end of the table: room to scroll that far
+      body.scrollTop = to;
+    }
     var fresh = body.querySelector('.note .badge-new, .note.fired, .note.now');   // the notebook: the new or used note in view
-    if (fresh) { var nt = fresh.closest('.note'); if (nt.offsetTop + nt.offsetHeight > body.clientHeight) body.scrollTop = nt.offsetTop - 30 * ARGO.S; }
-    var head = body.querySelector('.shiphead'), cut = null;   // no row half hidden under the sticky head: scroll to a row edge
-    if (body.scrollTop && head) {
-      [].some.call(body.querySelectorAll('.ships .srow'), function (r) { return r.offsetTop >= body.scrollTop + head.offsetHeight - 1 && (cut = r); });
-      var want = cut ? cut.offsetTop - head.offsetHeight : 0;
-      if (cut) body.scrollTop = want;
-      if (cut && body.scrollTop < want - 1) {   // the end of the table: it cannot scroll that far, a row stays cut
-        var prev = cut.previousElementSibling;
-        if (prev && low <= prev.offsetTop - head.offsetHeight + body.clientHeight) body.scrollTop = prev.offsetTop - head.offsetHeight;
-        else { cut.parentNode.style.paddingBottom = Math.ceil(want - body.scrollTop) + 'px'; body.scrollTop = want; }
-      }
+    if (fresh) {   // scroll to the note (or to its group head right above it), never into the middle of the note before
+      var nt = fresh.closest('.note'), top = nt.previousElementSibling && nt.previousElementSibling.tagName === 'H4' ? nt.previousElementSibling : nt;
+      if (nt.offsetTop + nt.offsetHeight > body.clientHeight) body.scrollTop = top.offsetTop - 2 * ARGO.S;
     }
   }
   function showTab(tab) {
@@ -237,12 +242,12 @@ ARGO.ui = (function () {
     mark(xr, 'NO_SHIP');
     add(xr, 'span', 'ln', 'X');
     add(xr, 'span', 'nm', 'no ship (decline)');
-    if (!r.table.length) add(body, 'p', 'hint', 'Automatic email: the answer is "no ship" without asking Argo, and nobody replies.');
-    if (t.noShip) {
-      var st = add(body, 'div', 'noship');
+    if (t.noShip) {   // the stamp sits in the X row, so the table stays short
+      var st = add(xr, 'div', 'noship');
       add(st, 'span', 'stamp none', 'NO SHIP');
       add(st, 'span', 'why', (WHY[t.noShip.filter] || t.noShip.filter) + noteTag(t.noShip.note));
     }
+    if (!r.table.length) add(body, 'p', 'hint', 'Automatic email: the answer is "no ship" without asking Argo, and nobody replies.');
   }
   // the small second line of a ship row: seven aligned cells (cell `lit` gets the highlight)
   function subline(row, cells, lit) {
@@ -348,21 +353,27 @@ ARGO.ui = (function () {
     small.dataset.extra = say.dataset.extra;
     extraTags(small);
   }
-  // an EXTRA tag right after the name of an extra system (the first time it appears in the box)
+  // an EXTRA tag right after the first time `name` appears in root
+  function tagAfter(root, name) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), node;
+    while ((node = walker.nextNode())) {
+      var i = node.nodeValue.toLowerCase().indexOf(name.toLowerCase());
+      if (i < 0) continue;
+      var rest = node.splitText(i + name.length);
+      rest.parentNode.insertBefore(document.createTextNode(' '), rest);
+      rest.parentNode.insertBefore(extraTag(), rest);
+      return;
+    }
+  }
+  // the dialogue box: after the extra systems the beat names (only once in the box)
   function extraTags(target) {
     var names = (target.dataset.extra || '').split('|').filter(Boolean);
     if (!names.length || $('dialogue').querySelector('.tag-extra')) return;
-    names.forEach(function (name) {
-      var walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT), node;
-      while ((node = walker.nextNode())) {
-        var i = node.nodeValue.toLowerCase().indexOf(name.toLowerCase());
-        if (i < 0) continue;
-        var rest = node.splitText(i + name.length);
-        rest.parentNode.insertBefore(document.createTextNode(' '), rest);
-        rest.parentNode.insertBefore(extraTag(), rest);
-        return;
-      }
-    });
+    names.forEach(function (name) { tagAfter(target, name); });
+  }
+  // cards and pages: after every extra system named in this element
+  function tagExtra(root) {
+    Object.keys(D.systems).forEach(function (s) { if (D.systems[s].extra) tagAfter(root, D.systems[s].name); });
   }
   function dots(d) {
     var box = $('dots'), out = [];
@@ -403,6 +414,7 @@ ARGO.ui = (function () {
     box.textContent = '';
     box.hidden = !c;
     box.className = 'panel' + (c && c.place === 'top' ? ' strip' : '') + (c && c.faces ? ' faces' : '');
+    $('mapbox').classList.toggle('carded', !!c && !c.place && !c.faces);   // a card in the middle hides the map legend
     if (!c) return;
     if (c.icon) box.appendChild(ARGO.sprites.big(ARGO.sprites.get(c.icon), 3 * ARGO.S));
     var words = c.place === 'top' ? add(box, 'div', 'words') : box;
@@ -416,14 +428,17 @@ ARGO.ui = (function () {
       add(fc, 'p', 'ctext', f.text);
     });
     tips(box);
+    tagExtra(box);
   }
-  // a card over the whole screen: the title of a chapter, the end of the story
+  // a card over the whole screen: the title of a chapter, the end of the story; big: the opening title
   function cover(c) {
-    var box = $('cover');
+    var box = $('cover'), S = ARGO.S;
     box.textContent = '';
     box.hidden = !c;
     if (!c) return;
-    var inner = add(box, 'div', 'panel coverbox');
+    var w = Math.floor(box.clientWidth / S), h = Math.floor(box.clientHeight / S);
+    if (w > 0 && h > 0) { var sc = ARGO.sprites.big(ARGO.sprites.scene(w, h), S); sc.className = 'scene'; box.appendChild(sc); }
+    var inner = add(box, 'div', 'coverbox' + (c.big ? ' big' : ''));
     add(inner, 'h1', null, c.title);
     if (c.text) add(inner, 'p', 'ctext', c.text);
     if (c.buttons) {
@@ -440,9 +455,13 @@ ARGO.ui = (function () {
   function layers(st) {
     var cb = $('chart'), pb = $('pops');
     cb.textContent = ''; cb.hidden = !st.chart;
-    if (st.chart) ARGO.charts[st.chart.type](cb, st.chart);
-    if (window.ResizeObserver && !cb.watched) {   // the chart is measured: draw it again when its box changes size
-      cb.watched = new ResizeObserver(function () { var c = state && state.chart; if (c && !cb.hidden) ARGO.charts[c.type](cb, c); });
+    function size() { return cb.clientWidth + 'x' + cb.clientHeight; }
+    if (st.chart) { ARGO.charts[st.chart.type](cb, st.chart); cb.drawn = size(); }
+    if (window.ResizeObserver && !cb.watched) {   // the chart is measured: draw it again when its box really changes size
+      cb.watched = new ResizeObserver(function () {
+        var c = state && state.chart;
+        if (c && !cb.hidden && cb.drawn !== size()) { ARGO.charts[c.type](cb, c); cb.drawn = size(); }
+      });
       cb.watched.observe(cb);
     }
     pb.textContent = ''; pb.hidden = !st.pops;
@@ -523,7 +542,7 @@ ARGO.ui = (function () {
   }
 
   return {
-    init: init, render: render, next: next, back: back, showTab: showTab, closeCard: closeCard, setMode: setMode, tips: tips,
+    init: init, render: render, next: next, back: back, showTab: showTab, closeCard: closeCard, setMode: setMode, tips: tips, tagExtra: tagExtra,
     control: function (c) { control = c || { next: null, back: null }; },
     typing: function () { return !!typing; }, current: function () { return state; }, hooks: hooks
   };

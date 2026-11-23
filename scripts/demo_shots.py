@@ -84,7 +84,8 @@ def story_shots() -> list[tuple[str, str, tuple[int, int]]]:
     return out + [(f"story-big-c{c}-b{b:02d}", f"c={c}&b={b}&static=1", (1920, 1080)) for c, b in BIG]
 
 
-BIG = [(2, 9), (3, 9), (6, 2)]  # the filter at work, the compare strip of the closed port, the bar chart
+# at 1920 x 1080 (the 3x pixel scale): one beat per chapter, and the end card
+BIG = [(0, 1), (0, 2), (1, 5), (2, 9), (3, 9), (4, 9), (5, 2), (5, 5), (6, 2), (6, 7)]
 SHOTS += story_shots()
 
 # step 5: the modes after the story. Free play (three emails, three systems; REQ-01812 is in week 6), one email
@@ -104,6 +105,20 @@ SHOTS += [
     ("mode-person-last", "mode=person&static=1&q=8&pick=B", (1280, 720)),
     ("mode-free-01812-noreplay-big", FREE.format("01812", "noreplay"), (1920, 1080)),
     ("mode-scores-big", "mode=scores&static=1", (1920, 1080)),
+    ("mode-about-big", "mode=about&static=1", (1920, 1080)),
+    ("mode-person-after-big", "mode=person&static=1&q=4&pick=A", (1920, 1080)),
+    ("mode-person-last-big", "mode=person&static=1&q=8&pick=B", (1920, 1080)),
+]
+
+# step 6: the smallest window of the plan (1100 x 650): a long story text, a table with 8 ships, free play, scores
+SMALL = (1100, 650)
+SHOTS += [
+    ("small-story-c5-b07", "c=5&b=7&static=1", SMALL),
+    ("small-story-c3-b13-8ships", "c=3&b=13&static=1", SMALL),
+    ("small-story-c3-b09", "c=3&b=9&static=1", SMALL),
+    ("small-mode-free-01521-reads", FREE.format("01521", "reads"), SMALL),
+    ("small-mode-scores", "mode=scores&static=1", SMALL),
+    ("small-mode-person-last", "mode=person&static=1&q=8&pick=B", SMALL),
 ]
 
 

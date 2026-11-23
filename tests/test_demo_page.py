@@ -44,3 +44,24 @@ def test_page_selftest_is_ok():
     res = json.loads(m.group(1).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
     assert res["ok"], json.dumps(res["problems"], indent=1)
     assert {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10"} <= set(res["items"])
+
+
+@pytest.mark.skipif(not Path(CHROME).exists() or not (DEMO / "data.js").exists(),
+                    reason="needs Google Chrome and viewer/demo/data.js")  # fmt: skip
+@pytest.mark.parametrize("motion", ["full", "reduced"])
+def test_page_animations_end_in_their_static_picture(motion):
+    # ?animtest=1 plays the story and some modes with animation and compares each end picture with the static
+    # one (plan 9.2), and counts redraws while idle (plan 6.7). frames=timer: virtual time runs no frame timer.
+    if wait_for_memory(2.5, 1800) is None:
+        pytest.skip("not enough free memory for headless Chrome")
+    url = (DEMO / "index.html").as_uri() + "?animtest=1&frames=timer"
+    flags = ["--force-prefers-reduced-motion"] if motion == "reduced" else []
+    cmd = [CHROME, "--headless=new", "--disable-gpu", "--window-size=1280,720", "--virtual-time-budget=600000",
+           *flags, "--dump-dom", url]  # fmt: skip
+    out = subprocess.run(cmd, capture_output=True, text=True, timeout=180).stdout
+    m = re.search(r'<pre id="animtest">([^<]*)', out)
+    assert m, "the page wrote no animation check result"
+    res = json.loads(m.group(1).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
+    assert res["motion"] == motion
+    assert res["ok"], json.dumps(res["problems"], indent=1)
+    assert res["steps"] >= (140 if motion == "full" else 75)  # 67 beats (twice with full motion), free play, person

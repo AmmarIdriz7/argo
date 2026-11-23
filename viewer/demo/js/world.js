@@ -28,7 +28,13 @@
        blinks first (0.9 s).
      ARGO.world.stop()   ends every animation now (a sail promise resolves) and draws the static picture.
      ARGO.world.busy()   true while something moves (camera, ship, cursor, barrier).
-     ARGO.world.start()  starts the slow sea shimmer and bobbing (twice a second). Never with ?static=1.
+     ARGO.world.start()  starts the slow sea shimmer and bobbing (twice a second). Never with ?static=1 or
+       reduced motion.
+   Every frame-driven animation runs on one frame clock (nextFrame): the browser's frame timer, or with
+   ?frames=timer a plain 16 ms timer (headless Chrome with virtual time runs timers but no frames; the
+   animation check ?animtest=1 needs that). Nothing else differs between the two.
+   For the animation check: ARGO.world.paints() counts map redraws; ARGO.world.pixels() is a short hash of the
+   map picture, drawn with the shimmer frame fixed at 0.
 
    Two ports in one map cell (Aliaga and Nemrut Bay) that both get a label share one label: "Aliaga / Nemrut Bay".
 
@@ -204,6 +210,9 @@ ARGO.world = (function () {
   function col(name) { return ARGO.sprites.color(name); }
   function opt(name) { return ARGO.opts && ARGO.opts[name]; }
   function reduced() { return opt('static') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  // the frame clock: one place decides how the next frame is asked for
+  function nextFrame(fn) { return opt('frames') === 'timer' ? setTimeout(function () { fn(performance.now()); }, 16) : requestAnimationFrame(fn); }
+  function cancelFrame(id) { if (opt('frames') === 'timer') clearTimeout(id); else cancelAnimationFrame(id); }
 
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   function buildLand(speckle) {
@@ -268,8 +277,8 @@ ARGO.world = (function () {
     ZOOMS.forEach(function (k) { if ((x1 - x0) * k + 2 * padX <= VW && (y1 - y0) * k + padT + padB <= VH) z = k; });
     var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - (padT - padB) / 2 / z;
     if (W * z > VW) cx = Math.max(VW / 2 / z, Math.min(W - VW / 2 / z, cx));
-    else {   // the map is narrower than the box: keep a column on the left for the legend if there is room
-      var free = VW - W * z, m = (free - LEGEND_W * S) / 3, left = m >= 4 * S ? 2 * m + LEGEND_W * S : free / 2;
+    else {   // the map is narrower than the box: the map at the right edge, the legend in the column on the left
+      var free = VW - W * z, left = free >= (LEGEND_W + 8) * S ? free : free / 2;
       cx = (VW / 2 - Math.round(left)) / z;
     }
     if (H * z > VH) cy = Math.max(VH / 2 / z, Math.min(H - VH / 2 / z, cy)); else cy = H / 2;
@@ -297,7 +306,9 @@ ARGO.world = (function () {
     var y = Math.floor((r.y + r.h - S + o.oy) / z);
     return [r.x + S, r.x + r.w / 2, r.x + r.w - S].every(function (x) { return isSea(Math.floor((x + o.ox) / z), y); });
   }
-  // every ship gets the first free spot of a fixed fan pattern next to its port; above 5 ships: 4 and "+n"
+  // every ship gets the first free spot of a fixed fan pattern next to its port; above 5 ships: 4 and "+n".
+  // At the zoom of the whole map a ship is as long as 6 degrees of sea: there each port shows one ship, right next
+  // to it, and "+n" for the others (else ships drift far out and look like they are at sea).
   function placeShips(fleet, o, z) {
     var byPort = {}, placed = [], more = [], taken = [];
     Object.keys(fleet).forEach(function (s) {
@@ -312,10 +323,12 @@ ARGO.world = (function () {
         var ba = badges[a] || 'Z', bb = badges[b] || 'Z';
         return ba < bb ? -1 : ba > bb ? 1 : (a < b ? -1 : 1);
       });
-      var shown = list.length > 5 ? list.slice(0, 4) : list, p = portXY(code, o, z), side = seaDir(code).x >= 0 ? 1 : -1;
+      var lettered = list.filter(function (s) { return badges[s]; }).length;   // ships with a letter are always drawn
+      var shown = z <= 1 ? list.slice(0, Math.max(1, lettered)) : list.length > 5 ? list.slice(0, 4) : list;
+      var p = portXY(code, o, z), side = seaDir(code).x >= 0 ? 1 : -1, one = z <= 1 && shown.length === 1;
       var slots = [], near = (focus[code] || z > 2) ? 14 : 10;
-      [0, 1, 2, 3].forEach(function (c) { [0, -1, 1, -2, 2].forEach(function (r) { slots.push([c, r]); }); });
-      [-1, -2].forEach(function (c) { [0, -1, 1].forEach(function (r) { slots.push([c, r]); }); });   // the other side
+      [0, 1, 2, 3].slice(0, one ? 1 : 4).forEach(function (c) { [0, -1, 1, -2, 2].slice(0, one ? 3 : 5).forEach(function (r) { slots.push([c, r]); }); });
+      [-1, -2].slice(0, one ? 1 : 2).forEach(function (c) { [0, -1, 1].forEach(function (r) { slots.push([c, r]); }); });   // the other side
       var last = null;
       shown.forEach(function (s) {
         var w = ARGO.sprites.SHIP_W[D.vessels[s].size] * S, h = 8 * S, rect = null, spare = null, sSide = side, spareSide = side;
@@ -366,22 +379,23 @@ ARGO.world = (function () {
   function drawRoute(rt, o, z) {
     var p = path(rt.from, rt.to), dotCol = rt.kind === 'loaded' ? C['--white'] : C['--grey'];
     var pts = p.map(function (q) { return [-o.ox + (q[0] + 0.5) * z, -o.oy + (q[1] + 0.5) * z]; });
-    var step = (z <= 2 ? 3 : 4) * S, carry = 0;
+    var dot = z <= 2 ? 2 * S : S, step = (z <= 2 ? 5 : 4) * S, carry = 0;   // bigger dots when zoomed out
     for (var i = 0; i + 1 < pts.length; i++) {
       var ax = pts[i][0], ay = pts[i][1], dx = pts[i + 1][0] - ax, dy = pts[i + 1][1] - ay, len = Math.hypot(dx, dy);
       var nx = rt.kind === 'loaded' || !len ? 0 : dy / len * 3 * S, ny = rt.kind === 'loaded' || !len ? 0 : -dx / len * 3 * S;
       for (var d = carry; d < len; d += step) {
-        var x = Math.round(ax + dx * d / len - S / 2 + nx), y = Math.round(ay + dy * d / len - S / 2 + ny);
-        ctx.fillStyle = C['--ink']; ctx.fillRect(x + 1, y + 1, S, S);
-        ctx.fillStyle = dotCol; ctx.fillRect(x, y, S, S);
+        var x = Math.round(ax + dx * d / len - dot / 2 + nx), y = Math.round(ay + dy * d / len - dot / 2 + ny);
+        ctx.fillStyle = C['--ink']; ctx.fillRect(x + 1, y + 1, dot, dot);
+        ctx.fillStyle = dotCol; ctx.fillRect(x, y, dot, dot);
       }
       carry = (carry - len) % step; if (carry < 0) carry += step;
     }
   }
 
-  var layout = null;   // what the last paint placed: ships, ports, for labels and the mouse
+  var layout = null, paints = 0;   // what the last paint placed: ships, ports, for labels and the mouse
   function paint(labelsToo) {
     if (!ctx || !VW) return;
+    paints++;
     var z = cam.z, o = offset(cam), mx = -o.ox, my = -o.oy, mw = W * z, mh = H * z;
     ctx.imageSmoothingEnabled = false;
     drawSea(mx, my, mw, mh, z);
@@ -418,7 +432,7 @@ ARGO.world = (function () {
     place.ships.forEach(function (sh) {
       var f = fleet[sh.id], badged = !!badges[sh.id];
       var dim = !badged && (f.busy || (state.dim === 'others' ? true : dimList.indexOf(sh.id) >= 0));
-      var bob = opt('static') ? 0 : (frame + hash(sh.id.length, sh.id.charCodeAt(4) * 7 + sh.id.charCodeAt(3))) % 2;
+      var bob = reduced() ? 0 : (frame + hash(sh.id.length, sh.id.charCodeAt(4) * 7 + sh.id.charCodeAt(3))) % 2;
       blit(ARGO.sprites.ship(sh.id, { flip: sh.side < 0, dim: dim, frame: bob }), sh.x, sh.y);
       hits.push({ kind: 'ship', id: sh.id, r: sh });
     });
@@ -458,7 +472,7 @@ ARGO.world = (function () {
   function placeLabels() {
     labelsEl.textContent = '';
     if (glide || !layout) return;
-    var focus = state.ports || {}, closed = state.closed || [], placedR = layout.taken.slice();
+    var focus = state.ports || {}, closed = state.closed || [], placedR = layout.taken.slice(), names = [];
     var rank = { load: 0, discharge: 1 };
     var codes = Object.keys(focus).concat(closed.filter(function (c) { return !focus[c]; }));
     codes.sort(function (a, b) { return ((rank[focus[a]] !== undefined ? rank[focus[a]] : 2) - (rank[focus[b]] !== undefined ? rank[focus[b]] : 2)) || (a < b ? -1 : 1); });
@@ -475,26 +489,27 @@ ARGO.world = (function () {
       var off = M.ports[code].label, side = seaDir(code).x >= 0 ? 1 : -1;
       var tries = (off[0] || off[1]) ? [off] : [];
       tries = tries.concat([[-6 * side, 0], [0, 7], [0, -8], [6 * side, 0], [-6 * side, -8], [-6 * side, 8]]);
-      var best = null;
-      for (var i = 0; i < tries.length; i++) {
+      var best = null, fewest = 1e9;   // the first place that hits nothing, else the one that hits the fewest things
+      for (var i = 0; i < tries.length && fewest; i++) {
         var dx = tries[i][0] * S, dy = tries[i][1] * S;
         var x = dx < 0 ? p.x + dx - w : dx > 0 ? p.x + dx : p.x - w / 2;
         var y = dy < 0 ? p.y + dy - h : dy > 0 ? p.y + dy : p.y - h / 2;
         var r = { x: Math.round(x), y: Math.round(y), w: w, h: h };
-        var inside = r.x >= 2 && r.y >= 2 && r.x + w <= VW - 2 && r.y + h <= VH - 2;
-        if (inside && !overlaps(r, placedR)) { best = r; break; }
-        if (!best && inside) best = r;
+        var hit = placedR.filter(function (q) { return overlaps(r, [q]); }).length;
+        if (r.x >= 2 && r.y >= 2 && r.x + w <= VW - 2 && r.y + h <= VH - 2 && hit < fewest) { best = r; fewest = hit; }
       }
       var must = focus[code] === 'load' || focus[code] === 'discharge' || closed.indexOf(code) >= 0;
       if (!best || (overlaps(best, placedR) && !must)) { el.remove(); return; }
       el.style.left = best.x + 'px'; el.style.top = best.y + 'px';
-      placedR.push(best);
+      placedR.push(best); names.push(best);
     });
-    layout.more.forEach(function (m) {
+    layout.more.forEach(function (m) {   // "+n" next to the last ship of a port; left out where a port name sits
       var el = document.createElement('div');
       el.className = 'plabel more'; el.textContent = '+' + m.n;
       labelsEl.appendChild(el);
-      el.style.left = Math.round(m.side > 0 ? m.x : m.x - el.offsetWidth) + 'px'; el.style.top = Math.round(m.y) + 'px';
+      var r = { x: Math.round(m.side > 0 ? m.x : m.x - el.offsetWidth), y: Math.round(m.y), w: el.offsetWidth, h: el.offsetHeight };
+      if (overlaps(r, names)) { el.remove(); return; }
+      el.style.left = r.x + 'px'; el.style.top = r.y + 'px';
     });
     if (hover && hover.kind === 'port' && !codes.some(function (c) { return c === hover.id; })) {
       var hl = document.createElement('div'), hp = portXY(hover.id, layout.o, layout.z);
@@ -537,10 +552,11 @@ ARGO.world = (function () {
     if (busy) row(ARGO.sprites.get('ship_handy', { dim: true, frame: 0 }), 'dim: busy, free later');
     row(ARGO.sprites.get(layout.z <= 2 ? 'dot' : 'port'), 'port');
     var hint = document.createElement('div'); hint.className = 'hint';
-    hint.textContent = 'Each ship is drawn at the port where it is free. Click a ship or a port.';
+    hint.textContent = 'Each ship is drawn at the port where it is free.' + (layout.more.length ? ' +n: more ships there.' : '') + ' Click a ship or a port.';
     legendEl.appendChild(hint);
     legendEl.hidden = false;
-    legendEl.style.left = Math.round(Math.max(4 * S, (mapLeft - legendEl.offsetWidth) / 3)) + 'px';
+    if (legendEl.offsetHeight > VH - 8 * S) { legendEl.hidden = true; return; }   // a short map box (small window): no room
+    legendEl.style.left = Math.round(Math.max(4 * S, (mapLeft - legendEl.offsetWidth) / 2)) + 'px';
     legendEl.style.top = Math.round((VH - legendEl.offsetHeight) / 2) + 'px';
   }
 
@@ -569,8 +585,8 @@ ARGO.world = (function () {
     }
   }
   function loop() {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(function step(now) {
+    cancelFrame(raf);
+    raf = nextFrame(function step(now) {
       if (glide) {
         var t = Math.min(1, (now - glide.t0) / glide.ms), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         var f = glide.from;
@@ -591,7 +607,7 @@ ARGO.world = (function () {
         if (d >= s.total) { sailing = null; s.done(); }
       }
       paint(!glide);
-      if (glide || sailing || cursorIn || blink) raf = requestAnimationFrame(step);
+      if (glide || sailing || cursorIn || blink) raf = nextFrame(step);
     });
   }
   function sail(ship, stops) {
@@ -610,14 +626,14 @@ ARGO.world = (function () {
     });
   }
   function stop() {
-    cancelAnimationFrame(raf);
+    cancelFrame(raf);
     glide = null; cursorIn = null; blink = null;
     if (target) cam = Object.assign({}, target);
     if (sailing) { var s = sailing; sailing = null; s.done(); }
     paint(true);
   }
-  function start() {   // shimmer and bobbing, twice a second at most; never with ?static=1
-    if (timer || opt('static')) return;
+  function start() {   // shimmer and bobbing, twice a second at most; never with ?static=1 or reduced motion
+    if (timer || reduced()) return;
     timer = setInterval(function () {
       if (document.hidden || glide || sailing || cursorIn || blink) return;
       frame ^= 1; paint(false);
@@ -699,6 +715,13 @@ ARGO.world = (function () {
     busy: function () { return !!(glide || sailing || cursorIn || blink); },
     cursorColor: function (sys) { return CURSOR_COLORS[sys] || '--gold'; },
     screenOf: function (code) { var c = target || cam, p = portXY(code, offset(c), c.z); return { x: p.x, y: p.y }; },
-    camera: function () { return Object.assign({}, cam); }
+    paints: function () { return paints; },
+    pixels: function () {   // a short hash of the map picture, with the shimmer frame fixed at 0
+      var f = frame; frame = 0; paint(false);
+      var d = ctx.getImageData(0, 0, VW, VH).data, h = 2166136261;
+      for (var i = 0; i < d.length; i += 4) h = Math.imul(h ^ (d[i] | d[i + 1] << 8 | d[i + 2] << 16), 16777619);
+      frame = f; paint(false);
+      return (h >>> 0).toString(16);
+    }
   };
 })();

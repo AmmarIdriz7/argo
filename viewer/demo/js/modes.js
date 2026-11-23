@@ -55,17 +55,7 @@ ARGO.modes = (function () {
   function words(parent, tag, cls, text) {
     var p = add(parent, tag, cls);
     text.split('`').forEach(function (part, i) { if (i % 2) add(p, 'code', null, part); else p.appendChild(document.createTextNode(part)); });
-    Object.keys(D.systems).filter(function (s) { return D.systems[s].extra; }).forEach(function (s) {
-      var name = D.systems[s].name, walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), node;
-      while ((node = walker.nextNode())) {
-        var i = node.nodeValue.indexOf(name);
-        if (i < 0) continue;
-        var rest = node.splitText(i + name.length);
-        rest.parentNode.insertBefore(document.createTextNode(' '), rest);
-        rest.parentNode.insertBefore(Object.assign(document.createElement('span'), { className: 'tag-extra', textContent: 'EXTRA' }), rest);
-        return;
-      }
-    });
+    ARGO.ui.tagExtra(p);
     return p;
   }
   function verdictOf(rid, sys) {
@@ -141,7 +131,7 @@ ARGO.modes = (function () {
     var strip = $('strip'), page = $('page');
     strip.hidden = m !== 'free' && m !== 'person';
     page.hidden = m !== 'scores' && m !== 'about';
-    if (strip.hidden && built.strip) { strip.textContent = ''; built.strip = null; }   // no hidden verdicts left behind
+    if (strip.hidden && built.strip) { strip.textContent = ''; strip.className = 'panel'; delete strip.dataset.week; built.strip = null; }   // nothing left behind
     if (page.hidden && built.page) { page.textContent = ''; built.page = null; }
     if (m === 'free') timeline(st.free);
     if (m === 'person') pickBar(st.person);
@@ -528,5 +518,5 @@ ARGO.modes = (function () {
     return r;
   });
 
-  return { open: open, escape: escape, freeState: freeState, pageState: pageState, personState: personState, stop: stopPlay };
+  return { open: open, escape: escape, freeState: freeState, pageState: pageState, personState: personState };
 })();

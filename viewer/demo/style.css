@@ -169,6 +169,7 @@ button { font: inherit; color: inherit; }
   border: calc(var(--px) * 2) solid currentColor;
   background: var(--paper);
   transform: rotate(-4deg);
+  white-space: nowrap;
 }
 .stamp.ok { color: var(--right-ink); }
 .stamp.changed { color: var(--wrong-ink); }
@@ -299,7 +300,7 @@ button { font: inherit; color: inherit; }
 /* ---------- dialogue box ---------- */
 #dialogue {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;   /* the text gets the whole width; back, dots and next sit in the corner below it */
   grid-template-rows: minmax(0, 1fr);   /* the text column has the box height, so an overflow is measurable */
   align-items: center;
   column-gap: calc(var(--px) * 6);
@@ -314,10 +315,10 @@ button { font: inherit; color: inherit; }
   align-self: center;
 }
 #faceframe canvas { image-rendering: pixelated; display: block; }
-#talk { align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 0; overflow: hidden; }
+#talk { align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 0; overflow: hidden; padding-bottom: calc(var(--px) * 10); }
 #who { font-size: var(--fs-small); color: #4d4a55; letter-spacing: var(--px); margin-bottom: calc(var(--px) * 2); }
 #say { font-size: var(--fs-dialogue); line-height: 1.25; }
-#nav { align-self: end; display: flex; align-items: center; gap: calc(var(--px) * 4); font-size: var(--fs-small); padding-bottom: calc(var(--px) * 2); }
+#nav { position: absolute; right: calc(var(--px) * 7); bottom: calc(var(--px) * 4); display: flex; align-items: center; gap: calc(var(--px) * 4); font-size: var(--fs-small); }
 #nav .dots { font-family: var(--f-term); font-size: var(--fs-table); letter-spacing: var(--px); }
 
 /* ---------- the sprite sheet (?sheet=1) ---------- */
@@ -392,8 +393,9 @@ body.sheet { overflow: auto; }
 .vd { font-family: var(--f-pixel); font-size: var(--fs-small); padding: 0 calc(var(--px) * 2); border: var(--px) solid var(--ink); }
 .vd.right { background: var(--right); color: var(--ink); }
 .vd.wrong { background: var(--paper); color: var(--wrong-ink); border-color: var(--wrong-ink); }
-.noship { display: flex; align-items: center; gap: calc(var(--px) * 4); margin: calc(var(--px) * 4) 0 calc(var(--px) * 2); }
-.noship .why { font-size: var(--fs-small); color: var(--wrong-ink); }
+.srow .noship { grid-column: 3 / 6; display: flex; align-items: center; gap: calc(var(--px) * 4); margin: calc(var(--px) * 2) 0 var(--px); }
+.srow .noship .stamp { font-size: var(--fs-small); padding: 0 calc(var(--px) * 3); }
+.srow .noship .why { font-size: var(--fs-small); color: var(--wrong-ink); }
 
 /* the notebook tab */
 #tabbody h4.group { font-size: var(--fs-small); font-weight: normal; letter-spacing: var(--px); margin: calc(var(--px) * 4) 0 calc(var(--px) * 1); }
@@ -415,7 +417,7 @@ body.sheet { overflow: auto; }
 .chip { border: var(--px) solid var(--ink); padding: var(--px) calc(var(--px) * 2); background: var(--white); min-width: 0; }
 .chip .l1 { display: flex; align-items: center; justify-content: space-between; gap: var(--px); font-size: var(--fs-small); line-height: 1.1; white-space: nowrap; }
 .chip .l1 .tag-extra { padding: 0 var(--px); box-shadow: none; }
-.chip .l2 { font-family: var(--f-term); font-size: var(--fs-table); line-height: 1; white-space: nowrap; }
+.chip .l2 { font-family: var(--f-term); font-size: var(--fs-table); line-height: 1; }
 .chip .mark { font-family: var(--f-pixel); margin-right: calc(var(--px) * 2); }
 .chip.ok { background: #d4efd9; }
 .chip.ok .mark { color: var(--right-ink); }
@@ -435,6 +437,8 @@ body.sheet { overflow: auto; }
 }
 #overlay h3 { font-size: calc(var(--s) * 14px); font-weight: normal; margin: calc(var(--px) * 3) 0; }
 #overlay .ctext { font-family: var(--f-term); font-size: var(--fs-panel); line-height: 1.1; margin: 0 0 calc(var(--px) * 3); }
+#overlay .tag-extra { padding: 0 var(--px); box-shadow: none; }
+#mapbox.carded #legend { visibility: hidden; }
 
 /* glossary words and their tooltip */
 .term { border-bottom: var(--px) dotted currentColor; cursor: help; }
@@ -450,15 +454,20 @@ body.sheet { overflow: auto; }
 #app { position: relative; }
 /* a card over the whole screen: chapter titles and the end */
 #cover {
-  position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center;
+  position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center;
   background: var(--deep); cursor: pointer;
-  background-image: radial-gradient(var(--sea) calc(var(--px) * 1), transparent calc(var(--px) * 1));
-  background-size: calc(var(--px) * 12) calc(var(--px) * 12);
 }
-.coverbox { width: calc(var(--px) * 330); padding: calc(var(--px) * 12) calc(var(--px) * 14); text-align: center; cursor: default; }
-.coverbox h1 { font-size: calc(var(--s) * 22px); font-weight: normal; margin: 0 0 calc(var(--px) * 6); letter-spacing: var(--px); color: var(--ink); }
-.coverbox .ctext { font-size: var(--fs-dialogue); line-height: 1.25; margin: 0 0 calc(var(--px) * 6); }
-.coverbox .hint { font-size: var(--fs-panel); margin: 0; }
+#cover .scene { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+/* the words sit in the sky, above the sea of the scene; gold title with a hard pixel shadow */
+.coverbox { position: relative; width: calc(var(--px) * 560); margin-top: 17vh; text-align: center; cursor: default; color: var(--paper); }
+.coverbox h1 {
+  font-size: calc(var(--s) * 24px); font-weight: normal; line-height: 1.05; margin: 0 0 calc(var(--px) * 8);
+  letter-spacing: var(--px); color: var(--gold); text-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--ink);
+}
+.coverbox.big { margin-top: 13vh; }
+.coverbox.big h1 { font-size: calc(var(--s) * 40px); letter-spacing: calc(var(--px) * 2); text-shadow: calc(var(--px) * 3) calc(var(--px) * 3) 0 var(--ink); }
+.coverbox .ctext { font-size: calc(var(--s) * 13px); line-height: 1.25; margin: 0 auto calc(var(--px) * 7); max-width: calc(var(--px) * 420); text-shadow: var(--px) var(--px) 0 var(--ink); }
+.coverbox .hint { font-size: var(--fs-panel); margin: 0; color: var(--paper-shade); }
 .coverbox .buttons { display: flex; justify-content: center; gap: calc(var(--px) * 6); margin: calc(var(--px) * 4) 0 calc(var(--px) * 6); }
 .btn.big { height: calc(var(--px) * 18); font-size: var(--fs-panel); padding: 0 calc(var(--px) * 8); }
 
@@ -628,10 +637,10 @@ dl.keys { display: grid; grid-template-columns: auto 1fr; gap: calc(var(--px) * 
 dl.keys dt { justify-self: start; background: var(--ink); color: var(--paper); padding: 0 calc(var(--px) * 2); white-space: pre; }
 dl.keys dd { margin: 0; }
 /* free play and play as the person: one line per compare chip (the line letter, no ship name), more room for the table */
-#app.m-free .chip, #app.m-person .chip { display: flex; align-items: center; justify-content: space-between; gap: var(--px); padding: var(--px) calc(var(--px) * 1.5); }
+#app.m-free .chip, #app.m-person .chip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--px); padding: var(--px) calc(var(--px) * 1.5); }
 #app.m-free .chip .l1, #app.m-person .chip .l1 { gap: var(--px); }
 #app.m-free .chip .mark, #app.m-person .chip .mark { margin-right: var(--px); }
 #app.m-free .chip .shipn, #app.m-person .chip .shipn { display: none; }
 #app.m-free .chip .l2 .mark, #app.m-person .chip .l2 .mark { font-size: var(--fs-small); }
-#app.m-free #compare, #app.m-person #compare { grid-template-columns: repeat(2, minmax(max-content, 1fr)); }
+/* one line per chip where it fits; in a small window a long chip takes two lines instead of pushing the page wider */
 #app.m-scores #nav, #app.m-about #nav { visibility: hidden; }   /* nothing to step through on these pages */

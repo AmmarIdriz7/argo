@@ -8,7 +8,6 @@
                                              filter only when a note of this system fired, note only when the
                                              correction of this email adds a notebook entry (source = rid),
                                              automatic emails (no ship can do it) only have mail and table.
-   ARGO.episode.beats(rid, sys, opts)     -> [state, ...] one screen state per kind, in order
    ARGO.episode.finished(rid, sys, opts)  -> the state with everything shown (free play lands here)
    ARGO.episode.at(rid, sys, kind, opts)  -> the state of one kind ("done" is the finished state)
    ARGO.episode.LOG                       -> the six systems with a run log
@@ -191,8 +190,7 @@ ARGO.episode = (function () {
     };
   }
 
-  function beats(rid, sys, opts) { return kinds(rid, sys).map(function (k) { return at(rid, sys, k, opts); }); }
   function finished(rid, sys, opts) { return at(rid, sys, 'done', opts); }
 
-  return { kinds: kinds, beats: beats, finished: finished, at: at, LOG: LOG, origin: origin, shipName: shipName, num: num };
+  return { kinds: kinds, finished: finished, at: at, LOG: LOG, origin: origin, shipName: shipName, num: num };
 })();

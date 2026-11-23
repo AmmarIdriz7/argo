@@ -84,3 +84,14 @@ For Ammar: the demo build goes on anyway, it needs little memory. But the laptop
   - Over the aim: JavaScript is 3,212 lines (the aim was about 2,800).
   - Not checked: the play button with real timers, hover tooltips, Safari.
 - 04:04 step 6 start (polish at both sizes, a check that animations end in the static picture, reduced motion, idle redraws, link from the old play pages).
+- 04:39 step 6 done (agent took 33 minutes). Gate checked by the lead: the new title screen, the closed-port compare beat (no half row any more), one beat at 1920 x 1080, free play at 1100 x 650; `make demo` 276 checks passed, same bytes twice; `make check` 354 passed, with the self-test (items 1 to 10) and the new animation check.
+  - **The animation check** (`?animtest=1&frames=timer`, `viewer/demo/js/animtest.js`): the page plays all 67 beats with animation, once with one press per beat and once with two quick presses, then steps through an email in free play, uses play for 3 emails and makes one pick as the person. After each step it waits until nothing moves and compares with the static picture: screen state, panel HTML, scroll positions and the map pixels. 146 steps, no problem left. It also runs with reduced motion (79 steps, nothing animates, 0 redraws when idle).
+  - What the check found: (1) after free play, a hidden strip kept its class and week (not visible, fixed); (2) in chapter 5 beat 4 the chart drew itself again and again while idle, 205 page changes in 3 s (fixed: it redraws only when its box really changes size).
+  - Idle: only the sea shimmer redraws (6 map redraws in 3 s, 0 page changes).
+  - Decision: all frame-driven animation goes through one small frame clock in `world.js`. `?frames=timer` switches it to a 16 ms timer, because headless Chrome with virtual time does not run the browser's frame timer.
+  - Decision: at whole-map zoom one ship per port is drawn, plus a "+n" badge. The NO SHIP stamp sits inside the X row.
+  - Decision: the opening title, the chapter cards and the end card stand on a small night scene made of our own sprites (lighthouse, three ships, compass).
+  - Decision: shimmer and bobbing also stop with reduced motion.
+  - Fixed weak points: the fleet and panel of the say beats in chapters 0, 4 and 5; half rows in the ship table; the D on the discharge flag; the dots no longer take reading room; dead code removed; tooltips for "ballast", "laycan", "operator" in the notebook examples.
+  - Link line added to `viewer/index.html` and `viewer/ext.html`. 8 pictures copied to `results/demo/`.
+  - Still weak: at 1100 x 650 the side panel is tight (in free play only the table head shows above the six compare chips; it scrolls). After sailing a ship jumps back to its port (the static picture of the reply beat). JavaScript is 3,482 lines (aim: about 2,800).

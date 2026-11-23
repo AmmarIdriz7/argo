@@ -8,6 +8,9 @@
      ?sheet=1    the sprite sheet              ?pick=AB-04 or ?pick=NLRTM   open the card of this ship or port
      ?fit=NLRTM,BEANR   camera on these ports, all with labels (to check that each port sits on its coast)
      ?selftest=1&static=1   run the checks and write the result as JSON into <pre id="selftest">
+     ?animtest=1&frames=timer   play the story and some modes with animation; check that each ends in its static
+                            picture and that the page is quiet when idle (js/animtest.js, <pre id="animtest">)
+     ?frames=timer   animations use a plain 16 ms timer instead of the browser's frame timer (for headless Chrome)
      ?c=2&b=9    the story at chapter 2, beat 9 (beats count from 1, as in the plan). No option: the story from the start.
      ?mode=scores (&scroll=tables: scrolled to the tables)   ?mode=about
      ?mode=person&q=3   quiz email 3 (from 1) before the pick;  &pick=B (or X) after that pick   (js/modes.js)
@@ -23,7 +26,8 @@ var ARGO = window.ARGO || (window.ARGO = {});
   ARGO.opts = {
     static: q.get('static') === '1', scale: parseInt(q.get('scale'), 10) || 0, sheet: q.get('sheet') === '1',
     pick: q.get('pick'), fit: q.get('fit'), mode: q.get('mode'), r: q.get('r'), s: q.get('s'), p: q.get('p'),
-    tab: q.get('tab'), c: q.get('c'), b: q.get('b'), selftest: q.get('selftest') === '1', q: q.get('q'), scroll: q.get('scroll')
+    tab: q.get('tab'), c: q.get('c'), b: q.get('b'), selftest: q.get('selftest') === '1', q: q.get('q'), scroll: q.get('scroll'),
+    animtest: q.get('animtest') === '1', frames: q.get('frames')
   };
   var D = ARGO.data, root = document.documentElement.style, size = null;
   function $(id) { return document.getElementById(id); }
@@ -93,7 +97,7 @@ var ARGO = window.ARGO || (window.ARGO = {});
   }
 
   function start() {
-    if (ARGO.opts.selftest) size = { w: 1280, h: 720 };   // the checks measure the design size
+    if (ARGO.opts.selftest || ARGO.opts.animtest) size = { w: 1280, h: 720 };   // the checks measure the design size
     applyScale();
     if (ARGO.opts.sheet) {
       $('app').hidden = true;
@@ -110,25 +114,22 @@ var ARGO = window.ARGO || (window.ARGO = {});
     route();
     if (ARGO.opts.pick && ARGO.opts.mode !== 'person') pick(ARGO.opts.pick);
     document.addEventListener('keydown', keys);
-    window.addEventListener('resize', function () {
+    window.addEventListener('resize', function () {   // much is measured (table scroll, labels, chart, title scene): draw all again
       if (size) return;
-      var before = ARGO.S;
       applyScale(); sizeMap();
-      var cur = ARGO.ui.current();   // a chart is measured: draw everything again when one is on screen
-      if (ARGO.S !== before || cur.chart || cur.mode) ARGO.render(cur); else ARGO.world.render(cur.map || {});
+      ARGO.render(ARGO.ui.current());
     });
     // labels are measured, so draw again once both fonts are really loaded
     if (document.fonts && document.fonts.load) {
       Promise.all([document.fonts.load('16px Pixelify'), document.fonts.load('16px VT323')]).then(function () {
-        if (ARGO.opts.selftest) return;
+        if (ARGO.opts.selftest || ARGO.opts.animtest) return;
         ARGO.render(ARGO.ui.current());
         if (ARGO.opts.pick && ARGO.opts.mode !== 'person') pick(ARGO.opts.pick);
       });
     }
     ARGO.world.start();
-    if (ARGO.opts.selftest) {
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(runSelftest); else runSelftest();
-    }
+    var check = ARGO.opts.selftest ? runSelftest : ARGO.opts.animtest ? ARGO.animtest.run : null;
+    if (check) { if (document.fonts && document.fonts.ready) document.fonts.ready.then(check); else check(); }
   }
 
   // ---------- the self-test (plan 10.2): items 2 to 7 here; other files add theirs with ARGO.selftest.add ----------
@@ -155,6 +156,9 @@ var ARGO = window.ARGO || (window.ARGO = {});
         var wide = [].filter.call(document.querySelectorAll('#compare .chip, #tabbody .sub, #tabbody .srow'), function (e) { return over(e, 'x'); });
         if (wide.length) r5.problems.push(tag + ': ' + wide.length + ' chips or ship rows are wider than their box');
         if (over($('side'), 'y') || over($('compare'), 'y')) r5.problems.push(tag + ': side panel is cut off at the bottom');
+        var tb = $('tabbody'), head = tb.querySelector('.shiphead'), line = tb.scrollTop + (head ? head.offsetHeight : 0);
+        if (tb.scrollTop && [].some.call(tb.querySelectorAll('.ships .srow'), function (r) { return r.offsetTop < line - 1 && r.offsetTop + r.offsetHeight > line + 1; }))
+          r5.problems.push(tag + ': a ship row is half hidden under the table head');
         if (over($('answering'), 'x') || over($('top'), 'x')) r5.problems.push(tag + ': top bar overflows');
       }
     }

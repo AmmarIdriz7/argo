@@ -12,6 +12,7 @@
    ARGO.sprites.ship(id, opts)    -> the canvas for one of our ships (size, owner, scrubber from data.js)
    ARGO.sprites.face(who, lamp)   -> a 24 x 24 face canvas for the dialogue box
    ARGO.sprites.big(canvas, k)    -> a new canvas k times larger, sharp (for HTML: legend, dialogue, sheet)
+   ARGO.sprites.scene(w, h)       -> the picture behind the title cards, w x h game pixels (always the same)
    ARGO.sprites.color(name)       -> the hex colour of a CSS variable, e.g. color('--sea')
    ARGO.sprites.check()           -> a list of problems (empty when every grid is well formed)
    ARGO.sprites.sheet(el)         -> draws every sprite and frame, 4 times larger, into el (?sheet=1)
@@ -95,15 +96,16 @@ ARGO.sprites = (function () {
       'k........',
       'k........'
     ],
+    // the discharge flag: a checked strip on the left and a bold D (its stem two pixels wide, so it reads at 2x)
     flag_discharge: [
       'kkkkkkkkk',
-      'kpkpkpkpk',
-      'kppkkpppk',
-      'kppkpkppk',
-      'kppkpkppk',
-      'kppkpkppk',
-      'kppkkpppk',
-      'kkpkpkpkk',
+      'kkppppppk',
+      'kppkkkppk',
+      'kkpkkpkpk',
+      'kppkkpkpk',
+      'kkpkkpkpk',
+      'kppkkkppk',
+      'kkppppppk',
       'kkkkkkkkk',
       'k........',
       'k........'
@@ -482,6 +484,34 @@ ARGO.sprites = (function () {
     return c;
   }
 
+  // the picture behind the title cards: night sky, sea, Argo the lighthouse on a rock, three of our ships and the
+  // compass. Drawn from the sprites above at whole-number sizes. Stars and waves come from a fixed seed.
+  function scene(gw, gh) {
+    var c = canvas(gw, gh), g = c.getContext('2d'), sea = Math.round(gh * 0.68), seed = 7;
+    function rnd(n) { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; }
+    function box(v, x, y, w, h) { g.fillStyle = color(v); g.fillRect(x, y, w, h); }
+    function put(spr, x, y, k) { g.imageSmoothingEnabled = false; g.drawImage(spr, Math.round(x), Math.round(y), spr.width * k, spr.height * k); }
+    box('--deep', 0, 0, gw, gh);
+    for (var i = 0; i < 70; i++) box(i % 6 ? '--sea-light' : '--foam', rnd(gw), rnd(sea - 10), 1, 1);   // stars
+    box('--sea', 0, sea, gw, gh - sea);
+    box('--sea-light', 0, sea, gw, 1);
+    for (var y = sea + 7; y < gh - 2; y += 9) {   // wave marks, the same shape as on the map
+      for (var x = rnd(40); x < gw; x += 30 + rnd(40)) { box('--sea-light', x, y + 1, 1, 1); box('--sea-light', x + 1, y, 2, 1); box('--sea-light', x + 3, y + 1, 1, 1); }
+    }
+    var lx = Math.round(gw * 0.06);   // the rock, then Argo on it
+    box('--land-dark', lx - 10, sea - 4, 92, 12); box('--land', lx - 4, sea - 10, 80, 7); box('--sand', lx, sea - 12, 72, 3);
+    put(get('face_lighthouse'), lx, sea - 12 - 72, 3);
+    function ship(size, sw, x, y, k) {
+      put(get('ship_' + size, { swap: sw }), x, y, k);
+      box('--foam', x - 4 * k, y + 7 * k, 3 * k, 1); box('--foam', x - 9 * k, y + 7 * k + 1, 2 * k, 1);   // the wake
+    }
+    ship('handy', { S: '--orange', F: '--white' }, gw * 0.84, sea + 3, 2);
+    ship('ultra', { S: '--orange' }, gw * 0.40, sea + 14, 3);
+    ship('supra', { S: '--teal' }, gw * 0.64, sea + 44, 3);
+    put(get('face_compass'), gw - 72, 18, 2);
+    return c;
+  }
+
   // ---- the sprite sheet (?sheet=1): every sprite and frame, 4 times larger, with its name ----
   function sheet(el) {
     var K = 4;
@@ -535,5 +565,5 @@ ARGO.sprites = (function () {
       ['stamp ok', tag('stamp ok', 'ACCEPTED')], ['stamp changed', tag('stamp changed', 'CHANGED')], ['stamp none', tag('stamp none', 'NO SHIP')]]);
   }
 
-  return { GRIDS: GRIDS, PAL: PAL, SHIP_W: SHIP_W, check: check, color: color, get: get, ship: ship, face: face, big: big, sheet: sheet };
+  return { SHIP_W: SHIP_W, check: check, color: color, get: get, ship: ship, face: face, big: big, scene: scene, sheet: sheet };
 })();
