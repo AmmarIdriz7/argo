@@ -87,3 +87,33 @@ docs/              plan, decisions, status, notes for Paul, AI-use log
 | Tue 24 Nov | Project studio |
 | Tue 1 or Thu 3 Dec | Presentation |
 | Fri 11 Dec | Writeup due, we submit on 10 Dec |
+
+## What happened, by date
+
+Newest at the bottom. Details are in the files named.
+
+**Earlier**
+
+- **19 Nov:** plan, experiment design and data contracts.
+- **20 Nov:** kickoff with the team. The decisions are in `docs/DECISIONS.md`.
+- **20 Nov, 23:44:** a model test filled the 16 GB laptop and it froze. Since then every model job runs through the memory guard (see above).
+- **20 to 21 Nov:** night run. Argo was built on Paul's data and the first versions ran (`docs/STATUS.md`).
+- **21 to 22 Nov:** five tries to teach the model ("the brain") two skills: to read the ship table, and to follow a note in its notebook (`docs/plans/brain-reads-numbers.md`). The table part works. The note part does not: the best try follows a note 51.3% of the time (40 of 78), and the goal is 80%.
+- **22 Nov:** extended test data and the status report (`docs/STATUS_EXT.md`), slides for Tuesday (`docs/tuesday/`). All branches pushed to GitHub. The newest work is on branch `a/ext-data`.
+- **22 Nov, evening:** plan for one more night on the brain (`docs/plans/overnight-3b.md`, branch `d/overnight-3b`).
+
+**Night of 22 to 23 Nov: the last tries for the brain (branch `d/overnight-3b`)**
+
+The question for the night: can the brain learn to follow a note in its notebook? The bar is 80%.
+
+- **01:56:** Ammar approved tries 6 and 7, beyond the limit of 4 tries. This is written in `docs/DECISIONS.md` (O1).
+- **About 02:00:** the code for the night was built, tested and committed (`c9c26e5`). `make check` passed, with 321 tests. The code does three things:
+  1. It scores every saved version of the brain from tries 4 and 5 again, on the full note test.
+  2. It gives try 6 a fairer mix of training notes. Before, a fake note that should be ignored came up more often than the real note with the same sentence. So the brain learned to ignore that sentence.
+  3. It makes the choice of the best saved version stricter.
+- **About 02:00:** test runs without the model (dry runs) were all correct. Try 6 has 2,527 training examples, none are too long, and the note mix is fair. Try 4's training data, built again with the new code, is exactly the same as before, so nothing old broke.
+- **02:00 to 03:00:** the model jobs needed 8 GB of free memory before the start, because a second session was building the demo at the same time. The laptop had only 4.1 to 4.7 GB free the whole hour (about 19 Claude sessions, Chrome and other apps open). The check ran every minute, 60 times, and never passed.
+- **03:00:** the rule was "stop if it is still not ready after one hour". So we stopped. **No model job ran, and there are no new numbers.** The best is still try 4: it follows a note 51.3% of the time (40 of 78, range 40.4 to 62.1).
+- **03:05:** results written at the end of `docs/plans/overnight-3b.md`, plus a line in `docs/AI_USE_LOG.md`. Nothing was pushed.
+
+**Next:** close apps until the memory check says READY, then run the scan and try 6. The commands are at the end of `docs/plans/overnight-3b.md`. Try 7 runs only if try 6 beats 51.3%.
