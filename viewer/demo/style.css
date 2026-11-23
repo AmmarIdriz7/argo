@@ -1,0 +1,327 @@
+/* Argo Harbor: all styles of the demo page (docs/plans/demo-map.md, section 6).
+   One "game pixel" is --s screen pixels (2 below 1600 px window width, 3 from 1600 px; main.js sets it).
+   --px is one game pixel. Borders are 1 or 2 game pixels. All colours live here, in :root, and nowhere else
+   (sprites.js and world.js read them from here). */
+
+@font-face {
+  font-family: "Pixelify";
+  src: url("fonts/PixelifySans.ttf") format("truetype");
+  font-display: block;
+}
+@font-face {
+  font-family: "VT323";
+  src: url("fonts/VT323-Regular.ttf") format("truetype");
+  font-display: block;
+}
+
+:root {
+  /* sea */
+  --deep: #1b3a5c;
+  --sea: #24507a;
+  --sea-light: #2f6a9a;
+  --foam: #9fd0e6;
+  /* land */
+  --land: #5a9a4a;
+  --land-dark: #3f7a3a;
+  --sand: #d9c27a;
+  --dry: #c9ad68;
+  /* paper and ink */
+  --ink: #1c1b22;
+  --paper: #f4ecd8;
+  --paper-shade: #e3d6b5;
+  --border: #2b2a33;
+  /* the two fleets */
+  --orange: #e8743b;
+  --teal: #2aa39a;
+  /* marks */
+  --right: #3fae5a;
+  --wrong: #d8433b;
+  --gold: #f2c14e;
+  --grey: #8a8f98;
+  /* only for sprites (not in the plan's table): scrubber funnel top, the brain */
+  --white: #ffffff;
+  --pink: #e8919f;
+  --pink-dark: #b65a73;
+  /* text on dark ground and dark marks that pass 4.5:1 on paper */
+  --right-ink: #22703a;
+  --wrong-ink: #a3261f;
+
+  --s: 2;
+  --px: calc(var(--s) * 1px);
+  --map-w: 62%;
+  --f-pixel: "Pixelify", ui-monospace, Menlo, monospace;
+  --f-term: "VT323", ui-monospace, Menlo, monospace;
+  /* sizes at 1280 x 720 (s = 2): dialogue 22, panel 20, table 19, small 15; nothing under 14 */
+  --fs-dialogue: calc(var(--s) * 11px);
+  --fs-panel: calc(var(--s) * 10px);
+  --fs-table: calc(var(--s) * 9.5px);
+  --fs-small: calc(var(--s) * 7.5px);
+  --gap: calc(var(--px) * 4);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--border);
+  color: var(--ink);
+  font-family: var(--f-pixel);
+  font-size: var(--fs-panel);
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* ---------- the page grid (plan 6.1) ---------- */
+#app {
+  display: grid;
+  grid-template-rows: calc(var(--px) * 30) 1fr calc(var(--px) * 75);
+  gap: var(--gap);
+  height: 100vh;
+  min-width: 1100px;
+  min-height: 650px;
+  padding: 0 var(--gap) calc(var(--gap) + 2 * var(--px)) var(--gap);
+}
+#middle {
+  display: grid;
+  grid-template-columns: var(--map-w) 1fr;
+  gap: calc(var(--gap) + var(--px));
+  min-height: 0;
+}
+
+/* ---------- paper panels: 1 px ink border, a thin inner line, 2 px drop shadow ---------- */
+.panel {
+  background: var(--paper);
+  border: var(--px) solid var(--ink);
+  box-shadow:
+    inset 0 0 0 var(--px) var(--paper),
+    inset 0 0 0 calc(var(--px) * 2) var(--border),
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 0 #0e0d12;
+  min-height: 0;
+  position: relative;
+}
+
+/* ---------- top bar ---------- */
+#top {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: calc(var(--px) * 8);
+  padding: calc(var(--px) * 3) calc(var(--px) * 2) 0;
+  color: var(--paper);
+  line-height: 1.1;
+}
+#brand {
+  font-size: calc(var(--s) * 13px);
+  letter-spacing: var(--px);
+  color: var(--gold);
+  text-shadow: var(--px) var(--px) 0 var(--ink);
+}
+#when { font-size: var(--fs-panel); color: var(--paper); }
+#modes { display: flex; gap: calc(var(--px) * 3); }
+#answering {
+  grid-column: 2 / 4;
+  justify-self: end;
+  font-size: var(--fs-small);
+  color: var(--paper-shade);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 3);
+  min-height: calc(var(--px) * 11);
+}
+#answering b { color: var(--paper); font-weight: normal; }
+
+/* pixel buttons */
+.btn {
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--px) solid var(--ink);
+  box-shadow: 0 var(--px) 0 0 var(--ink), inset 0 calc(var(--px) * -1) 0 0 var(--paper-shade);
+  padding: 0 calc(var(--px) * 4);
+  height: calc(var(--px) * 12);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+.btn:hover { background: var(--white); }
+.btn.on { background: var(--gold); }
+.btn:focus-visible { outline: var(--px) solid var(--gold); outline-offset: var(--px); }
+
+/* small tags and stamps (the words are HTML text; the look is pixel) */
+.tag-extra, .badge-new {
+  display: inline-block;
+  font-family: var(--f-pixel);
+  font-size: var(--fs-small);
+  line-height: 1;
+  padding: calc(var(--px) * 1) calc(var(--px) * 2);
+  border: var(--px) solid var(--ink);
+  box-shadow: var(--px) var(--px) 0 0 var(--ink);
+  letter-spacing: 1px;
+}
+.tag-extra { background: var(--gold); color: var(--ink); }
+.badge-new { background: var(--orange); color: var(--ink); }
+.stamp {
+  display: inline-block;
+  font-family: var(--f-pixel);
+  font-size: var(--fs-panel);
+  letter-spacing: var(--px);
+  padding: var(--px) calc(var(--px) * 3);
+  border: calc(var(--px) * 2) solid currentColor;
+  background: var(--paper);
+  transform: rotate(-4deg);
+}
+.stamp.ok { color: var(--right-ink); }
+.stamp.changed { color: var(--wrong-ink); }
+.stamp.none { color: var(--ink); }
+
+/* ---------- the map box ---------- */
+#mapbox { padding: 0; overflow: hidden; background: var(--deep); box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 0 #0e0d12; }
+#map {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  cursor: default;
+}
+#map.pointing { cursor: pointer; }
+#labels { position: absolute; inset: 0; pointer-events: none; }
+.plabel {
+  position: absolute;
+  white-space: nowrap;
+  font-size: var(--fs-small);
+  line-height: 1;
+  padding: calc(var(--px) * 1) calc(var(--px) * 2) calc(var(--px) * 1);
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--px) solid var(--ink);
+  box-shadow: var(--px) var(--px) 0 0 var(--ink);
+}
+.plabel.load { background: #d4efd9; }
+.plabel.discharge { background: var(--paper); }
+.plabel.closed { background: #f6d3cf; }
+.plabel.hover { background: var(--gold); z-index: 3; }
+.plabel.more { background: var(--ink); color: var(--paper); border-color: var(--paper); font-family: var(--f-term); font-size: var(--fs-table); padding: 0 calc(var(--px) * 2); }
+
+/* the legend in the free space of the whole-map view */
+#legend {
+  position: absolute;
+  font-size: var(--fs-small);
+  line-height: 1.15;
+  padding: calc(var(--px) * 4);
+  width: calc(var(--px) * 92);
+}
+#legend h3 { font-size: var(--fs-panel); font-weight: normal; margin: 0 0 calc(var(--px) * 3); }
+#legend .row { display: flex; align-items: center; gap: calc(var(--px) * 3); margin: calc(var(--px) * 3) 0; }
+#legend .row canvas { flex: none; }
+#legend .row span { flex: 1; }
+#legend .row .ic { width: calc(var(--px) * 18); display: flex; justify-content: center; flex: none; }
+
+/* click cards for a ship or a port */
+.card {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  min-width: calc(var(--px) * 100);
+  max-width: calc(var(--px) * 160);
+  padding: calc(var(--px) * 4) calc(var(--px) * 5);
+  font-size: var(--fs-small);
+  line-height: 1.2;
+}
+.card h4 { margin: 0 0 calc(var(--px) * 2); font-size: var(--fs-panel); font-weight: normal; padding-right: calc(var(--px) * 10); }
+.card dl { display: grid; grid-template-columns: auto 1fr; column-gap: calc(var(--px) * 4); row-gap: var(--px); margin: 0; font-family: var(--f-term); font-size: var(--fs-table); line-height: 1; }
+.card dt { color: #4d4a55; }
+.card dd { margin: 0; }
+.card ul { margin: var(--px) 0 0; padding: 0; list-style: none; font-family: var(--f-term); font-size: var(--fs-table); line-height: 1.05; }
+.card .x {
+  position: absolute;
+  right: calc(var(--px) * 3);
+  top: calc(var(--px) * 3);
+  width: calc(var(--px) * 9);
+  height: calc(var(--px) * 9);
+  padding: 0;
+  line-height: 1;
+  font-size: var(--fs-small);
+  background: var(--paper-shade);
+  border: var(--px) solid var(--ink);
+  cursor: pointer;
+}
+
+/* ---------- side panel ---------- */
+#side { display: flex; flex-direction: column; padding: calc(var(--px) * 4); }
+.tabs { display: flex; gap: calc(var(--px) * 2); border-bottom: var(--px) solid var(--ink); }
+.tab {
+  background: var(--paper-shade);
+  border: var(--px) solid var(--ink);
+  border-bottom: none;
+  padding: calc(var(--px) * 1) calc(var(--px) * 5) calc(var(--px) * 1);
+  font-size: var(--fs-small);
+  cursor: pointer;
+  margin-bottom: calc(var(--px) * -1);
+  position: relative;
+  top: var(--px);
+}
+.tab.on { background: var(--paper); padding-bottom: calc(var(--px) * 2); top: 0; }
+.tab .count {
+  display: inline-block;
+  min-width: calc(var(--px) * 8);
+  margin-left: calc(var(--px) * 2);
+  padding: 0 var(--px);
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+  font-family: var(--f-term);
+}
+#tabbody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: calc(var(--px) * 4) calc(var(--px) * 2) 0;
+  font-size: var(--fs-panel);
+  line-height: 1.2;
+}
+.mailhead { font-family: var(--f-term); font-size: var(--fs-table); line-height: 1; display: grid; grid-template-columns: auto 1fr; column-gap: calc(var(--px) * 4); }
+.mailhead dt { color: #4d4a55; }
+.mailhead dd { margin: 0; }
+.mailbody {
+  font-family: var(--f-term);
+  font-size: var(--fs-table);
+  line-height: 1;
+  white-space: pre-wrap;
+  background: var(--white);
+  border: var(--px) solid var(--paper-shade);
+  padding: calc(var(--px) * 3);
+  margin-top: calc(var(--px) * 3);
+}
+.hint { color: #4d4a55; font-size: var(--fs-small); }
+
+/* ---------- dialogue box ---------- */
+#dialogue {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: calc(var(--px) * 6);
+  padding: calc(var(--px) * 4) calc(var(--px) * 7) calc(var(--px) * 4) calc(var(--px) * 5);
+  cursor: pointer;
+}
+#faceframe {
+  background: var(--paper-shade);
+  border: var(--px) solid var(--ink);
+  padding: calc(var(--px) * 2);
+  line-height: 0;
+  align-self: center;
+}
+#faceframe canvas { image-rendering: pixelated; display: block; }
+#talk { align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+#who { font-size: var(--fs-small); color: #4d4a55; letter-spacing: var(--px); margin-bottom: calc(var(--px) * 2); }
+#say { font-size: var(--fs-dialogue); line-height: 1.25; }
+#nav { align-self: end; display: flex; align-items: center; gap: calc(var(--px) * 4); font-size: var(--fs-small); padding-bottom: calc(var(--px) * 2); }
+#nav .dots { font-family: var(--f-term); font-size: var(--fs-table); letter-spacing: var(--px); }
+
+/* ---------- the sprite sheet (?sheet=1) ---------- */
+#sheet { padding: calc(var(--px) * 6); background: var(--paper); min-height: 100vh; overflow: auto; }
+body.sheet { overflow: auto; }
+#sheet h2 { font-size: var(--fs-panel); font-weight: normal; margin: calc(var(--px) * 4) 0 calc(var(--px) * 2); }
+#sheet .grid { display: flex; flex-wrap: wrap; gap: calc(var(--px) * 3) calc(var(--px) * 6); align-items: flex-end; }
+#sheet figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--px); }
+#sheet figcaption { font-family: var(--f-term); font-size: var(--fs-table); line-height: 1; }
+#sheet canvas { image-rendering: pixelated; outline: 1px dotted var(--paper-shade); }
+#sheet .problems { color: var(--wrong-ink); font-family: var(--f-term); font-size: var(--fs-table); }

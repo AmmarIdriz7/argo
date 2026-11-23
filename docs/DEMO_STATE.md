@@ -40,3 +40,14 @@ For Ammar: the demo build goes on anyway, it needs little memory. But the laptop
   - Decision: the effect of an event on the map (port closed, ships join, ...) is written by hand in `configs/demo.yaml`, not read from the hidden `structured` field.
   - Over the aim: `demo.py` has 434 lines, `demo_map.py` 175. Together 609 lines before the story part (the aim was under 600 for all Python).
 - 02:12 steps 1 and 2 committed.
+- 02:13 step 3 start. **Decision:** step 3 is split in two, so the lead can look at the map and the art before the rest is built on it. 3a: page shell, styles, sprites, map, screenshots tool. 3b: side panel, dialogue box, `stateAt` / `render`, URL options, self-test.
+  - Decision: `docs/plans/demo-map/shapes.md` says what is in `data.js` and `mapdata.js`, for the builders of the page code.
+- 02:39 step 3a done (agent took 24 minutes). Gate checked by the lead: 18 screenshots made, the lead looked at the whole map, the Rotterdam to Aliaga email and the sprite sheet: sharp pixels, ports on their coasts, routes follow the sea, labels do not pile up, the look is right. `make check` 343 passed. Sea paths: 501 pairs needed, 501 found. No `http`, no `fetch`, no module in the page files.
+  - Decision (zoom): the whole map is 408 x 493 cells and does not fit the map box at 1 game pixel per cell. So the map zoom counts **screen** pixels per cell (1, 2, 3, 4, 6, 8); sprites stay at the game pixel size. The whole map fits only at zoom 1 and leaves a free column, used for a small legend.
+  - Decision: only the 37 ports of the stream are drawn (Ghent and Szczecin are not used by any email).
+  - Decision: label places are found by code (no overlaps); an offset in `demo_ports.yaml` is only needed for hard cases.
+  - Decision: stamps and tags (EXTRA, NEW, ACCEPTED, CHANGED, NO SHIP) are HTML text, not sprites. Five colours were added to `:root` (white, two pinks for the brain, dark green and dark red for text on paper).
+  - Decision: the drier colour for North Africa (stretch of step 7) is already in.
+  - Over the aim: `world.js` 670 lines, `sprites.js` 539. JavaScript so far 1,365 lines.
+  - For the polish step: at whole-map zoom ships sit up to 60 px from their port and look like they are at sea; a thin dark strip right of the whole map; the letter D on the discharge flag is small; the "+n" badge never shows (no port ever holds more than 4 ships).
+  - Not checked: hover, the shimmer timer in a real browser, Safari, window 1100 x 650.
