@@ -66,6 +66,8 @@ Same as try 6, with 3 epochs instead of 2. In try 4, obeying still rose at the l
 
 Before any stream run, write a prediction (number and range) in `docs/writeup/PREDICTIONS_EXT.md` and commit it. Then one run each of V2-r and V4a-r with the new adapter on ext-1 (about 20 minutes each, `docs/STATUS_EXT.md` section 1). If any gate fails: **no stream runs.**
 
+**Use new run ids:** `ext1-v2r-try6-full` and `ext1-v4a-r-try6-full` (or `-try7-`). **Never reuse `ext1-v2r-full` or `ext1-v4a-r-full`.** The harness writes into a run folder that already exists (`src/argo/eval/harness.py`, `mkdir(..., exist_ok=True)`), and those two folders hold the results that were predicted before they ran. The paper and the demo are built on them. (Added 22 Nov, 23:55.)
+
 ## Time
 
 | Step | Minutes |
@@ -85,6 +87,20 @@ Before any stream run, write a prediction (number and range) in `docs/writeup/PR
 - [ ] `caffeinate -dimsu -w <queue pid>` is tied to the queue, checked with `pgrep -fl caffeinate`.
 - [ ] Nothing else holds `runs/night/model.lock`, and no other model job is running.
 - [ ] Memory rules as in `CLAUDE.md`. The earlier tries peaked at 4.19 to 4.28 GB (`runs/brain2/guard.log`).
+- [ ] **Enough free memory, on the charger, Mac kept awake:** `/Users/ammaridriz/argo/.venv/bin/python /Users/ammaridriz/argo-demo/scripts/polite.py --ready` says READY. It wants 8 GB free before the first model job (see the next section).
+- [ ] The battery guard runs: `nohup .venv/bin/python scripts/battery_pause.py &`. Add `scripts/obey_checkpoints.py` to its `JOB_MARKERS` first, or it will not pause the new job.
+
+## Sharing the laptop with the demo build (added 22 Nov, 23:55)
+
+In the same night a second Claude session builds the clickable demo in `/Users/ammaridriz/argo-demo` (branch `e/demo-map`, plan `docs/plans/demo-map.md` there). Both can run together. This is how they stay out of each other's way:
+
+- **The demo loads no model and takes no lock.** It only runs Python tests and a headless Chrome for screenshots.
+- **The demo has its own copy of the runs it reads** (`argo-demo/runs`, 13 folders). It does not read or write `argo-brain2`. So this run can write into `runs/` and `results/` here freely, except for the two run ids named in step 5.
+- **The demo waits when memory is low.** Every heavy command there goes through `scripts/polite.py`, which waits until 2.5 GB is free. Our guard kills a model job under 1.5 GB free. So the demo should never be the reason for a kill.
+- **Memory needed before the first model job: 8 GB free** (measured like the guard: `psutil.virtual_memory().available`). That is 4.75 GB for the model (highest peak so far, `docs/STATUS_EXT.md` section 1) + 1.5 GB guard line + about 1.5 GB for the demo session (an estimate). On 22 Nov at 23:50 only 5.0 GB was free, with 15 Claude sessions and Chrome open. **With 5 GB the first model job would be killed, with or without the demo.** Ammar closes sessions until the check says READY.
+- **For this session:** no helper agents while a model job runs (now two main sessions share the 16 GB). Do not touch `argo-demo`, and do not stop a `caffeinate` you did not start: the demo needs the Mac awake longer than this queue.
+- **Times will be longer** than in the table above. They were measured on a free laptop.
+- **If the guard kills a job for low free memory:** stop, write it down here, do not start the same job again (`CLAUDE.md`). Ammar decides in the morning.
 
 ## What we want in the morning
 
