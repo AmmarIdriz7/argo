@@ -25,3 +25,18 @@ For Ammar: the demo build goes on anyway, it needs little memory. But the laptop
 
 - 01:56 step 0 start.
 - 02:00 step 0 done. `make check`: 320 passed. Plan, fonts, map source and `scripts/polite.py` committed.
+- 01:59 step 1 (data builder) and step 2 (map builder) start, one Opus agent each, at the same time. No model job runs.
+- 02:03 step 2 done (agent took 5 minutes). Gate checked by the lead: `tests/test_demo_map.py` 12 passed, `mapdata.js` is 12 kB, the picture of the mask looks like `world.png`, every port sits on its coast. Commit waits for step 1 (one `make check` for both).
+  - Decision (corner rule): a diagonal move is blocked only when **both** side cells are land (the plan's words). The planning example blocked it when either was land.
+  - Decision: "at most 4 cells" from port to dock is straight-line distance. In fact every dock is 0 or 1 cell from its port.
+  - Decision: `mapdata.js` also holds `lat`, `lon` and the label offset per port. Port names come from `data.js`.
+  - No port was moved. Unsure by a few km: Amsterdam, Riga, Abidjan. Aliaga and Nemrut Bay fall into the same cell, only their labels keep them apart.
+  - The bottom edge of the map is latitude -39.97, not -40 (493 whole rows).
+- 02:12 step 1 done (agent took 11 minutes). Gate checked by the lead: `make demo` writes `data.js` (0.91 MB), **all 276 checks of section 7.4 pass on the real runs, no number was changed**, two builds give the same bytes, full `make check` 342 passed. Lead also read the main numbers back from `data.js` with node: they equal the tables in section 7.4.
+  - Decision: "active at an email" for a notebook entry is decided by **log order**, not by time stamps (`seen_from`, `gone_from`). A correction has the same time stamp as its own email but must not count for it (score before feedback).
+  - Decision: notebook entries retired before the stream starts are left out.
+  - Decision (lead): `meta.built_from` holds only the config hash, not a git commit. The commit of the builder would be old again after every commit. Each run still shows its own git commit.
+  - Decision: `data.js` has one more key, `systems` (name, internal name, tag, extra, has a log, has a notebook). `money_kind` is `result` or `break_even`; the page writes the words.
+  - Decision: the effect of an event on the map (port closed, ships join, ...) is written by hand in `configs/demo.yaml`, not read from the hidden `structured` field.
+  - Over the aim: `demo.py` has 434 lines, `demo_map.py` 175. Together 609 lines before the story part (the aim was under 600 for all Python).
+- 02:12 steps 1 and 2 committed.

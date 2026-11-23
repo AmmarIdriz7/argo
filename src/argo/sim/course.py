@@ -247,6 +247,14 @@ class Course:
         rows.sort(key=(lambda q: -q["money"]) if has_freight else (lambda q: q["money"]))
         return [ShipQuote(label=LETTERS[i], **q) for i, q in enumerate(rows)]
 
+    def fleet_positions(self, rid: str) -> dict[str, tuple[str, datetime]]:
+        """Public: where and when every ship we own at this email is free, {vessel id: (port, free date)}.
+        From the request's public fleet_positions (for the demo map). Takes the public or the file id."""
+        r = self._req[self.hidden_id(rid)]
+        at = ts(r["received_at"])
+        return {vid: (p["open_port"], ts(p["open_at"])) for vid, p in sorted(r["fleet_positions"].items())
+                if self.owned(vid, at)}  # fmt: skip
+
     def hire_usd_day(self) -> dict[str, float]:
         """Gross daily hire of every ship (a fleet fact; B2 sorts by it)."""
         return {vid: v["hire_gross"] for vid, v in self.vessels.items()}

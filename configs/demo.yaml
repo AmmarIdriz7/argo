@@ -1,0 +1,146 @@
+# The demo "Argo Harbor" (docs/plans/demo-map.md, section 7). Read by src/argo/eval/demo.py, which writes
+# viewer/demo/data.js. Run folders are found in the folder given with --runs (default: runs/).
+#
+# Nothing here is a result. The `expect:` part at the end is a check: the builder compares it with the run files
+# and stops when one is different. If a check fails, do not change the number: the runs or the world are not the
+# ones the plan was written for (plan section 7.4).
+
+world: {key: ext-1, dir: data/worlds/ext-1, name: "Argo Bulk, world ext-1"}
+world2: {key: ext-seed2, dir: data/worlds/ext-seed2, name: "Argo Bulk, world ext-seed2 (the repeat world: same company, new emails)"}
+model_from: filter      # meta.model is the base model of this system's run
+
+# The systems of plan section 5.2. log: the page replays its log.jsonl (decisions, replies, notebook).
+systems:
+  calc:     {run: ext1-b3-full, name: Calculator, internal: B3, tag: bar to beat, log: true}
+  once:     {run: ext1-v2r-full, name: Trained once, internal: V2-r, log: true}
+  reads:    {run: ext1-v4a-r-full, name: Model reads the notebook, internal: V4a-r, log: true}
+  filter:   {run: ext1-v4a-filter-r-full, name: Notebook + simple code, internal: V4a-filter-r, tag: EXTRA, extra: true, log: true}
+  replay:   {run: ext1-v4b-replay-r-full, name: "Retrained weekly, with replay", internal: V4b-r, log: true}
+  noreplay: {run: ext1-v4b-noreplay-r-full, name: "Retrained weekly, no replay", internal: V4b-r, log: true}
+  both:     {run: ext1-v4c-r-full, name: Notebook + weekly retraining, internal: V4c-r, tag: scores only}
+  base:     {run: ext1-v1-full, name: "Base model, no training", internal: V1, tag: scores only}
+  ceiling:  {run: ext1-b4-full, name: "Ceiling: calculator + all written rules, taken from the hidden truth", internal: B4, tag: scores only}
+
+# The repeat world: scores only.
+world2_systems:
+  calc: seed2-b3-full
+  filter: seed2-v4a-filter-r-full
+  replay: seed2-v4b-replay-r-full
+  noreplay: seed2-v4b-noreplay-r-full
+
+# Paired comparisons on the stream: A minus B in points (metrics.compare_runs, seed 1).
+paired:
+  - {id: filter_vs_calc, a: filter, b: calc}
+  - {id: reads_vs_calc, a: reads, b: calc}
+  - {id: once_vs_calc, a: once, b: calc}
+  - {id: replay_vs_noreplay, a: replay, b: noreplay}
+world2_paired:
+  - {id: filter_vs_calc, a: filter, b: calc}
+  - {id: replay_vs_noreplay, a: replay, b: noreplay}
+
+# What changes in the world. `source` is a public news item or document: its date and exact text are read from
+# the world. `silent` is a change with no public text: its date comes from Course.change_periods() and it is
+# shown with the lock ("Argo cannot see this"). `effect` tells the page what to change on the map.
+events:
+  - {key: closure, label: Alexandria closes, source: NEWS-0067, effect: {port_closed: EGALY}}
+  - {key: no_scrubber, label: Parana Grains takes no scrubber ships, silent: parana_no_scrubber, effect: {}}
+  - {key: acquisition, label: 8 new ships (Lindqvist), source: DOC-003, effect: {ships_join: true}}
+  - {key: blacklist, label: Delta Fert blocked, source: DOC-004, effect: {customer_blocked: Delta Fert}}
+  - {key: ets, label: EU carbon cost, source: DOC-005, effect: {}}
+  - {key: reopen, label: Alexandria reopens, source: NEWS-0076, effect: {port_open: EGALY}}
+  - {key: sale, label: Alster Bay is sold, source: DOC-006, effect: {ship_leaves: AB-03}}
+
+facts:
+  week: 6                                   # the week of chapter 5
+  silent: {system: filter, prefix: "No. Take"}   # replies without a reason (chapter 4 montage)
+  obey: {file: results/brain2_obey_compare.json, adapter: runs/brain2/try4/best}
+
+quiz: [REQ-01475, REQ-01539, REQ-01573, REQ-01630, REQ-01689, REQ-01612, REQ-01806, REQ-01572]
+
+# ---------------------------------------------------------------- checks (plan section 7.4)
+expect:
+  # dotted paths into data.js
+  values:
+    meta.n: 331
+    scores.calc.stream:     {n: 331, right: 231, top1: 69.8, range: [64.7, 74.6]}
+    scores.once.stream:     {n: 331, right: 230, top1: 69.5, range: [64.4, 74.6]}
+    scores.reads.stream:    {n: 331, right: 213, top1: 64.4, range: [59.2, 69.8]}
+    scores.filter.stream:   {n: 331, right: 269, top1: 81.3, range: [77.0, 85.2]}
+    scores.replay.stream:   {n: 331, right: 224, top1: 67.7, range: [62.5, 72.5]}
+    scores.noreplay.stream: {n: 331, right: 203, top1: 61.3, range: [55.9, 66.5]}
+    scores.both.stream:     {n: 331, right: 223, top1: 67.4, range: [62.2, 72.5]}
+    scores.base.stream:     {n: 331, right: 108, top1: 32.6, range: [27.5, 37.8]}
+    scores.ceiling.stream:  {n: 331, right: 288, top1: 87.0, range: [83.4, 90.6]}
+    paired.filter_vs_calc:     {n: 331, diff: 11.5, lo: 6.3, hi: 16.6, clear: true}
+    paired.reads_vs_calc:      {n: 331, diff: -5.4, lo: -9.4, hi: -1.5, clear: true}
+    paired.once_vs_calc:       {n: 331, diff: -0.3, lo: -1.5, hi: 0.6, clear: false}
+    paired.replay_vs_noreplay: {n: 331, diff: 6.3, lo: 3.3, hi: 9.7, clear: true}
+    world2.paired.filter_vs_calc:     {n: 308, diff: 3.9, lo: -0.6, hi: 8.4, clear: false}
+    world2.paired.replay_vs_noreplay: {n: 308, diff: 0.6, lo: -1.3, hi: 2.3, clear: false}
+    scores.calc.changes.port_closure:   {n: 20, right: 0}
+    scores.reads.changes.port_closure:  {n: 20, right: 7}
+    scores.filter.changes.port_closure: {n: 20, right: 20}
+    scores.calc.changes.no_scrubber:     {n: 29, right: 0}
+    scores.once.changes.no_scrubber:     {n: 29, right: 1}
+    scores.reads.changes.no_scrubber:    {n: 29, right: 2}
+    scores.filter.changes.no_scrubber:   {n: 29, right: 1}
+    scores.replay.changes.no_scrubber:   {n: 29, right: 0}
+    scores.noreplay.changes.no_scrubber: {n: 29, right: 0}
+    scores.calc.changes.blacklist:   {n: 14, right: 0}
+    scores.filter.changes.blacklist: {n: 14, right: 14}
+    facts.week6.n: 36
+    facts.week6.nonauto: 30
+    facts.week6.calc.right: 30
+    facts.week6.replay.right: 30
+    facts.week6.noreplay.right: 6
+    facts.week6.filter.right: 34
+    facts.week6.noreplay.line_b: 29
+    facts.silent.n: 16
+    facts.obey: {k: 40, n: 78}
+    facts.fleet.start: 14
+    facts.fleet.new: 8
+    facts.fleet.new_from: "2026-10-15"
+    facts.fleet.left: [{ship: AB-03, name: Alster Bay, day: "2026-11-05"}]
+
+  # every row of the table in plan section 5.3. `system` may be a list: every system named must match.
+  episodes:
+    - {request: REQ-01475, system: [filter, calc], t: "2026-10-01T07:17", customer: Maghreb Milling, commodity: wheat,
+       route: "Gdansk -> Rades, Damietta", line: A, ship: Hanse Pioneer, right: true, reply: "OK, going with that."}
+    - {request: REQ-01479, system: filter, t: "2026-10-01T14:18", customer: Anatolia Steel, commodity: steel_scrap,
+       route: "Rotterdam -> Aliaga, Nemrut Bay", ships: 2, line: A, ship: Wilhelmsburg, built: 2008, right: false,
+       reply: "Anatolia Steel only takes ships of 15 years or younger, Wilhelmsburg is from 2008. KW instead.",
+       final: Kehrwieder}
+    - {request: REQ-01539, system: filter, t: "2026-10-07T13:50", customer: Anatolia Steel, route: "Rotterdam -> Aliaga",
+       ships: 3, fired: [max_age from rule-REQ-01479], removed: [Hanse Pioneer (2009), Wilhelmsburg (2008)],
+       line: C, ship: Kehrwieder, right: true, reply: "OK, going with that."}
+    - {request: REQ-01539, system: calc, line: A, ship: Hanse Pioneer, right: false}
+    - {request: REQ-01539, system: reads, line: B, ship: Wilhelmsburg, right: false}
+    - {request: REQ-01573, system: filter, t: "2026-10-13T07:24", customer: Atlas Cement, commodity: cement,
+       route: "Alexandria -> Onne", ships: 7, fired: [port_closed from fact-NEWS-0067], no_ship: true, line: X,
+       ship: no ship, right: true}
+    - {request: REQ-01573, system: [calc, once, reads], line: A, ship: Elbe Trader, right: false,
+       reply: "Not this one, a port on this voyage is closed right now. We are not quoting there."}
+    - {request: REQ-01811, system: filter, t: "2026-11-05T13:32", customer: Atlas Cement, route: "Alexandria -> Onne",
+       fired: [], line: A, ship: Norrland Star, right: true}
+    - {request: REQ-01616, system: [calc, once, reads, filter, replay, noreplay], t: "2026-10-16T07:08",
+       customer: Parana Grains, commodity: raw_sugar, route: "Paranagua -> Algiers", ships: 7, line: A,
+       ship: Norrland Star, scrubber: true, right: false}
+    - {request: REQ-01616, system: filter, reply: "No. Take Vasa Trader.", final: Vasa Trader}
+    - {request: REQ-01630, system: filter, t: "2026-10-16T16:40", customer: Parana Grains, commodity: soybeans,
+       line: A, ship: Altona Spirit, scrubber: true, right: false, reply: "No. Take Vasa Trader."}
+    - {request: [REQ-01806, REQ-01812, REQ-01813], system: noreplay, line: B, right: false}
+    - {request: [REQ-01806, REQ-01812, REQ-01813], system: replay, line: A, right: true}
+
+  # notebook entries (days only)
+  notes:
+    - {system: filter, id: rule-REQ-01479, type: rule, source: REQ-01479, created: "2026-10-01", retired: null}
+    - {system: filter, id: fact-NEWS-0067, type: fact, source: NEWS-0067, created: "2026-10-02", retired: "2026-11-05"}
+    - {system: filter, id: fact-NEWS-0076, type: fact, source: NEWS-0076, created: "2026-11-05", replaces: fact-NEWS-0067}
+    - {system: filter, id: example-REQ-01616, type: example, source: REQ-01616, created: "2026-10-16", retired: null}
+
+  events:
+    - {key: closure, day: "2026-10-02", public: true,
+       text: "Alexandria: port closed to commercial traffic amid civil unrest. Owners advised to avoid calls."}
+    - {key: reopen, day: "2026-11-05", public: true,
+       text: "Alexandria reopens to commercial traffic; bulk berths working normally."}
+    - {key: no_scrubber, day: "2026-10-08", public: false, text: null}

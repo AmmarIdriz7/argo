@@ -12,6 +12,7 @@ import json
 import shutil
 import subprocess
 import sys
+from datetime import UTC, datetime
 
 import pytest
 
@@ -333,3 +334,12 @@ def test_report_has_change_exams_only_for_runs_with_the_split(course, b3_run, tm
     assert "viewer_data_ext" not in out and not (tmp_path / "v2/data_ext.js").exists()
     assert "## Change exams" not in (tmp_path / "r2/table.md").read_text()
     assert not any(p.name == "change_exams.png" for p in out["figures"])
+
+
+def test_fleet_positions_of_one_email(course):
+    """REQ-01475 (first stream email of ext-1): values read by hand from stream_requests.jsonl."""
+    pos = course.fleet_positions("REQ-01475")
+    assert len(pos) == 14 and not any(v.startswith("LQ-") for v in pos)  # the 8 Lindqvist ships come on 15 Oct
+    assert pos["AB-01"] == ("CIABJ", datetime(2026, 10, 1, 7, 17, tzinfo=UTC))
+    assert pos["AB-02"] == ("BRRIG", datetime(2026, 11, 19, 0, 58, 49, tzinfo=UTC))
+    assert "AB-03" not in course.fleet_positions("REQ-01811")  # Alster Bay is sold on 5 Nov
