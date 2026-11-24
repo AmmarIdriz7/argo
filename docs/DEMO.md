@@ -47,7 +47,7 @@ make demo-shots   # about 140 screenshots into results/demo_shots/ (not in git)
 ```
 
 - `make demo` needs the 13 run folders. They are in `runs/` of this worktree (not in git). If they are somewhere else: `make demo DEMO_RUNS=<folder>`.
-- `make demo` checks 276 numbers and facts against the run files before it writes anything (`expect:` in `configs/demo.yaml`). If one differs it stops and names it. Then the runs are not the ones the story was written for. Do not change the expected number to make it pass.
+- `make demo` checks 282 numbers and facts against the run files before it writes anything (`expect:` in `configs/demo.yaml`). If one differs it stops and names it. Then the runs are not the ones the story was written for. Do not change the expected number to make it pass.
 - Story text is in `configs/demo_story.yaml`: the part `tour` is the short tour, `chapters` is the full story. Numbers are written as placeholders like `{calc.stream.top1}`; the builder fills them. A number typed by hand stops the build.
 - Publish again after a change: `cd viewer/demo && vercel deploy --prod`. The folder is linked to the Vercel project `argo-harbor` in Ammar's own account (the link is the folder `viewer/demo/.vercel`, not in git). Without `--prod` you get a preview address that only works when signed in. Only the files of `viewer/demo/` are sent. To take the page offline: `vercel remove argo-harbor`.
 - Checks: `make check` runs all tests. Two of them open the page in headless Chrome: the self-test (`?selftest=1&static=1`) and the animation check (`?animtest=1&frames=timer`). One more check runs by hand, about 2 minutes: `.venv/bin/python scripts/polite.py -- node scripts/demo_real.js` (the animation check in real time).
@@ -82,7 +82,7 @@ What to say, if you want one line per part:
 | 13 | "On all 331 test emails: 69.8% right without memory, 81.3% with the notebook. In our second test world the gain was smaller and not clear. And we built this version after our first results." |
 | 14 to 15 | "Some habits nobody explains. For those we retrain the model itself. That part does not work yet: 0 of 29." |
 
-**Talk track for the full story.** The story has 67 steps. Nobody has timed it with a real speaker yet. Reading every line aloud will take longer than 4 minutes, so say one sentence per chapter and click through the rest:
+**Talk track for the full story.** The story has 68 steps. Nobody has timed it with a real speaker yet. Reading every line aloud will take longer than 4 minutes, so say one sentence per chapter and click through the rest:
 
 | Chapter | Say |
 |---|---|
@@ -92,7 +92,7 @@ What to say, if you want one line per part:
 | 3 A port closes | "News closes Alexandria. With the note applied by simple code, Argo declines: right on 20 of 20 such emails. The calculator 0 of 20, the model reading the notebook 7 of 20. When the port reopens, the old note is retired." |
 | 4 The silent habit | "One customer stops taking ships with a scrubber and never says why. The person only says 'No. Take Vasa Trader', 16 times. No version that learns from corrections picks it up. This belongs into the weights." |
 | 5 Retraining | "Retraining every week without replaying old emails broke one week: 6 of 36 right, against 30 of 36 with replay. In our second world it did not happen (+0.6 points, range −1.3 to 2.3). So we call it one event, not a proven effect." |
-| 6 What we found | "Notebook plus simple code: +11.5 points over the calculator (range 6.3 to 16.6, n = 331); in the second world +3.9 (range −0.6 to 8.4), not clear. It is marked EXTRA because we built it after our first results. Then: try it yourself." |
+| 6 What we found | "Notebook plus simple code: +11.5 points over the calculator (range 6.3 to 16.6, n = 331); in the second world +3.9 (range −0.6 to 8.4), not clear. It is marked EXTRA because we built it after our first results. New on 23 Nov: a new training try follows a note in 71 of 78 test cases, before 40. But it also follows 36 of 39 notes it should ignore, so it is not in this replay yet. Then: try it yourself." |
 
 For a short slot: chapters 0, 2 and 6 carry the main point. Jump with the keys 0, 2, 6.
 
@@ -102,7 +102,7 @@ Good things to show after the story: free play in week 6 with "Retrained weekly,
 
 **Real (from files):**
 - Every email, ship table, answer of Argo, reply of the person, notebook entry, news text and memo: from the run logs and the world, shown word for word.
-- Every number: from `scores.json`, `log.jsonl` or `results/brain2_obey_compare.json`, or computed by `argo.eval.metrics`. Each has its n next to it or in its tooltip. Under n = 20 the page says "too few to trust".
+- Every number: from `scores.json`, `log.jsonl`, `results/brain2_obey_compare.json` or `results/brain2_try6b_gates.json`, or computed by `argo.eval.metrics`. Each has its n next to it or in its tooltip. Under n = 20 the page says "too few to trust".
 - Which ship is at which port: from the fleet table Argo sees. A ship is drawn at the port where it is free or will be free. A dim ship is busy.
 - The order on screen: email, table, Argo's answer, then the reply and the right answer. Nothing shows right or wrong before the reply. A check goes through all 331 emails times 6 versions for this.
 
@@ -136,13 +136,13 @@ Good things to show after the story: free play in week 6 with "Retrained weekly,
 - While Argo works, only the first three lines of the email are in view (it folds and fades). The whole text is in view at the step before, and in the full version (tab Email).
 - In the tour's first email you no longer see the ship Argo did not pick until the person names it ("KW instead"). The map shows both ships, A and B.
 - In the tour the map is the narrow part now (43% of the width).
-- 67 steps instead of "about 45". See the talk track.
+- 68 steps instead of "about 45" (67 until 23 Nov, then one more for the new training try). See the talk track.
 
 **Checked (night of 23 Nov, and again after the short tour was added on 23 Nov afternoon):**
 - The short tour: self-test item 11 (every step renders, nothing is cut off at 1280 x 720, nothing shows right or wrong before the reply, the bars carry the EXTRA tag). The animation check plays the tour too, with the typed draft. Claude looked at every tour step as a picture at 1280 x 720, five at 1920 x 1080, four at 1100 x 650.
-- `make check`: 355 tests pass. `make demo`: 276 checks against the run files pass; two builds give the same bytes.
-- Self-test in the page, 11 items (item 11 is the tour, see above): all 67 story steps render; all 331 emails times 6 versions render step by step (9,516 screens); a sea path exists for all 501 port pairs the emails need; sprites are well formed; no text is cut off at 1280 x 720; nothing shows right or wrong before the reply; no console warning; timeline, scores and About render; play as the person shows nothing before the pick; every mode reaches every other mode with keys only and with clicks only.
-- Animation check: the page plays all 67 steps with animation (once with one press, once with two quick presses), a walk through free play and one pick, and compares each end picture with the fixed picture: 180 steps with the tour, no difference. Also with reduced motion (nothing moves). Also once in real time with the browser's own frame timer (154 s, no difference). When idle only the sea shimmer redraws, twice a second.
+- `make check`: 357 tests pass. `make demo`: 282 checks against the run files pass; two builds give the same bytes.
+- Self-test in the page, 11 items (item 11 is the tour, see above): all 68 story steps render; all 331 emails times 6 versions render step by step (9,516 screens); a sea path exists for all 501 port pairs the emails need; sprites are well formed; no text is cut off at 1280 x 720; nothing shows right or wrong before the reply; no console warning; timeline, scores and About render; play as the person shows nothing before the pick; every mode reaches every other mode with keys only and with clicks only.
+- Animation check: the page plays all 68 steps with animation (once with one press, once with two quick presses), a walk through free play and one pick, and compares each end picture with the fixed picture: 182 steps with the tour, no difference. Also with reduced motion (nothing moves). Also once in real time with the browser's own frame timer (154 s, no difference). When idle only the sea shimmer redraws, twice a second.
 - Looked at by Claude: every story step as a picture at 1280 x 720, one step per chapter and each mode at 1920 x 1080, six screens at 1100 x 650.
 - No network request in the page files (no `http`, no `fetch`, no modules). `argo-sim/`, `sim-ext/`, `schemas.py`, `interfaces.py`, `src/argo/context` and `src/argo/models` are unchanged.
 
@@ -161,4 +161,5 @@ Good things to show after the story: free play in week 6 with "Retrained weekly,
 - Sound, if it fits the room.
 - Busy ships along their way.
 - The tour uses one example (the age rule of Anatolia Steel). A second tour with the closed port could be added as one more list in `configs/demo_story.yaml`.
-- When the 3B brain gets better (`docs/plans/overnight-3b.md`), build the data again with the new run ids in `configs/demo.yaml`. The 276 checks will then name every number in the story that changed.
+- When the 3B brain gets better (`docs/plans/overnight-3b.md`), build the data again with the new run ids in `configs/demo.yaml`. The 282 checks will then name every number in the story that changed.
+- **23 Nov, evening: the new training try (try 6b) is on the page, but not as a run.** It follows a made-up note in 71 of 78 cases (the model of the replay: 40 of 78), and it is fooled by 36 of 39 notes it should ignore (before 6 of 39). It fails two of our four gates, so it has not answered the stream emails, and the replay still shows the old model. The page says this in one new step of chapter 6 (`index.html?c=6&b=5`) and in About, under Limits. Both take the counts from `results/brain2_try6b_gates.json` through `facts.obey_new` and `facts.fooled_new`, with 6 new checks. Chapter 2 and the short tour are unchanged.

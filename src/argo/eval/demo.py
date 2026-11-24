@@ -252,6 +252,22 @@ def load_runs(runs_dir: Path, run_ids: dict[str, str], version: str) -> dict[str
 # ---------------------------------------------------------------- facts and checks
 
 
+def gate_counts(gates: dict) -> tuple[dict, dict]:
+    """A gates.json of scripts/train_brain2.py -> (obey, fooled) as counts {"k", "n"}.
+
+    `obey_by_kind` holds "right/n" per kind of made-up note. For `distractor` (a note that must not change the
+    answer) "right" means not fooled. The counts must give the percentages R3_obey and R4_fooled of the same file.
+    """
+    kinds = {k: tuple(int(x) for x in v.split("/")) for k, v in gates["obey_by_kind"].items()}
+    kept, n_dis = kinds.pop("distractor")
+    obey = {"k": sum(k for k, _ in kinds.values()), "n": sum(n for _, n in kinds.values())}
+    fooled = {"k": n_dis - kept, "n": n_dis}
+    for name, c, pct in (("R3_obey", obey, gates["R3_obey"]), ("R4_fooled", fooled, gates["R4_fooled"])):
+        if round(100 * c["k"] / c["n"], 1) != pct:
+            raise ValueError(f"{name}: the counts {c['k']} of {c['n']} do not give {pct}%")
+    return obey, fooled
+
+
 def facts_data(cfg: dict, data: dict, ids: list[str]) -> dict:
     f = cfg.get("facts", {})
     reqs, out = data["requests"], {}
@@ -267,6 +283,9 @@ def facts_data(cfg: dict, data: dict, ids: list[str]) -> dict:
     if f.get("obey"):
         a = json.loads((REPO / f["obey"]["file"]).read_text())["adapters"][f["obey"]["adapter"]]
         out["obey"] = {"k": a["obey_k"], "n": a["obey_n"]}
+        out["fooled"] = {"k": a["fooled_k"], "n": a["fooled_n"]}
+    if f.get("obey_new"):  # a newer training try on the same emails; it is in no run of the replay
+        out["obey_new"], out["fooled_new"] = gate_counts(json.loads((REPO / f["obey_new"]["file"]).read_text()))
     start = data["meta"]["stream"]["first"]
     new = {v: x for v, x in data["vessels"].items() if x["from"][:10] > start}
     left = [{"ship": v, "name": x["name"], "day": x["until"][:10]} for v, x in data["vessels"].items()

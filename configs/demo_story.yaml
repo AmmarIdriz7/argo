@@ -241,6 +241,10 @@ chapters:
         text: "Two. Our small model does not follow its notebook. With the notebook in its prompt it gets {reads.stream.top1}. The calculator gets {calc.stream.top1}."
         small: "Right answers: {reads.stream} and {calc.stream}. The difference: {paired.reads_vs_calc.diff} points (range {paired.reads_vs_calc.range})."
       - kind: say
+        who: robot
+        text: "New on 23 November: we trained the small model again. In a test with made-up notes it now follows {obey_new} notes. Before: {obey}."
+        small: "But it also follows {fooled_new} notes that it should ignore. Before: {fooled}. So it has not answered the test emails yet, and it is not in this replay."
+      - kind: say
         who: brain
         focus: [replay, noreplay]
         text: "Three. Retraining without replay cost {paired.replay_vs_noreplay.abs} points in world 1. It came from week 6. It did not repeat in world 2."
@@ -438,6 +442,7 @@ about:
         - "A small model ({meta.model}) on a laptop."
         - "Notebook + simple code was built after our first results. In the repeat world it gets {world2.paired.filter_vs_calc.diff} points over the calculator (range {world2.paired.filter_vs_calc.range}): {world2.paired.filter_vs_calc.clear}."
         - "The planned versions do not beat the calculator: trained once {paired.once_vs_calc.diff} points ({paired.once_vs_calc.clear}), model reads the notebook {paired.reads_vs_calc.diff} points ({paired.reads_vs_calc.clear})."
+        - "New on 23 November, not in this replay: a newer training try follows {obey_new} made-up notes. The model of this replay follows {obey}. But the new one also follows {fooled_new} notes it should ignore, before {fooled}. It has not run on the stream emails (`results/brain2_try6b_gates.json`)."
         - "Forgetting: without replay the model lost {paired.replay_vs_noreplay.abs} points in world 1, all in one week. In the repeat world: {world2.paired.replay_vs_noreplay.diff} points (range {world2.paired.replay_vs_noreplay.range}), {world2.paired.replay_vs_noreplay.clear}. So it is one event, not a proven effect. Nobody wrote a prediction for the repeat-world runs of this pair before they ran."
         - "No version that learns from corrections picked up the silent habit of Parana Grains."
         - "Most predicted numbers landed inside their range, but many of the predicted calls clear or not clear were wrong (`docs/STATUS_EXT.md`, section 9)."

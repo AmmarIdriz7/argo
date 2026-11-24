@@ -238,3 +238,9 @@ Not committed yet when this was written.
 - The command line tool made a file `.env.local` with a token in `viewer/demo/`. It is deleted. `.vercel` is in `.gitignore`.
 - The public page is the working state of 23 Nov 15:20, which is not committed yet.
 
+## 23 Nov, 18:36: try 6b on the page
+
+- New: one `say` step in chapter 6 (after "Two") and one item in About, Limits. Text in `configs/demo_story.yaml`, counts from `results/brain2_try6b_gates.json` (`facts.obey_new`, `facts.fooled_new`, and `facts.fooled` for the old model).
+- Why not a new bar: try 6b fails gates R2 and R4, so it ran on no stream. The replay still shows the old model, and the page says so.
+- `make demo`: 282 checks pass. `make check`: 357 tests pass. The story has 68 steps now; the animation check counts 182 steps with the tour.
+- Published again: https://argo-harbor.vercel.app (production, same project). No `.env.local` was made this time.

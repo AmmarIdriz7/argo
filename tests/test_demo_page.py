@@ -64,5 +64,5 @@ def test_page_animations_end_in_their_static_picture(motion):
     res = json.loads(m.group(1).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
     assert res["motion"] == motion
     assert res["ok"], json.dumps(res["problems"], indent=1)
-    # the tour (17 steps) and the story (67 beats), each twice with full motion, then free play and the person
+    # the tour (17 steps) and the story (68 beats), each twice with full motion, then free play and the person
     assert res["steps"] >= (175 if motion == "full" else 90)

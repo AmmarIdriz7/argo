@@ -46,7 +46,8 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 # story name -> path in data.js ({s} is any system key)
 ALIASES = [("{s}.stream", "scores.{s}.stream"), ("{s}.change", "scores.{s}.changes"), ("{s}.week", "scores.{s}.by_week"),
            ("{s}.name", "systems.{s}.name"), ("world2.{s}.stream", "world2.scores.{s}.stream"),
-           ("week6", "facts.week6"), ("silent", "facts.silent"), ("obey", "facts.obey"), ("fleet", "facts.fleet")]  # fmt: skip
+           ("week6", "facts.week6"), ("silent", "facts.silent"), ("obey", "facts.obey"), ("fleet", "facts.fleet"),
+           ("fooled", "facts.fooled"), ("obey_new", "facts.obey_new"), ("fooled_new", "facts.fooled_new")]  # fmt: skip
 
 
 class StoryError(ValueError):

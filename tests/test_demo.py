@@ -283,3 +283,19 @@ def test_the_short_tour_is_built_like_a_chapter(data):
 def test_story_count_below_20_gets_the_mark():
     assert demo_story.fmt("x", {"right": 7, "n": 20}) == "7 of 20"
     assert demo_story.fmt("x", {"k": 14, "n": 14}) == "14 of 14 (too few to trust)"
+
+
+def test_gate_counts_by_hand():
+    """A gates file gives counts per kind; for a distractor "right" means not fooled (worked out by hand)."""
+    gates = {"obey_by_kind": {"age_limit": "1/2", "refused_ship": "3/3", "distractor": "1/4"},
+             "R3_obey": 80.0, "R4_fooled": 75.0}  # fmt: skip
+    assert demo.gate_counts(gates) == ({"k": 4, "n": 5}, {"k": 3, "n": 4})
+    with pytest.raises(ValueError, match="R3_obey: the counts 4 of 5 do not give 60.0%"):
+        demo.gate_counts(gates | {"R3_obey": 60.0})
+
+
+def test_try6b_gate_file_matches_the_story_numbers():
+    """The real file of try 6b (23 Nov): 71 of 78 notes followed, 36 of 39 distractors followed."""
+    g = json.loads((demo.REPO / "results" / "brain2_try6b_gates.json").read_text())
+    assert demo.gate_counts(g) == ({"k": 71, "n": 78}, {"k": 36, "n": 39})
+    assert g["pass"] == {"R1": True, "R2": False, "R3": True, "R4": False}  # so it is in no stream run

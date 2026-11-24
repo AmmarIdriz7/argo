@@ -54,7 +54,10 @@ events:
 facts:
   week: 6                                   # the week of chapter 5
   silent: {system: filter, prefix: "No. Take"}   # replies without a reason (chapter 4 montage)
-  obey: {file: results/brain2_obey_compare.json, adapter: runs/brain2/try4/best}
+  obey: {file: results/brain2_obey_compare.json, adapter: runs/brain2/try4/best}   # the model of the replay
+  # Try 6b of 23 Nov (docs/plans/overnight-3b.md on branch d/overnight-3b): the same 117 dev emails, a newer
+  # training try. It fails gates R2 and R4, so it is in no stream run and in no run of this replay.
+  obey_new: {file: results/brain2_try6b_gates.json}
 
 quiz: [REQ-01475, REQ-01539, REQ-01573, REQ-01630, REQ-01689, REQ-01612, REQ-01806, REQ-01572]
 
@@ -98,6 +101,9 @@ expect:
     facts.week6.noreplay.line_b: 29
     facts.silent.n: 16
     facts.obey: {k: 40, n: 78}
+    facts.fooled: {k: 6, n: 39}
+    facts.obey_new: {k: 71, n: 78}
+    facts.fooled_new: {k: 36, n: 39}
     facts.fleet.start: 14
     facts.fleet.new: 8
     facts.fleet.new_from: "2026-10-15"
