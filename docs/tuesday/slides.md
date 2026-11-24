@@ -6,7 +6,7 @@ This page is a copy of the speaker notes of the live deck, taken on 23 Nov in th
 
 The story in one line: **training the weights lifts the model from 21 to 60 right ships per 100 just after a change. It does not learn the changes yet, with the notebook or with weekly retraining. Getting above the calculator with notebook and weights is our goal for the final.**
 
-Slide 3 has one chart. New test-week runs with four quick fixes are planned for the night of 23 to 24 Nov (`docs/plans/night-23nov.md`). If they change the bars "+ notebook" or "+ weekly retraining", the slide and this page are updated in the morning.
+Slide 3 has one chart with our best numbers. The four quick fixes tested in the night of 23 to 24 Nov did not raise them just after a change (`docs/plans/night-23nov.md`, Results); what they showed is in the speaker notes of slide 3 under IF ASKED.
 
 The questions for the professor are not on the slides any more. The list is in `docs/tuesday/questions.md`.
 
@@ -46,12 +46,13 @@ IF ASKED:
 - The chart is test world 1, 600 test emails around the changes. Training lifts the model by 38.8 points, range 32.3 to 45.2.
 - Test world 2 (no untrained run there): trained 58.7, + notebook 56.7, + weekly retraining 59.0, calculator 59.8, limit 85.8.
 - WHY IS THERE NO GAIN? In the past emails the most profitable ship is right 4 times in 5. The model learned that habit. Notes and corrections have to win against it, and so far they lose.
-- Why does the notebook not help? The model followed a note only 1 time in 2 (40 of 78 in a test with made-up notes). We also showed it notes that were not about the email, so it learned to skip notes. A newer training try follows 71 of 78, but it also follows 36 of 39 notes it should ignore.
-- Why does weekly retraining not help? A new rule is in only about 4 of the 35 new emails a week, and each is used once. That is too little to move the model.
-- OUTLOOK, UNTIL WE SUBMIT: Notebook: the model gets only the notes about this email, and we train it to ignore notes that do not apply. Weights: every correction is used 10 times in the weekly retraining, and we train more on the exceptions. Every result is repeated in the second test world. If it still does not beat the calculator, the paper explains why with these numbers.
-- Is the model too small? Not for following notes: “customer blocked” went from 0 of 13 to 13 of 13 in that test.
+- Why does the notebook not help? The model in this chart follows a note only 1 time in 2. We trained new versions to follow notes. Then they follow every note, also notes that do not apply, and often say “no ship”: just after a change 26 and 49 right per 100. Teaching the model which notes apply is the open problem.
+- Why does weekly retraining not help? A new rule is in only about 4 of the 35 new emails a week. Using every correction 10 times did not help just after a change (57 instead of 58). It keeps old skills a bit better: 93 of 98 old emails right, before 87.
+- WHAT IS YOUR BEST RESULT? Notebook and weekly retraining together: the retraining fixed the model that said “no ship” too often. On all test emails it gets 72.5 right per 100, the calculator 69.8. Not a clear difference yet, and only in world 1. Just after a change 58.8, no gain.
+- OUTLOOK, UNTIL WE SUBMIT: (1) teach the notebook model which notes apply, with notes that look like real ones; (2) notebook and weekly retraining together, also in world 2; (3) if it still does not beat the calculator, the paper explains why with these numbers.
+- Is the model too small? Not for following notes: “customer blocked” went from 0 of 13 to 13 of 13 in a test with made-up notes. The hard part is knowing which notes apply.
 - The trained model reads the ship table: with shuffled rows it still finds the most profitable ship 90% of the time.
 - Forgetting: retraining without replay had one bad week in world 1 (about 6 fewer right per 100). Not in world 2.
 - The data is simulated. Shipping experts have not checked it yet.
-- Internal names, top to bottom: V1, V2-r, V4a-r, V4b-r with replay, B3, B4. Full report: docs/STATUS_EXT.md.
+- Internal names, top to bottom: V1, V2-r, V4a-r, V4b-r with replay, B3, B4. Note-following tries: try 6b and try 8. Runs of the fixes: docs/plans/night-23nov.md (Results). Full report: docs/STATUS_EXT.md.
 ```

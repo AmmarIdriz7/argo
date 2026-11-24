@@ -290,7 +290,54 @@
     "stream_no_ship_answers": 236,
     "stream_decisions_by_model": 277
    },
-   "notebook_t8_extra": null,
+   "notebook_t8_extra": {
+    "run": "ext1-v4a-t8-full",
+    "stream": {
+     "right": 203,
+     "n": 331,
+     "top1": 61.3,
+     "range": [
+      56.2,
+      66.5
+     ]
+    },
+    "change@own": {
+     "right": 292,
+     "n": 600,
+     "top1": 48.7,
+     "range": [
+      44.8,
+      52.7
+     ]
+    },
+    "weekly": {
+     "right": 112,
+     "n": 189,
+     "top1": 59.3,
+     "range": [
+      51.8,
+      66.1
+     ]
+    },
+    "old_skills": {
+     "0": {
+      "right": 93,
+      "n": 98
+     }
+    },
+    "stream_by_week": {
+     "1": 76.7,
+     "2": 73.8,
+     "3": 55.0,
+     "4": 51.0,
+     "5": 54.3,
+     "6": 63.9,
+     "7": 53.3,
+     "8": 63.4
+    },
+    "stream_no_ship_answers": 132,
+    "stream_decisions_by_model": 277
+   },
    "weekly_before": {
     "run": "ext1-v4b-replay-r-full",
     "stream": {
@@ -923,6 +970,34 @@
     "diff": -32.7,
     "lo": -38.7,
     "hi": -26.3,
+    "clear": true
+   },
+   "notebook_t8_extra - calc @ stream": {
+    "n": 331,
+    "diff": -8.5,
+    "lo": -14.5,
+    "hi": -2.1,
+    "clear": true
+   },
+   "notebook_t8_extra - calc @ change@own": {
+    "n": 600,
+    "diff": -10.8,
+    "lo": -15.8,
+    "hi": -5.5,
+    "clear": true
+   },
+   "notebook_t8_extra - notebook_before @ stream": {
+    "n": 331,
+    "diff": -3.0,
+    "lo": -9.4,
+    "hi": 3.3,
+    "clear": false
+   },
+   "notebook_t8_extra - notebook_before @ change@own": {
+    "n": 600,
+    "diff": -9.8,
+    "lo": -14.8,
+    "hi": -4.7,
     "clear": true
    },
    "weekly_s10 - calc @ stream": {

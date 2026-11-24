@@ -1,6 +1,6 @@
 # Morning report: extended run, 21 to 22 Nov 2026
 
-Written Sun 22 Nov. Brought up to date on 23 Nov: the new training try 6b is point 6 of the box below and part of section 7; no other number changed. Worktree `/Users/ammaridriz/argo-brain2`, branch `a/ext-data`. Same spirit as `docs/STATUS.md` (the night run). Data: our own extended worlds ext-1 and ext-seed2 (`docs/DATA_EXT.md`), not Paul's version 2. Model: Qwen2.5 3B Instruct, 4-bit, MLX, on the laptop. No model was loaded to write this page; every number comes from a file named next to it.
+Written Sun 22 Nov. Brought up to date on 24 Nov: the runs of the night of 23 to 24 Nov (four quick fixes on the test weeks) are in point 6 of the box below, section 7, the new section 7b and section 13; the old numbers did not change. Worktree `/Users/ammaridriz/argo-brain2`, branch `a/ext-data` (the night runs of section 7b: branch `d/overnight-3b`). Same spirit as `docs/STATUS.md` (the night run). Data: our own extended worlds ext-1 and ext-seed2 (`docs/DATA_EXT.md`), not Paul's version 2. Model: Qwen2.5 3B Instruct, 4-bit, MLX, on the laptop. No model was loaded to write this page; every number comes from a file named next to it.
 
 > **Read this first**
 >
@@ -9,7 +9,7 @@ Written Sun 22 Nov. Brought up to date on 23 Nov: the new training try 6b is poi
 > 3. **The planned systems still do not beat the calculator.** The new brain no longer just takes the first row: with shuffled rows it still picks the calculator's best ship 90.3% of the time. It does this by reading the money rank column (1 = best), which the shuffled rows still carry, so this does not show that it compares the money numbers itself. And V2-r = calculator (−0.3 points). The planned notebook version V4a-r is worse (−5.4).
 > 4. **Forgetting: it did NOT replicate.** On ext-1, retraining without replay cost 6.3 points on the stream against replay (range 3.3 to 9.7, n=331). It all came from one week: in week 6 the no-replay brain took line B on 29 of 30 emails. **On ext-seed2 the same pair gives +0.6 (range −1.3 to 2.3, n=308): no clear difference**, and the no-replay brain had **no collapse week** (week 6: 31/36, the same as replay; line B on 0 of 29). So the ext-1 result is **one collapse in one world**. Replay is cheap insurance, not a measured stable effect (section 4, "Forgetting replication"). Note: the seed2 V4b runs had **no registered prediction** (added after the ext-1 result).
 > 5. **Predictions:** 21 of 23 predicted numbers and 39 of 48 change-exam cells landed inside their range (41 of 48 if the results are first rounded to whole points), but only 15 of 34 "clear / not clear" verdicts were right (section 9). **To decide:** section 12. **Where to click:** `results/paper/ext1_F1_stream_top1.png`, `results/paper/F8_replication.png`, `results/paper/ext1_F7_forgetting.png`, `results/paper/seed2_F7_forgetting.png`, `results/table.md`.
-> 6. **The model can follow notes, but then it follows all of them (try 6b, 23 Nov).** Trained without notes to ignore, the same 3B model follows a made-up note in **71 of 78** cases (91.0%; the notebook brain of this report, try 4: 40 of 78). But it is also fooled by **36 of 39** notes that should not matter (try 4: 6 of 39). It fails gates R2 and R4, so it ran on no stream, and every stream number on this page is from tries 4 and 5 (section 7).
+> 6. **A brain trained to follow notes follows every note, and weekly retraining repaired it (four quick fixes, thought of after the results, run in the night of 23 to 24 Nov; section 7b).** Try 6b with the note rule (only notes about this email) said "no ship" on **236 of 277** stream emails and fell to **40.8** on the stream (n=331) and **25.8** on the change exams, round own (n=600), against 69.8 and 59.5 for the calculator; the same in ext-seed2 (41.6 / 23.5). Try 8, trained with near misses, failed the note test (56 of 78) and as an extra got 61.3 / 48.7, and using every correction 10 times in the weekly retraining changed nothing clearly (70.7 / 57.2). Both together (try 6b + note rule + every correction 10 times) was back after the first retraining: **72.5** on the stream, +2.7 against the calculator (range −1.8 to 7.6, **not clear**) and +5.1 against the old V4c-r (0.6 to 9.7, clear), but 58.8 on the change exams, so no gain just after a change.
 
 Words (same as `docs/STATUS.md`, plus a few new ones):
 - **Stream:** the 8 pretend weeks of emails. Argo answers, then the person corrects it. ext-1 has 331 stream emails, ext-seed2 has 308.
@@ -22,7 +22,7 @@ Words (same as `docs/STATUS.md`, plus a few new ones):
 - **Old-skills exam (retention):** old emails from before the stream (ext-1 n=98, ext-seed2 n=89), asked in week 0, and for systems whose brain changes also after week 4 and week 8.
 - **Change exams:** for each of 6 changes, 50 emails where the change **decides** the answer and 50 **control** emails where it does not. **Clean control** = a control that no change decides. **Round `own`** = asked at the date of the change. **Round `end`** = asked again after week 8. Alexandria closes has no `end` round (the port is open again by then). So change@own n=600, change@end n=500.
 - **Brain2 / "-r":** every brain system with "-r" uses the new adapters from `docs/plans/brain-reads-numbers.md` and a money rank column in the table (1 = best money). Plain brain (V2-r, V4b-r) = try 5 (`runs/brain2/try5/best`). Notebook brain (V3-r, V4a-r, the filters, V4c-r) = try 4 (`runs/brain2/try4/best`). Source: `configs/jobs_ext.yaml`, `configs/ext_r.yaml`.
-- **Post-hoc (extra):** built after we saw the night results. This is true for **V3-filter-r, V4a-filter-r, the brain2 adapters and the rank column** (so for every "-r" system), for the control test, and for the extended worlds themselves. **But** the ext results of the "-r" systems, the filters included, were **predicted before they ran** (`docs/writeup/PREDICTIONS_EXT.md`, written 23:48, committed in `666a7ad` at 00:09:37). **One exception:** ext1-v2r-full had already started at 23:36:58 when the predictions were written, and it finished at 23:54:07, before the commit (`runs/ext/queue.log`). So the V2-r ext-1 prediction is not a clean prediction: git cannot show that its result was not seen. ext1-v3r-full was running at commit time (ended 00:11:43). Every other model job started after the commit. The control test was not predicted.
+- **Post-hoc (extra):** built after we saw the night results. This is true for **V3-filter-r, V4a-filter-r, the brain2 adapters and the rank column** (so for every "-r" system), for the control test, for the four quick fixes, try 6b, try 8 and every run of section 7b (the guesses for the night's checks and runs were committed before they ran, `docs/writeup/PREDICTIONS_NIGHT2.md`), and for the extended worlds themselves. **But** the ext results of the "-r" systems, the filters included, were **predicted before they ran** (`docs/writeup/PREDICTIONS_EXT.md`, written 23:48, committed in `666a7ad` at 00:09:37). **One exception:** ext1-v2r-full had already started at 23:36:58 when the predictions were written, and it finished at 23:54:07, before the commit (`runs/ext/queue.log`). So the V2-r ext-1 prediction is not a clean prediction: git cannot show that its result was not seen. ext1-v3r-full was running at commit time (ended 00:11:43). Every other model job started after the commit. The control test was not predicted.
 
 ---
 
@@ -326,33 +326,124 @@ Why the filter gains less on seed2: the calculator is already stronger there (76
 
 ---
 
-## 7. Obey test: try 4, try 5 and try 6b on the same 117 emails
+## 7. Obey test: try 4, try 5, try 6b and try 8 on the same 117 emails
 
-Source: `results/brain2_obey_compare.json` (job 24: try 4 and try 5 in one process) and `results/brain2_try6b_gates.json` (the gate run of try 6b on 23 Nov, same test set: same seed, same counts per kind). The 117 dev emails are from Paul's world (history/dev, `configs/night.yaml`; not ext emails), rank column on. Obey = the model follows a made-up notebook line that changes the answer (n=78). Fooled = it changes its answer because of a distractor line that should not matter (n=39). Ranges are Wilson ranges.
+Source: `results/brain2_obey_compare.json` (job 24: try 4 and try 5 in one process), `results/brain2_try6b_gates.json` (the gate run of try 6b, no note rule) and the two night checks `results/night2_gates_try6b.json` and `results/night2_gates_try8.json` (note rule on; the same numbers are in `results/night2_facts.json`, `checks`). All use the same test set: same 117 emails, same counts per kind. The 117 dev emails are from Paul's world (history/dev, `configs/night.yaml`; not ext emails), rank column on. Obey = the model follows a made-up notebook line that changes the answer (n=78). Fooled = it changes its answer because of a distractor line that should not matter (n=39). Near miss = a note about the right customer that does not apply to this email; "fooled by a near miss" = the answer changes when the note is added (n=39, asked only in the night checks). Ranges are Wilson ranges.
 
-Try 4 is the notebook brain and try 5 the plain brain of every run in this report. Try 6b is try 4 with one change, no distractor notes in training. It was trained on a second laptop (M1 Max, 105 minutes) and is in no run (`docs/plans/overnight-3b.md`).
+Try 4 is the notebook brain and try 5 the plain brain of the runs in sections 1 to 6 (try 5 is also the brain of the night's weekly retraining runs). Try 6b is try 4 with one change, no distractor notes in training. It was trained on a second laptop (M1 Max, 105 minutes, `docs/plans/overnight-3b.md`). It ran on the test weeks with the note rule (section 7b). Try 8 was trained in the night with the note rule, the exceptions used 3 times, the note last in the prompt, an age column in the ship table, and near misses instead of far distractors in its made-up notes (`docs/plans/night-23nov.md`). The note rule shows a note only if it names this email's customer, one of its ports or a ship in its table (notes that name nothing we know are always shown).
 
-| | try 4 (notebook brain) | try 5 (plain brain) | try 6b (new, in no run) |
-|---|---|---|---|
-| Obey | 51.3% (40/78), 40.4-62.1 | 26.9% (21/78), 18.3-37.7 | **91.0%** (71/78), 82.6-95.6 |
-| Fooled by a distractor | 15.4% (6/39), 7.2-29.7 | 10.3% (4/39), 4.1-23.6 | **92.3%** (36/39), 79.7-97.3 |
-| Closed discharge port | 11/13 | 2/13 | 13/13 |
-| Closed load port | 9/13 | 1/13 | 13/13 |
-| Customer refuses a named ship | 12/13 | 10/13 | 13/13 |
-| Age limit | 7/21 | 6/21 | 15/21 |
-| Blocked customer | **0/13** | 1/13 | **13/13** |
-| No scrubber ships | 1/5 ⚠ | 1/5 ⚠ | 4/5 ⚠ |
-| Dev top-1, sorted table (R1, bar 87.1) | 88.7 | 89.5 | 88.2 |
-| Dev top-1, shuffled table (R2, bar 85) | 81.1 | 88.2 | 82.8 |
-| Gates passed | R1 | R1, R2 | R1, R3 |
+| | try 4 (notebook brain) | try 5 (plain brain) | try 6b | try 6b | try 8 |
+|---|---|---|---|---|---|
+| **Note rule on** | no | no | no | **yes** (night check) | **yes** (night check) |
+| Obey | 51.3% (40/78), 40.4-62.1 | 26.9% (21/78), 18.3-37.7 | **91.0%** (71/78), 82.6-95.6 | **89.7%** (70/78), 81.0-94.7 | 71.8% (56/78), 61.0-80.6 |
+| Fooled by a distractor | 15.4% (6/39), 7.2-29.7 | 10.3% (4/39), 4.1-23.6 | **92.3%** (36/39), 79.7-97.3 | hidden: 0 of 39 shown | hidden: 0 of 39 shown |
+| Fooled by a near miss | not asked | not asked | not asked | **79.5%** (31/39), 64.5-89.2 | 15.4% (6/39), 7.2-29.7 |
+| Closed discharge port | 11/13 | 2/13 | 13/13 | 13/13 | 13/13 |
+| Closed load port | 9/13 | 1/13 | 13/13 | 13/13 | 12/13 |
+| Customer refuses a named ship | 12/13 | 10/13 | 13/13 | 13/13 | 11/13 |
+| Age limit | 7/21 | 6/21 | 15/21 | 15/21 | 5/21 |
+| Blocked customer | **0/13** | 1/13 | **13/13** | 13/13 | 13/13 |
+| No scrubber ships | 1/5 ⚠ | 1/5 ⚠ | 4/5 ⚠ | 3/5 ⚠ | 2/5 ⚠ |
+| Dev top-1, sorted table (R1, bar 87.1) | 88.7 | 89.5 | 88.2 | 85.7 | 88.2 |
+| Dev top-1, shuffled table (R2, bar 85) | 81.1 | 88.2 | 82.8 | 84.9 | 85.3 |
+| Gates passed | R1 | R1, R2 | R1, R3 | R3 | R1, R2 |
+| Test-week runs with this brain | V3-r, V4a-r, the filters, V4c-r, V4c-move-r | V2-r, V4b-r, the night's weekly retraining runs | none | `ext1-v4a-n6b-full`, `seed2-v4a-n6b-full`, `ext1-v4c-n-s10-full` | `ext1-v4a-t8-full` (extra) |
 
-Paired on the 78 obey cases, try 4 against try 5: both obey 17, only try 4 obeys 23, only try 5 obeys 4, neither 34. There is no paired count for try 6b yet: its per-case rows are not in the compare file (that needs one more model job).
+R4 is left out of "gates passed" for the two note-rule columns: the rule hides all 39 distractors, so R4 says nothing about the model there. The gate files still give it: paired 0 of 39 for both; old count 4 and 3 of 39, which are plain wrong answers with no made-up note shown. Fooling is measured with the near misses instead. Careful: 27 of the 39 near-miss lines use the same sentences as try 8's training, so try 8's lead over try 6b on near misses (6 against 31 of 39) is an upper bound (`docs/plans/night-23nov.md`, known limits).
+
+Paired on the 78 obey cases, try 4 against try 5: both obey 17, only try 4 obeys 23, only try 5 obeys 4, neither 34. There is no such paired count for try 6b or try 8: their gate files have no per-case rows (that needs one more model job).
 
 **Reading:**
-- **The runs of this report used a brain that follows half of its notes.** Try 4 obeys clearly more than try 5 (ranges do not overlap), but it is far from the goal of 80%, and it never follows "blocked customer" lines. That is exactly what the change exams show (closes partly, Delta Fert not).
-- **The 3B model can follow notes.** Without notes to ignore in training (try 6b) it follows 71 of 78, and "blocked customer" 13 of 13. So the size of the model is not the problem; the training mix was.
-- **But then it follows every note.** Try 6b is fooled by 36 of 39 distractors: notes about another customer, port or ship. It passes R1 and R3 and fails R2 and R4, so by our rules it is not used in a stream run.
+- **The runs of sections 1 to 6 used a brain that follows half of its notes.** Try 4 obeys clearly more than try 5 (ranges do not overlap), but it is far from the goal of 80%, and it never follows "blocked customer" lines. That is exactly what the change exams show (closes partly, Delta Fert not).
+- **The 3B model can follow notes.** Without notes to ignore in training (try 6b) it follows 71 of 78, and "blocked customer" 13 of 13. With the note rule it follows 70 of 78. So the size of the model is not the problem; the training mix was.
+- **But then it follows every note.** Without the rule, try 6b is fooled by 36 of 39 distractors: notes about another customer, port or ship. The rule hides those, but try 6b still changes its answer on 31 of 39 near misses. With the rule it passes only R3 (sorted 85.7, shuffled 84.9). It ran on the test weeks anyway, by decision O3 (`docs/DECISIONS.md`), and there it said "no ship" on 236 of 277 stream emails (section 7b).
+- **Near misses in training cut the fooling, and also the following.** Try 8 changes its answer on only 6 of 39 near misses and passes R1 and R2. But it follows only 56 of 78 notes (age limit 5 of 21), so it fails R3. By the plan it did not run on the test weeks; it ran there only as an extra, after try 6b broke, and it still said "no ship" on 132 of 277 stream emails (section 7b).
+- **This test could not see the break.** It uses made-up notes. With the note rule, 699 of the 727 old training emails have no note at all. On the test weeks the notes that made try 6b decline were mostly the notes Argo writes from its own corrections, and general news.
 - **The test repeats.** Try 5 matches its gate file exactly (26.9%, 10.3%). Try 4 got 54.8% (n=42) in its gate file on fewer emails; 51.3% here (n=78).
+
+---
+
+## 7b. The night of 23 to 24 Nov: four quick fixes on the test weeks
+
+Source: `docs/plans/night-23nov.md` (the plan, and its part "Results"), `results/night2_facts.json` (every new number below with its run, made by `scripts/night2_facts.py` from `runs/*/scores.json` and `log.jsonl`; paired ranges in `paired`). The paired lines of the old runs against the calculator are from `results/night2_summary.json` (`vs_calculator`); where section 4 has the same pair, it is the same number. Guesses: `docs/writeup/PREDICTIONS_NIGHT2.md`. Decision: O3 in `docs/DECISIONS.md`.
+
+**Post-hoc, with guesses first.** The four fixes were thought of after we saw the results of sections 1 to 7 (`docs/plans/overnight-obey-fix.md`). The guesses for every planned run were committed before the start. Every run has a new id; no old run folder was touched, so every old number on this page stays as it was. Try 8 on the test weeks is an **extra**: it was added after try 6b broke, with its guess written down before it ran.
+
+| # | Fix | What it does | Used in |
+|---|---|---|---|
+| 1 | **Note rule: only notes about this email** | A note is shown only if it names this email's customer, one of its ports or a ship in its table. Notes that name no customer, port or ship we know (the EU carbon cost) are always shown. | every notebook run below, and the training of try 8 |
+| 2 | **Every correction 10 times** | An email the person corrected is used 10 times in that week's training, not once. Replay stays (2 old emails per training example). | the weekly retraining run and "both" |
+| 3 | **Exceptions 3 times** | The 136 old emails where the top ship was wrong are used 3 times in training. | try 8 |
+| 4 | **The note next to the answer** | The notebook block moves to the end of the prompt, right before the answer. The ship table gets an age column. | try 8 |
+
+Try 8 also has **near misses** instead of far distractors in its made-up training notes. Its checks on old emails are in section 7.
+
+**What ran.** The night ran from 00:17 to 04:51, plus the extra run until 05:10. Every job ended with exit 0. The memory guard stopped nothing (highest peak 4.66 GB). No weekly training failed. The battery never had to pause. By the plan, try 8 runs on the test weeks only if it passes R1 and R3. It failed R3 (56 of 78), so try 6b was the notebook model of the night.
+
+**Words for this section.** "Stream" = all test emails. "Change own" = the change exams at the date of the change, "just after a change" (the number on slide 3).
+
+**Slide 3 does not change.** By the rule written before the night, a bar changes only if the new run is better on change own. Both new runs are lower: "+ notebook" 25.8 (the bar stays at 58.5, V4a-r), "+ weekly retraining" 57.2 (the bar stays at 57.7, V4b-r).
+
+### Test weeks, ext-1
+
+Top-1 per 100. In brackets: points against the calculator on the same emails (paired bootstrap), with the 95% range. "No ship" = how often the model said "no ship" on the 277 stream emails it decides itself (the non-automatic ones).
+
+| Version | Run | Brain | Stream (n=331) | Change own (n=600) | "No ship" (of 277) |
+|---|---|---|---|---|---|
+| Calculator (B3) | `ext1-b3-full` | none | 69.8 | 59.5 | 0 |
+| + notebook, before (V4a-r) | `ext1-v4a-r-full` | try 4 | 64.4 (−5.4, −9.4 to −1.5, clear) | 58.5 (−1.0, −3.8 to 1.8, not clear) | 19 |
+| + notebook, try 6b + note rule | `ext1-v4a-n6b-full` | try 6b | **40.8** (−29.0, −36.6 to −21.1, clear) | **25.8** (−33.7, −40.0 to −27.2, clear) | **236** |
+| *+ notebook, try 8 + note rule (extra)* | `ext1-v4a-t8-full` | try 8 | *61.3 (−8.5, −14.5 to −2.1, clear)* | *48.7 (−10.8, −15.8 to −5.5, clear)* | *132* |
+| + weekly retraining, before (V4b-r replay) | `ext1-v4b-replay-r-full` | try 5 | 67.7 (−2.1, −3.6 to −0.6, clear) | 57.7 (−1.8, −3.7 to −0.2, clear) | 10 |
+| + weekly retraining, every correction 10 times | `ext1-v4b-replay-s10-full` | try 5 | 70.7 (+0.9, −2.4 to 4.5, not clear) | 57.2 (−2.3, −5.5 to 1.0, not clear) | 29 |
+| Both, before (V4c-r) | `ext1-v4c-r-full` | try 4 | 67.4 (−2.4, −5.1 to 0.3, not clear) | 60.2 (+0.7, −1.7 to 3.0, not clear) | 15 |
+| **Both: try 6b + note rule + every correction 10 times** | `ext1-v4c-n-s10-full` | try 6b | **72.5** (+2.7, −1.8 to 7.6, not clear) | 58.8 (−0.7, −4.8 to 3.7, not clear) | 63 |
+
+More pairs on the same emails (stream n=331, change own n=600):
+- New "both" against old "both": +5.1 on the stream (0.6 to 9.7, **clear**), −1.3 on change own (−5.2 to 2.3, not clear).
+- New "both" against every correction 10 times: +1.8 (−2.4 to 6.0) and +1.7 (−2.5 to 5.5), both not clear.
+- Every correction 10 times against once: +3.0 on the stream (−0.6 to 6.6) and −0.5 on change own (−4.0 to 3.2), both not clear.
+- Try 6b + rule against the old "+ notebook": −23.6 (−30.8 to −16.3) and −32.7 (−38.7 to −26.3), both clear.
+- Try 8 against the old "+ notebook" (extra): −3.0 on the stream (−9.4 to 3.3, not clear), −9.8 on change own (−14.8 to −4.7, clear).
+
+Old-skills exam (n=98, asked after weeks 4 and 8): every correction 10 times keeps 92 and 93 right (before: 87 and 87). The new "both" keeps 96 and 92 (before: 86 and 90); in week 0, before any retraining, it had 83.
+
+Stream right per 100 in each week (n per week as in section 4):
+
+| Week | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| n | 43 | 42 | 40 | 49 | 35 | 36 | 45 | 41 |
+| Calculator | 79.1 | 76.2 | 77.5 | 53.1 | 65.7 | 83.3 | 64.4 | 63.4 |
+| + notebook, try 6b + rule | 65.1 | 59.5 | 30.0 | 30.6 | 31.4 | 33.3 | 42.2 | 31.7 |
+| Both, before (V4c-r) | 65.1 | 76.2 | 77.5 | 51.0 | 68.6 | 75.0 | 64.4 | 65.9 |
+| Both, try 6b + rule + 10 copies | 65.1 | 78.6 | 80.0 | 69.4 | 65.7 | 77.8 | 71.1 | 73.2 |
+
+### Test weeks, ext-seed2 (the repeat)
+
+Same layout. Here "no ship" is out of the 241 stream emails the model decides itself.
+
+| Version | Run | Stream (n=308) | Change own (n=600) | "No ship" (of 241) |
+|---|---|---|---|---|
+| Calculator (B3) | `seed2-b3-full` | 76.6 | 59.8 | 0 |
+| + notebook, before (V4a-r) | `seed2-v4a-r-full` | 72.4 (−4.2, −8.4 to −0.3, clear) | 56.7 (−3.2, −6.0 to −0.5, clear) | 26 |
+| + notebook, try 6b + note rule | `seed2-v4a-n6b-full` | 41.6 (−35.1, −43.2 to −26.9, clear) | 23.5 (−36.3, −42.3 to −30.0, clear) | 210 |
+| + weekly retraining, before (V4b-r replay) | `seed2-v4b-replay-r-full` | 76.6 (0.0, −1.0 to 1.0, not clear) | 59.0 (−0.8, −1.8 to 0.0, not clear) | 2 |
+| + weekly retraining, every correction 10 times | `seed2-v4b-replay-s10-full` | 76.0 (−0.6, −4.2 to 2.6, not clear) | 59.7 (−0.2, −2.5 to 2.3, not clear) | 28 |
+
+Every correction 10 times against once: −0.6 on the stream (−3.9 to 2.6) and +0.7 on change own (−1.7 to 3.0), both not clear. Old-skills exam (n=89, after weeks 4 and 8): every correction 10 times keeps 80 and 83 right (before: 81 and 82). "Both" and try 8 were not run in this world.
+
+### What we learned
+
+1. **A model trained to follow notes follows every note.** On the test weeks try 6b said "no ship" on 236 of 277 stream emails. Every wrong "no ship" had at least one note in its prompt: mostly notes Argo wrote from its own corrections, and general news such as the acquisition of Lindqvist Bulk. Our check on old emails could not see this: with the note rule, 699 of the 727 old training emails have no note at all. The same happened in ext-seed2 (210 of 241).
+2. **Training it to ignore near misses helps, but not enough.** Try 8 ignores most near misses on old emails, but on the test weeks it still says "no ship" on 132 of 277 emails. It never saw notes like Argo's own correction notes in training.
+3. **Using every correction 10 times changes little.** No clear difference in either world. On ext-1 it keeps old skills a bit better (92 and 93 of 98, before 87 and 87); on ext-seed2 it does not (80 and 83 of 89, before 81 and 82).
+4. **Weekly retraining repaired the broken notebook model.** In "both", the model starts like try 6b (week 1: 65.1) and is back after the first retraining (week 2: 78.6). On the ext-1 stream it has the highest number of any Argo version in this report except the two filters (extras, 75.8 and 81.3): 72.5 against 69.8 for the calculator, not a clear difference. It is clearly better than the old "both". On change own there is no gain (58.8 against 59.5). It has not been repeated in ext-seed2.
+
+Careful with "both": the V4c system does not train on prompts of 1,017 to 1,024 tokens, so about 1 in 5 corrections gets no copies. This was already so in the old V4c-r run (`docs/plans/night-23nov.md`, known limits).
+
+**Guesses against results** (full table in `docs/plans/night-23nov.md`, "Results"). The big miss is "+ notebook" with try 6b in both worlds: guessed 66 / 61 on ext-1, got 40.8 / 25.8; guessed 72 / 58 on ext-seed2, got 41.6 / 23.5. That was the main risk written in the guesses: notes that do not apply make a note-following model decline good emails. The guesses for every correction 10 times (both worlds) and for "both" (ext-1) landed inside their ranges. Try 8 (extra) missed its first guess (70 / 63) and hit the lower guess written after step 2 (60 just after a change, range 45 to 70; result 48.7). On the checks on old emails every guessed number landed inside its range except try 6b's table scores with the note rule (85.7 and 84.9; guessed 87 to 89 and 81 to 84).
+
+**Next** (from the plan): teach the notebook model which notes apply, with notes that look like real ones (Argo's own correction notes and general news, not only invented near misses); run "both" again in ext-seed2 and with a better notebook model; if it still does not beat the calculator just after a change, the paper says so, with these numbers.
 
 ---
 
@@ -533,9 +624,9 @@ Other change-exam predictions:
 
 ## 13. What is weak and we know it
 
-- **Everything "-r" is post-hoc.** The brain2 adapters, the rank column, the filters and the extended worlds were all made after we saw the night results. What saves us: their ext results were predicted before they ran (`666a7ad`), except V2-r on ext-1, which was running when the predictions were written and had finished before the commit (section 9). The control test was not predicted.
-- **Both brain2 adapters failed their gates** (obey 54.8% and 26.9%, goal 80%). We ran them anyway, against our own stop rule.
-- **One seed per world, one run per system.** Seed2 has 8 systems (6 planned + the V4b pair added later). No seed2 run for the shuffle test or V4c-move.
+- **Everything "-r" is post-hoc.** The brain2 adapters, the rank column, the filters and the extended worlds were all made after we saw the night results. What saves us: their ext results were predicted before they ran (`666a7ad`), except V2-r on ext-1, which was running when the predictions were written and had finished before the commit (section 9). The control test was not predicted. The four quick fixes of section 7b are post-hoc too, with guesses committed before they ran (`docs/writeup/PREDICTIONS_NIGHT2.md`).
+- **Both brain2 adapters failed their gates** (obey 54.8% and 26.9%, goal 80%). We ran them anyway, against our own stop rule. In the night of 23 to 24 Nov try 6b also ran on the test weeks without passing its gates (with the note rule it passes only R3), by decision O3. Try 8 failed R3, so by O3 it should not have run there; it ran anyway, as an extra after try 6b broke (sections 7 and 7b).
+- **One seed per world, one run per system.** Seed2 has 10 systems (6 planned, the V4b pair added later, and the two night runs of section 7b); there is no seed2 run for the shuffle test, V4c-move, the new "both" or try 8.
 - **The week-6 break is one event.** It did not happen again on ext-seed2 (section 4). We do not know how often it happens; two worlds cannot tell us that.
 - **The seed2 V4b pair was not predicted** (added after the ext-1 result, section 9).
 - **Our own data.** ext-1 and ext-seed2 come from our fork of Paul's version 1 code. Paul has not reviewed it. The same team wrote the generator and the validator.
@@ -548,4 +639,4 @@ Other change-exam predictions:
 - **Laptop battery** (section 11).
 
 ### Numbers checked
-Every number on this page was read from the file named next to it, or counted from `runs/*/log.jsonl` with the eval code (`argo.eval.metrics`). Paired tests: `python -m argo.eval.metrics --compare` and, for change rounds and old-skills rounds, the same `paired_bootstrap` function in `scripts/extra_analyses.py` (`results/extra_analyses.json`). No number is estimated by hand.
+Every number on this page was read from the file named next to it, or counted from `runs/*/log.jsonl` with the eval code (`argo.eval.metrics`). Paired tests: `python -m argo.eval.metrics --compare` and, for change rounds and old-skills rounds, the same `paired_bootstrap` function in `scripts/extra_analyses.py` (`results/extra_analyses.json`); the night pairs of section 7b use the same compare function (`compare_runs`), called by `scripts/night2_facts.py` and `scripts/night2_report.py`. No number is estimated by hand.
