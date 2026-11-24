@@ -24,6 +24,7 @@ import psutil
 
 ROOT = Path(__file__).resolve().parents[1]
 JOB_MARKERS = ("scripts/run.py", "scripts/train_brain2.py", "scripts/obey_compare.py", "scripts/obey_checkpoints.py",
+               "scripts/obey_rule.py",
                "mlx_lora.py")
 
 

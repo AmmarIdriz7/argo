@@ -71,9 +71,11 @@ class V4cSystem(V4aSystem):
                  adapter_note: str = "", router: Router | None = None, model_router: bool = False,
                  work_dir: str | Path = "runs/v4c-brain/v4c", retrain_every: int = 1, replay_per_new: int = 2,
                  seed: int = 2, settings: LoraSettings | None = None, epochs: float = 1.0,
-                 trainer=None, loader=None, max_seq_length: int = 1024, rank_column: bool = False):  # fmt: skip
+                 trainer=None, loader=None, max_seq_length: int = 1024, rank_column: bool = False,
+                 surprise_copies: int = 1):  # fmt: skip
         super().__init__(ranker=ranker, model=model, adapter_path=adapter_path, adapter_note=adapter_note,
                          router=router, rank_column=rank_column)  # fmt: skip
+        self.surprise_copies = max(1, int(surprise_copies))  # as V4bSystem (configs brain.surprise_copies)
         if model_router:  # not the frozen setting; see scripts/score_context_llm.py
             from argo.models.llm_ask import router_ask
 
@@ -110,7 +112,7 @@ class V4cSystem(V4aSystem):
         ranker = self.ranker
         self.ranker = ranker or _NotYet()  # the parent start must not build a ranker; we do it below
         super().start(handbook, history, documents, news)
-        at = NotebookAt(documents, news, handbook, limit=self.lines)
+        at = NotebookAt(documents, news, handbook, limit=self.lines, known=self.keeper.known)
         self.history_pool = history_examples(history, handbook, notebook_for=at.lines, rank_column=self.rank_column)
         if ranker is None:
             if self.current_adapter:  # work on a copy, so the start adapter stays as it is
@@ -146,6 +148,8 @@ class V4cSystem(V4aSystem):
         if ex is None:
             return
         self.pending.append(ex)
+        if not feedback.accepted:  # a surprise: used surprise_copies times in this week's training
+            self.pending += [Example(ex.request_id, ex.label, ex.text, "surprise_copy")] * (self.surprise_copies - 1)
         if proposed is not None and not feedback.accepted and self.last_bin == "example":
             self.pending += [Example(ex.request_id, ex.label, ex.text, "routed_example")] * EXAMPLE_COPIES
 
@@ -223,8 +227,9 @@ class V4cSystem(V4aSystem):
                 ex = self.example(req, correct, lines, kind="moved")
                 extra += [ex] * MOVE_COPIES if ex else []
         rseed = self.seed * 1000 + week
-        real = [e for e in new if e.kind == "real"]  # 2 replay emails per stream email, copies do not count
-        replay = replay_sample(real, self.history_pool, self.replay_per_new, rseed)
+        real = [e for e in new if e.kind == "real"]  # 2 replay emails per stream email, routed copies do not count
+        surprise = [e for e in new if e.kind == "surprise_copy"]  # surprise copies do: they bring old emails along
+        replay = replay_sample(real + surprise, self.history_pool, self.replay_per_new, rseed)
         examples = mix(new + extra, replay, rseed)
         t0 = time.time()
         close = getattr(self.ranker, "close", None)  # B1a: never inference and training in memory together
@@ -244,7 +249,8 @@ class V4cSystem(V4aSystem):
         self.pending = []
         moves = self.check_moves(moved, week) if moved and error is None else []
         ev = {"week": week, "examples": len(examples), "seconds": seconds, "adapter": self.current_adapter,
-              "new": len(real), "routed_copies": len(new) - len(real), "replay": len(replay), "moved_examples": len(extra), "moves": moves,
+              "new": len(real), "surprise_copies": len(surprise), "routed_copies": len(new) - len(real) - len(surprise),
+              "replay": len(replay), "moved_examples": len(extra), "moves": moves,
               "dropped_long": self.dropped_long, "train_seconds": result.get("seconds"),
               "notebook_size": self.notebook_size()}  # fmt: skip
         if error:

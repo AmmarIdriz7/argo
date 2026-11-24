@@ -30,7 +30,11 @@ class V4bSystem(V2System):
     def __init__(self, ranker=None, model: str | None = None, adapter: str | Path | None = None, replay: bool = True,
                  work_dir: str | Path = "runs/brain/v4b", retrain_every: int = 1, replay_per_new: int = 2,
                  seed: int = 2, settings: LoraSettings | None = None, epochs: float = 1.0,
-                 trainer=None, loader=None, rank_column: bool = False):  # fmt: skip
+                 trainer=None, loader=None, rank_column: bool = False, surprise_copies: int = 1):  # fmt: skip
+        """surprise_copies: how often an email where the person corrected us is used in that week's training
+        (configs `brain.surprise_copies`, default 1 = as before; docs/plans/night-23nov.md, fix 2). Replay stays at
+        `replay_per_new` old emails per training example, so the copies bring their share of old emails with them."""
+        self.surprise_copies = max(1, int(surprise_copies))
         kw = {"model": model} if model else {}
         super().__init__(ranker=ranker, adapter=adapter, rank_column=rank_column, **kw)
         self.name = "V4b-replay" if replay else "V4b-no-replay"
@@ -62,6 +66,8 @@ class V4bSystem(V2System):
         ex = make_example(request, feedback.correct, self.handbook, rank_column=self.rank_column)
         if ex is not None:
             self.pending.append(ex)
+            if not feedback.accepted:  # a surprise: the person corrected us
+                self.pending += [Example(ex.request_id, ex.label, ex.text, "surprise_copy")] * (self.surprise_copies - 1)
 
     def end_week(self, week: int) -> None:
         if week % self.retrain_every != 0 or not self.pending:
@@ -86,8 +92,10 @@ class V4bSystem(V2System):
         self.ranker = self.loader(self.current_adapter)
         seconds = round(time.time() - t0, 1)
         self.pending = []
+        copies = sum(1 for e in new if e.kind == "surprise_copy")
         ev = {"week": week, "examples": len(examples), "seconds": seconds, "adapter": self.current_adapter,
-              "new": len(new), "replay": len(replay), "train_seconds": result.get("seconds")}  # fmt: skip
+              "new": len(new) - copies, "surprise_copies": copies, "replay": len(replay),
+              "train_seconds": result.get("seconds")}  # fmt: skip
         if error:
             ev["error"] = error
         self._events.append(ev)

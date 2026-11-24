@@ -31,7 +31,7 @@ from datetime import date
 from pathlib import Path
 
 from argo.context.librarian import Item, KeywordLibrarian, Librarian, file_item, from_document, from_news
-from argo.context.notebook import Entry, Notebook, log_line
+from argo.context.notebook import Entry, Notebook, log_line, request_keys
 from argo.context.router import KeywordRouter, Router, file_correction
 from argo.models.prompt import build_prompt, ranking_from_labels
 from argo.schemas import Day, Decision, Document, Feedback, HistoryRecord, NewsItem, Prompt, Request
@@ -41,6 +41,24 @@ PROMPT_LINES = 5
 LINE_CHARS = 240
 MAX_CORRECTIONS_IN_PROMPT = 3  # so the facts from news and documents keep room
 TOKEN_BUDGET = 1024  # lead decision: prompts <= 1024 tokens (the LoRA max-seq-length)
+# The note rule (docs/plans/night-23nov.md, fix 1), off by default. Set from configs `brain.note_rule`
+# (argo.eval.systems) and by scripts/train_brain2.py --note-rule. With it, a news or document note that names a
+# customer, port or ship we know is shown only on emails with that customer, port or ship. Notes that name none we
+# know (a new carbon cost) are always shown. Notes from corrections keep their old limit: they must name the
+# email's customer or one of its ports.
+NOTE_RULE = {"on": False}
+
+
+def names_of(request: Request) -> set[str]:
+    """Lower-case words of one email that a note can name: customer, ports (code and name), ships (name,
+    nickname, id). Public."""
+    return {k.lower() for k in request_keys(request)}
+
+
+def about(text: str, names) -> bool:
+    """Does this note text name one of these names?"""
+    t = text.lower()
+    return any(k in t for k in names)
 
 
 def notebook_adapter(cfg: dict, repo: Path) -> tuple[str | None, str]:
@@ -70,7 +88,10 @@ class NotebookKeeper:
     """The notebook, the librarian that writes news and documents into it, and the selection for one prompt."""
 
     def __init__(self, handbook: str = "", librarian: Librarian | None = None, lines: int = PROMPT_LINES,
-                 line_chars: int = LINE_CHARS, rank_column: bool = False):  # fmt: skip
+                 line_chars: int = LINE_CHARS, rank_column: bool = False, note_rule: bool | None = None,
+                 known=()):  # fmt: skip
+        self.note_rule = NOTE_RULE["on"] if note_rule is None else bool(note_rule)
+        self.known: set[str] = set(known)  # names of every email seen so far (see `see`)
         self.handbook = handbook
         self.rank_column = rank_column  # configs brain.prompt_rank: money rank column in the table
         self.librarian = librarian or KeywordLibrarian()
@@ -98,6 +119,11 @@ class NotebookKeeper:
         return out
 
     # ------------------------------------------------------------ reading
+    def see(self, request: Request) -> None:
+        """Remember the names of this email (customer, ports, ships). The note rule needs to know which words are
+        names: a note that names a known one is about that customer, port or ship."""
+        self.known |= names_of(request)
+
     def candidates(self, request: Request) -> list[Entry]:
         """Active entries for this request, best first, without repeats; corrections that do not touch the request
         are left out.
@@ -120,6 +146,10 @@ class NotebookKeeper:
         hit_facts = [e for e in facts if hits(e, voyage + ships)]
         hit_corr = [e for e in newest if is_correction(e) and hits(e, voyage)][:MAX_CORRECTIONS_IN_PROMPT]
         rest = [e for e in facts if e not in hit_facts]
+        if self.note_rule:  # fix 1: a note about another customer, port or ship is not shown
+            self.see(request)
+            mine = names_of(request)
+            rest = [e for e in rest if not about(e.text, self.known) or about(e.text, mine)]
         out: list[Entry] = []
         seen: set[str] = set()
         for e in hit_facts + hit_corr + rest:
@@ -199,6 +229,8 @@ class NotebookSystem:
         self.handbook = handbook
         self.keeper = NotebookKeeper(handbook=handbook, lines=self.lines, line_chars=self.line_chars,
                                      rank_column=self.rank_column)
+        for r in history:  # the names in the old emails (only the note rule reads them)
+            self.keeper.see(r.request)
         self.keeper.file_public(news, documents)
         if self.ranker is None:
             print(f"[{self.name}] {self.adapter_note}", file=sys.stderr, flush=True)

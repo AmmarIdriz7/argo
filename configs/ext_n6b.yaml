@@ -1,0 +1,7 @@
+# configs/ext_n6b.yaml: + notebook with try 6b and the note rule.
+# Built on ext_r.yaml (argo.config.load_config, key `extends`). docs/plans/night-23nov.md.
+extends: ext_r.yaml
+brain:
+  notebook_adapter: runs/brain2/try6b/best   # the model that follows notes (try 6b)
+  note_rule: true                          # fix 1: only notes about this email
+  work_subdir: ext-1-n6b

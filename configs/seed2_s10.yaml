@@ -1,0 +1,6 @@
+# configs/seed2_s10.yaml: + weekly retraining, every surprise 10 times.
+# Built on seed2_r.yaml (argo.config.load_config, key `extends`). docs/plans/night-23nov.md.
+extends: seed2_r.yaml
+brain:
+  surprise_copies: 10                      # fix 2: a corrected email is used 10 times in that week's training
+  work_subdir: ext-seed2-s10

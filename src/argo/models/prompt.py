@@ -27,6 +27,15 @@ from argo.schemas import NO_SHIP, Prompt, Request
 TASK = f"You are the chartering assistant of Argo Bulk. Choose the ship to offer for this email, or {NO_SHIP_LABEL} for no ship."
 ANSWER = "Reply with one letter."
 HEADER = "label | ship | size | built | scrubber | open at | ballast nm | days spare | voyage days | money"
+# Layout switches, both off by default so every old run builds the same prompt (docs/plans/night-23nov.md, fix 4).
+# Set from configs `brain.prompt_layout` (argo.eval.systems) and by scripts/train_brain2.py --notebook-last / --age.
+#   notebook_last: the notebook block comes after the ship table, right before the answer line
+#   age:           the table gets an "age" column (year of the email minus the build year)
+LAYOUT = {"notebook_last": False, "age": False}
+
+
+def set_layout(notebook_last: bool = False, age: bool = False) -> None:
+    LAYOUT.update(notebook_last=bool(notebook_last), age=bool(age))
 
 
 def _money(value: float, freight: bool) -> str:
@@ -77,8 +86,11 @@ def table_lines(request: Request, sorted_rows: bool = True, rank_column: bool = 
         else:
             basis = "money = break-even freight incl. hire, USD/t, lower is better"
         lines = [f"Ships that can do it, in random order ({basis}):", HEADER]
+    age = LAYOUT["age"]
+    if age:
+        lines[1] = HEADER.replace("built | ", "built | age | ")
     if rank_column:
-        lines[1] = HEADER + " | money rank (1 = best)"
+        lines[1] += " | money rank (1 = best)"
     for q in request.table:
         lines.append(
             " | ".join(
@@ -87,6 +99,7 @@ def table_lines(request: Request, sorted_rows: bool = True, rank_column: bool = 
                     q.name,
                     q.size_class,
                     str(q.build_year),
+                    *([str(request.received_at.year - q.build_year)] if age else []),
                     "yes" if q.scrubber else "no",
                     request.port_names.get(q.open_port, q.open_port),
                     f"{q.ballast_nm:.0f}",
@@ -111,9 +124,10 @@ def build_prompt(request: Request, handbook: str, notebook: Sequence[str] = (), 
         raise ValueError(f"{request.request_id}: table labels {labels} are not A, B, ... in order")
     e = request.email
     parts = [TASK, "", "Handbook:", handbook.strip()]
-    if notebook:
-        parts += ["", "Notebook:", *(f"- {line.strip()}" for line in notebook)]
+    block = ["", "Notebook:", *(f"- {line.strip()}" for line in notebook)] if notebook else []
+    last = LAYOUT["notebook_last"]
     parts += [
+        *([] if last else block),
         "",
         f"Email from {e.sender}, {request.received_at:%Y-%m-%d}",
         f"Subject: {e.subject}",
@@ -122,6 +136,7 @@ def build_prompt(request: Request, handbook: str, notebook: Sequence[str] = (), 
         "Cargo: " + cargo_line(request),
         "",
         *table_lines(request, sorted_rows, rank_column),
+        *(block if last else []),
         "",
         ANSWER,
     ]

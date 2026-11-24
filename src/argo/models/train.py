@@ -95,16 +95,20 @@ class NotebookAt:
     """
 
     def __init__(self, documents: Sequence[Document], news: Sequence[NewsItem], handbook: str = "",
-                 limit: int = NOTEBOOK_LINES):  # fmt: skip
+                 limit: int = NOTEBOOK_LINES, known=(), note_rule: bool | None = None):  # fmt: skip
+        """known: the names of the old emails (argo.models.system_notebook.names_of), for the note rule.
+        note_rule: None takes the switch NOTE_RULE of system_notebook, as the stream systems do."""
         items = [from_document(d) for d in documents] + [from_news(n) for n in news]
         self.items = sorted(items, key=lambda i: (i.at, i.source))
         self.handbook = handbook
         self.limit = limit
+        self.known = set(known)
+        self.note_rule = note_rule
 
     def keeper(self, request: Request):
         from argo.models.system_notebook import NotebookKeeper
 
-        k = NotebookKeeper(handbook=self.handbook, lines=self.limit)
+        k = NotebookKeeper(handbook=self.handbook, lines=self.limit, note_rule=self.note_rule, known=self.known)
         k.file([i for i in self.items if i.at <= request.received_at])
         return k
 

@@ -1,0 +1,8 @@
+# configs/seed2_t8.yaml: + notebook with try 8 and the note rule.
+# Built on seed2_r.yaml (argo.config.load_config, key `extends`). docs/plans/night-23nov.md.
+extends: seed2_r.yaml
+brain:
+  notebook_adapter: runs/brain2/try8/best    # try 8: near misses, exceptions 3 times, note last, age column
+  note_rule: true                          # fix 1: only notes about this email
+  prompt_layout: {notebook_last: true, age: true}   # as try 8 was trained (fix 4)
+  work_subdir: ext-seed2-t8

@@ -114,6 +114,7 @@ def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=N
     """A fresh system by name. `ranker` replaces the model in tests."""
     if name in BASELINES:
         return BASELINES[name](course, seed=cfg["seeds"]["global"])
+    apply_prompt_options(cfg)
     rank = prompt_rank(cfg)
     if name == "V1":
         from argo.models.system_v1 import V1_MODEL, V1System
@@ -159,6 +160,26 @@ def prompt_rank(cfg: dict) -> bool:
     return bool(((cfg or {}).get("brain") or {}).get("prompt_rank", False))
 
 
+def apply_prompt_options(cfg: dict) -> dict:
+    """Set the two prompt switches of docs/plans/night-23nov.md from configs `brain` (both off when missing):
+    `note_rule` (only notes about this email, argo.models.system_notebook.NOTE_RULE) and `prompt_layout`
+    {notebook_last, age} (argo.models.prompt.LAYOUT). Returns what was set."""
+    from argo.models.prompt import set_layout
+    from argo.models.system_notebook import NOTE_RULE
+
+    brain = (cfg or {}).get("brain") or {}
+    layout = brain.get("prompt_layout") or {}
+    NOTE_RULE["on"] = bool(brain.get("note_rule", False))
+    set_layout(notebook_last=layout.get("notebook_last", False), age=layout.get("age", False))
+    return {"note_rule": NOTE_RULE["on"], "notebook_last": bool(layout.get("notebook_last", False)),
+            "age": bool(layout.get("age", False))}  # fmt: skip
+
+
+def surprise_copies(cfg: dict) -> int:
+    """configs `brain.surprise_copies` (default 1): how often a corrected email is used in the weekly training."""
+    return int(((cfg or {}).get("brain") or {}).get("surprise_copies", 1) or 1)
+
+
 def work_subdir(cfg: dict) -> str:
     """configs `brain.work_subdir` (default ""): a sub folder for the retrain work dirs of V4b and V4c, so runs on
     different worlds do not share (and overwrite) week adapters and moves.jsonl. Empty keeps the old folders."""
@@ -185,7 +206,7 @@ def make_brain_system(name: str, cfg: dict, model: str | None = None, ranker=Non
                      replay_per_new=brain.get("replay_per_new", 2), seed=cfg["seeds"]["replay"],
                      settings=LoraSettings.from_config(brain, model=model,
                                                      learning_rate=brain.get("retrain_learning_rate", 2e-5)),
-                     epochs=brain.get("retrain_epochs", 1.0))  # fmt: skip
+                     epochs=brain.get("retrain_epochs", 1.0), surprise_copies=surprise_copies(cfg))  # fmt: skip
 
 
 def make_v4c_system(name: str, cfg: dict, model: str | None = None, ranker=None, **kw):
@@ -206,4 +227,5 @@ def make_v4c_system(name: str, cfg: dict, model: str | None = None, ranker=None,
                replay_per_new=brain.get("replay_per_new", 2), seed=cfg["seeds"]["replay"],
                settings=LoraSettings.from_config(brain, model=model,
                                                  learning_rate=brain.get("retrain_learning_rate", 2e-5)),
-               epochs=brain.get("retrain_epochs", 1.0), max_seq_length=brain.get("max_seq_length", 1024), **kw)  # fmt: skip
+               epochs=brain.get("retrain_epochs", 1.0), max_seq_length=brain.get("max_seq_length", 1024),
+               surprise_copies=surprise_copies(cfg), **kw)  # fmt: skip

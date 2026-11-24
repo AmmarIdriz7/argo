@@ -1,0 +1,7 @@
+# configs/seed2_n6b.yaml: + notebook with try 6b and the note rule.
+# Built on seed2_r.yaml (argo.config.load_config, key `extends`). docs/plans/night-23nov.md.
+extends: seed2_r.yaml
+brain:
+  notebook_adapter: runs/brain2/try6b/best   # the model that follows notes (try 6b)
+  note_rule: true                          # fix 1: only notes about this email
+  work_subdir: ext-seed2-n6b

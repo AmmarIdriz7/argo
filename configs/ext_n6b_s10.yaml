@@ -1,0 +1,8 @@
+# configs/ext_n6b_s10.yaml: both: try 6b with the note rule, and every surprise 10 times.
+# Built on ext_r.yaml (argo.config.load_config, key `extends`). docs/plans/night-23nov.md.
+extends: ext_r.yaml
+brain:
+  notebook_adapter: runs/brain2/try6b/best   # the model that follows notes (try 6b)
+  note_rule: true                          # fix 1: only notes about this email
+  surprise_copies: 10                      # fix 2: a corrected email is used 10 times in that week's training
+  work_subdir: ext-1-n6b-s10

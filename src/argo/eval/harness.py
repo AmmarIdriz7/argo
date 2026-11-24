@@ -54,7 +54,7 @@ TIERS = {
 CHANGE_TIERS = ("full",)
 """Tiers that ask the change exams when the world has them (B4.7)."""
 RETENTION_AFTER = (4, 8)
-TRAIN_EXTRA = ("new", "routed_copies", "replay", "train_seconds", "error", "moved_examples", "moves", "dropped_long", "notebook_size")
+TRAIN_EXTRA = ("new", "routed_copies", "replay", "train_seconds", "error", "moved_examples", "moves", "dropped_long", "notebook_size", "surprise_copies")
 
 
 def now_iso() -> str:

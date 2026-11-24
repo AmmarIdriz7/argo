@@ -1,6 +1,6 @@
 # Plan: fix the three plain problems in one night
 
-Branch `d/overnight-3b`. Written 23 Nov 2026, second version the same day. Status: **plan only, nothing built or run.**
+Branch `d/overnight-3b`. Written 23 Nov 2026, second version the same day. Status: **the four blunt fixes are built and are the plan for the night of 23 to 24 Nov: `docs/plans/night-23nov.md`.** The check chain and "listen" are not built.
 It comes after `docs/plans/overnight-3b.md` (tries 6 and 6b) and does not replace it.
 The first version looked only at the notebook. This version covers all three problems.
 **Added at 17:00:** the result of try 6b, see "New: try 6b came back" below. The guesses further down were written before it.

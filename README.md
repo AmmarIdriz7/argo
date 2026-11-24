@@ -157,4 +157,6 @@ The question for the night: can the brain learn to follow a note in its notebook
 - All branches are on GitHub, also `d/overnight-3b` and the demo branch `e/demo-map`.
 - **Evening: every place that names our results is brought up to date.** Slide 3 of the Tuesday deck is rebuilt (test weeks on the left, the note test on the right) and the presenter guide follows it. The demo page tells the new state in chapters 2 and 6, on its Scores page and in About (branch `e/demo-map`, published again). Here: the Status part at the top of this file, `docs/STATUS_EXT.md` (section 7), the paper draft (abstract, 6.2, 7.2, 9, Appendix B, title), the tries figure (`results/paper/F3_brain2_tries.png`) and `docs/tuesday/`. No stream number changed, because try 6b ran on no stream.
 
-**Next:** Ammar decides on the open points at the end of `docs/plans/overnight-obey-fix.md`. Then the code is built and the night runs. Try 6 (fair mix) can still run on a team laptop with `bash scripts/run_try.sh try6`.
+- **Late evening:** Ammar wants new test-week numbers for Tuesday, with the quick fixes. The four fixes are built with tests, and the night is one command: `bash scripts/night2.sh` (`docs/plans/night-23nov.md`, decision O3). Guesses for every run are in `docs/writeup/PREDICTIONS_NIGHT2.md`.
+
+**Next:** Ammar starts the night when the laptop is ready (charger in, Chrome closed). In the morning: `scripts/night2_report.py` gives the table, and slide 3 gets the new bars. Try 6 (fair mix) can still run on a team laptop with `bash scripts/run_try.sh try6`.

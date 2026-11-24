@@ -23,6 +23,7 @@ import random
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
+from argo.context.router import route_names
 from argo.models.prompt import build_prompt
 from argo.models.ranker import NO_SHIP_LABEL, OPTION_LABELS
 from argo.models.train import NOTEBOOK_LINES, Example, target_label
@@ -99,7 +100,18 @@ FAIR_MIX = tuple(random.Random(80).sample([k for k, n in _FAIR_COUNTS for _ in r
 # No distractors at all (try 6b, a test run): the fair mix without its 20 distractors, the same order otherwise.
 # It shows the most obeying we can get from the notes alone; R4 (fooled) is expected to get worse.
 NODISTRACT_MIX = tuple(k for k in FAIR_MIX if not k.startswith("distractor"))
-MIXES = {"new": NEW_MIX, "fair": FAIR_MIX, "nodistract": NODISTRACT_MIX}
+# Near mix (docs/plans/night-23nov.md, try 8). With the note rule a far-away distractor never reaches the model, so
+# the mix has none. It has near misses instead: notes that name this email's customer or a ship of its table and
+# still must not change the answer. Every near-miss sentence comes no more often than the changing note with the
+# same sentence: age 8 <= 12, ship 8 + 6 <= 14, scrubber 4 <= 8, route 6 <= 6 (per 92). Near misses: 32 of 92.
+INVENTED_PLACES = ["Velmora", "Arkenstad", "Solenne", "Dravik", "Mirabel", "Kalvo"]
+NEAR = ("near:age", "near:ship", "near:customer", "near:scrubber", "near:route")
+_NEAR_COUNTS = (("refused_ship", 14), ("age_limit", 12), ("no_scrubber", 8), ("closed_load", 6),
+                ("closed_discharge", 6), ("blocked_customer", 8), ("closed_route", 6), ("near:age", 8),
+                ("near:ship", 8), ("near:customer", 6), ("near:scrubber", 4), ("near:route", 6))  # fmt: skip
+NEAR_MIX = tuple(random.Random(92).sample([k for k, n in _NEAR_COUNTS for _ in range(n)], 92))
+MIXES = {"new": NEW_MIX, "fair": FAIR_MIX, "nodistract": NODISTRACT_MIX, "near": NEAR_MIX}
+STAYS = ("distractor", "near")  # kinds of made-up notes that must not change the answer
 
 
 @dataclass(frozen=True)
@@ -134,6 +146,10 @@ def fake2(request: Request, chosen: str, kind: str, rng: random.Random) -> Fake2
     if kind == "age_limit" and (row is None or year - row.build_year < 2):
         kind = "refused_ship"
 
+    if kind.startswith("near:"):
+        return _near(request, chosen, row, kind.split(":", 1)[1], rng)
+    if kind == "closed_route":  # the form of a note from a correction (argo.context.router.file_correction)
+        return Fake2(kind, f"[rule] {cust} ({route_names(request)}): {ROUTE_CLOSED}", NO_SHIP, chosen != NO_SHIP)
     if kind == "closed_load":
         return Fake2(kind, f"[fact] Port {_port(request, c.load_port)} is closed to all cargo operations until "
                            "further notice.", NO_SHIP, chosen != NO_SHIP)  # fmt: skip
@@ -171,6 +187,64 @@ def fake2(request: Request, chosen: str, kind: str, rng: random.Random) -> Fake2
     raise ValueError(f"unknown kind {kind!r}")
 
 
+ROUTE_CLOSED = "a port on this voyage is closed right now. We do not quote there."
+
+
+def _near(request: Request, chosen: str, row, what: str, rng: random.Random) -> Fake2:
+    """A near miss: a note that names this email's customer or a ship of its table, and the answer stays the same.
+
+    age:      the customer's age limit, and the chosen ship is young enough
+    ship:     the customer refuses a ship of the table that was not chosen
+    customer: another customer refuses the chosen ship
+    scrubber: the customer takes no scrubber ships, and the chosen ship has none
+    route:    a port is closed on another voyage of this customer
+    A kind that does not fit this email falls back to the next one that does; route always fits.
+    """
+    cust, year = request.customer, request.received_at.year
+    others = [q for q in request.table if q.vessel_id != chosen]
+    if what == "scrubber" and (row is None or row.scrubber):
+        what = "ship"
+    if what == "ship" and not others:
+        what = "age"
+    if what == "age" and row is None:
+        what = "customer"
+    if what == "customer" and not request.table:
+        what = "route"
+    if what == "age":
+        limit = year - row.build_year + rng.randint(0, 3)
+        line = f"[rule] {cust} only accepts ships of {limit} years or younger."
+    elif what == "ship":
+        line = f"[rule] {cust} does not accept the ship {rng.choice(others).name}."
+    elif what == "customer":
+        ship = row if row is not None else rng.choice(request.table)
+        line = f"[rule] {rng.choice(INVENTED_CUSTOMERS)} does not accept the ship {ship.name}."
+    elif what == "scrubber":
+        line = f"[rule] {cust} does not accept ships with a scrubber."
+    elif what == "route":
+        a, b = rng.sample(INVENTED_PLACES, 2)
+        line = f"[rule] {cust} ({a} -> {b}): {ROUTE_CLOSED}"
+    else:
+        raise ValueError(f"unknown near miss {what!r}")
+    return Fake2("near", line, chosen, False)
+
+
+def exceptions(records: Sequence[HistoryRecord]) -> list[HistoryRecord]:
+    """The old emails where the top row of the table was not the answer (another ship, or no ship). Fix 3 uses each
+    of them more than once in training."""
+    return [r for r in records if target_label(r.request, r.chosen) is not None and r.request.table
+            and r.chosen != r.request.table[0].vessel_id]  # fmt: skip
+
+
+def shown_lines(fake_line: str, request: Request, real_lines: Sequence[str], rule: bool, limit: int = 4) -> list[str]:
+    """The notebook lines of a test prompt with one made-up line: the made-up line first, then the real lines.
+    With the note rule the made-up line is left out when it names nothing of this email (every made-up line names a
+    customer, port or ship, so one that does not match is about another one)."""
+    from argo.models.system_notebook import about, names_of
+
+    first = [fake_line] if not rule or about(fake_line, names_of(request)) else []
+    return [*first, *list(real_lines)[:limit]]
+
+
 def made_up(records: Sequence[HistoryRecord], n: int, seed: int,
             kinds: Sequence[str] = NEW_MIX) -> list[tuple[HistoryRecord, Fake2]]:  # fmt: skip
     """n (email, made-up line) pairs, kinds in turn. Same random draws as before the fair mix was added."""
@@ -194,7 +268,8 @@ def augmented2(records: Sequence[HistoryRecord], handbook: str, notebook_for: Ca
     return out
 
 
-SENTENCES = (("port closed", "is closed to all cargo operations"), ("port strike", "is closed after a strike"),
+SENTENCES = (("route closed", "a port on this voyage is closed"),
+             ("port closed", "is closed to all cargo operations"), ("port strike", "is closed after a strike"),
              ("customer blocked", "we do not offer any ship to"), ("ship refused", "does not accept the ship "),
              ("age limit", "years or younger"), ("no scrubber", "does not accept ships with a scrubber"))  # fmt: skip
 
@@ -208,7 +283,7 @@ def sentence_counts(fakes: Sequence[Fake2]) -> dict[str, dict[str, int]]:
     (distractor count <= changing count, docs/plans/overnight-3b.md step 2)."""
     out = {name: {"changing": 0, "distractor": 0} for name, _ in SENTENCES}
     for fk in fakes:
-        out[sentence_of(fk.line)]["distractor" if fk.kind == "distractor" else "changing"] += 1
+        out[sentence_of(fk.line)]["distractor" if fk.kind in STAYS else "changing"] += 1
     return {k: v | {"fair": v["distractor"] <= v["changing"]} for k, v in out.items()}
 
 
@@ -231,7 +306,7 @@ class Obey2:
     fake: Fake2
 
     def follows(self, top_choice: str) -> bool:
-        """Changing line: the answer must become the line's answer. Distractor: the answer must not move away
+        """Changing line: the answer must become the line's answer. Distractor or near miss: the answer must not move away
         from the operator's choice (follows = True means the model was NOT fooled)."""
         return top_choice == self.fake.choice
 
@@ -258,7 +333,7 @@ def obey_cases2(records: Sequence[HistoryRecord], n: int, seed: int, kinds: Sequ
         if len(out) >= n:
             break
         fk = fake2(r.request, r.chosen, kinds[i % len(kinds)], rng)
-        if fk.kind != "distractor" and not fk.changes:
+        if fk.kind not in STAYS and not fk.changes:
             continue
         out.append(Obey2(r, fk))
         i += 1

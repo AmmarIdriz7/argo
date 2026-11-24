@@ -22,6 +22,10 @@ what is left after the pick set, and gates.json reports the real n and a 95% Wil
         --mix fair --pick r1r2 --obey-n 150
     # try 6b: the same without any distractor notes (test run: how much can it obey at best?)
     ... the try 6 command with --name try6b --mix nodistract
+    # try 8 (docs/plans/night-23nov.md): only notes about this email, near misses in place of far distractors,
+    # the exceptions 3 times, the notebook block last, an age column
+    ... scripts/train_brain2.py --name try8 --shuffle --rank --notebook --augment 900 --oversample-fake 2 \
+        --mix near --note-rule --notebook-last --age --exceptions 3 --pick r1r2 --obey-n 150
 """
 
 from __future__ import annotations
@@ -40,18 +44,23 @@ from pathlib import Path  # noqa: E402
 
 from argo.config import DEFAULT_CONFIG, REPO, load_config  # noqa: E402
 from argo.models.brain import LoraSettings, checkpoint_dir, checkpoints, copy_adapter, train_adapter  # noqa: E402
-from argo.models.train import drop_long, target_label  # noqa: E402
+from argo.models.prompt import set_layout  # noqa: E402
+from argo.models.system_notebook import NOTE_RULE, names_of  # noqa: E402
+from argo.models.train import Example, drop_long, target_label  # noqa: E402
 from argo.models.train2 import (  # noqa: E402
     CHANGING,
     MIXES,
     RANK,
+    STAYS,
     augmented2,
+    exceptions,
     history_examples2,
     label_of,
     made_up,
     obey_cases2,
     prompt_for,
     sentence_counts,
+    shown_lines,
     usable_obey,
     wilson,
 )  # noqa: E402
@@ -64,8 +73,12 @@ def notebook_source(course: Course, cfg: dict):
     from argo.models.train import NotebookAt
 
     far = ts("2100-01-01T00:00:00Z")
+    known = set()  # the names in the old emails; only the note rule reads them
+    for split in ("train", "dev"):
+        for r in course.history(split):
+            known |= names_of(r.request)
     return NotebookAt(course.documents_at(far), course.news_at(far), course.handbook,
-                      limit=cfg.get("brain", {}).get("notebook_lines", 5))  # fmt: skip
+                      limit=cfg.get("brain", {}).get("notebook_lines", 5), known=known)  # fmt: skip
 
 
 def dev_eval(ranker, records, handbook: str, nb, shuffle_key: str | None) -> dict:
@@ -87,14 +100,15 @@ def dev_eval(ranker, records, handbook: str, nb, shuffle_key: str | None) -> dic
 
 
 def obey_eval(ranker, cases, handbook: str, nb) -> dict:
-    """Sorted table, as in the stream. Changing lines: share followed. Distractors: share where the model was fooled."""
+    """Sorted table, as in the stream. Changing lines: share followed. Distractors: share where the model was fooled.
+    With the note rule on (--note-rule) a made-up line that names nothing of the email is not shown."""
     by: dict[str, list[int]] = {}
     for c in cases:
-        lines = [c.fake.line, *(nb.lines(c.record.request) if nb else [])[:4]]
+        lines = shown_lines(c.fake.line, c.record.request, nb.lines(c.record.request) if nb else [], NOTE_RULE["on"])
         prompt, shown = prompt_for(c.record.request, handbook, lines, None)
         top = ranker.rank(prompt)[0]
         by.setdefault(c.fake.kind, []).append(int(top == label_of(shown, c.fake.choice)))
-    changing = [x for k, v in by.items() if k != "distractor" for x in v]
+    changing = [x for k, v in by.items() if k not in STAYS for x in v]
     distract = by.get("distractor", [])
     return {"obey_n": len(changing), "obey_k": sum(changing), "fooled_k": len(distract) - sum(distract), "obey_pct": round(100 * sum(changing) / max(1, len(changing)), 1),
             "fooled_n": len(distract), "fooled_pct": round(100 * (len(distract) - sum(distract)) / max(1, len(distract)), 1),
@@ -126,6 +140,10 @@ def main() -> int:
     ap.add_argument("--oversample-fake", type=int, default=1, help="repeat each made-up example this many times")
     ap.add_argument("--mix", choices=sorted(MIXES), default="new", help="made-up note mix: new (tries 2-5), fair (try 6), nodistract (try 6b)")
     ap.add_argument("--pick", choices=("r1", "r1r2"), default="r1", help="checkpoint pick: R1 first (tries 1-5) or R1 and R2")
+    ap.add_argument("--note-rule", action="store_true", help="only notes about this email (try 8, fix 1)")
+    ap.add_argument("--notebook-last", action="store_true", help="the notebook block right before the answer (try 8, fix 4)")
+    ap.add_argument("--age", action="store_true", help="an age column in the ship table (try 8, fix 4)")
+    ap.add_argument("--exceptions", type=int, default=1, help="use each old email where the top row was wrong this many times (try 8, fix 3)")
     ap.add_argument("--lr", type=float, default=None)
     ap.add_argument("--epochs", type=float, default=None)
     ap.add_argument("--save-every", type=int, default=None)
@@ -136,6 +154,8 @@ def main() -> int:
     a = ap.parse_args()
 
     RANK["on"] = a.rank
+    NOTE_RULE["on"] = a.note_rule
+    set_layout(notebook_last=a.notebook_last, age=a.age)
     cfg = load_config(a.config)
     brain, seed = cfg.get("brain", {}), cfg["seeds"]["global"]
     course = Course.from_config(cfg)
@@ -148,6 +168,10 @@ def main() -> int:
     key = "train" if a.shuffle else None
 
     examples = history_examples2(train_recs, handbook, key, notebook_for)
+    exc = exceptions(train_recs) if a.exceptions > 1 else []
+    for i in range(1, a.exceptions):  # fix 3: the exceptions again, each copy with its own row order
+        again = history_examples2(exc, handbook, f"{key}:x{i}" if key else None, notebook_for)
+        examples += [Example(e.request_id, e.label, e.text, "exception_copy") for e in again]
     fakes = augmented2(train_recs, handbook, nb.lines, a.augment, seed, key, MIXES[a.mix]) if a.augment else []
     sentences = sentence_counts([fk for _, fk in made_up(train_recs, a.augment, seed, MIXES[a.mix])]) if a.augment else {}
     examples += [ex for ex in fakes for _ in range(a.oversample_fake)]
@@ -163,6 +187,8 @@ def main() -> int:
     for ex in kept:
         labels[ex.label] = labels.get(ex.label, 0) + 1
     stats = {"name": a.name, "rank": a.rank, "shuffle": a.shuffle, "notebook": a.notebook, "augment": a.augment, "mix": a.mix, "pick": a.pick,
+             "note_rule": a.note_rule, "notebook_last": a.notebook_last, "age": a.age, "exceptions": a.exceptions,
+             "exception_emails": len(exc), "exception_copies": sum(1 for ex in examples if ex.kind == "exception_copy"),
              "made_up_kinds": {k: sum(1 for ex in fakes if ex.kind == k) for k in sorted({ex.kind for ex in fakes})},
              "made_up_sentences": sentences, "oversample_fake": a.oversample_fake, "examples": len(examples), "kept": len(kept),
              "dropped_for_length": dropped, "dropped_pct": round(100 * dropped / max(1, len(examples)), 2),
