@@ -1,0 +1,778 @@
+{
+ "pick": {
+  "better": "try6b",
+  "try8_stream": "no",
+  "why": "try 8 fails the table test or the note test (R1 88.2, obey 71.8%)",
+  "near_fooled_paired_pct": {
+   "try6b": 79.5,
+   "try8": 15.4
+  }
+ },
+ "worlds": {
+  "ext-1": [
+   {
+    "label": "Untrained model",
+    "run": "ext1-v1-full",
+    "kind": "old",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 331,
+      "right": 108,
+      "top1": 32.6,
+      "top3": 42.6,
+      "too_few": false,
+      "range": [
+       27.5,
+       37.8
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 124,
+      "top1": 20.7,
+      "top3": 31.2,
+      "too_few": false,
+      "range": [
+       17.5,
+       24.0
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 331,
+      "diff": -37.2,
+      "lo": -45.0,
+      "hi": -28.7
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -38.8,
+      "lo": -45.0,
+      "hi": -32.3
+     }
+    }
+   },
+   {
+    "label": "Calculator",
+    "run": "ext1-b3-full",
+    "kind": "old",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 331,
+      "right": 231,
+      "top1": 69.8,
+      "top3": 88.2,
+      "too_few": false,
+      "range": [
+       64.7,
+       74.6
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 357,
+      "top1": 59.5,
+      "top3": 79.7,
+      "too_few": false,
+      "range": [
+       55.5,
+       63.5
+      ]
+     }
+    },
+    "train_errors": 0
+   },
+   {
+    "label": "Limit: every written rule known",
+    "run": "ext1-b4-full",
+    "kind": "old",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 331,
+      "right": 288,
+      "top1": 87.0,
+      "top3": 97.3,
+      "too_few": false,
+      "range": [
+       83.4,
+       90.6
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 523,
+      "top1": 87.2,
+      "top3": 96.5,
+      "too_few": false,
+      "range": [
+       84.3,
+       89.8
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 331,
+      "diff": 17.2,
+      "lo": 13.3,
+      "hi": 21.2
+     },
+     "change@own": {
+      "n": 600,
+      "diff": 27.7,
+      "lo": 24.2,
+      "hi": 31.2
+     }
+    }
+   },
+   {
+    "label": "Trained model",
+    "run": "ext1-v2r-full",
+    "kind": "old",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 331,
+      "right": 230,
+      "top1": 69.5,
+      "top3": 94.3,
+      "too_few": false,
+      "range": [
+       64.4,
+       74.6
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 357,
+      "top1": 59.5,
+      "top3": 93.0,
+      "too_few": false,
+      "range": [
+       55.5,
+       63.5
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 331,
+      "diff": -0.3,
+      "lo": -1.5,
+      "hi": 0.6
+     },
+     "change@own": {
+      "n": 600,
+      "diff": 0.0,
+      "lo": -0.7,
+      "hi": 0.7
+     }
+    }
+   },
+   {
+    "label": "+ notebook, before (try 4)",
+    "run": "ext1-v4a-r-full",
+    "kind": "old",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 331,
+      "right": 213,
+      "top1": 64.4,
+      "top3": 95.8,
+      "too_few": false,
+      "range": [
+       59.2,
+       69.8
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 351,
+      "top1": 58.5,
+      "top3": 94.5,
+      "too_few": false,
+      "range": [
+       54.3,
+       62.2
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 331,
+      "diff": -5.4,
+      "lo": -9.4,
+      "hi": -1.5
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -1.0,
+      "lo": -3.8,
+      "hi": 1.8
+     }
+    }
+   },
+   {
+    "label": "+ notebook, try 6b + note rule",
+    "run": "ext1-v4a-n6b-full",
+    "kind": "new",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 331,
+      "right": 135,
+      "top1": 40.8,
+      "top3": 83.7,
+      "too_few": false,
+      "range": [
+       35.6,
+       46.2
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 155,
+      "top1": 25.8,
+      "top3": 72.5,
+      "too_few": false,
+      "range": [
+       22.5,
+       29.5
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 331,
+      "diff": -29.0,
+      "lo": -36.6,
+      "hi": -21.1
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -33.7,
+      "lo": -40.0,
+      "hi": -27.2
+     }
+    }
+   },
+   {
+    "label": "+ notebook, try 8 + note rule",
+    "run": "ext1-v4a-t8-full",
+    "kind": "new",
+    "done": false
+   },
+   {
+    "label": "+ weekly retraining, before",
+    "run": "ext1-v4b-replay-r-full",
+    "kind": "old",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 331,
+      "right": 224,
+      "top1": 67.7,
+      "top3": 92.7,
+      "too_few": false,
+      "range": [
+       62.5,
+       72.5
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 346,
+      "top1": 57.7,
+      "top3": 89.7,
+      "too_few": false,
+      "range": [
+       53.7,
+       61.7
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 331,
+      "diff": -2.1,
+      "lo": -3.6,
+      "hi": -0.6
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -1.8,
+      "lo": -3.7,
+      "hi": -0.2
+     }
+    }
+   },
+   {
+    "label": "+ weekly retraining, surprises x 10",
+    "run": "ext1-v4b-replay-s10-full",
+    "kind": "new",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 331,
+      "right": 234,
+      "top1": 70.7,
+      "top3": 94.3,
+      "too_few": false,
+      "range": [
+       65.9,
+       75.2
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 343,
+      "top1": 57.2,
+      "top3": 93.8,
+      "too_few": false,
+      "range": [
+       53.3,
+       61.2
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 331,
+      "diff": 0.9,
+      "lo": -2.4,
+      "hi": 4.5
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -2.3,
+      "lo": -5.5,
+      "hi": 1.0
+     }
+    }
+   },
+   {
+    "label": "both, before",
+    "run": "ext1-v4c-r-full",
+    "kind": "old",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 331,
+      "right": 223,
+      "top1": 67.4,
+      "top3": 95.8,
+      "too_few": false,
+      "range": [
+       62.2,
+       72.5
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 361,
+      "top1": 60.2,
+      "top3": 95.2,
+      "too_few": false,
+      "range": [
+       56.3,
+       64.0
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 331,
+      "diff": -2.4,
+      "lo": -5.1,
+      "hi": 0.3
+     },
+     "change@own": {
+      "n": 600,
+      "diff": 0.7,
+      "lo": -1.7,
+      "hi": 3.0
+     }
+    }
+   },
+   {
+    "label": "both, new",
+    "run": "ext1-v4c-n-s10-full",
+    "kind": "new",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 331,
+      "right": 240,
+      "top1": 72.5,
+      "top3": 97.0,
+      "too_few": false,
+      "range": [
+       67.4,
+       77.3
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 353,
+      "top1": 58.8,
+      "top3": 93.8,
+      "too_few": false,
+      "range": [
+       55.0,
+       62.7
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 331,
+      "diff": 2.7,
+      "lo": -1.8,
+      "hi": 7.6
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -0.7,
+      "lo": -4.8,
+      "hi": 3.7
+     }
+    }
+   }
+  ],
+  "ext-seed2": [
+   {
+    "label": "Calculator",
+    "run": "seed2-b3-full",
+    "kind": "old",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 308,
+      "right": 236,
+      "top1": 76.6,
+      "top3": 88.0,
+      "too_few": false,
+      "range": [
+       71.8,
+       81.2
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 359,
+      "top1": 59.8,
+      "top3": 80.8,
+      "too_few": false,
+      "range": [
+       56.0,
+       63.7
+      ]
+     }
+    },
+    "train_errors": 0
+   },
+   {
+    "label": "Limit: every written rule known",
+    "run": "seed2-b4-full",
+    "kind": "old",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 308,
+      "right": 267,
+      "top1": 86.7,
+      "top3": 95.1,
+      "too_few": false,
+      "range": [
+       82.8,
+       90.3
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 515,
+      "top1": 85.8,
+      "top3": 96.3,
+      "too_few": false,
+      "range": [
+       83.0,
+       88.5
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 308,
+      "diff": 10.1,
+      "lo": 6.8,
+      "hi": 13.6
+     },
+     "change@own": {
+      "n": 600,
+      "diff": 26.0,
+      "lo": 22.5,
+      "hi": 29.7
+     }
+    }
+   },
+   {
+    "label": "Trained model",
+    "run": "seed2-v2r-full",
+    "kind": "old",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 308,
+      "right": 231,
+      "top1": 75.0,
+      "top3": 97.4,
+      "too_few": false,
+      "range": [
+       70.1,
+       79.9
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 352,
+      "top1": 58.7,
+      "top3": 91.5,
+      "too_few": false,
+      "range": [
+       54.8,
+       62.5
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 308,
+      "diff": -1.6,
+      "lo": -3.2,
+      "hi": -0.3
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -1.2,
+      "lo": -2.2,
+      "hi": -0.2
+     }
+    }
+   },
+   {
+    "label": "+ notebook, before (try 4)",
+    "run": "seed2-v4a-r-full",
+    "kind": "old",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 308,
+      "right": 223,
+      "top1": 72.4,
+      "top3": 96.1,
+      "too_few": false,
+      "range": [
+       67.2,
+       77.3
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 340,
+      "top1": 56.7,
+      "top3": 92.5,
+      "too_few": false,
+      "range": [
+       52.8,
+       60.7
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 308,
+      "diff": -4.2,
+      "lo": -8.4,
+      "hi": -0.3
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -3.2,
+      "lo": -6.0,
+      "hi": -0.5
+     }
+    }
+   },
+   {
+    "label": "+ notebook, try 6b + note rule",
+    "run": "seed2-v4a-n6b-full",
+    "kind": "new",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 308,
+      "right": 128,
+      "top1": 41.6,
+      "top3": 88.6,
+      "too_few": false,
+      "range": [
+       36.0,
+       46.8
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 141,
+      "top1": 23.5,
+      "top3": 79.5,
+      "too_few": false,
+      "range": [
+       20.2,
+       26.8
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 308,
+      "diff": -35.1,
+      "lo": -43.2,
+      "hi": -26.9
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -36.3,
+      "lo": -42.3,
+      "hi": -30.0
+     }
+    }
+   },
+   {
+    "label": "+ notebook, try 8 + note rule",
+    "run": "seed2-v4a-t8-full",
+    "kind": "new",
+    "done": false
+   },
+   {
+    "label": "+ weekly retraining, before",
+    "run": "seed2-v4b-replay-r-full",
+    "kind": "old",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 308,
+      "right": 236,
+      "top1": 76.6,
+      "top3": 96.1,
+      "too_few": false,
+      "range": [
+       72.1,
+       81.2
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 354,
+      "top1": 59.0,
+      "top3": 91.2,
+      "too_few": false,
+      "range": [
+       55.2,
+       62.8
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 308,
+      "diff": 0.0,
+      "lo": -1.0,
+      "hi": 1.0
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -0.8,
+      "lo": -1.8,
+      "hi": 0.0
+     }
+    }
+   },
+   {
+    "label": "+ weekly retraining, surprises x 10",
+    "run": "seed2-v4b-replay-s10-full",
+    "kind": "new",
+    "done": true,
+    "scores": {
+     "stream": {
+      "n": 308,
+      "right": 234,
+      "top1": 76.0,
+      "top3": 96.1,
+      "too_few": false,
+      "range": [
+       71.1,
+       80.8
+      ]
+     },
+     "change@own": {
+      "n": 600,
+      "right": 358,
+      "top1": 59.7,
+      "top3": 91.0,
+      "too_few": false,
+      "range": [
+       55.8,
+       63.3
+      ]
+     }
+    },
+    "train_errors": 0,
+    "vs_calculator": {
+     "stream": {
+      "n": 308,
+      "diff": -0.6,
+      "lo": -4.2,
+      "hi": 2.6
+     },
+     "change@own": {
+      "n": 600,
+      "diff": -0.2,
+      "lo": -2.5,
+      "hi": 2.3
+     }
+    }
+   }
+  ]
+ },
+ "slide": {
+  "+ notebook": {
+   "value": 58.5,
+   "run": "ext1-v4a-r-full",
+   "note": "ext1-v4a-n6b-full got 25.8, below today's 58.5: the bar stays, the fix did not help"
+  },
+  "+ weekly retraining": {
+   "value": 57.7,
+   "run": "ext1-v4b-replay-r-full",
+   "note": "ext1-v4b-replay-s10-full got 57.2, below today's 57.7: the bar stays, the fix did not help"
+  }
+ }
+}
