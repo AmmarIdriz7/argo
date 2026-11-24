@@ -1,42 +1,54 @@
 # Tuesday 24 Nov: 3 slides for the studio critique
 
-Deck: https://claude.ai/artifact/79itsVXW7r5WGXXGhs1gu7 (private until shared from its Share menu). Rebuilt 22 Nov in plain words, in the proposal's design, and tied to the syllabus topics (distribution shift, memory types, forgetting, replay). About 2.5 minutes to say.
+Deck: https://claude.ai/artifact/79itsVXW7r5WGXXGhs1gu7 . Presenter guide for Paul and Anton (who says what, tips, answers): https://claude.ai/artifact/BbmzkVqpxUbn1wo4EAYqJw . Demo: https://argo-harbor.vercel.app .
 
-The story in one line: **an AI assistant has to keep learning after deployment; we test whether a correction should go into a notebook it reads (context memory) or into its weights (retraining), and what that costs in forgetting.**
+This page is a copy of the speaker notes of the live deck, taken on 23 Nov in the evening. The deck was rebuilt on 23 Nov (`docs/AI_USE_LOG.md` on branch `d/colab-check`): three slides, plain words, four versions, and no "simple code" version, because the course is about context and weights. If the deck and this page differ, the deck is right.
 
-Questions on slide 3 (the full list stays in `docs/tuesday/questions.md`): 1) the notebook + simple code is our best result, is that learning? 2) should we try a bigger model so it reads its notebook? (questions.md Q5) 3) one effect did not repeat, main result or side note? The prediction question (questions.md Q2) moved to the speaker notes.
+The story in one line: **training the weights lifts the model from 21 to 60 right ships per 100 just after a change. It does not learn the changes yet, with the notebook or with weekly retraining. Getting above the calculator with notebook and weights is our goal for the final.**
+
+New on 23 Nov (try 6b, `results/brain2_try6b_gates.json`): in the note test a new training try follows 71 of 78 notes (before 40 of 78), but it also follows 36 of 39 notes it should ignore (before 6 of 39). It has not run on the test weeks, so it is not in the chart. Slide 3 shows it in a small box under the chart.
+
+The questions for the professor are not on the slides any more. The list is in `docs/tuesday/questions.md`.
 
 ## Slide 1. What this is about
 
-```
-SAY (about 40 seconds):
-“Our project is about an AI assistant that has to keep learning after it is deployed. The setting is a shipping company. Cargo requests arrive by email, Argo suggests which ship to send, and a person accepts or corrects it. The problem: the world keeps changing. Ports close, customers add rules, the company buys ships. So a model trained once is soon wrong. Our question is the one from this course: when a person corrects the system, where should that lesson go? Into a notebook the model reads with every email, which is context memory. Or into the model’s weights, by retraining every week, which is parameter memory, with the risk of forgetting. That ties to distribution shift, memory types, forgetting and replay.”
+Title on the slide: **Can an AI assistant keep learning on the job?**
 
-The example correction is real from our simulated data (REQ-01539, 7 Oct). The pills are course topics from the syllabus: distribution shift (Sep 8 to 10), replay (Sep 15), memory types and context (Sep 29 to Oct 1).
+```
+SAY (about 35 seconds):
+“Argo is an AI assistant for a shipping company. Cargo emails come in. Argo suggests which ship to send, and a person accepts or corrects it. The problem: the world keeps changing, so a model trained once is soon wrong. Our question: when a person corrects Argo, where should that lesson go? Into a notebook that Argo reads with every email? Or into the model’s weights, by retraining every week?”
 ```
 
 ## Slide 2. How we test it
 
+Title on the slide: **We built a simulated shipping company, so we know the right ship for every email**
+
 ```
 SAY (about 40 seconds):
-“To know if Argo picks the right ship, we simulate the whole company, so for every email we know the correct answer. The model learns from six months of past emails. Then come eight test weeks where the world changes: a port closes, a customer has a rule nobody wrote down, new ships arrive, a customer is blocked, a carbon cost starts, the port reopens. We compare five versions: a calculator that just takes the most profitable ship, which is the bar to beat; a model trained once; the model plus a notebook; the model retrained every week; and both together. We measure right answers overall, right answers just after each change, and whether old skills are forgotten. All of it is built and has run, in two separate test worlds, and we wrote our predictions down before we saw the results.”
+“To test this we built a simulated shipping company. So for every email we know the right ship. Argo learns from six months of past emails. Then come eight test weeks where the world changes: a port closes, a customer adds a rule, new ships arrive. We compare four versions. A calculator that never learns: that is the bar to beat. A small model, trained on the past emails. The same model with a notebook. And the model retrained every week.”
 
 IF ASKED:
-- Data: our extension of Paul’s generator (sim-ext), worlds ext-1 and ext-seed2 (docs/DATA_EXT.md). History: 1,138 training + 238 dev emails, Apr to Sep (ext-1). Stream: 331 emails (ext-1), 308 (ext-seed2). Change tests: 600 emails per world (6 changes x 50 where the change decides the answer + 50 controls).
-- Model: Qwen2.5 3B, 4-bit, LoRA, MLX on a 16 GB Mac.
-- Internal names: calculator = B3, trained once = V2, + notebook = V4a, weekly retraining = V4b (replay / no replay), both = V4c. Ceiling with the written rules (B4) = 87.0%.
-- Predictions: docs/writeup/PREDICTIONS_EXT.md, commit 666a7ad.
+- Two test worlds with different emails. Each has about 300 normal emails and 600 emails around the changes.
+- Model: Qwen2.5 3B, on a laptop.
+- We also ran notebook and retraining together. It is at the calculator’s level too (60.2).
+- Predictions for both test worlds were written before the runs.
 ```
 
 ## Slide 3. What we found so far
 
+Title on the slide: **Training lifts the model from 21 to 60. It does not learn the changes yet.**
+
 ```
 SAY (about 50 seconds):
-“Three findings, one per part of our question. First, the notebook. When simple code applies what is in the notebook, Argo gets 16 more ships right out of 100 just after something changed, and 13 in our second test world. So the notebook collects the right lessons. Second, the model reading the notebook. Our small model follows a note only about half the time. That is why no version beats the plain calculator yet. Third, the weights. Retraining every week without replaying old emails cost 6 right answers per 100 in one world, all in one bad week. In the second world it did not happen, so we call it one event, not a proven effect. Next we check forgetting every week and talk to shipping experts. Our three questions for you are on the right.”
+“Here is the result: right ships per 100 emails, just after something changed. Untrained, the model gets about 20. After training on past emails it gets 60. So training the weights works, and the model now matches the calculator. But it does not learn the changes yet. With the notebook: no gain. With weekly retraining: no gain. One reason: the model followed its notes only half the time. Yesterday a new training try got that to 9 in 10. But it now also follows notes it should ignore, so it is not in this chart yet. Our goal for the final is to get above the calculator, with notebook and weights. The limit is 87.”
 
-IF ASKED (95% paired bootstrap ranges unless noted):
-1. Change tests (600 emails per world), notebook applied as a code filter (V4a-filter-r) vs calculator: ext-1 +15.8 (12.0 to 19.7), ext-seed2 +12.8 (9.0 to 16.7). We built the filter after the first results, so it is an extra, not a planned version. Normal email stream: +11.5 in world 1 (6.3 to 16.6, n=331), +3.9 in world 2 (−0.6 to 8.4), not clear.
-2. Obey test: the notebook model follows a made-up note that changes the answer in 40 of 78 cases (51.3%, Wilson 40.4 to 62.1); goal was 80%. It follows closed-port notes (20 of 26) but never “customer blocked” (0 of 13). Also: with the ship list shuffled the trained model still finds the most profitable ship 90% of the time, so it reads the numbers but only copies the calculator (V2-r vs calculator −0.3, range −1.5 to 0.6). Calculator 69.8%, ceiling with written rules 87.0% (ext-1 stream).
-3. Replay vs no replay: ext-1 +6.3 (3.3 to 9.7, n=331), all in week 6 (no replay right on 6 of 36). ext-seed2 +0.6 (−1.3 to 2.3, n=308), no bad week.
-Also: 21 of 23 number predictions and 39 of 48 change-test cells were inside their range, but only 15 of 34 “clear / not clear” verdicts were right. Full report docs/STATUS_EXT.md.
+IF ASKED:
+- Note test (new, 23 Nov): 117 past emails, each with one made-up note. 78 notes should change the answer, 39 should not. Before (the model in the “+ notebook” bar): follows 40 of 78, wrongly follows 6 of 39. New try (same small model, trained with no notes to ignore): follows 71 of 78 (91%, range 83 to 96), wrongly follows 36 of 39. It still reads the ship table (88 right per 100 past emails). It has not run on the test weeks.
+- Is the model too small? Not for following notes: “customer blocked” went from 0 of 13 to 13 of 13. Open: can it learn which notes to ignore.
+- The chart is test world 1, 600 test emails around the changes. Training lifts the model by 38.8 points, range 32.3 to 45.2.
+- Test world 2 (no untrained run there): trained 58.7, + notebook 56.7, + weekly retraining 59.0, calculator 59.8, limit 85.8.
+- The trained model reads the ship table: with shuffled rows it still finds the most profitable ship 90% of the time.
+- Forgetting: retraining without replay had one bad week in world 1 (about 6 fewer right per 100). Not in world 2.
+- The data is simulated. Shipping experts have not checked it yet.
+- Internal names, top to bottom: V1, V2-r, V4a-r, V4b-r with replay, B3, B4. Note test: before = try 4, new = try 6b (results/brain2_try6b_gates.json). Full report: docs/STATUS_EXT.md.
 ```

@@ -102,7 +102,7 @@ SEED2_IDS = {"B3": "seed2-b3-full", "B4": "seed2-b4-full", "V2": "seed2-v2r-full
              "V4c": "seed2-v4c-r-full", "V4a-filter": "seed2-v4a-filter-r-full",
              "V4b-replay": "seed2-v4b-replay-r-full", "V4b-noreplay": "seed2-v4b-noreplay-r-full"}  # fmt: skip
 
-TRIES = ["1", "1b", "2", "3", "4", "5"]
+TRIES = ["1", "1b", "2", "3", "4", "5", "6b"]
 # Gates from docs/plans/brain-reads-numbers.md: (key in the gates file, n key, bar, "min" or "max", title)
 GATES = [("R1_dev_sorted", "dev_n", 87.1, "min", "R1 dev, sorted table"),
          ("R2_dev_shuffled", "dev_n", 85.0, "min", "R2 dev, shuffled table"),
@@ -450,7 +450,8 @@ on the {"/".join(map(str, n_dev))} history dev emails with the table sorted by m
 made-up notebook notes that change the answer and are followed (n = {", ".join(map(str, r3))} cases). R4: share of
 distractor notes (about other ports, customers or ships) that wrongly change the answer (n = {", ".join(map(str, r4))}).
 Try 1 shuffles the rows in training; try 1b adds the calculator's money rank as a column; tries 2 to 5 add made-up
-notes (2: lr 2e-5; 3: lr 5e-5; 4: notes x2; 5: 1,800 notes, 3 epochs, larger obey test). Whiskers are 95% Wilson
+notes (2: lr 2e-5; 3: lr 5e-5; 4: notes x2; 5: 1,800 notes, 3 epochs, larger obey test). Try 6b is try 4 with no
+distractor notes in training, on the larger obey test (docs/plans/overnight-3b.md). Whiskers are 95% Wilson
 ranges computed from the rate and n in each gates file.{ref} Passed, per gate: {passes}.
 """
     sources = [str(gates[t][1]) for t in tries]

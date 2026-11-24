@@ -9,6 +9,8 @@ Rules for this page:
 
 ---
 
+> **Update 23 Nov (by Claude, after this critique).** The critique says in several places that the small model cannot read its notebook (obey 51.3%, n=78). A new training try without distractor notes (try 6b) obeys 91.0% (71/78) and is fooled by 92.3% of the distractors (36/39); it ran on no stream (`results/brain2_try6b_gates.json`). The grades and the stream numbers below are unchanged.
+
 ## 1. Grade estimate
 
 **Today's draft: A− (range B+ to A).** The ext results can move it up to A or down to B+. What moves it is the list in Section 2.

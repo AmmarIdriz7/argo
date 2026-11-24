@@ -9,6 +9,8 @@ Written Sun 22 Nov. Worktree `/Users/ammaridriz/argo-brain2`, branch `a/ext-data
 > 3. **The planned systems still do not beat the calculator.** The new brain no longer just takes the first row: with shuffled rows it still picks the calculator's best ship 90.3% of the time. It does this by reading the money rank column (1 = best), which the shuffled rows still carry, so this does not show that it compares the money numbers itself. And V2-r = calculator (−0.3 points). The planned notebook version V4a-r is worse (−5.4).
 > 4. **Forgetting: it did NOT replicate.** On ext-1, retraining without replay cost 6.3 points on the stream against replay (range 3.3 to 9.7, n=331). It all came from one week: in week 6 the no-replay brain took line B on 29 of 30 emails. **On ext-seed2 the same pair gives +0.6 (range −1.3 to 2.3, n=308): no clear difference**, and the no-replay brain had **no collapse week** (week 6: 31/36, the same as replay; line B on 0 of 29). So the ext-1 result is **one collapse in one world**. Replay is cheap insurance, not a measured stable effect (section 4, "Forgetting replication"). Note: the seed2 V4b runs had **no registered prediction** (added after the ext-1 result).
 > 5. **Predictions:** 21 of 23 predicted numbers and 39 of 48 change-exam cells landed inside their range (41 of 48 if the results are first rounded to whole points), but only 15 of 34 "clear / not clear" verdicts were right (section 9). **To decide:** section 12. **Where to click:** `results/paper/ext1_F1_stream_top1.png`, `results/paper/F8_replication.png`, `results/paper/ext1_F7_forgetting.png`, `results/paper/seed2_F7_forgetting.png`, `results/table.md`.
+>
+> **Update 23 Nov (after this report):** a new training try (6b) follows a made-up note in **71 of 78** cases (91.0%; try 4 had 40 of 78), but it is also fooled by **36 of 39** notes that should not matter (try 4: 6 of 39). It ran on no stream, so every number on this page is unchanged. See the end of section 7.
 
 Words (same as `docs/STATUS.md`, plus a few new ones):
 - **Stream:** the 8 pretend weeks of emails. Argo answers, then the person corrects it. ext-1 has 331 stream emails, ext-seed2 has 308.
@@ -343,6 +345,25 @@ Source: `results/brain2_obey_compare.json` (job 24). Same 117 dev emails from Pa
 Paired on the 78 obey cases: both obey 17, only try 4 obeys 23, only try 5 obeys 4, neither 34.
 
 **Reading:** try 4 obeys clearly more (ranges do not overlap), but it is still far from the goal of 80%, and it never follows "blocked customer" lines. That is exactly what the change exams show (closes partly, Delta Fert not). try 5 matches its gate file exactly (26.9%, 10.3%), so the test is repeatable. try 4 got 54.8% (n=42) in its gate file on fewer emails; 51.3% here (n=78).
+
+### Update 23 Nov: try 6b on the same 117 emails
+
+Source: `results/brain2_try6b_gates.json` (the gate run of the try itself, same test set: 117 dev emails, same seed, same counts per kind). Try 6b is try 4 with one change: no distractor notes in training. It was trained on a second laptop (M1 Max, 105 minutes). Plan and full result: `docs/plans/overnight-3b.md`.
+
+| | try 4 (in the runs of this report) | try 6b (new, in no run) |
+|---|---|---|
+| Obey | 51.3% (40/78), 40.4-62.1 | **91.0%** (71/78), 82.6-95.6 |
+| Fooled by a distractor | 15.4% (6/39), 7.2-29.7 | **92.3%** (36/39), 79.7-97.3 |
+| Closed discharge port | 11/13 | 13/13 |
+| Closed load port | 9/13 | 13/13 |
+| Customer refuses a named ship | 12/13 | 13/13 |
+| Age limit | 7/21 | 15/21 |
+| Blocked customer | 0/13 | **13/13** |
+| No scrubber ships | 1/5 ⚠ | 4/5 ⚠ |
+| Dev top-1, sorted table (R1, bar 87.1) | 88.7 | 88.2 |
+| Dev top-1, shuffled table (R2, bar 85) | 81.1 | 82.8 |
+
+**Reading:** the 3B model can follow notes, so its size is not the problem. Without notes to ignore in training it follows every note of a kind it knows, also notes about another customer, port or ship. It passes R1 and R3 and fails R2 and R4, so by our rules it is not used in a stream run. No paired count against try 4: the per-case rows of try 6b are not in `results/brain2_obey_compare.json` (that needs one more model job).
 
 ---
 

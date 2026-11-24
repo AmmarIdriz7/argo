@@ -124,5 +124,6 @@ The question for the night: can the brain learn to follow a note in its notebook
 - **What we learn:** the model is not too small. Our training mix was the problem. The numbers are at the end of `docs/plans/overnight-3b.md`.
 - **Plan for the next night:** `docs/plans/overnight-obey-fix.md`. Main ideas: show the model only the notes that are about this email, use every correction more than once, and let the model only check ships while the calculator ranks them. Nothing of it is built or run yet.
 - All branches are on GitHub, also `d/overnight-3b` and the demo branch `e/demo-map`.
+- **Evening: the result is written into every place that named the old one.** Slide 3 of the Tuesday deck and the presenter guide show the note test before and after. The demo page has one new step in chapter 6 (branch `e/demo-map`, published again). Here: `docs/STATUS_EXT.md` (section 7), the paper draft (abstract, 6.2, Appendix B), the tries figure (`results/paper/F3_brain2_tries.png`) and `docs/tuesday/`. No stream number changed, because try 6b ran on no stream.
 
 **Next:** Ammar decides on the open points at the end of `docs/plans/overnight-obey-fix.md`. Then the code is built and the night runs. Try 6 (fair mix) can still run on a team laptop with `bash scripts/run_try.sh try6`.

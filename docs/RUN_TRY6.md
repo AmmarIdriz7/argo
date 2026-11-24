@@ -13,6 +13,8 @@ Our model (the "brain") reads the ship table well. But it follows a note in its 
 
 Both use only the history data (the 6 months before the test). They never touch the test stream.
 
+**Result of try6b (23 Nov, on a second laptop, 105 minutes):** it follows a note in 71 of 78 cases (91.0%). So the small model can learn it. As expected it is also fooled much more: 36 of 39 notes that should be ignored. It passes R1 and R3 and fails R2 and R4 (`results/brain2_try6b_gates.json`, `docs/plans/overnight-3b.md`). **try6 has not run yet.**
+
 ## What you need
 
 - A **Mac with Apple silicon** (M1 or newer) and **16 GB** of memory. Windows or Intel Macs do not work: the model runs with MLX, which is Apple only.
