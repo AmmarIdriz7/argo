@@ -22,9 +22,11 @@ def pick(g6: dict | None, g8: dict | None) -> dict:
     ok8 = bool(g8) and bool(g8["pass"]["R1"]) and bool(g8["pass"]["R3"])
     n6 = g6["near_fooled_paired"]["pct"] if g6 else None
     n8 = g8["near_fooled_paired"]["pct"] if g8 else None
-    better = "try8" if ok8 and (n6 is None or n8 < n6) else "try6b"
+    better = "try8" if ok8 and n6 is not None and n8 < n6 else "try6b"
     if not g8:
         why = "try 8 has no check file (not trained, or its check did not finish)"
+    elif not g6:
+        why = "there is no try 6b check, so the near misses cannot be compared: try 6b stays (rule of the plan)"
     elif not ok8:
         why = f"try 8 fails the table test or the note test (R1 {g8['R1_dev_sorted']}, obey {g8['obey']['pct']}%)"
     elif better == "try8":

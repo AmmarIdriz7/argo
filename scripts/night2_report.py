@@ -52,6 +52,12 @@ def scores(run_id: str) -> dict | None:
     return {k: s[k]["all"] for k in SPLITS if k in s}
 
 
+def train_errors(run_id: str) -> int:
+    """Weeks whose training failed (the run then went on with the old adapter; argo.models.system_v4b end_week)."""
+    p = REPO / "runs" / run_id / "log.jsonl"
+    return sum(1 for line in p.open() if '"kind": "train"' in line and '"error"' in line) if p.exists() else 0
+
+
 def against(run_id: str, base: str, split: str) -> dict | None:
     try:
         r = metrics.compare_runs(REPO / "runs" / run_id, REPO / "runs" / base, split=split)
@@ -68,6 +74,7 @@ def table(world: str) -> list[dict]:
         row = {"label": label, "run": run_id, "kind": age, "done": sc is not None}
         if sc:
             row["scores"] = sc
+            row["train_errors"] = train_errors(run_id)
             if run_id != CALC[world]:
                 row["vs_calculator"] = {sp: against(run_id, CALC[world], sp) for sp in SPLITS if sp in sc}
         out.append(row)
@@ -106,7 +113,8 @@ def fmt(row: dict) -> str:
         vs = (row.get("vs_calculator") or {}).get(sp) or {}
         d = f" ({vs['diff']:+.1f}, {vs['lo']:.1f} to {vs['hi']:.1f})" if "diff" in vs else ""
         parts.append(f"{a['top1']:5.1f} n={a['n']}{d:<22}")
-    return f"{row['label']:<38} {row['run']:<28} " + " | ".join(parts)
+    bad = f"  TRAINING FAILED IN {row['train_errors']} WEEKS" if row.get("train_errors") else ""
+    return f"{row['label']:<38} {row['run']:<28} " + " | ".join(parts) + bad
 
 
 def main() -> None:

@@ -256,6 +256,11 @@ def main() -> int:
         "R3": gates["R3_obey"] >= GATES["R3_obey_min"],
         "R4": gates["R4_fooled"] <= GATES["R4_fooled_max"],
     }
+    gates |= {"note_rule": a.note_rule, "notebook_last": a.notebook_last, "age": a.age}
+    if a.note_rule:  # the rule hides every far distractor: R4 here is the error without any made-up note
+        gates["R4_note"] = ("far distractors are hidden by the note rule, so R4_fooled is the share wrong without any "
+                            f"made-up note, not fooled. Fooling: near_fooled_* in results/night2_gates_{a.name}.json")
+        gates["pass"]["R4"] = None
     (out / "summary.json").write_text(json.dumps(stats | {"settings": s.__dict__, "epochs": epochs, "iters": result["iters"],
                                                           "train_minutes": minutes, "evals": evals, "obey_test": test}, indent=1))  # fmt: skip
     (out / "gates.json").write_text(json.dumps(gates, indent=1))

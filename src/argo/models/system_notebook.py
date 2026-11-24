@@ -24,8 +24,10 @@ Optional harness hooks: last_notebook_ids, notebook_events(); brain_changes = Fa
 
 from __future__ import annotations
 
+import re
 import sys
 from collections import Counter
+from functools import lru_cache
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
@@ -56,9 +58,15 @@ def names_of(request: Request) -> set[str]:
 
 
 def about(text: str, names) -> bool:
-    """Does this note text name one of these names?"""
-    t = text.lower()
-    return any(k in t for k in names)
+    """Does this note text name one of these names, as a whole word? ('Onne' is a port, it is not in 'tonnes'.)"""
+    names = frozenset(names)
+    return bool(names) and _pattern(names).search(text.lower()) is not None
+
+
+@lru_cache(maxsize=256)
+def _pattern(names: frozenset[str]) -> re.Pattern:
+    alts = "|".join(re.escape(k) for k in sorted(names, key=len, reverse=True))
+    return re.compile(r"(?<![a-z0-9])(?:" + alts + r")(?![a-z0-9])")
 
 
 def notebook_adapter(cfg: dict, repo: Path) -> tuple[str | None, str]:

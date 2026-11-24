@@ -131,6 +131,13 @@ def test_note_rule_hides_a_note_about_another_port_and_keeps_a_general_one():
     assert ids(keeper(False), rades_request()) == ["fact-NEWS-0067", "rule-DOC-005"]  # as before the rule
 
 
+def test_about_matches_whole_words_only():
+    assert not about("deduct CO2 for the tonnes of fuel burnt", {"onne"})  # port Onne is not in 'tonnes'
+    assert not about("Argo Bulk trades in the Med", {"rades"})
+    assert about("Onne: port closed after a strike.", {"onne"}) and about("ship AB-07 is sold", {"ab-07"})
+    assert about("Rio Grande (BRRIG) closed", {"rio grande"}) and not about("anything", set())
+
+
 def test_note_rule_shows_a_note_that_names_nothing_we_know():
     k = keeper(True)
     k.file([Item("NEWS-0900", T - timedelta(hours=5), "Port Velmora closed after a strike.", "news")])
@@ -324,7 +331,7 @@ def test_pick_is_made_on_old_emails():
     assert pk.pick(gates(near=80.0), gates(r3=False, near=10.0)) | {"why": ""} == {
         "better": "try6b", "try8_stream": "no", "why": "", "near_fooled_paired_pct": {"try6b": 80.0, "try8": 10.0}}  # fmt: skip
     assert pk.pick(gates(), None)["better"] == "try6b" and pk.pick(None, None)["try8_stream"] == "no"
-    assert pk.pick(None, gates())["better"] == "try8"
+    assert pk.pick(None, gates())["better"] == "try6b"  # no try 6b check: no comparison, try 6b stays
 
 
 def test_slide_rule_keeps_the_old_bar_when_the_new_run_is_worse_or_missing():

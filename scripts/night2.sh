@@ -2,7 +2,8 @@
 # The night of 23 to 24 Nov (docs/plans/night-23nov.md): new test-week runs with the quick fixes.
 #
 #   bash scripts/night2.sh            start it; it goes on in the background, also when the terminal closes
-#   bash scripts/night2.sh --inner    the same in the foreground (Claude starts it this way, to see the end)
+#   bash scripts/night2.sh --inner    the same in the foreground, for a terminal you keep open. Never as a Claude
+#                                     background task: when that task or session ends, the night ends with it.
 #   tail -f runs/night2/night.log     watch it
 #
 # Every model job runs through scripts/guard.py, one at a time (CLAUDE.md, memory rules). A step that is done is
