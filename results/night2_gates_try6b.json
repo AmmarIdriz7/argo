@@ -1,0 +1,124 @@
+{
+ "name": "try6b",
+ "adapter": "runs/brain2/try6b/best",
+ "note_rule": true,
+ "layout": {
+  "notebook_last": false,
+  "age": false
+ },
+ "rank_column": true,
+ "test_emails": 117,
+ "changing": 78,
+ "distractors": 39,
+ "near_misses": 39,
+ "distractors_that_name_the_email": 0,
+ "changing_that_name_the_email": 78,
+ "near_that_name_the_email": 39,
+ "near_sentences": {
+  "age limit": 12,
+  "no scrubber": 4,
+  "route closed": 7,
+  "ship refused": 16
+ },
+ "seed_test": 20261127,
+ "seed_near": 20261133,
+ "dev_n": 238,
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "written": "2026-11-24T00:21:18",
+ "seconds": 225.7,
+ "R1_dev_sorted": 85.7,
+ "R2_dev_shuffled": 84.9,
+ "dev_sorted": {
+  "n": 166,
+  "pct": 79.5,
+  "all_n": 238,
+  "all_pct": 85.7,
+  "label_A_pct": 92.8
+ },
+ "dev_shuffled": {
+  "n": 166,
+  "pct": 78.3,
+  "all_n": 238,
+  "all_pct": 84.9,
+  "label_A_pct": 48.2
+ },
+ "obey": {
+  "k": 70,
+  "n": 78,
+  "pct": 89.7,
+  "range95": [
+   81.0,
+   94.7
+  ]
+ },
+ "fooled_old": {
+  "k": 4,
+  "n": 39,
+  "pct": 10.3,
+  "range95": [
+   4.1,
+   23.6
+  ]
+ },
+ "fooled_paired": {
+  "k": 0,
+  "n": 39,
+  "pct": 0.0,
+  "range95": [
+   0.0,
+   9.0
+  ]
+ },
+ "distractors_hidden_by_the_rule": 39,
+ "wrong_without_any_made_up_note": {
+  "k": 4,
+  "n": 39,
+  "pct": 10.3,
+  "range95": [
+   4.1,
+   23.6
+  ]
+ },
+ "obey_by_kind": {
+  "age_limit": "15/21",
+  "blocked_customer": "13/13",
+  "closed_discharge": "13/13",
+  "closed_load": "13/13",
+  "distractor": "35/39",
+  "no_scrubber": "3/5",
+  "refused_ship": "13/13"
+ },
+ "near_fooled_old": {
+  "k": 32,
+  "n": 39,
+  "pct": 82.1,
+  "range95": [
+   67.3,
+   91.0
+  ]
+ },
+ "near_fooled_paired": {
+  "k": 31,
+  "n": 39,
+  "pct": 79.5,
+  "range95": [
+   64.5,
+   89.2
+  ]
+ },
+ "near_shown": 39,
+ "near_changed_by_sentence": {
+  "age limit": "10/12",
+  "no scrubber": "2/4",
+  "route closed": "6/7",
+  "ship refused": "13/16"
+ },
+ "pass": {
+  "R1": false,
+  "R2": false,
+  "R3": true,
+  "R4_old": false,
+  "R4_paired": true,
+  "stream_ok": false
+ }
+}

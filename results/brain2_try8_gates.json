@@ -1,0 +1,80 @@
+{
+ "step": 5596,
+ "adapter": "runs/brain2/try8/best",
+ "R1_dev_sorted": 88.2,
+ "R2_dev_shuffled": 85.3,
+ "R3_obey": 71.8,
+ "R3_n": 78,
+ "R3_range95": [
+  61.0,
+  80.6
+ ],
+ "R4_fooled": 7.7,
+ "R4_n": 39,
+ "R4_range95": [
+  2.7,
+  20.3
+ ],
+ "obey_test_emails": 117,
+ "obey_n_asked": 150,
+ "pick_emails": 30,
+ "obey_by_kind": {
+  "age_limit": "5/21",
+  "blocked_customer": "13/13",
+  "closed_discharge": "13/13",
+  "closed_load": "12/13",
+  "distractor": "36/39",
+  "no_scrubber": "2/5",
+  "refused_ship": "11/13"
+ },
+ "obey_by_kind_range95": {
+  "age_limit": [
+   10.6,
+   45.1
+  ],
+  "blocked_customer": [
+   77.2,
+   100.0
+  ],
+  "closed_discharge": [
+   77.2,
+   100.0
+  ],
+  "closed_load": [
+   66.7,
+   98.6
+  ],
+  "distractor": [
+   79.7,
+   97.3
+  ],
+  "no_scrubber": [
+   11.8,
+   76.9
+  ],
+  "refused_ship": [
+   57.8,
+   95.7
+  ]
+ },
+ "dev_n": 238,
+ "train_minutes": 64.01,
+ "iters": 5598,
+ "pick_rule": "r1r2",
+ "pick_passing_steps": [
+  5596
+ ],
+ "pick_note": "",
+ "label_A_pct_sorted": 89.2,
+ "label_A_pct_shuffled": 39.2,
+ "pass": {
+  "R1": true,
+  "R2": true,
+  "R3": false,
+  "R4": null
+ },
+ "note_rule": true,
+ "notebook_last": true,
+ "age": true,
+ "R4_note": "far distractors are hidden by the note rule, so R4_fooled is the share wrong without any made-up note, not fooled. Fooling: near_fooled_* in results/night2_gates_try8.json"
+}

@@ -53,3 +53,11 @@ Calculator: 76.6 on all test emails (n = 308), 59.8 just after a change (n = 600
 ## One sentence
 
 I expect the fixes to move both bars by a few points, more likely up than down, and I do not expect a clear win over the calculator in both worlds tonight.
+
+## Added at 2026-11-24 02:52:17 PST, before the run: try 8 on the test weeks as an extra
+
+Try 8 passed the table tests (88.2 sorted, 85.3 shuffled) and the far "fooled" test, and it was fooled by 6 of 39 near misses (try 6b: 31 of 39). It failed the note test: 56 of 78 followed (71.8%, range 61.0 to 80.6; bar 80%). By the plan it does not run on the test weeks (step 5 skipped).
+
+What I had seen when I wrote this: step 2 (try 6b with the note rule) collapsed on the test weeks (25.8 just after a change, it said "no ship" on 236 of 277 stream emails), and step 3 (surprises x 10) was not clearly different from before. Because of step 2, I add `ext1-v4a-t8-full` (try 8 with the note rule, configs/ext_t8.yaml) after the planned steps, as an **extra**. It is not the pick of the plan, so it does not feed the slide bar by the rule written before the night; it is reported next to it, marked as extra.
+
+My guess for it is the one above (all test emails 70, range 62 to 78; just after a change 63, range 55 to 71). After seeing step 2 I would now lower the point to 60 just after a change (range 45 to 70): try 8 never saw the general notes (acquisition, carbon cost) or the notes Argo writes from its own corrections in training either.
