@@ -1,0 +1,1 @@
+{"run_id": "b3-dev", "finished": "2026-11-21T09:25:13+00:00", "seconds": 0.3, "quick_top1": {"dev": {"n": 238, "right": 212, "pct": 89.1}}, "scores": "metrics.score_run ok"}

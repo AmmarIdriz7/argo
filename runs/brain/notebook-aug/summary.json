@@ -1,0 +1,139 @@
+{
+ "kind": "notebook",
+ "examples": 1027,
+ "kept": 1027,
+ "dropped_for_length": 0,
+ "longest_tokens": 893,
+ "augment": 300,
+ "oversample": 1,
+ "settings": {
+  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "learning_rate": 2e-05,
+  "num_layers": 8,
+  "max_seq_length": 1024,
+  "rank": 8,
+  "scale": 20.0,
+  "seed": 1120,
+  "save_every": 364,
+  "steps_per_report": 50
+ },
+ "epochs": 2,
+ "iters": 2054,
+ "train_minutes": 22.37,
+ "evals": [
+  {
+   "n": 166,
+   "right": 140,
+   "pct": 84.3,
+   "all_n": 238,
+   "all_pct": 89.1,
+   "automatic": 72,
+   "picks": {
+    "A": 166
+   },
+   "step": 364,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter/step00364",
+   "seconds": 65.3,
+   "obey_n": 14,
+   "obey_pct": 14.3
+  },
+  {
+   "n": 166,
+   "right": 107,
+   "pct": 64.5,
+   "all_n": 238,
+   "all_pct": 75.2,
+   "automatic": 72,
+   "picks": {
+    "A": 120,
+    "N": 46
+   },
+   "step": 728,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter/step00728",
+   "seconds": 64.8,
+   "obey_n": 14,
+   "obey_pct": 71.4
+  },
+  {
+   "n": 166,
+   "right": 94,
+   "pct": 56.6,
+   "all_n": 238,
+   "all_pct": 69.7,
+   "automatic": 72,
+   "picks": {
+    "A": 99,
+    "N": 67
+   },
+   "step": 1092,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter/step01092",
+   "seconds": 64.9,
+   "obey_n": 14,
+   "obey_pct": 92.9
+  },
+  {
+   "n": 166,
+   "right": 127,
+   "pct": 76.5,
+   "all_n": 238,
+   "all_pct": 83.6,
+   "automatic": 72,
+   "picks": {
+    "A": 151,
+    "N": 15
+   },
+   "step": 1456,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter/step01456",
+   "seconds": 65.1,
+   "obey_n": 14,
+   "obey_pct": 57.1
+  },
+  {
+   "n": 166,
+   "right": 138,
+   "pct": 83.1,
+   "all_n": 238,
+   "all_pct": 88.2,
+   "automatic": 72,
+   "picks": {
+    "A": 164,
+    "N": 2
+   },
+   "step": 1820,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter/step01820",
+   "seconds": 64.9,
+   "obey_n": 14,
+   "obey_pct": 35.7
+  },
+  {
+   "n": 166,
+   "right": 140,
+   "pct": 84.3,
+   "all_n": 238,
+   "all_pct": 89.1,
+   "automatic": 72,
+   "picks": {
+    "A": 166
+   },
+   "step": 2054,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter",
+   "seconds": 65.0,
+   "obey_n": 14,
+   "obey_pct": 14.3
+  }
+ ],
+ "best_step": 1820,
+ "best_dev": {
+  "n": 166,
+  "right": 138,
+  "pct": 83.1,
+  "all_n": 238,
+  "all_pct": 88.2,
+  "picks": {
+   "A": 164,
+   "N": 2
+  },
+  "obey_pct": 35.7
+ },
+ "best_adapter": "runs/brain/notebook-aug/best"
+}

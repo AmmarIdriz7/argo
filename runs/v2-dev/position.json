@@ -1,0 +1,30 @@
+{
+ "run_id": "v2-dev",
+ "system": "V2",
+ "shuffled": false,
+ "seed": 20261120,
+ "top1_all": {
+  "n": 238,
+  "right": 212,
+  "top1": 89.1,
+  "top3": 99.6,
+  "too_few": false
+ },
+ "top1_without_automatic": {
+  "n": 166,
+  "right": 140,
+  "top1": 84.3,
+  "top3": 99.4,
+  "too_few": false
+ },
+ "n_non_automatic": 166,
+ "label_A": 100.0,
+ "calc_best": 100.0,
+ "no_ship": 0.0,
+ "chance_A_is_best": 100.0,
+ "shown_position": {
+  "1": 166
+ },
+ "too_few": false,
+ "split": "dev"
+}

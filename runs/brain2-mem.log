@@ -1,0 +1,496 @@
+{"time": "2026-11-21T11:01:02", "available_gb": 6.13, "pressure": 1, "top": [["Google Chrome", 0.65], ["claude.exe", 0.6], ["Google Chrome Helper (Aperitif Renderer)", 0.53], ["claude.exe", 0.5]]}
+{"time": "2026-11-21T11:01:32", "available_gb": 6.12, "pressure": 1, "top": [["Google Chrome", 0.64], ["claude.exe", 0.6], ["claude.exe", 0.52], ["Google Chrome Helper (Aperitif Renderer)", 0.52]]}
+{"time": "2026-11-21T11:02:02", "available_gb": 6.18, "pressure": 1, "top": [["Google Chrome", 0.62], ["claude.exe", 0.6], ["claude.exe", 0.52], ["Google Chrome Helper (Aperitif Renderer)", 0.52]]}
+{"time": "2026-11-21T11:02:32", "available_gb": 6.19, "pressure": 1, "top": [["Google Chrome", 0.62], ["claude.exe", 0.61], ["claude.exe", 0.53], ["Google Chrome Helper (Aperitif Renderer)", 0.52]]}
+{"time": "2026-11-21T11:03:02", "available_gb": 6.15, "pressure": 1, "top": [["Google Chrome", 0.62], ["claude.exe", 0.61], ["claude.exe", 0.53], ["Google Chrome Helper (Aperitif Renderer)", 0.52]]}
+{"time": "2026-11-21T11:03:32", "available_gb": 6.08, "pressure": 1, "top": [["Google Chrome", 0.61], ["claude.exe", 0.61], ["claude.exe", 0.53], ["Google Chrome Helper (Aperitif Renderer)", 0.51]]}
+{"time": "2026-11-21T11:04:02", "available_gb": 6.43, "pressure": 1, "top": [["Google Chrome", 0.53], ["claude.exe", 0.52], ["claude.exe", 0.51], ["Google Chrome Helper (Aperitif Renderer)", 0.49]]}
+{"time": "2026-11-21T11:04:32", "available_gb": 4.31, "pressure": 1, "top": [["Python", 3.0], ["claude.exe", 0.44], ["claude.exe", 0.39], ["Google Chrome", 0.39]]}
+{"time": "2026-11-21T11:05:02", "available_gb": 3.82, "pressure": 1, "top": [["Python", 3.5], ["claude.exe", 0.46], ["claude.exe", 0.4], ["Google Chrome", 0.39]]}
+{"time": "2026-11-21T11:05:32", "available_gb": 4.83, "pressure": 1, "top": [["Python", 2.67], ["claude.exe", 0.46], ["Google Chrome", 0.42], ["claude.exe", 0.4]]}
+{"time": "2026-11-21T11:06:02", "available_gb": 3.83, "pressure": 1, "top": [["Python", 3.6], ["claude.exe", 0.47], ["Google Chrome", 0.42], ["claude.exe", 0.4]]}
+{"time": "2026-11-21T11:06:32", "available_gb": 4.43, "pressure": 1, "top": [["Python", 3.11], ["claude.exe", 0.47], ["Google Chrome", 0.42], ["claude.exe", 0.4]]}
+{"time": "2026-11-21T11:07:02", "available_gb": 4.33, "pressure": 1, "top": [["Python", 3.18], ["claude.exe", 0.49], ["Google Chrome", 0.42], ["claude.exe", 0.4]]}
+{"time": "2026-11-21T11:07:32", "available_gb": 3.98, "pressure": 1, "top": [["Python", 3.51], ["claude.exe", 0.49], ["claude.exe", 0.42], ["Google Chrome", 0.42]]}
+{"time": "2026-11-21T11:08:02", "available_gb": 4.35, "pressure": 1, "top": [["Python", 3.13], ["claude.exe", 0.49], ["claude.exe", 0.46], ["Google Chrome", 0.42]]}
+{"time": "2026-11-21T11:08:32", "available_gb": 3.56, "pressure": 1, "top": [["Python", 3.95], ["claude.exe", 0.49], ["claude.exe", 0.47], ["Google Chrome", 0.42]]}
+{"time": "2026-11-21T11:09:02", "available_gb": 3.85, "pressure": 1, "top": [["Python", 3.66], ["claude.exe", 0.49], ["claude.exe", 0.47], ["Google Chrome", 0.42]]}
+{"time": "2026-11-21T11:09:32", "available_gb": 4.94, "pressure": 1, "top": [["Python", 2.6], ["claude.exe", 0.59], ["claude.exe", 0.49], ["Google Chrome", 0.42]]}
+{"time": "2026-11-21T11:10:02", "available_gb": 4.07, "pressure": 1, "top": [["Python", 3.44], ["claude.exe", 0.59], ["claude.exe", 0.49], ["Google Chrome", 0.42]]}
+{"time": "2026-11-21T11:10:32", "available_gb": 4.05, "pressure": 1, "top": [["Python", 3.52], ["claude.exe", 0.59], ["claude.exe", 0.49], ["Google Chrome", 0.42]]}
+{"time": "2026-11-21T11:11:02", "available_gb": 4.13, "pressure": 1, "top": [["Python", 3.57], ["claude.exe", 0.59], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:11:33", "available_gb": 4.44, "pressure": 1, "top": [["Python", 3.28], ["claude.exe", 0.6], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:12:03", "available_gb": 4.63, "pressure": 1, "top": [["Python", 3.11], ["claude.exe", 0.6], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:12:33", "available_gb": 4.46, "pressure": 1, "top": [["Python", 3.27], ["claude.exe", 0.6], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:13:03", "available_gb": 4.31, "pressure": 1, "top": [["Python", 3.41], ["claude.exe", 0.6], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:13:33", "available_gb": 4.05, "pressure": 1, "top": [["Python", 3.67], ["claude.exe", 0.6], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:14:03", "available_gb": 4.36, "pressure": 1, "top": [["Python", 3.28], ["claude.exe", 0.6], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:14:33", "available_gb": 3.88, "pressure": 1, "top": [["Python", 3.8], ["claude.exe", 0.61], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:15:03", "available_gb": 3.94, "pressure": 1, "top": [["Python", 3.74], ["claude.exe", 0.61], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:15:33", "available_gb": 4.35, "pressure": 1, "top": [["Python", 3.42], ["claude.exe", 0.61], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:16:03", "available_gb": 4.59, "pressure": 1, "top": [["Python", 3.09], ["claude.exe", 0.61], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:16:33", "available_gb": 5.07, "pressure": 1, "top": [["Python", 2.59], ["claude.exe", 0.61], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:17:03", "available_gb": 4.09, "pressure": 1, "top": [["Python", 3.55], ["claude.exe", 0.61], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:17:33", "available_gb": 3.84, "pressure": 1, "top": [["Python", 3.82], ["claude.exe", 0.61], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:18:03", "available_gb": 4.12, "pressure": 1, "top": [["Python", 3.48], ["claude.exe", 0.61], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:18:33", "available_gb": 4.04, "pressure": 1, "top": [["Python", 3.56], ["claude.exe", 0.61], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:19:03", "available_gb": 4.15, "pressure": 1, "top": [["Python", 3.45], ["claude.exe", 0.61], ["claude.exe", 0.48], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:19:33", "available_gb": 4.35, "pressure": 1, "top": [["Python", 3.2], ["claude.exe", 0.61], ["claude.exe", 0.48], ["Google Chrome", 0.42]]}
+{"time": "2026-11-21T11:20:03", "available_gb": 3.87, "pressure": 1, "top": [["Python", 3.62], ["claude.exe", 0.44], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:20:33", "available_gb": 3.77, "pressure": 1, "top": [["Python", 3.82], ["claude.exe", 0.44], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:21:03", "available_gb": 4.19, "pressure": 1, "top": [["Python", 3.4], ["claude.exe", 0.44], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:21:33", "available_gb": 3.93, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.44], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:22:03", "available_gb": 4.14, "pressure": 1, "top": [["Python", 3.47], ["claude.exe", 0.44], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:22:33", "available_gb": 3.92, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.44], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:23:03", "available_gb": 4.01, "pressure": 1, "top": [["Python", 3.62], ["claude.exe", 0.44], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:23:33", "available_gb": 4.08, "pressure": 1, "top": [["Python", 3.55], ["claude.exe", 0.44], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:24:03", "available_gb": 3.84, "pressure": 1, "top": [["Python", 3.8], ["claude.exe", 0.44], ["claude.exe", 0.44], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:24:33", "available_gb": 3.82, "pressure": 1, "top": [["Python", 3.82], ["claude.exe", 0.44], ["claude.exe", 0.44], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:25:03", "available_gb": 4.1, "pressure": 1, "top": [["Python", 3.55], ["claude.exe", 0.44], ["claude.exe", 0.44], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:25:33", "available_gb": 4.01, "pressure": 1, "top": [["Python", 3.61], ["claude.exe", 0.44], ["claude.exe", 0.44], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:26:03", "available_gb": 4.07, "pressure": 1, "top": [["Python", 3.57], ["claude.exe", 0.44], ["claude.exe", 0.44], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:26:33", "available_gb": 3.96, "pressure": 1, "top": [["Python", 3.71], ["claude.exe", 0.44], ["claude.exe", 0.44], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:27:03", "available_gb": 4.12, "pressure": 1, "top": [["Python", 3.54], ["claude.exe", 0.44], ["claude.exe", 0.44], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:27:33", "available_gb": 3.75, "pressure": 1, "top": [["Python", 3.85], ["claude.exe", 0.44], ["claude.exe", 0.44], ["Google Chrome Helper (Aperitif Renderer)", 0.36]]}
+{"time": "2026-11-21T11:28:03", "available_gb": 4.22, "pressure": 1, "top": [["Python", 3.55], ["claude.exe", 0.44], ["claude.exe", 0.44], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:28:33", "available_gb": 4.31, "pressure": 1, "top": [["Python", 3.33], ["claude.exe", 0.47], ["claude.exe", 0.44], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:29:03", "available_gb": 3.9, "pressure": 1, "top": [["Python", 3.69], ["claude.exe", 0.48], ["claude.exe", 0.44], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:29:33", "available_gb": 4.31, "pressure": 1, "top": [["Python", 3.53], ["claude.exe", 0.48], ["claude.exe", 0.44], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:30:03", "available_gb": 3.75, "pressure": 1, "top": [["Python", 3.95], ["claude.exe", 0.48], ["claude.exe", 0.44], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:30:33", "available_gb": 4.44, "pressure": 1, "top": [["Python", 3.46], ["claude.exe", 0.48], ["claude.exe", 0.44], ["Google Chrome", 0.41]]}
+{"time": "2026-11-21T11:31:03", "available_gb": 7.62, "pressure": 1, "top": [["claude.exe", 0.5], ["claude.exe", 0.45], ["Google Chrome", 0.41], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:31:33", "available_gb": 7.58, "pressure": 1, "top": [["claude.exe", 0.53], ["claude.exe", 0.47], ["Google Chrome", 0.41], ["Google Chrome Helper (Aperitif Renderer)", 0.38]]}
+{"time": "2026-11-21T11:32:04", "available_gb": 7.64, "pressure": 1, "top": [["claude.exe", 0.53], ["claude.exe", 0.48], ["Google Chrome", 0.41], ["Google Chrome Helper (Aperitif Renderer)", 0.38]]}
+{"time": "2026-11-21T11:32:34", "available_gb": 7.63, "pressure": 1, "top": [["claude.exe", 0.54], ["claude.exe", 0.48], ["Google Chrome", 0.41], ["Google Chrome Helper (Aperitif Renderer)", 0.38]]}
+{"time": "2026-11-21T11:33:04", "available_gb": 7.4, "pressure": 1, "top": [["claude.exe", 0.54], ["claude.exe", 0.49], ["Google Chrome", 0.41], ["Google Chrome Helper (Aperitif Renderer)", 0.38]]}
+{"time": "2026-11-21T11:33:34", "available_gb": 7.51, "pressure": 1, "top": [["claude.exe", 0.54], ["claude.exe", 0.54], ["Google Chrome", 0.41], ["Google Chrome Helper (Aperitif Renderer)", 0.38]]}
+{"time": "2026-11-21T11:34:04", "available_gb": 3.85, "pressure": 1, "top": [["Python", 3.65], ["claude.exe", 0.5], ["claude.exe", 0.42], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:34:34", "available_gb": 4.29, "pressure": 1, "top": [["Python", 3.24], ["claude.exe", 0.5], ["claude.exe", 0.42], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:35:04", "available_gb": 3.83, "pressure": 1, "top": [["Python", 3.74], ["claude.exe", 0.51], ["claude.exe", 0.42], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:35:34", "available_gb": 4.82, "pressure": 1, "top": [["Python", 2.64], ["claude.exe", 0.51], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:36:04", "available_gb": 3.93, "pressure": 1, "top": [["Python", 3.69], ["claude.exe", 0.51], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:36:34", "available_gb": 4.14, "pressure": 1, "top": [["Python", 3.47], ["claude.exe", 0.51], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:37:04", "available_gb": 4.07, "pressure": 1, "top": [["Python", 3.53], ["claude.exe", 0.51], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:37:34", "available_gb": 4.13, "pressure": 1, "top": [["Python", 3.47], ["claude.exe", 0.51], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:38:04", "available_gb": 4.17, "pressure": 1, "top": [["Python", 3.44], ["claude.exe", 0.51], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:38:34", "available_gb": 4.19, "pressure": 1, "top": [["Python", 3.44], ["claude.exe", 0.51], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:39:04", "available_gb": 3.98, "pressure": 1, "top": [["Python", 3.67], ["claude.exe", 0.51], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:39:34", "available_gb": 4.61, "pressure": 1, "top": [["Python", 2.98], ["claude.exe", 0.51], ["claude.exe", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.37]]}
+{"time": "2026-11-21T11:40:04", "available_gb": 3.8, "pressure": 1, "top": [["Python", 3.62], ["Google Chrome Helper (Aperitif Renderer)", 0.7], ["claude.exe", 0.44], ["Google Chrome", 0.44]]}
+{"time": "2026-11-21T11:40:34", "available_gb": 3.67, "pressure": 1, "top": [["Python", 3.66], ["Google Chrome Helper (Aperitif Renderer)", 0.62], ["Google Chrome Helper (Aperitif)", 0.53], ["Google Chrome", 0.45]]}
+{"time": "2026-11-21T11:41:04", "available_gb": 4.59, "pressure": 1, "top": [["Python", 2.79], ["Google Chrome Helper (Aperitif Renderer)", 0.79], ["Google Chrome Helper (Aperitif)", 0.5], ["Google Chrome", 0.45]]}
+{"time": "2026-11-21T11:41:34", "available_gb": 4.19, "pressure": 1, "top": [["Python", 3.48], ["Google Chrome Helper (Aperitif Renderer)", 0.65], ["Google Chrome", 0.45], ["claude.exe", 0.44]]}
+{"time": "2026-11-21T11:42:04", "available_gb": 4.11, "pressure": 1, "top": [["Python", 3.66], ["Google Chrome Helper (Aperitif Renderer)", 0.65], ["Google Chrome", 0.45], ["claude.exe", 0.44]]}
+{"time": "2026-11-21T11:42:34", "available_gb": 3.82, "pressure": 1, "top": [["Python", 3.77], ["Google Chrome Helper (Aperitif Renderer)", 0.65], ["Google Chrome", 0.45], ["claude.exe", 0.44]]}
+{"time": "2026-11-21T11:43:04", "available_gb": 4.17, "pressure": 1, "top": [["Python", 3.48], ["Google Chrome Helper (Aperitif Renderer)", 0.65], ["Google Chrome", 0.45], ["claude.exe", 0.44]]}
+{"time": "2026-11-21T11:43:34", "available_gb": 4.94, "pressure": 1, "top": [["Python", 2.7], ["Google Chrome Helper (Aperitif Renderer)", 0.55], ["claude.exe", 0.5], ["claude.exe", 0.44]]}
+{"time": "2026-11-21T11:44:04", "available_gb": 4.97, "pressure": 1, "top": [["Python", 2.83], ["Google Chrome Helper (Aperitif Renderer)", 0.55], ["claude.exe", 0.5], ["claude.exe", 0.44]]}
+{"time": "2026-11-21T11:44:34", "available_gb": 5.04, "pressure": 1, "top": [["Python", 2.65], ["Google Chrome Helper (Aperitif Renderer)", 0.55], ["claude.exe", 0.5], ["claude.exe", 0.45]]}
+{"time": "2026-11-21T11:45:04", "available_gb": 4.73, "pressure": 1, "top": [["Python", 3.02], ["Google Chrome Helper (Aperitif Renderer)", 0.56], ["claude.exe", 0.5], ["claude.exe", 0.45]]}
+{"time": "2026-11-21T11:45:34", "available_gb": 3.89, "pressure": 1, "top": [["Python", 3.66], ["Google Chrome Helper (Aperitif Renderer)", 0.55], ["claude.exe", 0.5], ["claude.exe", 0.47]]}
+{"time": "2026-11-21T11:46:04", "available_gb": 4.19, "pressure": 1, "top": [["Python", 3.4], ["claude.exe", 0.53], ["Google Chrome Helper (Aperitif Renderer)", 0.52], ["claude.exe", 0.5]]}
+{"time": "2026-11-21T11:46:34", "available_gb": 4.04, "pressure": 1, "top": [["Python", 3.44], ["claude.exe", 0.54], ["Google Chrome Helper (Aperitif Renderer)", 0.51], ["claude.exe", 0.49]]}
+{"time": "2026-11-21T11:47:04", "available_gb": 4.31, "pressure": 1, "top": [["Python", 3.33], ["claude.exe", 0.56], ["Google Chrome Helper (Aperitif Renderer)", 0.51], ["claude.exe", 0.5]]}
+{"time": "2026-11-21T11:47:34", "available_gb": 4.11, "pressure": 1, "top": [["Python", 3.46], ["claude.exe", 0.56], ["claude.exe", 0.5], ["Google Chrome Helper (Aperitif Renderer)", 0.48]]}
+{"time": "2026-11-21T11:48:04", "available_gb": 3.83, "pressure": 1, "top": [["Python", 3.8], ["claude.exe", 0.56], ["claude.exe", 0.5], ["Google Chrome Helper (Aperitif Renderer)", 0.47]]}
+{"time": "2026-11-21T11:48:34", "available_gb": 4.06, "pressure": 1, "top": [["Python", 3.59], ["claude.exe", 0.56], ["claude.exe", 0.51], ["Google Chrome Helper (Aperitif Renderer)", 0.47]]}
+{"time": "2026-11-21T11:49:04", "available_gb": 3.86, "pressure": 1, "top": [["Python", 3.77], ["claude.exe", 0.56], ["claude.exe", 0.51], ["Google Chrome Helper (Aperitif Renderer)", 0.48]]}
+{"time": "2026-11-21T11:49:34", "available_gb": 4.58, "pressure": 1, "top": [["Python", 3.17], ["claude.exe", 0.56], ["claude.exe", 0.51], ["Google Chrome Helper (Aperitif Renderer)", 0.48]]}
+{"time": "2026-11-21T11:50:04", "available_gb": 3.92, "pressure": 1, "top": [["Python", 3.7], ["Google Chrome Helper (Aperitif Renderer)", 0.5], ["claude.exe", 0.39], ["claude.exe", 0.38]]}
+{"time": "2026-11-21T11:50:34", "available_gb": 4.25, "pressure": 1, "top": [["Python", 3.29], ["Google Chrome Helper (Aperitif Renderer)", 0.5], ["claude.exe", 0.39], ["claude.exe", 0.39]]}
+{"time": "2026-11-21T11:51:04", "available_gb": 4.01, "pressure": 1, "top": [["Python", 3.6], ["Google Chrome Helper (Aperitif Renderer)", 0.5], ["claude.exe", 0.4], ["claude.exe", 0.4]]}
+{"time": "2026-11-21T11:51:34", "available_gb": 4.18, "pressure": 1, "top": [["Python", 3.48], ["Google Chrome Helper (Aperitif Renderer)", 0.5], ["claude.exe", 0.4], ["claude.exe", 0.4]]}
+{"time": "2026-11-21T11:52:04", "available_gb": 4.22, "pressure": 1, "top": [["Python", 3.45], ["Google Chrome Helper (Aperitif Renderer)", 0.5], ["claude.exe", 0.41], ["claude.exe", 0.4]]}
+{"time": "2026-11-21T11:52:34", "available_gb": 3.87, "pressure": 1, "top": [["Python", 3.82], ["Google Chrome Helper (Aperitif Renderer)", 0.5], ["claude.exe", 0.46], ["claude.exe", 0.43]]}
+{"time": "2026-11-21T11:53:05", "available_gb": 4.18, "pressure": 1, "top": [["Python", 3.55], ["claude.exe", 0.52], ["Google Chrome Helper (Aperitif Renderer)", 0.5], ["claude.exe", 0.43]]}
+{"time": "2026-11-21T11:53:35", "available_gb": 4.23, "pressure": 1, "top": [["Python", 3.56], ["claude.exe", 0.53], ["Google Chrome Helper (Aperitif Renderer)", 0.5], ["claude.exe", 0.43]]}
+{"time": "2026-11-21T11:54:05", "available_gb": 4.32, "pressure": 1, "top": [["Python", 3.43], ["claude.exe", 0.53], ["Google Chrome Helper (Aperitif Renderer)", 0.5], ["claude.exe", 0.43]]}
+{"time": "2026-11-21T11:54:35", "available_gb": 5.13, "pressure": 1, "top": [["Python", 3.76], ["claude.exe", 0.53], ["claude.exe", 0.42], ["claude.exe", 0.4]]}
+{"time": "2026-11-21T11:55:05", "available_gb": 5.06, "pressure": 1, "top": [["Python", 3.8], ["claude.exe", 0.53], ["claude.exe", 0.45], ["claude.exe", 0.4]]}
+{"time": "2026-11-21T11:55:35", "available_gb": 5.2, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.53], ["claude.exe", 0.5], ["claude.exe", 0.4]]}
+{"time": "2026-11-21T11:56:05", "available_gb": 4.82, "pressure": 1, "top": [["Python", 3.44], ["claude.exe", 0.53], ["claude.exe", 0.5], ["claude.exe", 0.42]]}
+{"time": "2026-11-21T11:56:35", "available_gb": 4.92, "pressure": 1, "top": [["Python", 3.61], ["claude.exe", 0.56], ["claude.exe", 0.5], ["claude.exe", 0.42]]}
+{"time": "2026-11-21T11:57:05", "available_gb": 4.18, "pressure": 1, "top": [["Python", 3.76], ["claude.exe", 0.56], ["claude.exe", 0.5], ["claude.exe", 0.43]]}
+{"time": "2026-11-21T11:57:35", "available_gb": 4.29, "pressure": 1, "top": [["Python", 3.54], ["claude.exe", 0.56], ["claude.exe", 0.5], ["claude.exe", 0.43]]}
+{"time": "2026-11-21T11:58:05", "available_gb": 4.24, "pressure": 1, "top": [["Python", 3.66], ["claude.exe", 0.56], ["claude.exe", 0.5], ["claude.exe", 0.43]]}
+{"time": "2026-11-21T11:58:35", "available_gb": 4.41, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.56], ["claude.exe", 0.51], ["claude.exe", 0.43]]}
+{"time": "2026-11-21T11:59:05", "available_gb": 4.44, "pressure": 1, "top": [["Python", 3.72], ["claude.exe", 0.56], ["claude.exe", 0.51], ["claude.exe", 0.43]]}
+{"time": "2026-11-21T11:59:35", "available_gb": 4.75, "pressure": 1, "top": [["Python", 3.4], ["claude.exe", 0.56], ["claude.exe", 0.51], ["claude.exe", 0.43]]}
+{"time": "2026-11-21T12:00:05", "available_gb": 4.48, "pressure": 1, "top": [["Python", 3.53], ["claude.exe", 0.55], ["claude.exe", 0.49], ["claude.exe", 0.42]]}
+{"time": "2026-11-21T12:00:35", "available_gb": 4.52, "pressure": 1, "top": [["Python", 3.51], ["claude.exe", 0.55], ["claude.exe", 0.49], ["claude.exe", 0.42]]}
+{"time": "2026-11-21T12:01:05", "available_gb": 7.29, "pressure": 1, "top": [["Google Chrome", 0.55], ["Google Chrome Helper (Aperitif)", 0.42], ["claude.exe", 0.41], ["claude.exe", 0.41]]}
+{"time": "2026-11-21T12:01:35", "available_gb": 5.01, "pressure": 1, "top": [["Python", 2.64], ["Google Chrome Helper (Aperitif Renderer)", 0.82], ["Google Chrome", 0.43], ["Google Chrome Helper (Aperitif)", 0.39]]}
+{"time": "2026-11-21T12:02:05", "available_gb": 3.85, "pressure": 1, "top": [["Python", 3.26], ["Google Chrome Helper (Aperitif Renderer)", 0.79], ["Google Chrome Helper (Aperitif Renderer)", 0.71], ["Google Chrome Helper (Aperitif)", 0.58]]}
+{"time": "2026-11-21T12:02:35", "available_gb": 4.27, "pressure": 1, "top": [["Python", 2.64], ["Google Chrome Helper (Aperitif Renderer)", 0.73], ["Google Chrome Helper (Aperitif Renderer)", 0.72], ["Google Chrome Helper (Aperitif)", 0.64]]}
+{"time": "2026-11-21T12:03:05", "available_gb": 3.52, "pressure": 1, "top": [["Python", 3.47], ["Google Chrome Helper (Aperitif Renderer)", 0.71], ["Google Chrome Helper (Aperitif)", 0.61], ["Google Chrome Helper (Aperitif Renderer)", 0.53]]}
+{"time": "2026-11-21T12:03:35", "available_gb": 4.23, "pressure": 1, "top": [["Python", 2.72], ["Google Chrome Helper (Aperitif Renderer)", 0.77], ["Google Chrome Helper (Aperitif)", 0.6], ["Google Chrome Helper (Aperitif Renderer)", 0.51]]}
+{"time": "2026-11-21T12:04:05", "available_gb": 4.22, "pressure": 1, "top": [["Python", 2.64], ["Google Chrome Helper (Aperitif)", 0.87], ["Google Chrome Helper (Aperitif Renderer)", 0.79], ["Google Chrome", 0.44]]}
+{"time": "2026-11-21T12:04:35", "available_gb": 3.49, "pressure": 1, "top": [["Python", 3.67], ["Google Chrome Helper (Aperitif Renderer)", 0.74], ["Google Chrome Helper (Aperitif)", 0.48], ["Google Chrome", 0.43]]}
+{"time": "2026-11-21T12:05:05", "available_gb": 3.76, "pressure": 1, "top": [["Python", 2.64], ["Google Chrome Helper (Aperitif Renderer)", 0.74], ["WhatsApp", 0.52], ["Google Chrome Helper (Aperitif)", 0.44]]}
+{"time": "2026-11-21T12:05:35", "available_gb": 3.5, "pressure": 1, "top": [["Python", 3.29], ["Google Chrome Helper (Aperitif Renderer)", 0.73], ["WhatsApp", 0.5], ["Google Chrome Helper (Aperitif)", 0.43]]}
+{"time": "2026-11-21T12:06:05", "available_gb": 2.98, "pressure": 1, "top": [["Python", 3.77], ["Google Chrome Helper (Aperitif Renderer)", 0.73], ["Google Chrome Helper (Aperitif)", 0.43], ["claude.exe", 0.37]]}
+{"time": "2026-11-21T12:06:35", "available_gb": 2.97, "pressure": 1, "top": [["Python", 3.73], ["Google Chrome Helper (Aperitif Renderer)", 0.71], ["Google Chrome Helper (Aperitif)", 0.43], ["claude.exe", 0.36]]}
+{"time": "2026-11-21T12:07:05", "available_gb": 4.44, "pressure": 1, "top": [["Python", 2.61], ["Google Chrome Helper (Aperitif Renderer)", 0.72], ["Google Chrome Helper (Aperitif)", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.4]]}
+{"time": "2026-11-21T12:07:35", "available_gb": 3.29, "pressure": 1, "top": [["Python", 3.77], ["Google Chrome Helper (Aperitif Renderer)", 0.7], ["Google Chrome Helper (Aperitif)", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.4]]}
+{"time": "2026-11-21T12:08:05", "available_gb": 3.49, "pressure": 1, "top": [["Python", 3.67], ["Google Chrome Helper (Aperitif Renderer)", 0.7], ["Google Chrome Helper (Aperitif)", 0.43], ["Google Chrome Helper (Aperitif Renderer)", 0.4]]}
+{"time": "2026-11-21T12:08:35", "available_gb": 5.92, "pressure": 1, "top": [["Python", 2.56], ["claude.exe", 0.37], ["Google Chrome", 0.35], ["claude.exe", 0.33]]}
+{"time": "2026-11-21T12:09:05", "available_gb": 5.67, "pressure": 1, "top": [["Python", 2.99], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.33]]}
+{"time": "2026-11-21T12:09:35", "available_gb": 6.07, "pressure": 1, "top": [["Python", 2.63], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.33]]}
+{"time": "2026-11-21T12:10:05", "available_gb": 6.12, "pressure": 1, "top": [["Python", 2.55], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:10:35", "available_gb": 4.64, "pressure": 1, "top": [["Python", 3.97], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:11:05", "available_gb": 4.94, "pressure": 1, "top": [["Python", 3.47], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:11:35", "available_gb": 4.69, "pressure": 1, "top": [["Python", 3.73], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:12:05", "available_gb": 5.77, "pressure": 1, "top": [["Python", 2.61], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:12:35", "available_gb": 4.67, "pressure": 1, "top": [["Python", 3.72], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:13:05", "available_gb": 4.76, "pressure": 1, "top": [["Python", 3.67], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:13:35", "available_gb": 5.11, "pressure": 1, "top": [["Python", 3.26], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:14:05", "available_gb": 5.11, "pressure": 1, "top": [["Python", 3.26], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:14:35", "available_gb": 4.85, "pressure": 1, "top": [["Python", 3.51], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:15:05", "available_gb": 5.51, "pressure": 1, "top": [["Python", 2.81], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:15:36", "available_gb": 5.69, "pressure": 1, "top": [["Python", 2.67], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:16:06", "available_gb": 5.75, "pressure": 1, "top": [["Python", 2.61], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:16:36", "available_gb": 5.17, "pressure": 1, "top": [["Python", 3.1], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:17:06", "available_gb": 4.62, "pressure": 1, "top": [["Python", 3.66], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:17:36", "available_gb": 5.49, "pressure": 1, "top": [["Python", 2.76], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:18:06", "available_gb": 4.66, "pressure": 1, "top": [["Python", 3.58], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:18:36", "available_gb": 4.69, "pressure": 1, "top": [["Python", 3.54], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:19:06", "available_gb": 4.57, "pressure": 1, "top": [["Python", 3.66], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:19:36", "available_gb": 5.59, "pressure": 1, "top": [["Python", 2.64], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:20:06", "available_gb": 4.38, "pressure": 1, "top": [["Python", 3.84], ["claude.exe", 0.37], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:20:36", "available_gb": 5.55, "pressure": 1, "top": [["Python", 2.68], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:21:06", "available_gb": 4.55, "pressure": 1, "top": [["Python", 3.67], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:21:36", "available_gb": 5.41, "pressure": 1, "top": [["Python", 2.8], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:22:06", "available_gb": 4.68, "pressure": 1, "top": [["Python", 3.53], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:22:36", "available_gb": 4.26, "pressure": 1, "top": [["Python", 3.93], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:23:06", "available_gb": 4.67, "pressure": 1, "top": [["Python", 3.53], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:23:36", "available_gb": 4.59, "pressure": 1, "top": [["Python", 3.61], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:24:06", "available_gb": 4.37, "pressure": 1, "top": [["Python", 3.81], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:24:36", "available_gb": 5.0, "pressure": 1, "top": [["Python", 3.19], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:25:06", "available_gb": 4.63, "pressure": 1, "top": [["Python", 3.55], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:25:36", "available_gb": 5.32, "pressure": 1, "top": [["Python", 2.87], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:26:06", "available_gb": 4.41, "pressure": 1, "top": [["Python", 3.78], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:26:36", "available_gb": 4.93, "pressure": 1, "top": [["Python", 3.24], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:27:06", "available_gb": 4.71, "pressure": 1, "top": [["Python", 3.48], ["claude.exe", 0.38], ["Google Chrome", 0.36], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:27:36", "available_gb": 5.44, "pressure": 1, "top": [["Python", 2.69], ["claude.exe", 0.38], ["Google Chrome", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:28:06", "available_gb": 4.61, "pressure": 1, "top": [["Python", 3.53], ["claude.exe", 0.38], ["Google Chrome", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:28:36", "available_gb": 5.29, "pressure": 1, "top": [["Python", 2.99], ["claude.exe", 0.38], ["Google Chrome", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:29:06", "available_gb": 5.0, "pressure": 1, "top": [["Python", 3.17], ["claude.exe", 0.38], ["Google Chrome", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:29:36", "available_gb": 4.31, "pressure": 1, "top": [["Python", 3.86], ["claude.exe", 0.38], ["Google Chrome", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:30:06", "available_gb": 4.92, "pressure": 1, "top": [["Python", 3.25], ["claude.exe", 0.38], ["Google Chrome", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:30:36", "available_gb": 4.48, "pressure": 1, "top": [["Python", 3.69], ["claude.exe", 0.39], ["Google Chrome", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:31:06", "available_gb": 4.79, "pressure": 1, "top": [["Python", 3.36], ["claude.exe", 0.39], ["Google Chrome", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:31:36", "available_gb": 5.08, "pressure": 1, "top": [["Python", 2.89], ["claude.exe", 0.39], ["Google Chrome", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:32:06", "available_gb": 4.46, "pressure": 1, "top": [["Python", 3.51], ["claude.exe", 0.39], ["Google Chrome", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:32:36", "available_gb": 4.34, "pressure": 1, "top": [["Python", 3.63], ["claude.exe", 0.39], ["Google Chrome", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:33:06", "available_gb": 4.08, "pressure": 1, "top": [["Python", 3.85], ["claude.exe", 0.39], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:33:36", "available_gb": 4.04, "pressure": 1, "top": [["Python", 3.86], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:34:06", "available_gb": 4.34, "pressure": 1, "top": [["Python", 3.56], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:34:36", "available_gb": 4.13, "pressure": 1, "top": [["Python", 3.8], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:35:06", "available_gb": 4.36, "pressure": 1, "top": [["Python", 3.62], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:35:36", "available_gb": 4.25, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:36:06", "available_gb": 4.15, "pressure": 1, "top": [["Python", 3.78], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:36:37", "available_gb": 4.11, "pressure": 1, "top": [["Python", 3.84], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:37:07", "available_gb": 3.91, "pressure": 1, "top": [["Python", 4.0], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:37:37", "available_gb": 4.35, "pressure": 1, "top": [["Python", 3.55], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:38:07", "available_gb": 4.62, "pressure": 1, "top": [["Python", 3.27], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:38:37", "available_gb": 4.35, "pressure": 1, "top": [["Python", 3.55], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:39:07", "available_gb": 4.12, "pressure": 1, "top": [["Python", 3.86], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:39:37", "available_gb": 4.37, "pressure": 1, "top": [["Python", 3.62], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:40:07", "available_gb": 4.12, "pressure": 1, "top": [["Python", 3.76], ["claude.exe", 0.44], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:40:37", "available_gb": 4.35, "pressure": 1, "top": [["Python", 3.61], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:41:07", "available_gb": 4.28, "pressure": 1, "top": [["Python", 3.66], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:41:37", "available_gb": 4.21, "pressure": 1, "top": [["Python", 3.69], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:42:07", "available_gb": 4.4, "pressure": 1, "top": [["Python", 3.51], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:42:37", "available_gb": 4.51, "pressure": 1, "top": [["Python", 3.41], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:43:07", "available_gb": 4.41, "pressure": 1, "top": [["Python", 3.59], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:43:37", "available_gb": 4.22, "pressure": 1, "top": [["Python", 3.71], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:44:07", "available_gb": 4.32, "pressure": 1, "top": [["Python", 3.62], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:44:37", "available_gb": 3.99, "pressure": 1, "top": [["Python", 3.92], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:45:07", "available_gb": 4.22, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:45:37", "available_gb": 4.4, "pressure": 1, "top": [["Python", 3.53], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:46:07", "available_gb": 4.18, "pressure": 1, "top": [["Python", 3.81], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:46:37", "available_gb": 4.21, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:47:07", "available_gb": 4.32, "pressure": 1, "top": [["Python", 3.61], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:47:37", "available_gb": 4.15, "pressure": 1, "top": [["Python", 3.79], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:48:07", "available_gb": 4.38, "pressure": 1, "top": [["Python", 3.56], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:48:37", "available_gb": 4.23, "pressure": 1, "top": [["Python", 3.71], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:49:07", "available_gb": 4.23, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:49:37", "available_gb": 4.32, "pressure": 1, "top": [["Python", 3.62], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:50:07", "available_gb": 4.37, "pressure": 1, "top": [["Python", 3.58], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:50:37", "available_gb": 4.21, "pressure": 1, "top": [["Python", 3.72], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:51:07", "available_gb": 4.23, "pressure": 1, "top": [["Python", 3.71], ["claude.exe", 0.44], ["claude.exe", 0.35], ["Google Chrome", 0.35]]}
+{"time": "2026-11-21T12:51:37", "available_gb": 7.69, "pressure": 1, "top": [["claude.exe", 0.48], ["claude.exe", 0.35], ["Google Chrome", 0.35], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T12:52:07", "available_gb": 5.14, "pressure": 1, "top": [["Python", 2.63], ["claude.exe", 0.47], ["claude.exe", 0.34], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:52:37", "available_gb": 4.2, "pressure": 1, "top": [["Python", 3.64], ["claude.exe", 0.47], ["claude.exe", 0.34], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:53:07", "available_gb": 4.48, "pressure": 1, "top": [["Python", 3.37], ["claude.exe", 0.47], ["claude.exe", 0.34], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:53:37", "available_gb": 4.57, "pressure": 1, "top": [["Python", 3.28], ["claude.exe", 0.47], ["claude.exe", 0.34], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:54:07", "available_gb": 4.8, "pressure": 1, "top": [["Python", 3.05], ["claude.exe", 0.48], ["claude.exe", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:54:37", "available_gb": 3.98, "pressure": 1, "top": [["Python", 3.86], ["claude.exe", 0.48], ["claude.exe", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:55:07", "available_gb": 5.18, "pressure": 1, "top": [["Python", 2.66], ["claude.exe", 0.48], ["claude.exe", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:55:37", "available_gb": 5.11, "pressure": 1, "top": [["Python", 2.73], ["claude.exe", 0.48], ["claude.exe", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:56:07", "available_gb": 4.58, "pressure": 1, "top": [["Python", 3.24], ["claude.exe", 0.48], ["claude.exe", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:56:37", "available_gb": 3.95, "pressure": 1, "top": [["Python", 3.91], ["claude.exe", 0.48], ["claude.exe", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:57:08", "available_gb": 5.23, "pressure": 1, "top": [["Python", 2.62], ["claude.exe", 0.48], ["claude.exe", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:57:38", "available_gb": 4.61, "pressure": 1, "top": [["Python", 3.23], ["claude.exe", 0.48], ["claude.exe", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:58:08", "available_gb": 4.19, "pressure": 1, "top": [["Python", 3.65], ["claude.exe", 0.48], ["claude.exe", 0.35], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:58:38", "available_gb": 5.11, "pressure": 1, "top": [["Python", 2.75], ["claude.exe", 0.48], ["claude.exe", 0.38], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:59:08", "available_gb": 4.33, "pressure": 1, "top": [["Python", 3.54], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T12:59:38", "available_gb": 4.21, "pressure": 1, "top": [["Python", 3.67], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:00:08", "available_gb": 3.99, "pressure": 1, "top": [["Python", 3.88], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:00:38", "available_gb": 4.1, "pressure": 1, "top": [["Python", 3.77], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:01:08", "available_gb": 3.97, "pressure": 1, "top": [["Python", 3.9], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:01:38", "available_gb": 5.02, "pressure": 1, "top": [["Python", 2.83], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:02:08", "available_gb": 4.17, "pressure": 1, "top": [["Python", 3.71], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:02:38", "available_gb": 5.08, "pressure": 1, "top": [["Python", 2.8], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:03:08", "available_gb": 5.33, "pressure": 1, "top": [["Python", 2.56], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:03:38", "available_gb": 5.18, "pressure": 1, "top": [["Python", 2.7], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:04:08", "available_gb": 4.07, "pressure": 1, "top": [["Python", 3.8], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:04:38", "available_gb": 4.2, "pressure": 1, "top": [["Python", 3.67], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:05:08", "available_gb": 4.2, "pressure": 1, "top": [["Python", 3.69], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:05:38", "available_gb": 5.26, "pressure": 1, "top": [["Python", 2.61], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:06:08", "available_gb": 4.31, "pressure": 1, "top": [["Python", 3.56], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:06:38", "available_gb": 4.44, "pressure": 1, "top": [["Python", 3.49], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:07:08", "available_gb": 4.35, "pressure": 1, "top": [["Python", 3.52], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:07:38", "available_gb": 4.01, "pressure": 1, "top": [["Python", 3.86], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:08:08", "available_gb": 5.09, "pressure": 1, "top": [["Python", 2.79], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:08:38", "available_gb": 4.39, "pressure": 1, "top": [["Python", 3.52], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:09:08", "available_gb": 5.33, "pressure": 1, "top": [["Python", 2.57], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:09:38", "available_gb": 5.15, "pressure": 1, "top": [["Python", 2.74], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:10:08", "available_gb": 4.11, "pressure": 1, "top": [["Python", 3.8], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:10:38", "available_gb": 5.24, "pressure": 1, "top": [["Python", 2.68], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:11:08", "available_gb": 5.16, "pressure": 1, "top": [["Python", 2.74], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:11:38", "available_gb": 5.28, "pressure": 1, "top": [["Python", 2.61], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:12:08", "available_gb": 4.22, "pressure": 1, "top": [["Python", 3.69], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:12:38", "available_gb": 3.91, "pressure": 1, "top": [["Python", 3.97], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:13:08", "available_gb": 4.7, "pressure": 1, "top": [["Python", 3.19], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:13:38", "available_gb": 4.24, "pressure": 1, "top": [["Python", 3.65], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:14:08", "available_gb": 4.59, "pressure": 1, "top": [["Python", 3.31], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:14:38", "available_gb": 4.17, "pressure": 1, "top": [["Python", 3.73], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:15:08", "available_gb": 4.17, "pressure": 1, "top": [["Python", 3.72], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:15:38", "available_gb": 4.27, "pressure": 1, "top": [["Python", 3.63], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:16:08", "available_gb": 4.38, "pressure": 1, "top": [["Python", 3.52], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:16:38", "available_gb": 5.33, "pressure": 1, "top": [["Python", 2.57], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:17:08", "available_gb": 4.07, "pressure": 1, "top": [["Python", 3.88], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:17:38", "available_gb": 4.85, "pressure": 1, "top": [["Python", 3.05], ["claude.exe", 0.48], ["claude.exe", 0.39], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:18:08", "available_gb": 4.88, "pressure": 1, "top": [["Python", 3.04], ["claude.exe", 0.48], ["claude.exe", 0.4], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:18:39", "available_gb": 3.98, "pressure": 1, "top": [["Python", 3.93], ["claude.exe", 0.48], ["claude.exe", 0.4], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:19:09", "available_gb": 5.23, "pressure": 1, "top": [["Python", 2.69], ["claude.exe", 0.48], ["claude.exe", 0.4], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:19:39", "available_gb": 5.18, "pressure": 1, "top": [["Python", 2.71], ["claude.exe", 0.48], ["claude.exe", 0.4], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:20:09", "available_gb": 4.04, "pressure": 1, "top": [["Python", 3.86], ["claude.exe", 0.48], ["claude.exe", 0.4], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:20:39", "available_gb": 5.14, "pressure": 1, "top": [["Python", 2.76], ["claude.exe", 0.48], ["claude.exe", 0.4], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:21:09", "available_gb": 4.18, "pressure": 1, "top": [["Python", 3.73], ["claude.exe", 0.48], ["claude.exe", 0.4], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:21:39", "available_gb": 5.24, "pressure": 1, "top": [["Python", 2.67], ["claude.exe", 0.48], ["claude.exe", 0.4], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:22:09", "available_gb": 5.25, "pressure": 1, "top": [["Python", 2.68], ["claude.exe", 0.49], ["claude.exe", 0.4], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:22:39", "available_gb": 5.21, "pressure": 1, "top": [["Python", 2.7], ["claude.exe", 0.49], ["claude.exe", 0.43], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:23:09", "available_gb": 4.4, "pressure": 1, "top": [["Python", 3.53], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:23:39", "available_gb": 4.04, "pressure": 1, "top": [["Python", 3.91], ["claude.exe", 0.49], ["claude.exe", 0.45], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:24:09", "available_gb": 5.23, "pressure": 1, "top": [["Python", 2.7], ["claude.exe", 0.49], ["claude.exe", 0.46], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:24:39", "available_gb": 4.43, "pressure": 1, "top": [["Python", 3.5], ["claude.exe", 0.49], ["claude.exe", 0.46], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:25:09", "available_gb": 4.56, "pressure": 1, "top": [["Python", 3.38], ["claude.exe", 0.49], ["claude.exe", 0.46], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:25:39", "available_gb": 4.65, "pressure": 1, "top": [["Python", 3.28], ["claude.exe", 0.49], ["claude.exe", 0.46], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:26:09", "available_gb": 4.27, "pressure": 1, "top": [["Python", 3.65], ["claude.exe", 0.49], ["claude.exe", 0.46], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:26:39", "available_gb": 4.14, "pressure": 1, "top": [["Python", 3.78], ["claude.exe", 0.49], ["claude.exe", 0.46], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:27:09", "available_gb": 5.28, "pressure": 1, "top": [["Python", 2.64], ["claude.exe", 0.49], ["claude.exe", 0.46], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:27:39", "available_gb": 5.15, "pressure": 1, "top": [["Python", 2.74], ["claude.exe", 0.49], ["claude.exe", 0.46], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:28:09", "available_gb": 5.37, "pressure": 1, "top": [["Python", 2.58], ["claude.exe", 0.49], ["claude.exe", 0.46], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:28:39", "available_gb": 4.57, "pressure": 1, "top": [["Python", 3.38], ["claude.exe", 0.49], ["claude.exe", 0.47], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:29:09", "available_gb": 4.16, "pressure": 1, "top": [["Python", 3.78], ["claude.exe", 0.49], ["claude.exe", 0.47], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:29:39", "available_gb": 4.01, "pressure": 1, "top": [["Python", 3.93], ["claude.exe", 0.49], ["claude.exe", 0.47], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:30:09", "available_gb": 4.39, "pressure": 1, "top": [["Python", 3.58], ["claude.exe", 0.47], ["claude.exe", 0.47], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:30:39", "available_gb": 4.22, "pressure": 1, "top": [["Python", 3.76], ["claude.exe", 0.49], ["claude.exe", 0.47], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:31:09", "available_gb": 4.14, "pressure": 1, "top": [["Python", 3.83], ["claude.exe", 0.49], ["claude.exe", 0.47], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:31:39", "available_gb": 4.11, "pressure": 1, "top": [["Python", 3.86], ["claude.exe", 0.49], ["claude.exe", 0.47], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:32:09", "available_gb": 4.4, "pressure": 1, "top": [["Python", 3.58], ["claude.exe", 0.49], ["claude.exe", 0.47], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:32:39", "available_gb": 4.38, "pressure": 1, "top": [["Python", 3.62], ["claude.exe", 0.49], ["claude.exe", 0.47], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:33:09", "available_gb": 4.35, "pressure": 1, "top": [["Python", 3.61], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:33:39", "available_gb": 4.26, "pressure": 1, "top": [["Python", 3.71], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.34]]}
+{"time": "2026-11-21T13:34:09", "available_gb": 4.54, "pressure": 1, "top": [["Python", 3.43], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:34:39", "available_gb": 4.31, "pressure": 1, "top": [["Python", 3.65], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:35:09", "available_gb": 4.2, "pressure": 1, "top": [["Python", 3.77], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:35:39", "available_gb": 4.41, "pressure": 1, "top": [["Python", 3.57], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:36:09", "available_gb": 4.33, "pressure": 1, "top": [["Python", 3.65], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:36:39", "available_gb": 4.22, "pressure": 1, "top": [["Python", 3.75], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:37:09", "available_gb": 4.27, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:37:39", "available_gb": 4.24, "pressure": 1, "top": [["Python", 3.85], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:38:09", "available_gb": 4.22, "pressure": 1, "top": [["Python", 3.76], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:38:39", "available_gb": 4.38, "pressure": 1, "top": [["Python", 3.59], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:39:09", "available_gb": 4.11, "pressure": 1, "top": [["Python", 3.85], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:39:39", "available_gb": 4.22, "pressure": 1, "top": [["Python", 3.76], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:40:10", "available_gb": 4.26, "pressure": 1, "top": [["Python", 3.72], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:40:40", "available_gb": 4.15, "pressure": 1, "top": [["Python", 3.82], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:41:10", "available_gb": 4.32, "pressure": 1, "top": [["Python", 3.65], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:41:40", "available_gb": 4.39, "pressure": 1, "top": [["Python", 3.58], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:42:10", "available_gb": 4.5, "pressure": 1, "top": [["Python", 3.48], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:42:40", "available_gb": 4.38, "pressure": 1, "top": [["Python", 3.59], ["claude.exe", 0.5], ["claude.exe", 0.47], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:43:10", "available_gb": 4.4, "pressure": 1, "top": [["Python", 3.45], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:43:40", "available_gb": 5.12, "pressure": 1, "top": [["Python", 2.74], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:44:10", "available_gb": 4.43, "pressure": 1, "top": [["Python", 3.48], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:44:40", "available_gb": 5.23, "pressure": 1, "top": [["Python", 2.67], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:45:10", "available_gb": 4.28, "pressure": 1, "top": [["Python", 3.62], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:45:40", "available_gb": 4.1, "pressure": 1, "top": [["Python", 3.79], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:46:10", "available_gb": 4.87, "pressure": 1, "top": [["Python", 3.04], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:46:40", "available_gb": 5.02, "pressure": 1, "top": [["Python", 2.88], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:47:10", "available_gb": 5.2, "pressure": 1, "top": [["Python", 2.72], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:47:40", "available_gb": 4.42, "pressure": 1, "top": [["Python", 3.46], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:48:10", "available_gb": 4.17, "pressure": 1, "top": [["Python", 3.73], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:48:40", "available_gb": 5.2, "pressure": 1, "top": [["Python", 2.71], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:49:10", "available_gb": 4.92, "pressure": 1, "top": [["Python", 3.0], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:49:40", "available_gb": 4.17, "pressure": 1, "top": [["Python", 3.74], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:50:10", "available_gb": 4.24, "pressure": 1, "top": [["Python", 3.68], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:50:40", "available_gb": 4.18, "pressure": 1, "top": [["Python", 3.72], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:51:10", "available_gb": 4.45, "pressure": 1, "top": [["Python", 3.45], ["claude.exe", 0.49], ["claude.exe", 0.42], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:51:40", "available_gb": 5.18, "pressure": 1, "top": [["Python", 2.73], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:52:10", "available_gb": 4.09, "pressure": 1, "top": [["Python", 3.81], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:52:40", "available_gb": 5.33, "pressure": 1, "top": [["Python", 2.59], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:53:10", "available_gb": 5.2, "pressure": 1, "top": [["Python", 2.73], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:53:40", "available_gb": 4.45, "pressure": 1, "top": [["Python", 3.49], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:54:10", "available_gb": 5.32, "pressure": 1, "top": [["Python", 2.6], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:54:40", "available_gb": 4.16, "pressure": 1, "top": [["Python", 3.75], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:55:10", "available_gb": 4.26, "pressure": 1, "top": [["Python", 3.66], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:55:40", "available_gb": 5.26, "pressure": 1, "top": [["Python", 2.67], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:56:10", "available_gb": 3.97, "pressure": 1, "top": [["Python", 3.96], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:56:40", "available_gb": 4.48, "pressure": 1, "top": [["Python", 3.45], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:57:10", "available_gb": 4.21, "pressure": 1, "top": [["Python", 3.72], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:57:40", "available_gb": 3.94, "pressure": 1, "top": [["Python", 3.98], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:58:10", "available_gb": 5.12, "pressure": 1, "top": [["Python", 2.81], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:58:40", "available_gb": 4.79, "pressure": 1, "top": [["Python", 3.24], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:59:10", "available_gb": 4.55, "pressure": 1, "top": [["Python", 3.39], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T13:59:40", "available_gb": 5.32, "pressure": 1, "top": [["Python", 2.63], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:00:10", "available_gb": 4.31, "pressure": 1, "top": [["Python", 3.65], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:00:41", "available_gb": 4.17, "pressure": 1, "top": [["Python", 3.78], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:01:11", "available_gb": 5.16, "pressure": 1, "top": [["Python", 2.75], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:01:41", "available_gb": 4.16, "pressure": 1, "top": [["Python", 3.78], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:02:11", "available_gb": 4.47, "pressure": 1, "top": [["Python", 3.47], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:02:41", "available_gb": 4.23, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:03:11", "available_gb": 5.18, "pressure": 1, "top": [["Python", 2.76], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:03:41", "available_gb": 4.28, "pressure": 1, "top": [["Python", 3.6], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:04:11", "available_gb": 4.3, "pressure": 1, "top": [["Python", 3.64], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:04:41", "available_gb": 4.24, "pressure": 1, "top": [["Python", 3.69], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:05:11", "available_gb": 4.15, "pressure": 1, "top": [["Python", 3.79], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:05:41", "available_gb": 4.21, "pressure": 1, "top": [["Python", 3.74], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:06:11", "available_gb": 5.16, "pressure": 1, "top": [["Python", 2.77], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:06:41", "available_gb": 4.38, "pressure": 1, "top": [["Python", 3.58], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:07:11", "available_gb": 5.13, "pressure": 1, "top": [["Python", 2.79], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:07:41", "available_gb": 4.7, "pressure": 1, "top": [["Python", 3.25], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:08:11", "available_gb": 4.43, "pressure": 1, "top": [["Python", 3.52], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:08:41", "available_gb": 4.09, "pressure": 1, "top": [["Python", 3.86], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:09:11", "available_gb": 5.2, "pressure": 1, "top": [["Python", 2.77], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:09:41", "available_gb": 4.75, "pressure": 1, "top": [["Python", 3.21], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:10:11", "available_gb": 4.02, "pressure": 1, "top": [["Python", 3.94], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:10:41", "available_gb": 4.24, "pressure": 1, "top": [["Python", 3.72], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:11:11", "available_gb": 5.18, "pressure": 1, "top": [["Python", 2.77], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:11:41", "available_gb": 5.26, "pressure": 1, "top": [["Python", 2.7], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:12:11", "available_gb": 4.95, "pressure": 1, "top": [["Python", 3.02], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:12:41", "available_gb": 4.6, "pressure": 1, "top": [["Python", 3.36], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:13:11", "available_gb": 4.69, "pressure": 1, "top": [["Python", 3.27], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:13:41", "available_gb": 4.86, "pressure": 1, "top": [["Python", 3.12], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:14:11", "available_gb": 4.44, "pressure": 1, "top": [["Python", 3.53], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:14:41", "available_gb": 5.3, "pressure": 1, "top": [["Python", 2.66], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:15:11", "available_gb": 4.23, "pressure": 1, "top": [["Python", 3.73], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:15:41", "available_gb": 5.18, "pressure": 1, "top": [["Python", 2.78], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:16:11", "available_gb": 4.98, "pressure": 1, "top": [["Python", 3.0], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:16:41", "available_gb": 4.18, "pressure": 1, "top": [["Python", 3.78], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:17:11", "available_gb": 5.31, "pressure": 1, "top": [["Python", 2.67], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:17:41", "available_gb": 4.2, "pressure": 1, "top": [["Python", 3.79], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:18:11", "available_gb": 4.47, "pressure": 1, "top": [["Python", 3.5], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:18:41", "available_gb": 4.25, "pressure": 1, "top": [["Python", 3.73], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:19:11", "available_gb": 4.27, "pressure": 1, "top": [["Python", 3.68], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:19:41", "available_gb": 5.27, "pressure": 1, "top": [["Python", 2.72], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:20:11", "available_gb": 4.25, "pressure": 1, "top": [["Python", 3.77], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:20:41", "available_gb": 5.13, "pressure": 1, "top": [["Python", 2.87], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:21:12", "available_gb": 4.26, "pressure": 1, "top": [["Python", 3.73], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:21:42", "available_gb": 5.31, "pressure": 1, "top": [["Python", 2.7], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:22:12", "available_gb": 4.33, "pressure": 1, "top": [["Python", 3.66], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:22:42", "available_gb": 4.19, "pressure": 1, "top": [["Python", 3.81], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:23:12", "available_gb": 4.5, "pressure": 1, "top": [["Python", 3.5], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:23:42", "available_gb": 4.59, "pressure": 1, "top": [["Python", 3.42], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:24:12", "available_gb": 4.47, "pressure": 1, "top": [["Python", 3.53], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:24:42", "available_gb": 4.97, "pressure": 1, "top": [["Python", 3.04], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:25:12", "available_gb": 5.18, "pressure": 1, "top": [["Python", 2.83], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:25:42", "available_gb": 5.2, "pressure": 1, "top": [["Python", 2.8], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:26:12", "available_gb": 4.32, "pressure": 1, "top": [["Python", 3.68], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:26:42", "available_gb": 4.39, "pressure": 1, "top": [["Python", 3.62], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:27:12", "available_gb": 4.3, "pressure": 1, "top": [["Python", 3.71], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:27:42", "available_gb": 5.15, "pressure": 1, "top": [["Python", 2.81], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:28:12", "available_gb": 4.92, "pressure": 1, "top": [["Python", 3.05], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:28:42", "available_gb": 4.27, "pressure": 1, "top": [["Python", 3.72], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:29:12", "available_gb": 4.31, "pressure": 1, "top": [["Python", 3.64], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:29:42", "available_gb": 4.35, "pressure": 1, "top": [["Python", 3.64], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:30:12", "available_gb": 5.27, "pressure": 1, "top": [["Python", 2.73], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:30:42", "available_gb": 4.21, "pressure": 1, "top": [["Python", 3.8], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:31:12", "available_gb": 4.05, "pressure": 1, "top": [["Python", 3.95], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:31:42", "available_gb": 4.17, "pressure": 1, "top": [["Python", 3.85], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:32:12", "available_gb": 4.73, "pressure": 1, "top": [["Python", 3.27], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:32:42", "available_gb": 4.29, "pressure": 1, "top": [["Python", 3.72], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:33:12", "available_gb": 4.91, "pressure": 1, "top": [["Python", 3.09], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:33:42", "available_gb": 4.32, "pressure": 1, "top": [["Python", 3.68], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:34:12", "available_gb": 4.83, "pressure": 1, "top": [["Python", 3.11], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:34:42", "available_gb": 4.21, "pressure": 1, "top": [["Python", 3.8], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:35:12", "available_gb": 4.32, "pressure": 1, "top": [["Python", 3.67], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:35:42", "available_gb": 5.36, "pressure": 1, "top": [["Python", 2.62], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:36:12", "available_gb": 4.23, "pressure": 1, "top": [["Python", 3.76], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:36:42", "available_gb": 4.51, "pressure": 1, "top": [["Python", 3.48], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:37:12", "available_gb": 4.27, "pressure": 1, "top": [["Python", 3.71], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:37:42", "available_gb": 4.12, "pressure": 1, "top": [["Python", 3.87], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:38:12", "available_gb": 4.28, "pressure": 1, "top": [["Python", 3.71], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:38:42", "available_gb": 4.26, "pressure": 1, "top": [["Python", 3.73], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:39:12", "available_gb": 4.34, "pressure": 1, "top": [["Python", 3.64], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:39:42", "available_gb": 5.26, "pressure": 1, "top": [["Python", 2.73], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:40:12", "available_gb": 4.13, "pressure": 1, "top": [["Python", 3.87], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:40:42", "available_gb": 5.32, "pressure": 1, "top": [["Python", 2.66], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:41:12", "available_gb": 4.11, "pressure": 1, "top": [["Python", 3.88], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:41:42", "available_gb": 5.02, "pressure": 1, "top": [["Python", 2.97], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:42:12", "available_gb": 4.71, "pressure": 1, "top": [["Python", 3.27], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:42:43", "available_gb": 4.88, "pressure": 1, "top": [["Python", 3.11], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:43:13", "available_gb": 4.98, "pressure": 1, "top": [["Python", 3.0], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:43:43", "available_gb": 4.36, "pressure": 1, "top": [["Python", 3.61], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:44:13", "available_gb": 4.49, "pressure": 1, "top": [["Python", 3.5], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:44:43", "available_gb": 4.28, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:45:13", "available_gb": 4.35, "pressure": 1, "top": [["Python", 3.63], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:45:43", "available_gb": 4.13, "pressure": 1, "top": [["Python", 3.85], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:46:13", "available_gb": 4.18, "pressure": 1, "top": [["Python", 3.81], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:46:43", "available_gb": 4.87, "pressure": 1, "top": [["Python", 3.12], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:47:13", "available_gb": 4.68, "pressure": 1, "top": [["Python", 3.3], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:47:43", "available_gb": 4.61, "pressure": 1, "top": [["Python", 3.36], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:48:13", "available_gb": 5.26, "pressure": 1, "top": [["Python", 2.72], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:48:43", "available_gb": 4.5, "pressure": 1, "top": [["Python", 3.48], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:49:13", "available_gb": 4.44, "pressure": 1, "top": [["Python", 3.53], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:49:43", "available_gb": 4.06, "pressure": 1, "top": [["Python", 3.91], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:50:13", "available_gb": 4.64, "pressure": 1, "top": [["Python", 3.34], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:50:43", "available_gb": 5.23, "pressure": 1, "top": [["Python", 2.75], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:51:13", "available_gb": 4.43, "pressure": 1, "top": [["Python", 3.54], ["claude.exe", 0.5], ["claude.exe", 0.45], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:51:43", "available_gb": 4.53, "pressure": 1, "top": [["Python", 3.44], ["claude.exe", 0.5], ["claude.exe", 0.45], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:52:13", "available_gb": 4.27, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.5], ["claude.exe", 0.45], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:52:43", "available_gb": 4.3, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:53:13", "available_gb": 4.39, "pressure": 1, "top": [["Python", 3.63], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:53:43", "available_gb": 4.23, "pressure": 1, "top": [["Python", 3.81], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:54:13", "available_gb": 4.35, "pressure": 1, "top": [["Python", 3.69], ["claude.exe", 0.49], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:54:43", "available_gb": 4.14, "pressure": 1, "top": [["Python", 3.9], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:55:13", "available_gb": 4.37, "pressure": 1, "top": [["Python", 3.66], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:55:43", "available_gb": 4.41, "pressure": 1, "top": [["Python", 3.63], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:56:13", "available_gb": 4.49, "pressure": 1, "top": [["Python", 3.56], ["claude.exe", 0.5], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:56:43", "available_gb": 4.22, "pressure": 1, "top": [["Python", 3.82], ["claude.exe", 0.51], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:57:13", "available_gb": 4.35, "pressure": 1, "top": [["Python", 3.69], ["claude.exe", 0.51], ["claude.exe", 0.44], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:57:43", "available_gb": 4.28, "pressure": 1, "top": [["Python", 3.75], ["claude.exe", 0.51], ["claude.exe", 0.45], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:58:13", "available_gb": 4.26, "pressure": 1, "top": [["Python", 3.78], ["claude.exe", 0.51], ["claude.exe", 0.45], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:58:43", "available_gb": 4.36, "pressure": 1, "top": [["Python", 3.69], ["claude.exe", 0.51], ["claude.exe", 0.45], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:59:13", "available_gb": 4.27, "pressure": 1, "top": [["Python", 3.78], ["claude.exe", 0.51], ["claude.exe", 0.45], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T14:59:43", "available_gb": 4.3, "pressure": 1, "top": [["Python", 3.75], ["claude.exe", 0.51], ["claude.exe", 0.45], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:00:13", "available_gb": 4.47, "pressure": 1, "top": [["Python", 3.6], ["claude.exe", 0.51], ["claude.exe", 0.45], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:00:43", "available_gb": 4.41, "pressure": 1, "top": [["Python", 3.61], ["claude.exe", 0.51], ["claude.exe", 0.45], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:01:13", "available_gb": 4.48, "pressure": 1, "top": [["Python", 3.56], ["claude.exe", 0.52], ["claude.exe", 0.45], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:01:43", "available_gb": 4.38, "pressure": 1, "top": [["Python", 3.65], ["claude.exe", 0.52], ["claude.exe", 0.45], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:02:13", "available_gb": 4.57, "pressure": 1, "top": [["Python", 3.45], ["claude.exe", 0.52], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:02:43", "available_gb": 4.23, "pressure": 1, "top": [["Python", 3.81], ["claude.exe", 0.52], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:03:14", "available_gb": 4.43, "pressure": 1, "top": [["Python", 3.61], ["claude.exe", 0.52], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:03:44", "available_gb": 4.54, "pressure": 1, "top": [["Python", 3.49], ["claude.exe", 0.51], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:04:14", "available_gb": 4.39, "pressure": 1, "top": [["Python", 3.63], ["claude.exe", 0.52], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:04:44", "available_gb": 4.27, "pressure": 1, "top": [["Python", 3.75], ["claude.exe", 0.52], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:05:14", "available_gb": 4.37, "pressure": 1, "top": [["Python", 3.64], ["claude.exe", 0.52], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:05:44", "available_gb": 4.33, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.52], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:06:14", "available_gb": 4.26, "pressure": 1, "top": [["Python", 3.7], ["claude.exe", 0.52], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:06:44", "available_gb": 4.65, "pressure": 1, "top": [["Python", 3.54], ["claude.exe", 0.52], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:07:14", "available_gb": 4.53, "pressure": 1, "top": [["Python", 3.66], ["claude.exe", 0.52], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:07:44", "available_gb": 4.41, "pressure": 1, "top": [["Python", 3.79], ["claude.exe", 0.52], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:08:14", "available_gb": 4.46, "pressure": 1, "top": [["Python", 3.59], ["claude.exe", 0.52], ["claude.exe", 0.48], ["claude.exe", 0.35]]}
+{"time": "2026-11-21T15:08:44", "available_gb": 7.96, "pressure": 1, "top": [["claude.exe", 0.52], ["claude.exe", 0.49], ["claude.exe", 0.35], ["Google Chrome", 0.32]]}

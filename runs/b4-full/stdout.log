@@ -1,0 +1,1 @@
+{"run_id": "b4-full", "finished": "2026-11-21T09:25:09+00:00", "seconds": 0.6, "quick_top1": {"retention@0": {"n": 98, "right": 91, "pct": 92.9}, "stream": {"n": 343, "right": 320, "pct": 93.3}, "weekly": {"n": 197, "right": 182, "pct": 92.4}}, "scores": "metrics.score_run ok"}

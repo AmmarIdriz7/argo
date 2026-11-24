@@ -1,0 +1,24 @@
+{
+ "backend": "hf",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "adapter": null,
+ "dev_file": "dev_sorted.jsonl",
+ "n": 166,
+ "right": 70,
+ "pct": 42.2,
+ "all_n": 238,
+ "all_pct": 59.7,
+ "automatic": 72,
+ "picks": {
+  "A": 71,
+  "B": 62,
+  "C": 6,
+  "D": 3,
+  "E": 5,
+  "G": 1,
+  "N": 18
+ },
+ "sec_per_email": 0.857,
+ "load_seconds": 71.8,
+ "peak_gb": 6.19
+}

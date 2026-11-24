@@ -1,0 +1,16 @@
+{
+ "adapter": "/Users/ammaridriz/argo/runs/brain/v2b/work/adapter",
+ "iters": 1199,
+ "seconds": 757.5,
+ "exit": 0,
+ "train": 999,
+ "valid": 0,
+ "labels": {
+  "A": 591,
+  "B": 87,
+  "C": 18,
+  "D": 3,
+  "E": 3,
+  "N": 297
+ }
+}

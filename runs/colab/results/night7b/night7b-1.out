@@ -1,0 +1,61 @@
+[1.0 min] step 0 train: ['Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]']
+[2.0 min] step 0 train: ['Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]']
+[3.0 min] step 0 train: ['Fetching 4 files:  75%|███████▌  | 3/4 [02:21<00:34, 34.81s/it]']
+[4.0 min] step 0 train: ['Loading weights:  83%|████████▎ | 281/339 [00:55<00:10,  5.48it/s]']
+[5.0 min] step 0 train: ['"load_4bit": true, "iters": 8, "exit": 0, "resumed_at": 0, "seconds_this_run": 20.9, "seconds": 20.5, "minutes": 0.34, "sec_per_step": 2.311, "loss_first_last50": [4.198, 4.198], "peak_gb_gpu": 9.62}']
+step 0 exit 0 after 5.0 min
+[6.0 min] step 1 train: ['Loading weights:  76%|███████▌  | 256/339 [00:45<00:11,  7.04it/s]']
+[7.0 min] step 1 train: ['"load_4bit": true, "iters": 8, "exit": 0, "resumed_at": 4, "seconds_this_run": 10.5, "seconds": 21.6, "minutes": 0.36, "sec_per_step": 2.706, "loss_first_last50": [4.198, 4.198], "peak_gb_gpu": 9.49}']
+step 1 exit 0 after 7.0 min
+[8.0 min] step 2 train: ['Loading weights:  78%|███████▊  | 266/339 [00:46<00:08,  9.01it/s]']
+[9.0 min] step 2 train: ['  return fn(*args, **kwargs)']
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/ammaridriz/.local/colab-cli/lib/python3.12/site-packages/colab_cli/co │
+│ mmands/execution.py:266 in exec_command                                      │
+│                                                                              │
+│   263 │   │   │   )                                                          │
+│   264 │   │   │   state.store.add(s)                                         │
+│   265 │   │   │                                                              │
+│ ❱ 266 │   │   │   outputs = runtime.execute_code(                            │
+│   267 │   │   │   │   code,                                                  │
+│   268 │   │   │   │   output_hook=lambda o: display_output(o, output_image), │
+│   269 │   │   │   │   timeout=timeout,                                       │
+│                                                                              │
+│ /Users/ammaridriz/.local/colab-cli/lib/python3.12/site-packages/colab_cli/ru │
+│ ntime.py:259 in execute_code                                                 │
+│                                                                              │
+│   256 │   │   │   │   │   │   if idx < len(outputs):                         │
+│   257 │   │   │   │   │   │   │   output_hook(outputs[idx])                  │
+│   258 │   │   │                                                              │
+│ ❱ 259 │   │   │   reply = self._execute_streaming(code, wrapped_output_hook, │
+│       timeout)                                                               │
+│   260 │   │   │   reply_content = reply["content"] if reply else {"status":  │
+│       "error"}                                                               │
+│   261 │   │                                                                  │
+│   262 │   │   # If there's an error status but no error in outputs,          │
+│       synthesize one                                                         │
+│                                                                              │
+│ /Users/ammaridriz/.local/colab-cli/lib/python3.12/site-packages/colab_cli/ru │
+│ ntime.py:329 in _execute_streaming                                           │
+│                                                                              │
+│   326 │   │   │   │   │   return msg                                         │
+│   327 │   │                                                                  │
+│   328 │   │   while True:                                                    │
+│ ❱ 329 │   │   │   msg = next_message(client.get_iopub_msg, "output")         │
+│   330 │   │   │   output_hook(msg)                                           │
+│   331 │   │   │   if (                                                       │
+│   332 │   │   │   │   msg["header"]["msg_type"] == "status"                  │
+│                                                                              │
+│ /Users/ammaridriz/.local/colab-cli/lib/python3.12/site-packages/colab_cli/ru │
+│ ntime.py:305 in next_message                                                 │
+│                                                                              │
+│   302 │   │   │   deadline = (time.monotonic() + timeout) if timeout is not  │
+│       None else None                                                         │
+│   303 │   │   │   while True:                                                │
+│   304 │   │   │   │   if not client.connection_ready.is_set():               │
+│ ❱ 305 │   │   │   │   │   raise RuntimeError("Connection was lost.")         │
+│   306 │   │   │   │   wait = _WAIT_SLICE_SEC                                 │
+│   307 │   │   │   │   if deadline is not None:                               │
+│   308 │   │   │   │   │   left = deadline - time.monotonic()                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RuntimeError: Connection was lost.

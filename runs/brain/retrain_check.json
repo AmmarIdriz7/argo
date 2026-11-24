@@ -1,0 +1,11 @@
+{
+ "emails": 36,
+ "load_seconds": 1.1,
+ "week": 1,
+ "examples": 108,
+ "seconds": 75.3,
+ "adapter": "/Users/ammaridriz/argo/runs/brain/retrain-check/week01/adapter",
+ "new": 36,
+ "replay": 72,
+ "train_seconds": 74.9
+}

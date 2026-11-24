@@ -1,0 +1,18 @@
+{
+ "backend": "hf",
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "adapter": "out/v2-hf-3b/adapter",
+ "dev_file": "dev_sorted.jsonl",
+ "n": 166,
+ "right": 140,
+ "pct": 84.3,
+ "all_n": 238,
+ "all_pct": 89.1,
+ "automatic": 72,
+ "picks": {
+  "A": 166
+ },
+ "sec_per_email": 0.267,
+ "load_seconds": 24.3,
+ "peak_gb": 6.5
+}

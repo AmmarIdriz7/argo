@@ -1,0 +1,127 @@
+{
+ "run_id": "v1-dev",
+ "system": "V1",
+ "tier": "dev",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "git_commit": "02ebd18+dirty",
+ "config_hash": "898dcb5b3a3e",
+ "data_version": "course-1.0",
+ "finished": "2026-11-21T09:26:13+00:00",
+ "n_decisions": 238,
+ "splits": {
+  "dev": {
+   "all": {
+    "n": 238,
+    "right": 103,
+    "top1": 43.3,
+    "top3": 71.0,
+    "too_few": false,
+    "range": [
+     36.6,
+     49.6
+    ]
+   },
+   "without_automatic": {
+    "n": 166,
+    "right": 31,
+    "top1": 18.7,
+    "top3": 58.4,
+    "too_few": false
+   },
+   "by_week": {
+    "None": {
+     "n": 238,
+     "right": 103,
+     "top1": 43.3,
+     "top3": 71.0,
+     "too_few": false
+    }
+   },
+   "rule_mistakes": {
+    "n": 238,
+    "closed_port": 0,
+    "blocked_customer": 0,
+    "refused_ship": 0,
+    "house_ballast": 2,
+    "cannot_do": 0,
+    "missed_offer": 132,
+    "total": 0
+   },
+   "changes": {
+    "old_age_15": {
+     "label": "Old: ships up to 15 years",
+     "change_week": null,
+     "all": {
+      "n": 8,
+      "right": 3,
+      "top1": 37.5,
+      "top3": 62.5,
+      "too_few": true
+     },
+     "by_week": {
+      "None": {
+       "n": 8,
+       "right": 3,
+       "top1": 37.5,
+       "top3": 62.5,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    },
+    "old_ballast": {
+     "label": "Old: no ballast over 4,500 nm",
+     "change_week": null,
+     "all": {
+      "n": 22,
+      "right": 20,
+      "top1": 90.9,
+      "top3": 95.5,
+      "too_few": false
+     },
+     "by_week": {
+      "None": {
+       "n": 22,
+       "right": 20,
+       "top1": 90.9,
+       "top3": 95.5,
+       "too_few": false
+      }
+     },
+     "by_weeks_since": {}
+    }
+   },
+   "money_lost": {
+    "n": 13,
+    "wrong": 3,
+    "usd_lost": 712784.56,
+    "usd_per_email": 54829.58,
+    "rough": true
+   }
+  }
+ },
+ "change_weeks": {
+  "port_closure": 1,
+  "no_scrubber": 2,
+  "new_ships": 3,
+  "blacklist": 4,
+  "ets": 5,
+  "port_reopen": 6,
+  "old_age_15": null,
+  "old_ballast": null,
+  "old_refuses_ship": null
+ },
+ "costs": {
+  "corrections_used": 0,
+  "feedback_n": 0,
+  "training_minutes": 0.0,
+  "training_examples": 0,
+  "notebook_final": 0,
+  "seconds_per_email": 0.343,
+  "seconds_n": 166
+ },
+ "notebook_by_week": {
+  "final": 0
+ },
+ "alarm": {}
+}

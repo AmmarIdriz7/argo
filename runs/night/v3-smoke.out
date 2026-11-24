@@ -1,0 +1,3 @@
+[guard] v3-smoke waits for the running model job to end
+[V3] brain.notebook_adapter not set in config: base model, no adapter
+{"run_id": "v3-smoke", "finished": "2026-11-21T09:53:30+00:00", "seconds": 43.0, "quick_top1": {"stream": {"n": 85, "right": 27, "pct": 31.8}, "weekly": {"n": 46, "right": 15, "pct": 32.6}}, "scores": "metrics.score_run ok"}

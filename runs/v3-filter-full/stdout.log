@@ -1,0 +1,2 @@
+[V3-filter] notebook adapter runs/brain/v2-final
+{"run_id": "v3-filter-full", "finished": "2026-11-21T14:38:33+00:00", "seconds": 265.1, "quick_top1": {"retention@0": {"n": 98, "right": 87, "pct": 88.8}, "stream": {"n": 343, "right": 305, "pct": 88.9}, "weekly": {"n": 197, "right": 174, "pct": 88.3}}, "scores": "metrics.score_run ok"}

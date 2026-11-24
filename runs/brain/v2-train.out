@@ -1,0 +1,8 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"kind": "plain", "examples": 727, "kept": 727, "dropped_for_length": 0, "longest_tokens": 893, "augment": 0}
+{"trained": {"adapter": "/Users/ammaridriz/argo/runs/brain/v2/work/adapter", "iters": 1454, "seconds": 926.9, "exit": 0, "train": 727, "valid": 0, "labels": {"A": 591, "B": 29, "C": 6, "D": 1, "E": 1, "N": 99}}, "minutes": 15.45}
+{"n": 166, "right": 140, "pct": 84.3, "all_n": 238, "all_pct": 89.1, "automatic": 72, "picks": {"A": 166}, "step": 364, "adapter": "/Users/ammaridriz/argo/runs/brain/v2/work/adapter/step00364", "seconds": 63.5}
+{"n": 166, "right": 140, "pct": 84.3, "all_n": 238, "all_pct": 89.1, "automatic": 72, "picks": {"A": 166}, "step": 728, "adapter": "/Users/ammaridriz/argo/runs/brain/v2/work/adapter/step00728", "seconds": 63.0}
+{"n": 166, "right": 140, "pct": 84.3, "all_n": 238, "all_pct": 89.1, "automatic": 72, "picks": {"A": 166}, "step": 1092, "adapter": "/Users/ammaridriz/argo/runs/brain/v2/work/adapter/step01092", "seconds": 63.0}
+{"n": 166, "right": 140, "pct": 84.3, "all_n": 238, "all_pct": 89.1, "automatic": 72, "picks": {"A": 166}, "step": 1454, "adapter": "/Users/ammaridriz/argo/runs/brain/v2/work/adapter", "seconds": 63.0}
+{"best_step": 364, "best_dev": {"n": 166, "right": 140, "pct": 84.3, "all_n": 238, "all_pct": 89.1, "picks": {"A": 166}}, "adapter": "runs/brain/v2/best"}

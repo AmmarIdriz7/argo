@@ -1,0 +1,18 @@
+{
+ "run_id": "v4a-smoke",
+ "finished": "2026-11-21T10:31:13+00:00",
+ "seconds": 49.3,
+ "quick_top1": {
+  "stream": {
+   "n": 85,
+   "right": 27,
+   "pct": 31.8
+  },
+  "weekly": {
+   "n": 46,
+   "right": 13,
+   "pct": 28.3
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

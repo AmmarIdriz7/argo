@@ -1,0 +1,13 @@
+{
+ "run_id": "v2-shuffled-dev",
+ "finished": "2026-11-21T12:54:57+00:00",
+ "seconds": 64.3,
+ "quick_top1": {
+  "dev": {
+   "n": 238,
+   "right": 134,
+   "pct": 56.3
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

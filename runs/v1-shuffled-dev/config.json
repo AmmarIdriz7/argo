@@ -1,0 +1,14 @@
+{
+ "run_id": "v1-shuffled-dev",
+ "system": "V1-shuffled",
+ "tier": "dev",
+ "git_commit": "98827bd+dirty",
+ "config_hash": "2afc85034920",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "data_version": "course-1.0",
+ "splits": [
+  "dev"
+ ],
+ "started": "2026-11-21T12:59:53+00:00",
+ "finished": "2026-11-21T13:01:05+00:00"
+}

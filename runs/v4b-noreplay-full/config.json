@@ -1,0 +1,16 @@
+{
+ "run_id": "v4b-noreplay-full",
+ "system": "V4b-no-replay",
+ "tier": "full",
+ "git_commit": "02ebd18+dirty",
+ "config_hash": "2afc85034920",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "data_version": "course-1.0",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention"
+ ],
+ "started": "2026-11-21T11:51:57+00:00",
+ "finished": "2026-11-21T12:00:36+00:00"
+}

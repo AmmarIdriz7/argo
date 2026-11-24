@@ -1,0 +1,16 @@
+{
+ "run_id": "b3-full",
+ "system": "B3",
+ "tier": "full",
+ "git_commit": "d1ce58f+dirty",
+ "config_hash": "898dcb5b3a3e",
+ "model": null,
+ "data_version": "course-1.0",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention"
+ ],
+ "started": "2026-11-21T08:21:53+00:00",
+ "finished": "2026-11-21T08:21:53+00:00"
+}

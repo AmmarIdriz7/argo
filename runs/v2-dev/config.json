@@ -1,0 +1,14 @@
+{
+ "run_id": "v2-dev",
+ "system": "V2",
+ "tier": "dev",
+ "git_commit": "02ebd18+dirty",
+ "config_hash": "2afc85034920",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "data_version": "course-1.0",
+ "splits": [
+  "dev"
+ ],
+ "started": "2026-11-21T10:31:15+00:00",
+ "finished": "2026-11-21T10:32:19+00:00"
+}

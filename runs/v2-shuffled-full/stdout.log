@@ -1,0 +1,2 @@
+[guard] v2-shuffled-full waits for the running model job to end
+{"run_id": "v2-shuffled-full", "finished": "2026-11-21T14:24:47+00:00", "seconds": 290.0, "quick_top1": {"retention@0": {"n": 98, "right": 66, "pct": 67.3}, "stream": {"n": 343, "right": 90, "pct": 26.2}, "weekly": {"n": 197, "right": 56, "pct": 28.4}}, "scores": "metrics.score_run ok"}

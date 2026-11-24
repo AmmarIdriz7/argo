@@ -1,0 +1,107 @@
+[23:34:08] no free T4: 2a285d2........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-21 23:42:25] no free T4: 999fe95........&variant=GPU&accelerator=T4: Service Unavailable
+--- restart Sat Nov 21 23:43:53 PST 2026
+[2026-11-21 23:45:06] no free T4: 193d072........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 00:06:19] no free T4: 32583e6........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 00:27:32] no free T4: ceeab84........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 00:48:45] no free T4: dc77f5d........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 01:09:58] no free T4: bae7942........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 01:31:12] no free T4: c57329b........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 01:52:26] no free T4: 38f0cf8........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 02:13:39] no free T4: 4ad9851........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 02:34:52] no free T4: 4b47481........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 02:56:05] no free T4: e9ca5ca........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 03:17:18] no free T4: 5858f21........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 03:38:31] no free T4: 5c47334........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 03:59:44] no free T4: b849267........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 04:20:57] no free T4: c95785d........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 04:42:11] no free T4: beed7ac........&variant=GPU&accelerator=T4: Service Unavailable
+--- restart (deadline 18:00) Sun Nov 22 04:44:31 PST 2026
+[2026-11-22 04:45:44] no free T4: 7f16c99........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 05:06:57] no free T4: 4c2b9dd........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 05:28:10] no free T4: 3d7212d........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 05:49:23] no free T4: 66b58b3........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 06:10:37] no free T4: 08a356b........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 06:47:06] no free T4: connection without response'))
+[2026-11-22 07:08:20] no free T4: 1b416fa........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 08:14:26] no free T4: 5178d46........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 08:35:40] no free T4: 1977ff8........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 08:56:54] no free T4: 3e1c9de........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 09:18:07] no free T4: 20b568f........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 09:39:20] no free T4: ac8be10........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 10:00:33] no free T4: 07a039f........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 10:21:47] no free T4: b22217a........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 10:43:00] no free T4: 00443d9........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 11:04:13] no free T4: 44c589c........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 11:25:27] no free T4: 5861fca........&variant=GPU&accelerator=T4: Service Unavailable
+[2026-11-22 11:46:45] runtime up: [argo3] gpu-t4-s-usw1b1-32ugsve40vypb | Hardware: T4 | Shape: Standard | Variant: GPU
+[2026-11-22 11:46:48] Tesla T4, 15360 MiB
+[2026-11-22 11:47:03] setup: setup ok
+[2026-11-22 11:47:15] send job night7b-1: 7 steps: ['out/resume-test-a', 'out/resume-test-b', 'out/try1-hf4-7b', 'out/try1-hf4-7b/dev_sorted.json', 'out/try1-hf4-7b/dev_shuffled.json', 'out/v1-hf4-7b/dev_sorted.json', 'out/v1-hf4-7b/dev_shuffled.json']
+[2026-11-22 11:48:17] job night7b-1 started
+[2026-11-22 14:09:03] runtime gone (Colab stopped it); the next runtime goes on from the last checkpoint
+[2026-11-22 14:09:08] runtime up: [argo3] gpu-t4-s-usw4a1-a4oade0bulyl | Hardware: T4 | Shape: Standard | Variant: GPU
+[2026-11-22 14:09:09] Tesla T4, 15360 MiB
+[2026-11-22 14:09:23] setup: setup ok
+[2026-11-22 14:09:31] send job night7b-2: 7 steps: ['out/resume-test-a', 'out/resume-test-b', 'out/try1-hf4-7b', 'out/try1-hf4-7b/dev_sorted.json', 'out/try1-hf4-7b/dev_shuffled.json', 'out/v1-hf4-7b/dev_sorted.json', 'out/v1-hf4-7b/dev_shuffled.json']
+--- restart after hang fix Sun Nov 22 14:15:36 PST 2026
+[2026-11-22 14:15:38] a step is still running on the runtime: watch it, do not send a second job
+[2026-11-22 14:25:38] look
+[2026-11-22 14:25:40] result resume-test-a/losses.json: ok
+[2026-11-22 14:25:41] result resume-test-b/losses.json: ok
+[2026-11-22 14:25:51] checkpoint try1-hf4-7b/checkpoint-00100: ok
+[2026-11-22 14:25:59] pending 5; cell none; step running: True; se set a HF_TOKEN to enable higher rate limits and faster downloads.
+checkpoint out/try1-hf4-7b/checkpoint-00100
+step 100/1454 loss 0.2235 3.206s/step
+[2026-11-22 14:35:59] look
+[2026-11-22 14:36:10] checkpoint try1-hf4-7b/checkpoint-00300: ok
+[2026-11-22 14:36:18] pending 5; cell none; step running: True; 0/1454 loss 0.2259 3.229s/step
+step 250/1454 loss 0.2254 3.254s/step
+checkpoint out/try1-hf4-7b/checkpoint-00300
+step 300/1454 loss 0.2296 3.266s/step
+[2026-11-22 14:46:18] look
+[2026-11-22 14:46:29] checkpoint try1-hf4-7b/checkpoint-00500: ok
+[2026-11-22 14:46:50] pending 5; cell none; step running: True; 0/1454 loss 0.2310 3.332s/step
+step 450/1454 loss 0.2371 3.281s/step
+checkpoint out/try1-hf4-7b/checkpoint-00500
+step 500/1454 loss 0.2104 3.231s/step
+[2026-11-22 14:56:50] look
+[2026-11-22 14:57:00] checkpoint try1-hf4-7b/checkpoint-00700: ok
+[2026-11-22 14:57:08] pending 5; cell none; step running: True; 0/1454 loss 0.2186 3.340s/step
+step 650/1454 loss 0.2328 3.308s/step
+checkpoint out/try1-hf4-7b/checkpoint-00700
+step 700/1454 loss 0.1636 3.192s/step
+[2026-11-22 15:07:08] look
+[2026-11-22 15:07:19] checkpoint try1-hf4-7b/checkpoint-00800: ok
+[2026-11-22 15:07:28] pending 5; cell none; step running: True; 0/1454 loss 0.2070 3.232s/step
+checkpoint out/try1-hf4-7b/checkpoint-00800
+step 800/1454 loss 0.2092 3.249s/step
+step 850/1454 loss 0.1894 3.243s/step
+[2026-11-22 15:17:28] look
+[2026-11-22 15:17:48] checkpoint try1-hf4-7b/checkpoint-01000: ok
+[2026-11-22 15:18:01] pending 5; cell none; step running: True; 1454 loss 0.1995 3.313s/step
+checkpoint out/try1-hf4-7b/checkpoint-01000
+step 1000/1454 loss 0.2327 3.371s/step
+step 1050/1454 loss 0.2089 3.237s/step
+[2026-11-22 15:28:01] look
+[2026-11-22 15:28:12] checkpoint try1-hf4-7b/checkpoint-01200: ok
+[2026-11-22 15:28:21] pending 5; cell none; step running: True; 1454 loss 0.2052 3.277s/step
+checkpoint out/try1-hf4-7b/checkpoint-01200
+step 1200/1454 loss 0.1925 3.198s/step
+step 1250/1454 loss 0.1761 3.316s/step
+[2026-11-22 15:38:21] look
+[2026-11-22 15:38:26] result try1-hf4-7b/train.json: ok
+[2026-11-22 15:38:34] pending 4; cell none; step running: True; 
+[2026-11-22 15:48:34] look
+[2026-11-22 15:48:37] result try1-hf4-7b/dev_sorted.json: ok
+[2026-11-22 15:48:38] result try1-hf4-7b/dev_shuffled.json: ok
+[2026-11-22 15:48:48] pending 2; cell none; step running: True; 0:00,  6.07it/s]
+Loading weights: 100%|█████████▉| 338/339 [00:59<00:00,  8.67it/s]
+Loading weights: 100%|██████████| 339/339 [00:59<00:00,  5.68it/s]
+[2026-11-22 15:58:48] look
+[2026-11-22 15:58:51] result v1-hf4-7b/dev_sorted.json: ok
+[2026-11-22 15:58:52] result v1-hf4-7b/dev_shuffled.json: ok
+[2026-11-22 15:59:03] pending 0; cell none; step running: False; "automatic": 72, "picks": {"A": 76, "B": 53, "C": 19, "D": 5, "E": 1, "G": 2, "N": 10}, "sec_per_email": 0.725, "load_seconds": 72.2, "peak_gb": 6.18}
+[2026-11-22 15:59:22] stop runtime: [colab] Stopping session 'argo3'...
+[colab] Session terminated.
+[2026-11-22 15:59:22] end: pending []

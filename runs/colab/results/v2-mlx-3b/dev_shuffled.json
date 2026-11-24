@@ -1,0 +1,19 @@
+{
+ "backend": "mlx",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "adapter": "out/v2-mlx-3b/adapter",
+ "dev_file": "dev_shuffled.jsonl",
+ "n": 166,
+ "right": 61,
+ "pct": 36.7,
+ "all_n": 238,
+ "all_pct": 55.9,
+ "automatic": 72,
+ "picks": {
+  "A": 165,
+  "N": 1
+ },
+ "sec_per_email": 2.088,
+ "load_seconds": 8.7,
+ "peak_gb": 2.97
+}

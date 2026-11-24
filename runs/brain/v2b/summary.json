@@ -1,0 +1,97 @@
+{
+ "kind": "plain",
+ "examples": 727,
+ "kept": 727,
+ "dropped_for_length": 0,
+ "longest_tokens": 893,
+ "augment": 0,
+ "oversample": 3,
+ "after_oversample": 999,
+ "settings": {
+  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "learning_rate": 5e-05,
+  "num_layers": 8,
+  "max_seq_length": 1024,
+  "rank": 8,
+  "scale": 20.0,
+  "seed": 1120,
+  "save_every": 300,
+  "steps_per_report": 50
+ },
+ "epochs": 1.2,
+ "iters": 1199,
+ "train_minutes": 12.62,
+ "evals": [
+  {
+   "n": 166,
+   "right": 140,
+   "pct": 84.3,
+   "all_n": 238,
+   "all_pct": 89.1,
+   "automatic": 72,
+   "picks": {
+    "A": 166
+   },
+   "step": 300,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/v2b/work/adapter/step00300",
+   "seconds": 63.2
+  },
+  {
+   "n": 166,
+   "right": 128,
+   "pct": 77.1,
+   "all_n": 238,
+   "all_pct": 84.0,
+   "automatic": 72,
+   "picks": {
+    "A": 154,
+    "N": 12
+   },
+   "step": 600,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/v2b/work/adapter/step00600",
+   "seconds": 63.0
+  },
+  {
+   "n": 166,
+   "right": 132,
+   "pct": 79.5,
+   "all_n": 238,
+   "all_pct": 85.7,
+   "automatic": 72,
+   "picks": {
+    "A": 126,
+    "N": 40
+   },
+   "step": 900,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/v2b/work/adapter/step00900",
+   "seconds": 63.0
+  },
+  {
+   "n": 166,
+   "right": 130,
+   "pct": 78.3,
+   "all_n": 238,
+   "all_pct": 84.9,
+   "automatic": 72,
+   "picks": {
+    "A": 130,
+    "N": 36
+   },
+   "step": 1199,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/v2b/work/adapter",
+   "seconds": 63.0
+  }
+ ],
+ "best_step": 300,
+ "best_dev": {
+  "n": 166,
+  "right": 140,
+  "pct": 84.3,
+  "all_n": 238,
+  "all_pct": 89.1,
+  "picks": {
+   "A": 166
+  }
+ },
+ "best_adapter": "runs/brain/v2b/best"
+}

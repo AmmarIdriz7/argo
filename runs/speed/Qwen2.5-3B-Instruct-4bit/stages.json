@@ -1,0 +1,225 @@
+{
+  "infer1": {
+    "ok": true,
+    "stage": "infer1",
+    "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+    "limits": {
+      "memory_limit_gb": 7.0,
+      "wired_limit_gb": 6.0,
+      "cache_limit_gb": 1.0,
+      "wired_pinned_in": [
+        "mlx_lm.utils",
+        "mlx_lm.generate",
+        "mlx_lm.tuner.trainer"
+      ]
+    },
+    "n_emails": 1,
+    "n_ok": 1,
+    "n_full_ranking": 1,
+    "errors": [],
+    "load_seconds": 0.49,
+    "sec_per_email_mean": 0.381,
+    "sec_per_email_median": 0.381,
+    "sec_per_email_max": 0.381,
+    "prompt_tokens_mean": 724,
+    "prompt_tokens_max": 724,
+    "peak_gb_mlx": 2.612,
+    "label_token_ids": {
+      "A": 362,
+      "B": 425,
+      "C": 356,
+      "D": 422,
+      "E": 468,
+      "F": 434,
+      "G": 479,
+      "H": 472,
+      "N": 451
+    },
+    "labels_single_token": true,
+    "rankings_sample": [
+      {
+        "request_id": "REQ-01475",
+        "order": [
+          "N",
+          "B",
+          "E",
+          "A",
+          "D",
+          "C"
+        ]
+      }
+    ],
+    "mlx_lm_version": "0.32.2",
+    "time": "2026-11-21T00:09:48"
+  },
+  "infer5": {
+    "ok": true,
+    "stage": "infer5",
+    "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+    "limits": {
+      "memory_limit_gb": 7.0,
+      "wired_limit_gb": 6.0,
+      "cache_limit_gb": 1.0,
+      "wired_pinned_in": [
+        "mlx_lm.utils",
+        "mlx_lm.generate",
+        "mlx_lm.tuner.trainer"
+      ]
+    },
+    "n_emails": 5,
+    "n_ok": 5,
+    "n_full_ranking": 5,
+    "errors": [],
+    "load_seconds": 0.29,
+    "sec_per_email_mean": 0.328,
+    "sec_per_email_median": 0.291,
+    "sec_per_email_max": 0.387,
+    "prompt_tokens_mean": 622.4,
+    "prompt_tokens_max": 750,
+    "peak_gb_mlx": 2.643,
+    "label_token_ids": {
+      "A": 362,
+      "B": 425,
+      "C": 356,
+      "D": 422,
+      "E": 468,
+      "F": 434,
+      "G": 479,
+      "H": 472,
+      "N": 451
+    },
+    "labels_single_token": true,
+    "rankings_sample": [
+      {
+        "request_id": "REQ-01475",
+        "order": [
+          "N",
+          "B",
+          "E",
+          "A",
+          "D",
+          "C"
+        ]
+      },
+      {
+        "request_id": "REQ-01479",
+        "order": [
+          "A",
+          "B",
+          "N"
+        ]
+      },
+      {
+        "request_id": "REQ-01482",
+        "order": [
+          "A",
+          "N"
+        ]
+      }
+    ],
+    "mlx_lm_version": "0.32.2",
+    "time": "2026-11-21T00:09:51"
+  },
+  "infer20": {
+    "ok": true,
+    "stage": "infer20",
+    "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+    "limits": {
+      "memory_limit_gb": 7.0,
+      "wired_limit_gb": 6.0,
+      "cache_limit_gb": 1.0,
+      "wired_pinned_in": [
+        "mlx_lm.utils",
+        "mlx_lm.generate",
+        "mlx_lm.tuner.trainer"
+      ]
+    },
+    "n_emails": 20,
+    "n_ok": 20,
+    "n_full_ranking": 20,
+    "errors": [],
+    "load_seconds": 0.29,
+    "sec_per_email_mean": 0.351,
+    "sec_per_email_median": 0.355,
+    "sec_per_email_max": 0.423,
+    "prompt_tokens_mean": 666.9,
+    "prompt_tokens_max": 832,
+    "peak_gb_mlx": 2.685,
+    "label_token_ids": {
+      "A": 362,
+      "B": 425,
+      "C": 356,
+      "D": 422,
+      "E": 468,
+      "F": 434,
+      "G": 479,
+      "H": 472,
+      "N": 451
+    },
+    "labels_single_token": true,
+    "rankings_sample": [
+      {
+        "request_id": "REQ-01475",
+        "order": [
+          "N",
+          "B",
+          "E",
+          "A",
+          "D",
+          "C"
+        ]
+      },
+      {
+        "request_id": "REQ-01479",
+        "order": [
+          "A",
+          "B",
+          "N"
+        ]
+      },
+      {
+        "request_id": "REQ-01482",
+        "order": [
+          "A",
+          "N"
+        ]
+      }
+    ],
+    "mlx_lm_version": "0.32.2",
+    "time": "2026-11-21T00:10:00"
+  },
+  "lora50": {
+    "ok": true,
+    "stage": "lora50",
+    "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+    "returncode": 0,
+    "batch_size": 1,
+    "max_seq_length": 1024,
+    "num_layers": 8,
+    "iters": 50,
+    "grad_checkpoint": true,
+    "train_examples": 100,
+    "prompt_tokens_mean": 669.1,
+    "prompt_tokens_max": 904,
+    "prompts_cut_over_max_seq": 0,
+    "wall_seconds_total": 40.5,
+    "reports": 5,
+    "iters_seen": 50,
+    "train_seconds": 35.65,
+    "sec_per_step": 0.713,
+    "train_loss_first_last": [
+      3.947,
+      0.131
+    ],
+    "val_loss_first_last": [
+      9.789,
+      0.197
+    ],
+    "peak_gb_mlx": null,
+    "adapter_mb": 13.32,
+    "cmd": "/Users/ammaridriz/argo/scripts/mlx_lora.py --model mlx-community/Qwen2.5-3B-Instruct-4bit --train --data /Users/ammaridriz/argo/runs/speed/Qwen2.5-3B-Instruct-4bit/lora_data --iters 50 --batch-size 1 --num-layers 8 --max-seq-length 1024 --grad-checkpoint --mask-prompt --learning-rate 1e-5 --steps-per-report 10 --steps-per-eval 1000 --val-batches 5 --save-every 1000 --adapter-path /Users/ammaridriz/argo/runs/speed/Qwen2.5-3B-Instruct-4bit/adapter --seed 0",
+    "log_tail": "",
+    "mlx_lm_version": "0.32.2",
+    "time": "2026-11-21T00:10:46"
+  }
+}

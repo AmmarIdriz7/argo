@@ -1,0 +1,16 @@
+{
+ "run_id": "v4a-full",
+ "system": "V4a",
+ "tier": "full",
+ "git_commit": "ed5e8bd+dirty",
+ "config_hash": "2afc85034920",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "data_version": "course-1.0",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention"
+ ],
+ "started": "2026-11-21T12:45:02+00:00",
+ "finished": "2026-11-21T12:49:20+00:00"
+}

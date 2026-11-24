@@ -1,0 +1,155 @@
+{
+  "models": {
+    "Qwen2.5-1.5B-Instruct-4bit": {
+      "steps": {
+        "infer1": {
+          "ok": true,
+          "peak_gb_mlx": 1.601,
+          "peak_gb_guard_footprint": 1.81,
+          "guard_event": "end",
+          "guard_reason": null
+        },
+        "infer5": {
+          "ok": true,
+          "peak_gb_mlx": 1.654,
+          "peak_gb_guard_footprint": 2.73,
+          "guard_event": "end",
+          "guard_reason": null
+        },
+        "infer20": {
+          "ok": true,
+          "peak_gb_mlx": 1.736,
+          "peak_gb_guard_footprint": 2.79,
+          "guard_event": "end",
+          "guard_reason": null
+        },
+        "lora50": {
+          "ok": true,
+          "peak_gb_mlx": null,
+          "peak_gb_guard_footprint": 3.33,
+          "guard_event": "end",
+          "guard_reason": null
+        }
+      },
+      "sec_per_email": 0.18,
+      "sec_per_email_median": 0.181,
+      "prompt_tokens_mean": 666.9,
+      "load_seconds": 0.25,
+      "lora_sec_per_step": 0.425,
+      "lora_prompts_cut": 0,
+      "lora_train_loss_first_last": [
+        2.234,
+        0.125
+      ],
+      "peak_gb_inference": 2.79,
+      "peak_gb_lora": 3.33,
+      "gate_g2": true,
+      "b6_estimate": {
+        "assumptions": {
+          "calls_per_version": 1150,
+          "versions": 8,
+          "extra_calls": 720,
+          "v2_train_examples": 730,
+          "v2_epochs": 2,
+          "notebook_adapter_steps": 1460,
+          "weeks": 8,
+          "new_per_week": 43,
+          "replay_factor": 2,
+          "replay_brain_versions": 3,
+          "no_replay_brain_versions": 1,
+          "retrain_epochs": 1,
+          "overhead_factor": 1.25
+        },
+        "model_calls": 9920,
+        "lora_steps": 6360,
+        "lora_steps_weekly_retrains": 3440,
+        "minutes_per_weekly_retrain_with_replay": 0.91,
+        "hours_inference": 0.5,
+        "hours_training": 0.75,
+        "hours_raw": 1.25,
+        "hours_with_overhead": 1.57
+      }
+    },
+    "Qwen2.5-3B-Instruct-4bit": {
+      "steps": {
+        "infer1": {
+          "ok": true,
+          "peak_gb_mlx": 2.612,
+          "peak_gb_guard_footprint": 2.71,
+          "guard_event": "end",
+          "guard_reason": null
+        },
+        "infer5": {
+          "ok": true,
+          "peak_gb_mlx": 2.643,
+          "peak_gb_guard_footprint": 3.46,
+          "guard_event": "end",
+          "guard_reason": null
+        },
+        "infer20": {
+          "ok": true,
+          "peak_gb_mlx": 2.685,
+          "peak_gb_guard_footprint": 3.66,
+          "guard_event": "end",
+          "guard_reason": null
+        },
+        "lora50": {
+          "ok": true,
+          "peak_gb_mlx": null,
+          "peak_gb_guard_footprint": 4.08,
+          "guard_event": "end",
+          "guard_reason": null
+        }
+      },
+      "sec_per_email": 0.351,
+      "sec_per_email_median": 0.355,
+      "prompt_tokens_mean": 666.9,
+      "load_seconds": 0.29,
+      "lora_sec_per_step": 0.713,
+      "lora_prompts_cut": 0,
+      "lora_train_loss_first_last": [
+        3.947,
+        0.131
+      ],
+      "peak_gb_inference": 3.66,
+      "peak_gb_lora": 4.08,
+      "gate_g2": true,
+      "b6_estimate": {
+        "assumptions": {
+          "calls_per_version": 1150,
+          "versions": 8,
+          "extra_calls": 720,
+          "v2_train_examples": 730,
+          "v2_epochs": 2,
+          "notebook_adapter_steps": 1460,
+          "weeks": 8,
+          "new_per_week": 43,
+          "replay_factor": 2,
+          "replay_brain_versions": 3,
+          "no_replay_brain_versions": 1,
+          "retrain_epochs": 1,
+          "overhead_factor": 1.25
+        },
+        "model_calls": 9920,
+        "lora_steps": 6360,
+        "lora_steps_weekly_retrains": 3440,
+        "minutes_per_weekly_retrain_with_replay": 1.53,
+        "hours_inference": 0.97,
+        "hours_training": 1.26,
+        "hours_raw": 2.23,
+        "hours_with_overhead": 2.79
+      }
+    }
+  },
+  "guard_kills_p2": [],
+  "chosen_model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "choice_reason": "3B passed every step and fits the time and memory budget",
+  "budget_hours_model_jobs": 5.0,
+  "estimated_hours_for_B6": 2.79,
+  "laptop_or_cloud": "Laptop. On this MacBook (16 GB) the chosen 3B 4-bit model ranks one email in 0.35 s and does one LoRA step in 0.71 s, with at most 4.1 GB memory, so the whole B6 job list (about 9,900 model calls and 6,400 training steps) needs about 2.8 hours (2.2 h measured plus 25% margin), inside the 5 hours we have. A rented GPU would make this maybe 3 to 5 times faster, but it is not needed tonight and the rules say no cloud or paid services.",
+  "note_first_attempt": "The 20 Nov run measured 2.43 s/email for the 1.5B; that run was under memory pressure just before the freeze. Re-measured clean tonight: 0.18 s/email.",
+  "licences": {
+    "Qwen2.5-1.5B-Instruct-4bit": "apache-2.0",
+    "Qwen2.5-3B-Instruct-4bit": "qwen-research (research/non-commercial)"
+  }
+}

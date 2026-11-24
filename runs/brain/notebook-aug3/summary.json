@@ -1,0 +1,109 @@
+{
+ "kind": "notebook",
+ "examples": 1427,
+ "kept": 1427,
+ "dropped_for_length": 0,
+ "longest_tokens": 893,
+ "augment": 700,
+ "distractors": 1,
+ "oversample": 1,
+ "settings": {
+  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "learning_rate": 0.0001,
+  "num_layers": 8,
+  "max_seq_length": 1024,
+  "rank": 8,
+  "scale": 20.0,
+  "seed": 1120,
+  "save_every": 535,
+  "steps_per_report": 50
+ },
+ "epochs": 1.5,
+ "iters": 2140,
+ "train_minutes": 23.22,
+ "evals": [
+  {
+   "n": 166,
+   "right": 126,
+   "pct": 75.9,
+   "all_n": 238,
+   "all_pct": 83.2,
+   "automatic": 72,
+   "picks": {
+    "A": 148,
+    "N": 18
+   },
+   "step": 535,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug3/work/adapter/step00535",
+   "seconds": 65.4,
+   "obey_n": 14,
+   "obey_pct": 28.6
+  },
+  {
+   "n": 166,
+   "right": 138,
+   "pct": 83.1,
+   "all_n": 238,
+   "all_pct": 88.2,
+   "automatic": 72,
+   "picks": {
+    "A": 161,
+    "N": 5
+   },
+   "step": 1070,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug3/work/adapter/step01070",
+   "seconds": 64.9,
+   "obey_n": 14,
+   "obey_pct": 21.4
+  },
+  {
+   "n": 166,
+   "right": 124,
+   "pct": 74.7,
+   "all_n": 238,
+   "all_pct": 82.4,
+   "automatic": 72,
+   "picks": {
+    "A": 145,
+    "B": 3,
+    "N": 18
+   },
+   "step": 1605,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug3/work/adapter/step01605",
+   "seconds": 64.9,
+   "obey_n": 14,
+   "obey_pct": 57.1
+  },
+  {
+   "n": 166,
+   "right": 138,
+   "pct": 83.1,
+   "all_n": 238,
+   "all_pct": 88.2,
+   "automatic": 72,
+   "picks": {
+    "A": 164,
+    "N": 2
+   },
+   "step": 2140,
+   "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug3/work/adapter/step02140",
+   "seconds": 64.9,
+   "obey_n": 14,
+   "obey_pct": 35.7
+  }
+ ],
+ "best_step": 2140,
+ "best_dev": {
+  "n": 166,
+  "right": 138,
+  "pct": 83.1,
+  "all_n": 238,
+  "all_pct": 88.2,
+  "picks": {
+   "A": 164,
+   "N": 2
+  },
+  "obey_pct": 35.7
+ },
+ "best_adapter": "runs/brain/notebook-aug3/best"
+}

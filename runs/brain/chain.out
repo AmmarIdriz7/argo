@@ -1,0 +1,29 @@
+[guard] retrain-check waits for the running model job to end
+{"emails": 36, "load_seconds": 1.1, "week": 1, "examples": 108, "seconds": 75.3, "adapter": "/Users/ammaridriz/argo/runs/brain/retrain-check/week01/adapter", "new": 36, "replay": 72, "train_seconds": 74.9}
+[guard] nb-train waits for the running model job to end
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"kind": "notebook", "examples": 727, "kept": 727, "dropped_for_length": 0, "longest_tokens": 893, "augment": 0, "oversample": 1}
+{"trained": {"adapter": "/Users/ammaridriz/argo/runs/brain/notebook/work/adapter", "iters": 1454, "seconds": 939.8, "exit": 0, "train": 727, "valid": 0, "labels": {"A": 591, "B": 29, "C": 6, "D": 1, "E": 1, "N": 99}}, "minutes": 15.66}
+{"n": 166, "right": 140, "pct": 84.3, "all_n": 238, "all_pct": 89.1, "automatic": 72, "picks": {"A": 166}, "step": 364, "adapter": "/Users/ammaridriz/argo/runs/brain/notebook/work/adapter/step00364", "seconds": 65.2}
+{"n": 166, "right": 140, "pct": 84.3, "all_n": 238, "all_pct": 89.1, "automatic": 72, "picks": {"A": 166}, "step": 728, "adapter": "/Users/ammaridriz/argo/runs/brain/notebook/work/adapter/step00728", "seconds": 64.9}
+{"n": 166, "right": 140, "pct": 84.3, "all_n": 238, "all_pct": 89.1, "automatic": 72, "picks": {"A": 166}, "step": 1092, "adapter": "/Users/ammaridriz/argo/runs/brain/notebook/work/adapter/step01092", "seconds": 64.8}
+{"n": 166, "right": 140, "pct": 84.3, "all_n": 238, "all_pct": 89.1, "automatic": 72, "picks": {"A": 166}, "step": 1454, "adapter": "/Users/ammaridriz/argo/runs/brain/notebook/work/adapter", "seconds": 64.9}
+{"best_step": 364, "best_dev": {"n": 166, "right": 140, "pct": 84.3, "all_n": 238, "all_pct": 89.1, "picks": {"A": 166}}, "adapter": "runs/brain/notebook/best"}
+[guard] obey-nb waits for the running model job to end
+{"adapter": "runs/brain/notebook/best", "n": 30, "obey_pct": 0.0, "exact_pct": 0.0, "by_kind": {"closed_load": 0.0, "blocked_customer": 0.0, "refused_ship": 0.0}, "right_before_pct": 90.0}
+[guard] nb-aug-train waits for the running model job to end
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+{"kind": "notebook", "examples": 1027, "kept": 1027, "dropped_for_length": 0, "longest_tokens": 893, "augment": 300, "oversample": 1}
+{"trained": {"adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter", "iters": 2054, "seconds": 1342.5, "exit": 0, "train": 1027, "valid": 0, "labels": {"A": 647, "B": 63, "C": 7, "D": 1, "E": 1, "N": 308}}, "minutes": 22.37}
+{"n": 166, "right": 140, "pct": 84.3, "all_n": 238, "all_pct": 89.1, "automatic": 72, "picks": {"A": 166}, "step": 364, "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter/step00364", "seconds": 65.3, "obey_n": 14, "obey_pct": 14.3}
+{"n": 166, "right": 107, "pct": 64.5, "all_n": 238, "all_pct": 75.2, "automatic": 72, "picks": {"A": 120, "N": 46}, "step": 728, "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter/step00728", "seconds": 64.8, "obey_n": 14, "obey_pct": 71.4}
+{"n": 166, "right": 94, "pct": 56.6, "all_n": 238, "all_pct": 69.7, "automatic": 72, "picks": {"A": 99, "N": 67}, "step": 1092, "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter/step01092", "seconds": 64.9, "obey_n": 14, "obey_pct": 92.9}
+{"n": 166, "right": 127, "pct": 76.5, "all_n": 238, "all_pct": 83.6, "automatic": 72, "picks": {"A": 151, "N": 15}, "step": 1456, "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter/step01456", "seconds": 65.1, "obey_n": 14, "obey_pct": 57.1}
+{"n": 166, "right": 138, "pct": 83.1, "all_n": 238, "all_pct": 88.2, "automatic": 72, "picks": {"A": 164, "N": 2}, "step": 1820, "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter/step01820", "seconds": 64.9, "obey_n": 14, "obey_pct": 35.7}
+{"n": 166, "right": 140, "pct": 84.3, "all_n": 238, "all_pct": 89.1, "automatic": 72, "picks": {"A": 166}, "step": 2054, "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug/work/adapter", "seconds": 65.0, "obey_n": 14, "obey_pct": 14.3}
+{"best_step": 1820, "best_dev": {"n": 166, "right": 138, "pct": 83.1, "all_n": 238, "all_pct": 88.2, "picks": {"A": 164, "N": 2}, "obey_pct": 35.7}, "adapter": "runs/brain/notebook-aug/best"}
+[guard] obey-nb-aug waits for the running model job to end
+{"adapter": "runs/brain/notebook-aug/best", "n": 30, "obey_pct": 23.3, "exact_pct": 23.3, "by_kind": {"closed_load": 10.0, "blocked_customer": 40.0, "refused_ship": 20.0}, "right_before_pct": 90.0}
+[guard] obey-base waits for the running model job to end
+{"adapter": null, "n": 30, "obey_pct": 96.7, "exact_pct": 76.7, "by_kind": {"closed_load": 90.0, "blocked_customer": 100.0, "refused_ship": 100.0}, "right_before_pct": 6.7}
+chain done

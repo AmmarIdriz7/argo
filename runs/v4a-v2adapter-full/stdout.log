@@ -1,0 +1,3 @@
+[guard] v4a-v2adapter-full waits for the running model job to end
+[V4a] notebook adapter runs/brain/v2-final
+{"run_id": "v4a-v2adapter-full", "finished": "2026-11-21T12:59:51+00:00", "seconds": 294.3, "quick_top1": {"retention@0": {"n": 98, "right": 87, "pct": 88.8}, "stream": {"n": 343, "right": 268, "pct": 78.1}, "weekly": {"n": 197, "right": 151, "pct": 76.6}}, "scores": "metrics.score_run ok"}

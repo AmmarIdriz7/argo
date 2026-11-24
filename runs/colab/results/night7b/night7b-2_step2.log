@@ -1,0 +1,48 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:04<26:00,  4.62s/it]Loading weights:   1%|          | 2/339 [00:09<25:39,  4.57s/it]Loading weights:   1%|          | 4/339 [00:09<10:30,  1.88s/it]Loading weights:   1%|▏         | 5/339 [00:10<08:19,  1.50s/it]Loading weights:   2%|▏         | 6/339 [00:10<06:50,  1.23s/it]Loading weights:   3%|▎         | 10/339 [00:11<02:34,  2.13it/s]Loading weights:   4%|▎         | 12/339 [00:11<01:51,  2.94it/s]Loading weights:   5%|▍         | 16/339 [00:11<01:13,  4.39it/s]Loading weights:   5%|▌         | 18/339 [00:12<01:36,  3.34it/s]Loading weights:   7%|▋         | 24/339 [00:12<00:50,  6.26it/s]Loading weights:   8%|▊         | 28/339 [00:13<00:44,  6.96it/s]Loading weights:   9%|▉         | 30/339 [00:13<00:47,  6.56it/s]Loading weights:  12%|█▏        | 40/339 [00:14<00:25, 11.55it/s]Loading weights:  12%|█▏        | 42/339 [00:14<00:35,  8.29it/s]Loading weights:  15%|█▌        | 52/339 [00:14<00:20, 13.69it/s]Loading weights:  16%|█▌        | 54/339 [00:15<00:26, 10.82it/s]Loading weights:  19%|█▉        | 64/339 [00:15<00:16, 16.60it/s]Loading weights:  20%|█▉        | 67/339 [00:16<00:20, 13.16it/s]Loading weights:  22%|██▏       | 76/339 [00:16<00:18, 14.06it/s]Loading weights:  23%|██▎       | 78/339 [00:17<00:33,  7.83it/s]Loading weights:  26%|██▌       | 88/339 [00:18<00:23, 10.46it/s]Loading weights:  27%|██▋       | 90/339 [00:19<00:36,  6.76it/s]Loading weights:  28%|██▊       | 96/339 [00:19<00:26,  9.16it/s]Loading weights:  29%|██▉       | 100/339 [00:20<00:28,  8.39it/s]Loading weights:  30%|███       | 102/339 [00:21<00:42,  5.54it/s]Loading weights:  32%|███▏      | 108/339 [00:21<00:28,  8.15it/s]Loading weights:  33%|███▎      | 112/339 [00:22<00:30,  7.52it/s]Loading weights:  34%|███▎      | 114/339 [00:23<00:49,  4.54it/s]Loading weights:  35%|███▍      | 118/339 [00:23<00:35,  6.24it/s]Loading weights:  35%|███▌      | 120/339 [00:23<00:30,  7.09it/s]Loading weights:  37%|███▋      | 124/339 [00:24<00:30,  7.02it/s]Loading weights:  37%|███▋      | 126/339 [00:25<00:46,  4.61it/s]Loading weights:  39%|███▉      | 132/339 [00:25<00:27,  7.61it/s]Loading weights:  40%|████      | 136/339 [00:26<00:27,  7.34it/s]Loading weights:  41%|████      | 138/339 [00:27<00:41,  4.83it/s]Loading weights:  42%|████▏     | 142/339 [00:27<00:28,  6.86it/s]Loading weights:  44%|████▎     | 148/339 [00:27<00:24,  7.65it/s]Loading weights:  44%|████▍     | 150/339 [00:29<00:37,  5.05it/s]Loading weights:  46%|████▌     | 156/339 [00:29<00:23,  7.81it/s]Loading weights:  47%|████▋     | 160/339 [00:29<00:23,  7.48it/s]Loading weights:  48%|████▊     | 162/339 [00:30<00:35,  4.95it/s]Loading weights:  50%|████▉     | 168/339 [00:31<00:22,  7.71it/s]Loading weights:  51%|█████     | 172/339 [00:31<00:22,  7.38it/s]Loading weights:  51%|█████▏    | 174/339 [00:32<00:33,  4.93it/s]Loading weights:  53%|█████▎    | 180/339 [00:32<00:20,  7.69it/s]Loading weights:  54%|█████▍    | 184/339 [00:33<00:20,  7.42it/s]Loading weights:  55%|█████▍    | 186/339 [00:34<00:32,  4.77it/s]Loading weights:  56%|█████▌    | 190/339 [00:34<00:22,  6.60it/s]Loading weights:  57%|█████▋    | 192/339 [00:34<00:19,  7.52it/s]Loading weights:  58%|█████▊    | 196/339 [00:35<00:20,  6.84it/s]Loading weights:  58%|█████▊    | 198/339 [00:36<00:33,  4.25it/s]Loading weights:  60%|██████    | 204/339 [00:36<00:18,  7.11it/s]Loading weights:  61%|██████▏   | 208/339 [00:37<00:18,  7.05it/s]Loading weights:  62%|██████▏   | 210/339 [00:38<00:27,  4.70it/s]Loading weights:  64%|██████▎   | 216/339 [00:38<00:16,  7.49it/s]Loading weights:  65%|██████▍   | 220/339 [00:39<00:16,  7.25it/s]Loading weights:  65%|██████▌   | 222/339 [00:40<00:24,  4.84it/s]Loading weights:  67%|██████▋   | 228/339 [00:40<00:14,  7.59it/s]Loading weights:  68%|██████▊   | 232/339 [00:41<00:14,  7.32it/s]Loading weights:  69%|██████▉   | 234/339 [00:42<00:21,  4.83it/s]Loading weights:  70%|███████   | 238/339 [00:42<00:14,  6.76it/s]Loading weights:  72%|███████▏  | 244/339 [00:43<00:12,  7.46it/s]Loading weights:  73%|███████▎  | 246/339 [00:44<00:18,  4.94it/s]Loading weights:  74%|███████▍  | 252/339 [00:44<00:11,  7.58it/s]Loading weights:  76%|███████▌  | 256/339 [00:45<00:11,  7.29it/s]Loading weights:  76%|███████▌  | 258/339 [00:46<00:16,  4.84it/s]Loading weights:  78%|███████▊  | 264/339 [00:46<00:09,  7.51it/s]Loading weights:  79%|███████▉  | 268/339 [00:46<00:10,  7.06it/s]Loading weights:  80%|███████▉  | 270/339 [00:48<00:16,  4.27it/s]Loading weights:  81%|████████  | 274/339 [00:48<00:10,  5.94it/s]Loading weights:  81%|████████▏ | 276/339 [00:48<00:09,  6.74it/s]Loading weights:  83%|████████▎ | 280/339 [00:49<00:08,  7.04it/s]Loading weights:  83%|████████▎ | 282/339 [00:50<00:12,  4.55it/s]Loading weights:  85%|████████▍ | 288/339 [00:50<00:06,  7.55it/s]Loading weights:  86%|████████▌ | 292/339 [00:50<00:06,  7.30it/s]Loading weights:  87%|████████▋ | 294/339 [00:52<00:09,  4.78it/s]Loading weights:  88%|████████▊ | 300/339 [00:52<00:05,  7.61it/s]Loading weights:  90%|████████▉ | 304/339 [00:52<00:04,  7.32it/s]Loading weights:  90%|█████████ | 306/339 [00:53<00:06,  4.86it/s]Loading weights:  92%|█████████▏| 312/339 [00:54<00:03,  7.65it/s]Loading weights:  93%|█████████▎| 316/339 [00:54<00:03,  7.38it/s]Loading weights:  94%|█████████▍| 318/339 [00:55<00:04,  4.90it/s]Loading weights:  96%|█████████▌| 324/339 [00:55<00:01,  7.63it/s]Loading weights:  97%|█████████▋| 328/339 [00:56<00:01,  7.38it/s]Loading weights:  97%|█████████▋| 330/339 [00:57<00:01,  4.90it/s]Loading weights:  99%|█████████▊| 334/339 [00:57<00:00,  6.87it/s]Loading weights: 100%|██████████| 339/339 [00:57<00:00,  5.87it/s]
+/usr/local/lib/python3.13/dist-packages/torch/_dynamo/eval_frame.py:1548: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. Starting in PyTorch 2.9, calling checkpoint without use_reentrant will raise an exception. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.
+  return fn(*args, **kwargs)
+step 50/1454 loss 1.0147 3.240s/step
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+checkpoint out/try1-hf4-7b/checkpoint-00100
+step 100/1454 loss 0.2235 3.206s/step
+step 150/1454 loss 0.2693 3.309s/step
+checkpoint out/try1-hf4-7b/checkpoint-00200
+step 200/1454 loss 0.2259 3.229s/step
+step 250/1454 loss 0.2254 3.254s/step
+checkpoint out/try1-hf4-7b/checkpoint-00300
+step 300/1454 loss 0.2296 3.266s/step
+step 350/1454 loss 0.2128 3.259s/step
+checkpoint out/try1-hf4-7b/checkpoint-00400
+step 400/1454 loss 0.2310 3.332s/step
+step 450/1454 loss 0.2371 3.281s/step
+checkpoint out/try1-hf4-7b/checkpoint-00500
+step 500/1454 loss 0.2104 3.231s/step
+step 550/1454 loss 0.1429 3.134s/step
+checkpoint out/try1-hf4-7b/checkpoint-00600
+step 600/1454 loss 0.2186 3.340s/step
+step 650/1454 loss 0.2328 3.308s/step
+checkpoint out/try1-hf4-7b/checkpoint-00700
+step 700/1454 loss 0.1636 3.192s/step
+step 750/1454 loss 0.2070 3.232s/step
+checkpoint out/try1-hf4-7b/checkpoint-00800
+step 800/1454 loss 0.2092 3.249s/step
+step 850/1454 loss 0.1894 3.243s/step
+checkpoint out/try1-hf4-7b/checkpoint-00900
+step 900/1454 loss 0.2236 3.300s/step
+step 950/1454 loss 0.1995 3.313s/step
+checkpoint out/try1-hf4-7b/checkpoint-01000
+step 1000/1454 loss 0.2327 3.371s/step
+step 1050/1454 loss 0.2089 3.237s/step
+checkpoint out/try1-hf4-7b/checkpoint-01100
+step 1100/1454 loss 0.2064 3.294s/step
+step 1150/1454 loss 0.2052 3.277s/step
+checkpoint out/try1-hf4-7b/checkpoint-01200
+step 1200/1454 loss 0.1925 3.198s/step
+step 1250/1454 loss 0.1761 3.316s/step
+checkpoint out/try1-hf4-7b/checkpoint-01300
+step 1300/1454 loss 0.1930 3.162s/step
+step 1350/1454 loss 0.1694 3.244s/step
+checkpoint out/try1-hf4-7b/checkpoint-01400
+step 1400/1454 loss 0.1606 3.298s/step
+step 1450/1454 loss 0.1852 3.300s/step
+{"backend": "hf", "model": "Qwen/Qwen2.5-7B-Instruct", "load_4bit": true, "iters": 1454, "exit": 0, "resumed_at": 0, "seconds_this_run": 4748.4, "seconds": 4742.9, "minutes": 79.05, "sec_per_step": 3.262, "loss_first_last50": [1.015, 0.176], "peak_gb_gpu": 10.11}

@@ -1,0 +1,3 @@
+[guard] v4a-filter-smoke waits for the running model job to end
+[V4a-filter] notebook adapter runs/brain/v2-final
+{"run_id": "v4a-filter-smoke", "finished": "2026-11-21T14:19:56+00:00", "seconds": 51.8, "quick_top1": {"stream": {"n": 85, "right": 82, "pct": 96.5}, "weekly": {"n": 46, "right": 42, "pct": 91.3}}, "scores": "metrics.score_run ok"}

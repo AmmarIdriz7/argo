@@ -1,0 +1,15 @@
+{
+ "run_id": "v3-smoke",
+ "system": "V3",
+ "tier": "smoke",
+ "git_commit": "02ebd18+dirty",
+ "config_hash": "45ce5a4af766",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "data_version": "course-1.0",
+ "splits": [
+  "stream",
+  "weekly"
+ ],
+ "started": "2026-11-21T09:52:47+00:00",
+ "finished": "2026-11-21T09:53:30+00:00"
+}

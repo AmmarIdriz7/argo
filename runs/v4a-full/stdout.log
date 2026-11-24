@@ -1,0 +1,3 @@
+[guard] v4a-full waits for the running model job to end
+[V4a] notebook adapter runs/brain/notebook-final not found (no adapter_config.json): base model, no adapter
+{"run_id": "v4a-full", "finished": "2026-11-21T12:49:20+00:00", "seconds": 257.8, "quick_top1": {"retention@0": {"n": 98, "right": 51, "pct": 52.0}, "stream": {"n": 343, "right": 98, "pct": 28.6}, "weekly": {"n": 197, "right": 57, "pct": 28.9}}, "scores": "metrics.score_run ok"}

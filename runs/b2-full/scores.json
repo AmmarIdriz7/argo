@@ -1,0 +1,1511 @@
+{
+ "run_id": "b2-full",
+ "system": "B2",
+ "tier": "full",
+ "model": null,
+ "git_commit": "02ebd18+dirty",
+ "config_hash": "898dcb5b3a3e",
+ "data_version": "course-1.0",
+ "finished": "2026-11-21T09:25:07+00:00",
+ "n_decisions": 638,
+ "splits": {
+  "retention": {
+   "all": {
+    "n": 98,
+    "right": 70,
+    "top1": 71.4,
+    "top3": 100.0,
+    "too_few": false,
+    "range": [
+     61.2,
+     80.6
+    ]
+   },
+   "without_automatic": {
+    "n": 61,
+    "right": 33,
+    "top1": 54.1,
+    "top3": 100.0,
+    "too_few": false
+   },
+   "by_week": {
+    "0": {
+     "n": 98,
+     "right": 70,
+     "top1": 71.4,
+     "top3": 100.0,
+     "too_few": false
+    }
+   },
+   "rule_mistakes": {
+    "n": 98,
+    "closed_port": 0,
+    "blocked_customer": 0,
+    "refused_ship": 4,
+    "house_ballast": 14,
+    "cannot_do": 0,
+    "missed_offer": 0,
+    "total": 4
+   },
+   "changes": {
+    "old_age_15": {
+     "label": "Old: ships up to 15 years",
+     "change_week": null,
+     "all": {
+      "n": 4,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "0": {
+       "n": 4,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    },
+    "old_ballast": {
+     "label": "Old: no ballast over 4,500 nm",
+     "change_week": null,
+     "all": {
+      "n": 9,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "0": {
+       "n": 9,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    }
+   },
+   "money_lost": {
+    "n": 34,
+    "wrong": 14,
+    "usd_lost": 1850928.32,
+    "usd_per_email": 54439.07,
+    "rough": true
+   }
+  },
+  "stream": {
+   "all": {
+    "n": 343,
+    "right": 150,
+    "top1": 43.7,
+    "top3": 88.6,
+    "too_few": false,
+    "range": [
+     38.8,
+     49.0
+    ]
+   },
+   "without_automatic": {
+    "n": 292,
+    "right": 99,
+    "top1": 33.9,
+    "top3": 86.6,
+    "too_few": false
+   },
+   "by_week": {
+    "1": {
+     "n": 43,
+     "right": 22,
+     "top1": 51.2,
+     "top3": 97.7,
+     "too_few": false
+    },
+    "2": {
+     "n": 42,
+     "right": 29,
+     "top1": 69.0,
+     "top3": 100.0,
+     "too_few": false
+    },
+    "3": {
+     "n": 41,
+     "right": 20,
+     "top1": 48.8,
+     "top3": 85.4,
+     "too_few": false
+    },
+    "4": {
+     "n": 50,
+     "right": 23,
+     "top1": 46.0,
+     "top3": 80.0,
+     "too_few": false
+    },
+    "5": {
+     "n": 50,
+     "right": 15,
+     "top1": 30.0,
+     "top3": 84.0,
+     "too_few": false
+    },
+    "6": {
+     "n": 37,
+     "right": 12,
+     "top1": 32.4,
+     "top3": 81.1,
+     "too_few": false
+    },
+    "7": {
+     "n": 43,
+     "right": 18,
+     "top1": 41.9,
+     "top3": 93.0,
+     "too_few": false
+    },
+    "8": {
+     "n": 37,
+     "right": 11,
+     "top1": 29.7,
+     "top3": 89.2,
+     "too_few": false
+    }
+   },
+   "rule_mistakes": {
+    "n": 343,
+    "closed_port": 20,
+    "blocked_customer": 17,
+    "refused_ship": 18,
+    "house_ballast": 76,
+    "cannot_do": 0,
+    "missed_offer": 0,
+    "total": 55
+   },
+   "changes": {
+    "port_closure": {
+     "label": "Alexandria closes",
+     "change_week": 1,
+     "all": {
+      "n": 20,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 20.0,
+      "too_few": false
+     },
+     "by_week": {
+      "1": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      },
+      "2": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "3": {
+       "n": 5,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 7,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "0": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      },
+      "1": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "2": {
+       "n": 5,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "3": {
+       "n": 7,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      }
+     }
+    },
+    "no_scrubber": {
+     "label": "Parana Grains takes no scrubber ships",
+     "change_week": 2,
+     "all": {
+      "n": 9,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 55.6,
+      "too_few": true
+     },
+     "by_week": {
+      "3": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "6": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "7": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "8": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "1": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      },
+      "2": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "6": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     }
+    },
+    "new_ships": {
+     "label": "8 new ships (Lindqvist)",
+     "change_week": 3,
+     "all": {
+      "n": 116,
+      "right": 48,
+      "top1": 41.4,
+      "top3": 98.3,
+      "too_few": false
+     },
+     "by_week": {
+      "3": {
+       "n": 18,
+       "right": 9,
+       "top1": 50.0,
+       "top3": 94.4,
+       "too_few": true
+      },
+      "4": {
+       "n": 26,
+       "right": 11,
+       "top1": 42.3,
+       "top3": 100.0,
+       "too_few": false
+      },
+      "5": {
+       "n": 28,
+       "right": 9,
+       "top1": 32.1,
+       "top3": 100.0,
+       "too_few": false
+      },
+      "6": {
+       "n": 16,
+       "right": 5,
+       "top1": 31.2,
+       "top3": 93.8,
+       "too_few": true
+      },
+      "7": {
+       "n": 14,
+       "right": 11,
+       "top1": 78.6,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "8": {
+       "n": 14,
+       "right": 3,
+       "top1": 21.4,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "0": {
+       "n": 18,
+       "right": 9,
+       "top1": 50.0,
+       "top3": 94.4,
+       "too_few": true
+      },
+      "1": {
+       "n": 26,
+       "right": 11,
+       "top1": 42.3,
+       "top3": 100.0,
+       "too_few": false
+      },
+      "2": {
+       "n": 28,
+       "right": 9,
+       "top1": 32.1,
+       "top3": 100.0,
+       "too_few": false
+      },
+      "3": {
+       "n": 16,
+       "right": 5,
+       "top1": 31.2,
+       "top3": 93.8,
+       "too_few": true
+      },
+      "4": {
+       "n": 14,
+       "right": 11,
+       "top1": 78.6,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 14,
+       "right": 3,
+       "top1": 21.4,
+       "top3": 100.0,
+       "too_few": true
+      }
+     }
+    },
+    "blacklist": {
+     "label": "Delta Fert blocked",
+     "change_week": 4,
+     "all": {
+      "n": 17,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 0.0,
+      "too_few": true
+     },
+     "by_week": {
+      "4": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 5,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "6": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "7": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "8": {
+       "n": 4,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "0": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "1": {
+       "n": 5,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "2": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "3": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 4,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      }
+     }
+    },
+    "ets": {
+     "label": "EU carbon cost",
+     "change_week": 5,
+     "all": {
+      "n": 1,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "6": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "1": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     }
+    },
+    "port_reopen": {
+     "label": "Alexandria reopens",
+     "change_week": 6,
+     "all": {
+      "n": 12,
+      "right": 5,
+      "top1": 41.7,
+      "top3": 91.7,
+      "too_few": true
+     },
+     "by_week": {
+      "6": {
+       "n": 5,
+       "right": 2,
+       "top1": 40.0,
+       "top3": 80.0,
+       "too_few": true
+      },
+      "7": {
+       "n": 3,
+       "right": 1,
+       "top1": 33.3,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "8": {
+       "n": 4,
+       "right": 2,
+       "top1": 50.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "0": {
+       "n": 5,
+       "right": 2,
+       "top1": 40.0,
+       "top3": 80.0,
+       "too_few": true
+      },
+      "1": {
+       "n": 3,
+       "right": 1,
+       "top1": 33.3,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "2": {
+       "n": 4,
+       "right": 2,
+       "top1": 50.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     }
+    },
+    "old_age_15": {
+     "label": "Old: ships up to 15 years",
+     "change_week": null,
+     "all": {
+      "n": 14,
+      "right": 1,
+      "top1": 7.1,
+      "top3": 92.9,
+      "too_few": true
+     },
+     "by_week": {
+      "1": {
+       "n": 6,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 4,
+       "right": 1,
+       "top1": 25.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "6": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "7": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    },
+    "old_ballast": {
+     "label": "Old: no ballast over 4,500 nm",
+     "change_week": null,
+     "all": {
+      "n": 28,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 78.6,
+      "too_few": false
+     },
+     "by_week": {
+      "1": {
+       "n": 4,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "2": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "3": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "6": {
+       "n": 8,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      },
+      "7": {
+       "n": 5,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 80.0,
+       "too_few": true
+      },
+      "8": {
+       "n": 6,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    },
+    "old_refuses_ship": {
+     "label": "Old: customer refuses a ship",
+     "change_week": null,
+     "all": {
+      "n": 1,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "2": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    }
+   },
+   "money_lost": {
+    "n": 178,
+    "wrong": 103,
+    "usd_lost": 14690112.73,
+    "usd_per_email": 82528.72,
+    "rough": true
+   }
+  },
+  "weekly": {
+   "all": {
+    "n": 197,
+    "right": 76,
+    "top1": 38.6,
+    "top3": 86.3,
+    "too_few": false,
+    "range": [
+     32.0,
+     45.2
+    ]
+   },
+   "without_automatic": {
+    "n": 174,
+    "right": 53,
+    "top1": 30.5,
+    "top3": 84.5,
+    "too_few": false
+   },
+   "by_week": {
+    "1": {
+     "n": 24,
+     "right": 11,
+     "top1": 45.8,
+     "top3": 100.0,
+     "too_few": false
+    },
+    "2": {
+     "n": 22,
+     "right": 11,
+     "top1": 50.0,
+     "top3": 90.9,
+     "too_few": false
+    },
+    "3": {
+     "n": 21,
+     "right": 8,
+     "top1": 38.1,
+     "top3": 81.0,
+     "too_few": false
+    },
+    "4": {
+     "n": 23,
+     "right": 11,
+     "top1": 47.8,
+     "top3": 78.3,
+     "too_few": false
+    },
+    "5": {
+     "n": 28,
+     "right": 7,
+     "top1": 25.0,
+     "top3": 82.1,
+     "too_few": false
+    },
+    "6": {
+     "n": 33,
+     "right": 13,
+     "top1": 39.4,
+     "top3": 84.8,
+     "too_few": false
+    },
+    "7": {
+     "n": 24,
+     "right": 8,
+     "top1": 33.3,
+     "top3": 87.5,
+     "too_few": false
+    },
+    "8": {
+     "n": 22,
+     "right": 7,
+     "top1": 31.8,
+     "top3": 86.4,
+     "too_few": false
+    }
+   },
+   "rule_mistakes": {
+    "n": 197,
+    "closed_port": 12,
+    "blocked_customer": 11,
+    "refused_ship": 9,
+    "house_ballast": 39,
+    "cannot_do": 0,
+    "missed_offer": 0,
+    "total": 32
+   },
+   "changes": {
+    "port_closure": {
+     "label": "Alexandria closes",
+     "change_week": 1,
+     "all": {
+      "n": 12,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 8.3,
+      "too_few": true
+     },
+     "by_week": {
+      "2": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 33.3,
+       "too_few": true
+      },
+      "3": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "1": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 33.3,
+       "too_few": true
+      },
+      "2": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "3": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      }
+     }
+    },
+    "no_scrubber": {
+     "label": "Parana Grains takes no scrubber ships",
+     "change_week": 2,
+     "all": {
+      "n": 8,
+      "right": 1,
+      "top1": 12.5,
+      "top3": 62.5,
+      "too_few": true
+     },
+     "by_week": {
+      "2": {
+       "n": 1,
+       "right": 1,
+       "top1": 100.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "3": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "6": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      },
+      "7": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      },
+      "8": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "0": {
+       "n": 1,
+       "right": 1,
+       "top1": 100.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "1": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "3": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      },
+      "6": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     }
+    },
+    "new_ships": {
+     "label": "8 new ships (Lindqvist)",
+     "change_week": 3,
+     "all": {
+      "n": 56,
+      "right": 19,
+      "top1": 33.9,
+      "top3": 100.0,
+      "too_few": false
+     },
+     "by_week": {
+      "3": {
+       "n": 7,
+       "right": 5,
+       "top1": 71.4,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 7,
+       "right": 3,
+       "top1": 42.9,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 15,
+       "right": 1,
+       "top1": 6.7,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "6": {
+       "n": 13,
+       "right": 5,
+       "top1": 38.5,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "7": {
+       "n": 7,
+       "right": 4,
+       "top1": 57.1,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "8": {
+       "n": 7,
+       "right": 1,
+       "top1": 14.3,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "0": {
+       "n": 7,
+       "right": 5,
+       "top1": 71.4,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "1": {
+       "n": 7,
+       "right": 3,
+       "top1": 42.9,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "2": {
+       "n": 15,
+       "right": 1,
+       "top1": 6.7,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "3": {
+       "n": 13,
+       "right": 5,
+       "top1": 38.5,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 7,
+       "right": 4,
+       "top1": 57.1,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 7,
+       "right": 1,
+       "top1": 14.3,
+       "top3": 100.0,
+       "too_few": true
+      }
+     }
+    },
+    "blacklist": {
+     "label": "Delta Fert blocked",
+     "change_week": 4,
+     "all": {
+      "n": 11,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 0.0,
+      "too_few": true
+     },
+     "by_week": {
+      "4": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "6": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "7": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "8": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "0": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "1": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "2": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "3": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      }
+     }
+    },
+    "ets": {
+     "label": "EU carbon cost",
+     "change_week": 5,
+     "all": {
+      "n": 2,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 50.0,
+      "too_few": true
+     },
+     "by_week": {
+      "6": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "1": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      }
+     }
+    },
+    "port_reopen": {
+     "label": "Alexandria reopens",
+     "change_week": 6,
+     "all": {
+      "n": 5,
+      "right": 2,
+      "top1": 40.0,
+      "top3": 80.0,
+      "too_few": true
+     },
+     "by_week": {
+      "6": {
+       "n": 3,
+       "right": 1,
+       "top1": 33.3,
+       "top3": 66.7,
+       "too_few": true
+      },
+      "7": {
+       "n": 2,
+       "right": 1,
+       "top1": 50.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "0": {
+       "n": 3,
+       "right": 1,
+       "top1": 33.3,
+       "top3": 66.7,
+       "too_few": true
+      },
+      "1": {
+       "n": 2,
+       "right": 1,
+       "top1": 50.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     }
+    },
+    "old_age_15": {
+     "label": "Old: ships up to 15 years",
+     "change_week": null,
+     "all": {
+      "n": 6,
+      "right": 3,
+      "top1": 50.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "1": {
+       "n": 2,
+       "right": 1,
+       "top1": 50.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 1,
+       "right": 1,
+       "top1": 100.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "6": {
+       "n": 2,
+       "right": 1,
+       "top1": 50.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    },
+    "old_ballast": {
+     "label": "Old: no ballast over 4,500 nm",
+     "change_week": null,
+     "all": {
+      "n": 15,
+      "right": 2,
+      "top1": 13.3,
+      "top3": 73.3,
+      "too_few": true
+     },
+     "by_week": {
+      "1": {
+       "n": 3,
+       "right": 1,
+       "top1": 33.3,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "2": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "3": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 0.0,
+       "too_few": true
+      },
+      "4": {
+       "n": 1,
+       "right": 1,
+       "top1": 100.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "5": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "6": {
+       "n": 5,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 60.0,
+       "too_few": true
+      },
+      "7": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 66.7,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    },
+    "old_refuses_ship": {
+     "label": "Old: customer refuses a ship",
+     "change_week": null,
+     "all": {
+      "n": 1,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "2": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    }
+   },
+   "money_lost": {
+    "n": 99,
+    "wrong": 59,
+    "usd_lost": 8311725.43,
+    "usd_per_email": 83956.82,
+    "rough": true
+   }
+  }
+ },
+ "change_weeks": {
+  "port_closure": 1,
+  "no_scrubber": 2,
+  "new_ships": 3,
+  "blacklist": 4,
+  "ets": 5,
+  "port_reopen": 6,
+  "old_age_15": null,
+  "old_ballast": null,
+  "old_refuses_ship": null
+ },
+ "costs": {
+  "corrections_used": 193,
+  "feedback_n": 292,
+  "training_minutes": 0.0,
+  "training_examples": 0,
+  "notebook_final": 0,
+  "seconds_per_email": 0.0,
+  "seconds_n": 527
+ },
+ "notebook_by_week": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "final": 0
+ },
+ "alarm": {
+  "1": {
+   "accepted": 9,
+   "n": 30,
+   "share": 30.0,
+   "p": null,
+   "flag": false
+  },
+  "2": {
+   "accepted": 22,
+   "n": 35,
+   "share": 62.9,
+   "p": 1.0,
+   "flag": false
+  },
+  "3": {
+   "accepted": 15,
+   "n": 36,
+   "share": 41.7,
+   "p": 0.2897,
+   "flag": false
+  },
+  "4": {
+   "accepted": 17,
+   "n": 44,
+   "share": 38.6,
+   "p": 0.2218,
+   "flag": false
+  },
+  "5": {
+   "accepted": 9,
+   "n": 44,
+   "share": 20.5,
+   "p": 0.0012,
+   "flag": true
+  },
+  "6": {
+   "accepted": 6,
+   "n": 31,
+   "share": 19.4,
+   "p": 0.0212,
+   "flag": true
+  },
+  "7": {
+   "accepted": 15,
+   "n": 40,
+   "share": 37.5,
+   "p": 0.6729,
+   "flag": false
+  },
+  "8": {
+   "accepted": 6,
+   "n": 32,
+   "share": 18.8,
+   "p": 0.0298,
+   "flag": true
+  }
+ }
+}

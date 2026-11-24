@@ -1,0 +1,22 @@
+{
+ "backend": "hf",
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "adapter": "out/try1-hf-3b/adapter",
+ "dev_file": "dev_shuffled.jsonl",
+ "n": 166,
+ "right": 79,
+ "pct": 47.6,
+ "all_n": 238,
+ "all_pct": 63.4,
+ "automatic": 72,
+ "picks": {
+  "A": 54,
+  "B": 93,
+  "C": 5,
+  "D": 12,
+  "F": 2
+ },
+ "sec_per_email": 0.345,
+ "load_seconds": 27.7,
+ "peak_gb": 6.49
+}

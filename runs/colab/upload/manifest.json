@@ -1,0 +1,77 @@
+{
+ "seed": 20261120,
+ "max_seq_length": 1024,
+ "files": {
+  "train_sorted.jsonl": {
+   "n": 727,
+   "dropped_for_length": 0,
+   "longest_tokens": 893,
+   "labels": {
+    "A": 591,
+    "B": 29,
+    "C": 6,
+    "D": 1,
+    "E": 1,
+    "N": 99
+   },
+   "sha256": "6dbf5dfee97a70ba317c6a89ba75cc8bafa6ffcd0204dc58e9822fe01668116c"
+  },
+  "train_shuffled.jsonl": {
+   "n": 1454,
+   "epochs": [
+    {
+     "epoch": 0,
+     "n": 727,
+     "dropped_for_length": 0,
+     "longest_tokens": 886
+    },
+    {
+     "epoch": 1,
+     "n": 727,
+     "dropped_for_length": 0,
+     "longest_tokens": 886
+    }
+   ],
+   "labels": {
+    "A": 685,
+    "B": 323,
+    "C": 130,
+    "D": 54,
+    "E": 27,
+    "F": 24,
+    "G": 7,
+    "H": 6,
+    "N": 198
+   },
+   "sha256": "de673322c779ad43adcaacd4b2c813c752defeaa35b0d18ca11ac7bc9e7b41fb"
+  },
+  "dev_sorted.jsonl": {
+   "n": 238,
+   "automatic": 72,
+   "targets": {
+    "A": 140,
+    "B": 6,
+    "C": 1,
+    "N": 19
+   },
+   "sha256": "5fecdaf23e0c4c5ff95af11807b4de81f20510b39209d709e5a80f31f2b63e15"
+  },
+  "dev_shuffled.jsonl": {
+   "n": 238,
+   "automatic": 72,
+   "targets": {
+    "A": 62,
+    "B": 31,
+    "C": 26,
+    "D": 17,
+    "E": 4,
+    "F": 4,
+    "G": 2,
+    "H": 1,
+    "N": 19
+   },
+   "sha256": "296cddf2867956f5633b6b2d1f2fdf4c042d45c8e83128cec1be0f447819b5ab"
+  }
+ },
+ "git_commit": "4a5ceb0"
+}

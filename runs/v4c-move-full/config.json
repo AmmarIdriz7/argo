@@ -1,0 +1,16 @@
+{
+ "run_id": "v4c-move-full",
+ "system": "V4c-move",
+ "tier": "full",
+ "git_commit": "98db818+dirty",
+ "config_hash": "2afc85034920",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo/runs/brain/v2-final (v2 adapter (notebook adapter missing))",
+ "data_version": "course-1.0",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention"
+ ],
+ "started": "2026-11-21T13:19:00+00:00",
+ "finished": "2026-11-21T14:19:03+00:00"
+}

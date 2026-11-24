@@ -1,0 +1,17 @@
+{
+ "backend": "hf",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "load_4bit": true,
+ "iters": 1454,
+ "exit": 0,
+ "resumed_at": 0,
+ "seconds_this_run": 4748.4,
+ "seconds": 4742.9,
+ "minutes": 79.05,
+ "sec_per_step": 3.262,
+ "loss_first_last50": [
+  1.015,
+  0.176
+ ],
+ "peak_gb_gpu": 10.11
+}

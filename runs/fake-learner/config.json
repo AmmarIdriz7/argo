@@ -1,0 +1,16 @@
+{
+ "run_id": "fake-learner",
+ "system": "FAKE-learner",
+ "tier": "smoke",
+ "git_commit": "d1ce58f",
+ "config_hash": "898dcb5b3a3e",
+ "model": null,
+ "data_version": "course-1.0",
+ "splits": [
+  "retention",
+  "stream",
+  "weekly"
+ ],
+ "started": "2026-11-21T08:20:30Z",
+ "finished": "2026-11-21T08:20:30Z"
+}

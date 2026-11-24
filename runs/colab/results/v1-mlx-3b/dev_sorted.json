@@ -1,0 +1,21 @@
+{
+ "backend": "mlx",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "adapter": null,
+ "dev_file": "dev_sorted.jsonl",
+ "n": 166,
+ "right": 31,
+ "pct": 18.7,
+ "all_n": 238,
+ "all_pct": 43.3,
+ "automatic": 72,
+ "picks": {
+  "A": 11,
+  "B": 5,
+  "C": 1,
+  "N": 149
+ },
+ "sec_per_email": 2.092,
+ "load_seconds": 7.9,
+ "peak_gb": 2.82
+}

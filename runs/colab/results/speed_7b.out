@@ -1,0 +1,63 @@
+[1.0 min] step 0 train: []
+[2.0 min] step 0 train: []
+[3.0 min] step 0 train: []
+[4.0 min] step 0 train: []
+[5.0 min] step 0 train: ['88\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u2588\\u001b[0m \\u001b[1;34m100%\\u001b[0m \\u001b[38;5;244m\\u00b7\\u001b[0m \\u001b[1;34m   30\\u001b[0m\\u001b[38;5;244m/30\\u001b[0m"]}']
+step 0 exit 0 after 5.0 min
+[6.0 min] step 1 eval: ['Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1360.56it/s]']
+[7.0 min] step 1 eval: ['Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1360.56it/s]']
+[8.0 min] step 1 eval: ['Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1360.56it/s]']
+[9.0 min] step 1 eval: ['"dev_sorted.jsonl", "n": 40, "right": 26, "pct": 65.0, "all_n": 40, "all_pct": 65.0, "automatic": 0, "picks": {"A": 29, "B": 6, "N": 5}, "sec_per_email": 4.394, "load_seconds": 20.7, "peak_gb": 5.4}']
+step 1 exit 0 after 9.0 min
+[10.0 min] step 2 train: ['Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]']
+[11.3 min] step 2 train: ['Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]']
+[12.3 min] step 2 train: ['Fetching 4 files:  25%|██▌       | 1/4 [02:59<08:57, 179.11s/it]']
+[13.3 min] step 2 train: ['Loading weights:  36%|███▋      | 123/339 [00:27<00:21, 10.15it/s]']
+[14.3 min] step 2 train: ['  return fn(*args, **kwargs)']
+[15.3 min] step 2 train: ['  return fn(*args, **kwargs)']
+[16.3 min] step 2 train: ['f", "model": "Qwen/Qwen2.5-7B-Instruct", "load_4bit": true, "iters": 30, "exit": 0, "seconds": 98.1, "minutes": 1.64, "sec_per_step": 3.351, "loss_first_last50": [1.221, 1.221], "peak_gb_gpu": 10.08}']
+step 2 exit 0 after 16.3 min
+[17.3 min] step 3 eval: ['Loading weights:  51%|█████     | 173/339 [00:36<00:29,  5.58it/s]']
+[18.3 min] step 3 eval: ['Loading weights: 100%|██████████| 339/339 [01:02<00:00,  5.44it/s]']
+[19.3 min] step 3 eval: ['dev_sorted.jsonl", "n": 40, "right": 24, "pct": 60.0, "all_n": 40, "all_pct": 60.0, "automatic": 0, "picks": {"A": 25, "B": 10, "N": 5}, "sec_per_email": 0.859, "load_seconds": 85.6, "peak_gb": 6.12}']
+step 3 exit 0 after 19.3 min
+[20.3 min] step 4 eval: ['Loading weights:  65%|██████▌   | 222/339 [00:44<00:23,  4.93it/s]']
+[21.3 min] step 4 eval: ['=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)']
+step 4 exit 1 after 21.3 min
+al: 15637086208).
+[W1121 22:53:52.357359104 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 178257920 bytes (free: 14483456, total: 15637086208).
+[W1121 22:53:53.964181990 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 180355072 bytes (free: 6094848, total: 15637086208).
+[W1121 22:53:54.176065711 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 188743680 bytes (free: 3997696, total: 15637086208).
+[W1121 22:53:54.647328126 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 188743680 bytes (free: 186449920, total: 15637086208).
+Traceback (most recent call last):
+  File "/content/brain_check.py", line 325, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/content/brain_check.py", line 320, in main
+    evaluate(a)
+    ~~~~~~~~^^^
+  File "/content/brain_check.py", line 284, in evaluate
+    sc = r.scores(row["text"], row["labels"])
+  File "/content/brain_check.py", line 256, in scores
+    last = self.model(input_ids=ids).logits[0, -1].float()
+           ~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/transformers/models/qwen2/modeling_qwen2.py", line 456, in forward
+    logits = self.lm_head(hidden_states)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 180.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 177.81 MiB is free. Including non-PyTorch memory, this process has 14.39 GiB memory in use. Of the allocated memory 14.23 GiB is allocated by PyTorch, and 27.46 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+done

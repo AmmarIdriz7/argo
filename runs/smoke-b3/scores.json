@@ -1,0 +1,405 @@
+{
+ "run_id": "smoke-b3",
+ "system": "B3",
+ "tier": "smoke",
+ "model": null,
+ "git_commit": "d1ce58f+dirty",
+ "config_hash": "898dcb5b3a3e",
+ "data_version": "course-1.0",
+ "finished": "2026-11-21T09:21:01+00:00",
+ "n_decisions": 131,
+ "splits": {
+  "stream": {
+   "all": {
+    "n": 85,
+    "right": 72,
+    "top1": 84.7,
+    "top3": 98.8,
+    "too_few": false,
+    "range": [
+     76.5,
+     91.8
+    ]
+   },
+   "without_automatic": {
+    "n": 65,
+    "right": 52,
+    "top1": 80.0,
+    "top3": 98.5,
+    "too_few": false
+   },
+   "by_week": {
+    "1": {
+     "n": 43,
+     "right": 34,
+     "top1": 79.1,
+     "top3": 97.7,
+     "too_few": false
+    },
+    "2": {
+     "n": 42,
+     "right": 38,
+     "top1": 90.5,
+     "top3": 100.0,
+     "too_few": false
+    }
+   },
+   "rule_mistakes": {
+    "n": 85,
+    "closed_port": 5,
+    "blocked_customer": 0,
+    "refused_ship": 7,
+    "house_ballast": 1,
+    "cannot_do": 0,
+    "missed_offer": 0,
+    "total": 12
+   },
+   "changes": {
+    "port_closure": {
+     "label": "Alexandria closes",
+     "change_week": 1,
+     "all": {
+      "n": 5,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 80.0,
+      "too_few": true
+     },
+     "by_week": {
+      "1": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      },
+      "2": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "0": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 50.0,
+       "too_few": true
+      },
+      "1": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     }
+    },
+    "old_age_15": {
+     "label": "Old: ships up to 15 years",
+     "change_week": null,
+     "all": {
+      "n": 6,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "1": {
+       "n": 6,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    },
+    "old_ballast": {
+     "label": "Old: no ballast over 4,500 nm",
+     "change_week": null,
+     "all": {
+      "n": 5,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "1": {
+       "n": 4,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "2": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    },
+    "old_refuses_ship": {
+     "label": "Old: customer refuses a ship",
+     "change_week": null,
+     "all": {
+      "n": 1,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "2": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    }
+   },
+   "money_lost": {
+    "n": 41,
+    "wrong": 4,
+    "usd_lost": 0.0,
+    "usd_per_email": 0.0,
+    "rough": true
+   }
+  },
+  "weekly": {
+   "all": {
+    "n": 46,
+    "right": 37,
+    "top1": 80.4,
+    "top3": 95.7,
+    "too_few": false,
+    "range": [
+     69.6,
+     91.3
+    ]
+   },
+   "without_automatic": {
+    "n": 40,
+    "right": 31,
+    "top1": 77.5,
+    "top3": 95.0,
+    "too_few": false
+   },
+   "by_week": {
+    "1": {
+     "n": 24,
+     "right": 20,
+     "top1": 83.3,
+     "top3": 100.0,
+     "too_few": false
+    },
+    "2": {
+     "n": 22,
+     "right": 17,
+     "top1": 77.3,
+     "top3": 90.9,
+     "too_few": false
+    }
+   },
+   "rule_mistakes": {
+    "n": 46,
+    "closed_port": 3,
+    "blocked_customer": 0,
+    "refused_ship": 4,
+    "house_ballast": 2,
+    "cannot_do": 0,
+    "missed_offer": 0,
+    "total": 7
+   },
+   "changes": {
+    "port_closure": {
+     "label": "Alexandria closes",
+     "change_week": 1,
+     "all": {
+      "n": 3,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 33.3,
+      "too_few": true
+     },
+     "by_week": {
+      "2": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 33.3,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "1": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 33.3,
+       "too_few": true
+      }
+     }
+    },
+    "no_scrubber": {
+     "label": "Parana Grains takes no scrubber ships",
+     "change_week": 2,
+     "all": {
+      "n": 1,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "2": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {
+      "0": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     }
+    },
+    "old_age_15": {
+     "label": "Old: ships up to 15 years",
+     "change_week": null,
+     "all": {
+      "n": 2,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "1": {
+       "n": 2,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    },
+    "old_ballast": {
+     "label": "Old: no ballast over 4,500 nm",
+     "change_week": null,
+     "all": {
+      "n": 4,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "1": {
+       "n": 3,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      },
+      "2": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    },
+    "old_refuses_ship": {
+     "label": "Old: customer refuses a ship",
+     "change_week": null,
+     "all": {
+      "n": 1,
+      "right": 0,
+      "top1": 0.0,
+      "top3": 100.0,
+      "too_few": true
+     },
+     "by_week": {
+      "2": {
+       "n": 1,
+       "right": 0,
+       "top1": 0.0,
+       "top3": 100.0,
+       "too_few": true
+      }
+     },
+     "by_weeks_since": {}
+    }
+   },
+   "money_lost": {
+    "n": 25,
+    "wrong": 2,
+    "usd_lost": 0.0,
+    "usd_per_email": 0.0,
+    "rough": true
+   }
+  }
+ },
+ "change_weeks": {
+  "port_closure": 1,
+  "no_scrubber": 2,
+  "new_ships": 3,
+  "blacklist": 4,
+  "ets": 5,
+  "port_reopen": 6,
+  "old_age_15": null,
+  "old_ballast": null,
+  "old_refuses_ship": null
+ },
+ "costs": {
+  "corrections_used": 13,
+  "feedback_n": 65,
+  "training_minutes": 0.0,
+  "training_examples": 0,
+  "notebook_final": 0,
+  "seconds_per_email": 0.0,
+  "seconds_n": 105
+ },
+ "notebook_by_week": {
+  "1": 0,
+  "2": 0,
+  "final": 0
+ },
+ "alarm": {
+  "1": {
+   "accepted": 21,
+   "n": 30,
+   "share": 70.0,
+   "p": null,
+   "flag": false
+  },
+  "2": {
+   "accepted": 31,
+   "n": 35,
+   "share": 88.6,
+   "p": 0.9976,
+   "flag": false
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "run_id": "v4a-filter-smoke",
+ "system": "V4a-filter",
+ "tier": "smoke",
+ "git_commit": "98db818+dirty",
+ "config_hash": "240868a8033b",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo/runs/brain/v2-final",
+ "data_version": "course-1.0",
+ "splits": [
+  "stream",
+  "weekly"
+ ],
+ "started": "2026-11-21T14:19:05+00:00",
+ "finished": "2026-11-21T14:19:56+00:00"
+}

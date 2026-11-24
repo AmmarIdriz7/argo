@@ -1,0 +1,13 @@
+{
+ "run_id": "v4a-filter-dev",
+ "finished": "2026-11-21T13:18:58+00:00",
+ "seconds": 80.9,
+ "quick_top1": {
+  "dev": {
+   "n": 238,
+   "right": 212,
+   "pct": 89.1
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

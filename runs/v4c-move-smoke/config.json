@@ -1,0 +1,15 @@
+{
+ "run_id": "v4c-move-smoke",
+ "system": "V4c-move",
+ "tier": "smoke",
+ "git_commit": "a06518c+dirty",
+ "config_hash": "2afc85034920",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo/runs/brain/v2-final (v2 adapter (notebook adapter missing))",
+ "data_version": "course-1.0",
+ "splits": [
+  "stream",
+  "weekly"
+ ],
+ "started": "2026-11-21T12:40:58+00:00",
+ "finished": "2026-11-21T12:45:01+00:00"
+}

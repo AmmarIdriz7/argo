@@ -1,0 +1,16 @@
+{
+ "adapter": "/Users/ammaridriz/argo/runs/brain/notebook-aug3/work/adapter",
+ "iters": 2140,
+ "seconds": 1393.3,
+ "exit": 0,
+ "train": 1427,
+ "valid": 0,
+ "labels": {
+  "A": 875,
+  "B": 91,
+  "C": 8,
+  "D": 2,
+  "E": 3,
+  "N": 448
+ }
+}

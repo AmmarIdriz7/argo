@@ -1,0 +1,18 @@
+{
+ "run_id": "v4c-move-smoke",
+ "finished": "2026-11-21T12:45:01+00:00",
+ "seconds": 242.6,
+ "quick_top1": {
+  "stream": {
+   "n": 85,
+   "right": 72,
+   "pct": 84.7
+  },
+  "weekly": {
+   "n": 46,
+   "right": 37,
+   "pct": 80.4
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

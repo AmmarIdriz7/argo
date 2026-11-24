@@ -1,0 +1,23 @@
+{
+ "run_id": "b3-full",
+ "finished": "2026-11-21T08:21:53+00:00",
+ "seconds": 0.4,
+ "quick_top1": {
+  "retention@0": {
+   "n": 98,
+   "right": 87,
+   "pct": 88.8
+  },
+  "stream": {
+   "n": 343,
+   "right": 268,
+   "pct": 78.1
+  },
+  "weekly": {
+   "n": 197,
+   "right": 151,
+   "pct": 76.6
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

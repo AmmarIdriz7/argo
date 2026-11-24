@@ -1,0 +1,1157 @@
+{"time": "2026-11-21T01:25:02", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 22360}
+{"time": "2026-11-21T01:25:02", "event": "start", "id": "b0-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "b0-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "B0", "--tier", "full", "--run-id", "b0-full"]}
+{"time": "2026-11-21T01:25:04", "event": "end", "id": "b0-full", "exit": 0, "seconds": 2.1, "killed_by_guard": false}
+{"time": "2026-11-21T01:25:04", "event": "start", "id": "b1-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "b1-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "B1", "--tier", "full", "--run-id", "b1-full"]}
+{"time": "2026-11-21T01:25:06", "event": "end", "id": "b1-full", "exit": 0, "seconds": 2.1, "killed_by_guard": false}
+{"time": "2026-11-21T01:25:06", "event": "start", "id": "b2-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "b2-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "B2", "--tier", "full", "--run-id", "b2-full"]}
+{"time": "2026-11-21T01:25:08", "event": "end", "id": "b2-full", "exit": 0, "seconds": 2.1, "killed_by_guard": false}
+{"time": "2026-11-21T01:25:08", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:25:08", "event": "start", "id": "b4-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "b4-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "B4", "--tier", "full", "--run-id", "b4-full"]}
+{"time": "2026-11-21T01:25:10", "event": "end", "id": "b4-full", "exit": 0, "seconds": 2.1, "killed_by_guard": false}
+{"time": "2026-11-21T01:25:10", "event": "start", "id": "b5-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "b5-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "B5", "--tier", "full", "--run-id", "b5-full"]}
+{"time": "2026-11-21T01:25:12", "event": "end", "id": "b5-full", "exit": 0, "seconds": 2.1, "killed_by_guard": false}
+{"time": "2026-11-21T01:25:12", "event": "start", "id": "b3-dev", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "b3-dev", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "B3", "--tier", "dev", "--run-id", "b3-dev"]}
+{"time": "2026-11-21T01:25:14", "event": "end", "id": "b3-dev", "exit": 0, "seconds": 2.1, "killed_by_guard": false}
+{"time": "2026-11-21T01:25:14", "event": "start", "id": "v1-dev", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v1-dev", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V1", "--tier", "dev", "--run-id", "v1-dev", "--model", "mlx-community/Qwen2.5-3B-Instruct-4bit"]}
+{"time": "2026-11-21T01:26:13", "event": "end", "id": "v1-dev", "exit": 0, "seconds": 58.4, "killed_by_guard": false}
+{"time": "2026-11-21T01:26:13", "event": "start", "id": "v1-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v1-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V1", "--tier", "full", "--run-id", "v1-full", "--model", "mlx-community/Qwen2.5-3B-Instruct-4bit"]}
+{"time": "2026-11-21T01:29:46", "event": "end", "id": "v1-full", "exit": 0, "seconds": 213.6, "killed_by_guard": false}
+{"time": "2026-11-21T01:29:46", "event": "queue_end", "ran": 8}
+{"time": "2026-11-21T01:30:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 24715}
+{"time": "2026-11-21T01:30:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:30:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:30:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:30:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:30:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:30:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:30:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:30:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:30:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:30:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:31:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 25136}
+{"time": "2026-11-21T01:31:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:31:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:31:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:31:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:31:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:31:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:31:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:31:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:31:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:31:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:32:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 25638}
+{"time": "2026-11-21T01:32:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:32:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:32:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:32:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:32:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:32:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:32:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:32:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:32:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:32:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:33:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 25927}
+{"time": "2026-11-21T01:33:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:33:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:33:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:33:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:33:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:33:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:33:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:33:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:33:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:33:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:34:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 26278}
+{"time": "2026-11-21T01:34:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:34:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:34:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:34:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:34:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:34:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:34:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:34:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:34:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:34:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:35:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 26498}
+{"time": "2026-11-21T01:35:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:35:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:35:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:35:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:35:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:35:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:35:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:35:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:35:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:35:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:36:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 26672}
+{"time": "2026-11-21T01:36:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:36:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:36:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:36:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:36:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:36:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:36:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:36:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:36:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:36:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:37:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 26826}
+{"time": "2026-11-21T01:37:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:37:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:37:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:37:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:37:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:37:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:37:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:37:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:37:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:37:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:38:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 27052}
+{"time": "2026-11-21T01:38:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:38:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:38:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:38:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:38:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:38:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:38:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:38:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:38:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:38:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:39:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 27428}
+{"time": "2026-11-21T01:39:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:39:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:39:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:39:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:39:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:39:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:39:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:39:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:39:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:39:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:40:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 27640}
+{"time": "2026-11-21T01:40:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:40:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:40:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:40:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:40:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:40:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:40:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:40:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:40:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:40:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:41:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 27848}
+{"time": "2026-11-21T01:41:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:41:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:41:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:41:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:41:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:41:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:41:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:41:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:41:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:41:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:42:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 28034}
+{"time": "2026-11-21T01:42:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:42:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:42:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:42:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:42:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:42:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:42:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:42:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:42:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:42:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:43:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 28190}
+{"time": "2026-11-21T01:43:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:43:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:43:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:43:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:43:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:43:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:43:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:43:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:43:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:43:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:44:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 28391}
+{"time": "2026-11-21T01:44:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:44:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:44:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:44:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:44:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:44:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:44:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:44:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:44:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:44:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:45:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 28567}
+{"time": "2026-11-21T01:45:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:45:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:45:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:45:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:45:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:45:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:45:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:45:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:45:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:45:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:46:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 28741}
+{"time": "2026-11-21T01:46:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:46:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:46:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:46:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:46:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:46:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:46:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:46:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:46:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:46:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:47:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 28904}
+{"time": "2026-11-21T01:47:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:47:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:47:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:47:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:47:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:47:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:47:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:47:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:47:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:47:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:48:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 29061}
+{"time": "2026-11-21T01:48:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:48:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:48:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:48:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:48:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:48:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:48:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:48:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:48:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:48:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:49:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 29240}
+{"time": "2026-11-21T01:49:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:49:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:49:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:49:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:49:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:49:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:49:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:49:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:49:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:49:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:50:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 29466}
+{"time": "2026-11-21T01:50:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:50:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:50:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:50:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:50:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:50:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:50:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:50:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:50:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:50:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:51:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 29717}
+{"time": "2026-11-21T01:51:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:51:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:51:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:51:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:51:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:51:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:51:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:51:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:51:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:51:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:52:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 29933}
+{"time": "2026-11-21T01:52:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:52:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:52:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:52:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:52:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:52:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:52:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:52:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:52:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:52:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:53:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 30226}
+{"time": "2026-11-21T01:53:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:53:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:53:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:53:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:53:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:53:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:53:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:53:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:53:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:53:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:54:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 30456}
+{"time": "2026-11-21T01:54:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:54:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:54:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:54:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:54:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:54:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:54:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:54:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:54:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:54:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:55:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 30624}
+{"time": "2026-11-21T01:55:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:55:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:55:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:55:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:55:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:55:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:55:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:55:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:55:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:55:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:56:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 30770}
+{"time": "2026-11-21T01:56:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:56:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:56:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:56:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:56:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:56:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:56:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:56:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:56:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:56:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:57:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 30982}
+{"time": "2026-11-21T01:57:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:57:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:57:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:57:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:57:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:57:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:57:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:57:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:57:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:57:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:58:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 31278}
+{"time": "2026-11-21T01:58:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:58:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:58:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:58:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:58:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:58:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:58:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:58:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:58:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:58:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T01:59:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 31422}
+{"time": "2026-11-21T01:59:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T01:59:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T01:59:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T01:59:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T01:59:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T01:59:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T01:59:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T01:59:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T01:59:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T01:59:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T02:00:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 31590}
+{"time": "2026-11-21T02:00:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T02:00:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T02:00:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T02:00:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T02:00:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T02:00:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T02:00:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T02:00:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T02:00:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T02:00:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T02:01:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 31919}
+{"time": "2026-11-21T02:01:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T02:01:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T02:01:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T02:01:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T02:01:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T02:01:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T02:01:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T02:01:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T02:01:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T02:01:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T02:02:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 32071}
+{"time": "2026-11-21T02:02:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T02:02:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T02:02:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T02:02:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T02:02:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T02:02:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T02:02:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T02:02:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T02:02:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T02:02:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T02:03:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 32253}
+{"time": "2026-11-21T02:03:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T02:03:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T02:03:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T02:03:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T02:03:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T02:03:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T02:03:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T02:03:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T02:03:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T02:03:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T02:04:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 32410}
+{"time": "2026-11-21T02:04:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T02:04:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T02:04:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T02:04:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T02:04:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T02:04:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T02:04:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T02:04:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T02:04:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T02:04:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T02:05:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 32591}
+{"time": "2026-11-21T02:05:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T02:05:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T02:05:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T02:05:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T02:05:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T02:05:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T02:05:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T02:05:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T02:05:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T02:05:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T02:06:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 32755}
+{"time": "2026-11-21T02:06:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T02:06:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T02:06:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T02:06:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T02:06:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T02:06:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T02:06:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T02:06:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T02:06:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T02:06:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T02:07:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 32924}
+{"time": "2026-11-21T02:07:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T02:07:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T02:07:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T02:07:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T02:07:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T02:07:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T02:07:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T02:07:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T02:07:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T02:07:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T02:08:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 33116}
+{"time": "2026-11-21T02:08:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T02:08:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T02:08:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T02:08:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T02:08:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T02:08:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T02:08:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T02:08:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T02:08:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T02:08:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T02:09:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 33272}
+{"time": "2026-11-21T02:09:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T02:09:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T02:09:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T02:09:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T02:09:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T02:09:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T02:09:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T02:09:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T02:09:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T02:09:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T02:10:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 33469}
+{"time": "2026-11-21T02:10:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T02:10:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T02:10:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T02:10:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T02:10:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T02:10:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T02:10:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T02:10:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T02:10:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T02:10:48", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T02:11:48", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 33800}
+{"time": "2026-11-21T02:11:48", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T02:11:48", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T02:11:48", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T02:11:48", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T02:11:48", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T02:11:48", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T02:11:48", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T02:11:48", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T02:11:48", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T02:11:48", "event": "start", "id": "v2-dev", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v2-dev", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V2", "--tier", "dev", "--run-id", "v2-dev"]}
+{"time": "2026-11-21T02:32:21", "event": "end", "id": "v2-dev", "exit": 0, "seconds": 1232.6, "killed_by_guard": false}
+{"time": "2026-11-21T02:32:21", "event": "start", "id": "v2-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v2-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V2", "--tier", "full", "--run-id", "v2-full"]}
+{"time": "2026-11-21T02:36:43", "event": "end", "id": "v2-full", "exit": 0, "seconds": 262.2, "killed_by_guard": false}
+{"time": "2026-11-21T02:36:43", "event": "start", "id": "v4b-replay-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v4b-replay-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V4b-replay", "--tier", "full", "--run-id", "v4b-replay-full"]}
+{"time": "2026-11-21T03:21:10", "event": "end", "id": "v4b-replay-full", "exit": 0, "seconds": 2666.9, "killed_by_guard": false}
+{"time": "2026-11-21T03:21:10", "event": "start", "id": "v4b-noreplay-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v4b-noreplay-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V4b-no-replay", "--tier", "full", "--run-id", "v4b-noreplay-full"]}
+{"time": "2026-11-21T04:00:37", "event": "end", "id": "v4b-noreplay-full", "exit": 0, "seconds": 2366.5, "killed_by_guard": false}
+{"time": "2026-11-21T04:00:37", "event": "queue_end", "ran": 4}
+{"time": "2026-11-21T04:01:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 53024}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:01:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:02:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 53245}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:02:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:03:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 53392}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:03:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:04:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 53541}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:04:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:05:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 53714}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:05:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:06:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 53859}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:06:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:07:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 54023}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:07:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:08:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 54170}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:08:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:09:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 54318}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:09:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:10:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 54486}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:10:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:11:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 54633}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:11:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:12:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 54803}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:12:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:13:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 54950}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:13:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:14:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 55100}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:14:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:15:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 55271}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:15:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:16:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 55470}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:16:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:17:37", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 55617}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:17:37", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:18:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 55767}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:18:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:19:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 55914}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:19:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:20:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 56085}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:20:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:21:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 56255}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:21:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:22:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 56401}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:22:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:23:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 56549}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:23:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:24:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 56707}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:24:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:25:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 57036}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:25:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:26:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 57376}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:26:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:27:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 57750}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:27:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:28:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 57930}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:28:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:29:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 58166}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:29:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:30:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 58484}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:30:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:31:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 59079}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:31:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:32:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 59666}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:32:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:33:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 60150}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:33:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:34:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 60563}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:34:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:35:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 60868}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:35:38", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T04:36:38", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 61221}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T04:36:38", "event": "start", "id": "v3-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v3-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V3", "--tier", "full", "--run-id", "v3-full"]}
+{"time": "2026-11-21T04:40:58", "event": "end", "id": "v3-full", "exit": 0, "seconds": 259.5, "killed_by_guard": false}
+{"time": "2026-11-21T04:40:58", "event": "start", "id": "v4a-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v4a-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V4a", "--tier", "full", "--run-id", "v4a-full"]}
+{"time": "2026-11-21T04:49:22", "event": "end", "id": "v4a-full", "exit": 0, "seconds": 504.0, "killed_by_guard": false}
+{"time": "2026-11-21T04:49:22", "event": "start", "id": "v3-v2adapter-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v3-v2adapter-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V3", "--tier", "full", "--run-id", "v3-v2adapter-full", "--config", "configs/night_nb_v2.yaml"]}
+{"time": "2026-11-21T04:53:52", "event": "end", "id": "v3-v2adapter-full", "exit": 0, "seconds": 270.2, "killed_by_guard": false}
+{"time": "2026-11-21T04:53:52", "event": "start", "id": "v4a-v2adapter-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v4a-v2adapter-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V4a", "--tier", "full", "--run-id", "v4a-v2adapter-full", "--config", "configs/night_nb_v2.yaml"]}
+{"time": "2026-11-21T04:59:53", "event": "end", "id": "v4a-v2adapter-full", "exit": 0, "seconds": 360.8, "killed_by_guard": false}
+{"time": "2026-11-21T04:59:53", "event": "start", "id": "v4c-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v4c-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V4c", "--tier", "full", "--run-id", "v4c-full"]}
+{"time": "2026-11-21T05:17:37", "event": "end", "id": "v4c-full", "exit": 0, "seconds": 1064.5, "killed_by_guard": false}
+{"time": "2026-11-21T05:17:37", "event": "start", "id": "v4c-move-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v4c-move-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V4c-move", "--tier", "full", "--run-id", "v4c-move-full"]}
+{"time": "2026-11-21T06:19:04", "event": "end", "id": "v4c-move-full", "exit": 0, "seconds": 3686.8, "killed_by_guard": false}
+{"time": "2026-11-21T06:19:04", "event": "start", "id": "v2-shuffled-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v2-shuffled-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V2-shuffled", "--tier", "full", "--run-id", "v2-shuffled-full"]}
+{"time": "2026-11-21T06:24:47", "event": "end", "id": "v2-shuffled-full", "exit": 0, "seconds": 342.7, "killed_by_guard": false}
+{"time": "2026-11-21T06:24:47", "event": "queue_end", "ran": 7}
+{"time": "2026-11-21T06:25:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 84193}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v3-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v4a-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v3-v2adapter-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v4a-v2adapter-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v4c-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v4c-move-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "skip", "id": "v2-shuffled-full", "why": "done"}
+{"time": "2026-11-21T06:25:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T06:26:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 84348}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v3-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v4a-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v3-v2adapter-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v4a-v2adapter-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v4c-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v4c-move-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "skip", "id": "v2-shuffled-full", "why": "done"}
+{"time": "2026-11-21T06:26:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T06:27:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 84602}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v3-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v4a-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v3-v2adapter-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v4a-v2adapter-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v4c-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v4c-move-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "skip", "id": "v2-shuffled-full", "why": "done"}
+{"time": "2026-11-21T06:27:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T06:28:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 84967}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v3-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v4a-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v3-v2adapter-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v4a-v2adapter-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v4c-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v4c-move-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "skip", "id": "v2-shuffled-full", "why": "done"}
+{"time": "2026-11-21T06:28:47", "event": "queue_end", "ran": 0}
+{"time": "2026-11-21T06:29:47", "event": "queue_start", "jobs": "/Users/ammaridriz/argo/configs/jobs.yaml", "pid": 85180}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "b0-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "b1-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "b2-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "b3-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "b4-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "b5-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "b3-dev", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v1-dev", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v1-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v2-dev", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v2-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v4b-replay-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v4b-noreplay-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v3-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v4a-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v3-v2adapter-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v4a-v2adapter-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v4c-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v4c-move-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "skip", "id": "v2-shuffled-full", "why": "done"}
+{"time": "2026-11-21T06:29:47", "event": "start", "id": "v4a-filter-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v4a-filter-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V4a-filter", "--tier", "full", "--run-id", "v4a-filter-full", "--config", "configs/night_nb_v2.yaml"]}
+{"time": "2026-11-21T06:34:07", "event": "end", "id": "v4a-filter-full", "exit": 0, "seconds": 260.1, "killed_by_guard": false}
+{"time": "2026-11-21T06:34:07", "event": "start", "id": "v3-filter-full", "cmd": ["/Users/ammaridriz/argo/.venv/bin/python", "scripts/guard.py", "--name", "v3-filter-full", "--max-gb", "8.0", "--min-free-gb", "1.5", "--", "/Users/ammaridriz/argo/.venv/bin/python", "scripts/run.py", "--system", "V3-filter", "--tier", "full", "--run-id", "v3-filter-full", "--config", "configs/night_nb_v2.yaml"]}
+{"time": "2026-11-21T06:38:34", "event": "end", "id": "v3-filter-full", "exit": 0, "seconds": 266.1, "killed_by_guard": false}
+{"time": "2026-11-21T06:38:34", "event": "queue_end", "ran": 2}

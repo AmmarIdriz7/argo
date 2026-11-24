@@ -1,0 +1,2 @@
+[guard] v2-dev waits for the running model job to end
+{"run_id": "v2-dev", "finished": "2026-11-21T10:32:19+00:00", "seconds": 64.6, "quick_top1": {"dev": {"n": 238, "right": 212, "pct": 89.1}}, "scores": "metrics.score_run ok"}

@@ -1,0 +1,10 @@
+{
+ "gpu": "Tesla T4, 15360 MiB, 580.82.07, 7.5",
+ "cuda": "Build cuda_13.0.r13.0/compiler.36424714_0",
+ "ram": "total        used        free      shared  buff/cache   available\nMem:              12           1           8           0           3          11",
+ "disk": "overlay         113G   83M  113G   1% /\noverlay         113G   83M  113G   1% /",
+ "cpus": 2,
+ "python": "3.13.16",
+ "glibc": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.9) 2.39",
+ "uptime": "19:42:42 up 4 min,  0 user,  load average: 0.37, 0.45, 0.22"
+}

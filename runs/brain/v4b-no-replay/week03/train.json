@@ -1,0 +1,14 @@
+{
+ "adapter": "/Users/ammaridriz/argo/runs/brain/v4b-no-replay/week03/adapter",
+ "iters": 36,
+ "seconds": 29.9,
+ "exit": 0,
+ "train": 36,
+ "valid": 0,
+ "labels": {
+  "A": 29,
+  "C": 1,
+  "D": 1,
+  "N": 5
+ }
+}

@@ -1,0 +1,152 @@
+{
+  "model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "mlx_lm_version": "0.32.2",
+  "git_commit": "a7edc267e44fabf55aca39918fc2a1c04c0a6468",
+  "seed": 0,
+  "request_ids": [
+    "REQ-01475",
+    "REQ-01479",
+    "REQ-01482",
+    "REQ-01483",
+    "REQ-01487",
+    "REQ-01490",
+    "REQ-01493",
+    "REQ-01495",
+    "REQ-01498",
+    "REQ-01499",
+    "REQ-01502",
+    "REQ-01503",
+    "REQ-01505",
+    "REQ-01508",
+    "REQ-01511",
+    "REQ-01513",
+    "REQ-01519",
+    "REQ-01521",
+    "REQ-01522",
+    "REQ-01524"
+  ],
+  "rank_no_cache": {
+    "reuse_prefix": false,
+    "n_emails": 20,
+    "load_seconds": 1.34,
+    "sec_per_email_mean": 2.431,
+    "sec_per_email_p90": 6.742,
+    "prompt_tokens_mean": 666.9,
+    "prompt_tokens_max": 832,
+    "new_tokens_mean": 666.9,
+    "peak_memory_gb": 1.72,
+    "label_token_ids": {
+      "A": 362,
+      "B": 425,
+      "C": 356,
+      "D": 422,
+      "E": 468,
+      "N": 451
+    },
+    "rankings_sample": [
+      {
+        "order": [
+          "D",
+          "C",
+          "A",
+          "E",
+          "N",
+          "B"
+        ],
+        "scores": {
+          "A": -2.459,
+          "B": -5.412,
+          "C": -1.803,
+          "D": -0.569,
+          "E": -2.694,
+          "N": -3.084
+        }
+      },
+      {
+        "order": [
+          "N",
+          "A",
+          "B"
+        ],
+        "scores": {
+          "A": -1.388,
+          "B": -2.231,
+          "N": -0.497
+        }
+      },
+      {
+        "order": [
+          "A",
+          "N"
+        ],
+        "scores": {
+          "A": -0.618,
+          "N": -0.915
+        }
+      }
+    ]
+  },
+  "rank_prefix_cache": {
+    "reuse_prefix": true,
+    "n_emails": 20,
+    "load_seconds": 1.59,
+    "sec_per_email_mean": 3.283,
+    "sec_per_email_p90": 12.021,
+    "prompt_tokens_mean": 666.9,
+    "prompt_tokens_max": 832,
+    "new_tokens_mean": 437.1,
+    "peak_memory_gb": 1.75,
+    "label_token_ids": {
+      "A": 362,
+      "B": 425,
+      "C": 356,
+      "D": 422,
+      "E": 468,
+      "N": 451
+    },
+    "rankings_sample": [
+      {
+        "order": [
+          "D",
+          "C",
+          "A",
+          "E",
+          "N",
+          "B"
+        ],
+        "scores": {
+          "A": -2.459,
+          "B": -5.412,
+          "C": -1.803,
+          "D": -0.568,
+          "E": -2.693,
+          "N": -3.084
+        }
+      },
+      {
+        "order": [
+          "N",
+          "A",
+          "B"
+        ],
+        "scores": {
+          "A": -1.399,
+          "B": -2.227,
+          "N": -0.493
+        }
+      },
+      {
+        "order": [
+          "A",
+          "N"
+        ],
+        "scores": {
+          "A": -0.626,
+          "N": -0.907
+        }
+      }
+    ]
+  },
+  "prefix_cache_speedup": 0.74,
+  "same_rankings_with_cache": true
+}

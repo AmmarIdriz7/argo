@@ -1,0 +1,4 @@
+router {'templates': {'n': 17, 'correct': 6, 'accuracy': 0.3529, 'per_bin_recall': {'rule': 0.1667, 'example': 0.5, 'nothing': 0.4286}}, 'paraphrases': {'n': 80, 'correct': 31, 'accuracy': 0.3875, 'per_bin_recall': {'rule': 0.1667, 'example': 0.85, 'nothing': 0.3}}}
+librarian history {'n': 68, 'n_news': 66, 'n_documents': 2, 'keep_accuracy': 0.1324, 'keep_precision': 0.0635, 'keep_recall': 1.0, 'n_reopen': 1, 'reopen_retired_right_entry': 0, 'wrong_retirements': ['NEWS-0022', 'NEWS-0030', 'NEWS-0032', 'NEWS-0033', 'NEWS-0035', 'NEWS-0039', 'NEWS-0041']}
+keyword router paraphrases 0.5 llm 0.3875
+wrote /Users/ammaridriz/argo/results/context_scores.json in 65.6 s

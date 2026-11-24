@@ -1,0 +1,48 @@
+{
+ "v2_adapter": {
+  "from": "runs/brain/v2/best",
+  "step": 364,
+  "learning_rate": 2e-05,
+  "epochs_seen": 0.5,
+  "why": "best history/dev top-1 (89.1% all, 84.3% non-automatic, n=238/166); all 4 checkpoints of lr 2e-5 tie (always A); the oversampled lr 5e-5 run (runs/brain/v2b) was worse at later checkpoints (84.0-85.7%)"
+ },
+ "notebook_adapter": {
+  "chosen": null,
+  "use": "base model (runs/brain/notebook-final left empty on purpose; argo.models.system_notebook.notebook_adapter then returns None)",
+  "why": "B4.6: obey rate < 80% before and after adding made-up notebook lines",
+  "obey_test_n": 30,
+  "attempts": {
+   "runs/brain/notebook/best": {
+    "augment": 0,
+    "lr": 2e-05,
+    "obey_pct": 0.0,
+    "dev_all_pct": 89.1
+   },
+   "runs/brain/notebook-aug/best": {
+    "augment": 300,
+    "lr": 2e-05,
+    "obey_pct": 23.3,
+    "dev_all_pct": 88.2
+   },
+   "runs/brain/notebook-aug2/best": {
+    "augment": 700,
+    "distractors": 1,
+    "lr": 2e-05,
+    "obey_pct": 3.3,
+    "dev_all_pct": 89.1
+   },
+   "runs/brain/notebook-aug3/best": {
+    "augment": 700,
+    "distractors": 1,
+    "lr": 0.0001,
+    "obey_pct": 23.3,
+    "dev_all_pct": 88.2
+   }
+  },
+  "base_model": {
+   "obey_pct": 96.7,
+   "right_without_line_pct": 6.7,
+   "note": "trivial: the base model answers N almost always (V1 dev 43.3%), so it follows close/block lines by accident"
+  }
+ }
+}

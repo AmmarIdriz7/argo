@@ -1,0 +1,2 @@
+[guard] v4c-move-full waits for the running model job to end
+{"run_id": "v4c-move-full", "finished": "2026-11-21T14:19:03+00:00", "seconds": 3602.6, "quick_top1": {"retention@0": {"n": 98, "right": 87, "pct": 88.8}, "retention@4": {"n": 98, "right": 87, "pct": 88.8}, "retention@8": {"n": 98, "right": 86, "pct": 87.8}, "stream": {"n": 343, "right": 271, "pct": 79.0}, "weekly": {"n": 197, "right": 149, "pct": 75.6}}, "scores": "metrics.score_run ok"}

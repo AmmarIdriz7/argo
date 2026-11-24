@@ -1,0 +1,16 @@
+{
+ "run_id": "v2-shuffled-full",
+ "system": "V2-shuffled",
+ "tier": "full",
+ "git_commit": "98db818+dirty",
+ "config_hash": "2afc85034920",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "data_version": "course-1.0",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention"
+ ],
+ "started": "2026-11-21T14:19:57+00:00",
+ "finished": "2026-11-21T14:24:47+00:00"
+}

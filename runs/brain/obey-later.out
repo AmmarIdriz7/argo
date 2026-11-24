@@ -1,0 +1,3 @@
+[guard] obey-nb-aug2 waits for the running model job to end
+{"adapter": "runs/brain/notebook-aug2/best", "n": 30, "obey_pct": 3.3, "exact_pct": 3.3, "by_kind": {"closed_load": 0.0, "blocked_customer": 0.0, "refused_ship": 10.0}, "right_before_pct": 90.0}
+{"adapter": "runs/brain/notebook-aug3/best", "n": 30, "obey_pct": 23.3, "exact_pct": 23.3, "by_kind": {"closed_load": 10.0, "blocked_customer": 30.0, "refused_ship": 30.0}, "right_before_pct": 83.3}

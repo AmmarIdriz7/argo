@@ -1,0 +1,1 @@
+{"run_id": "v1-dev", "finished": "2026-11-21T09:26:13+00:00", "seconds": 58.1, "quick_top1": {"dev": {"n": 238, "right": 103, "pct": 43.3}}, "scores": "metrics.score_run ok"}

@@ -1,0 +1,22 @@
+    0.53  [mlx_lora] limits {'memory_limit_gb': 7.0, 'wired_limit_gb': 6.0, 'cache_limit_gb': 1.0, 'wired_pinned_in': ['mlx_lm.utils', 'mlx_lm.generate', 'mlx_lm.tuner.trainer']}
+    0.54  Loading pretrained model
+    0.81  Loading datasets
+    0.81  Training
+    0.82  ╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+    0.82  │    model           mlx-community/Qwen2.5-1.5B-Instruct-4bit                                                          │
+    0.82  │    type            lora · 8 layers · rank 8                                                                          │
+    0.82  │    dataset         /Users/ammaridriz/argo/runs/speed/Qwen2.5-1.5B-Instruct-4bit/lora_data                            │
+    0.82  │    optimizer       adam · lr 1.0e-05                                                                                 │
+    0.82  │    batch · iters   1 · 50                                                                                            │
+    0.82  │    max seq         1,024                                                                                             │
+    0.82  ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+    0.82  Trainable parameters: 0.171% (2.638M/1543.714M)
+    0.82    iter   train_loss     tok/s     tokens
+    1.92       1    val 7.169    1.09s
+    5.89      10    2.234 ▼       15      0.1k
+   10.18      20    0.120 ▼       14      0.1k
+   14.24      30    0.005 ▼       15      0.2k
+   18.53      40    0.003 ▼       14      0.2k
+   23.72      50    val 0.088    1.05s
+   24.20      50    0.125 ▲       13      0.3k
+   24.20  train ██████████████████████████████ 100% ·    50/50

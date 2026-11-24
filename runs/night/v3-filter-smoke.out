@@ -1,0 +1,2 @@
+[V3-filter] notebook adapter runs/brain/v2-final
+{"run_id": "v3-filter-smoke", "finished": "2026-11-21T14:27:02+00:00", "seconds": 51.8, "quick_top1": {"stream": {"n": 85, "right": 77, "pct": 90.6}, "weekly": {"n": 46, "right": 40, "pct": 87.0}}, "scores": "metrics.score_run ok"}
