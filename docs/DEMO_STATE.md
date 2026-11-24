@@ -244,3 +244,8 @@ Not committed yet when this was written.
 - Why not a new bar: try 6b fails gates R2 and R4, so it ran on no stream. The replay still shows the old model, and the page says so.
 - `make demo`: 282 checks pass. `make check`: 357 tests pass. The story has 68 steps now; the animation check counts 182 steps with the tour.
 - Published again: https://argo-harbor.vercel.app (production, same project). No `.env.local` was made this time.
+
+## 23 Nov, 19:08: the story rewritten for try 6b (not only one more step)
+
+- On Ammar's word that the new result must not be an add-on: the finding step of chapter 2 and finding two of chapter 6 are rewritten (the model of the replay did not follow its notes; a new try follows them, but also the wrong ones). The Scores page has a new table "The test with made-up notes" (`viewer/demo/js/modes.js`, texts in `configs/demo_story.yaml` under `scores`). About, Limits: one sentence for both models.
+- `make demo`: 282 checks. `make check`: 357 tests. Looked at chapter 2 step 13 and the Scores table in headless Chrome at 1280 x 720. Published again; the public `data.js` and `js/modes.js` are the local files.

@@ -96,8 +96,8 @@ chapters:
         text: "The calculator took {calc.ship}. {calc.verdict}. The small model had the same note in its prompt. It took {reads.ship}. {reads.verdict}."
       - kind: say
         who: robot
-        text: "This is our main finding. The notebook holds the right lesson. But our small model does not follow it reliably."
-        small: "In a separate test with made-up notes it followed the note in {obey} cases."
+        text: "The notebook holds the right lesson. But the small model of this run did not follow it. In a test with made-up notes it followed {obey}."
+        small: "A newer training try follows {obey_new}, but also {fooled_new} notes it should ignore. It is not in this replay yet."
       - kind: say
         pulse: true
         text: "So here simple code applies the notes before the model answers. We call this version notebook + simple code."
@@ -238,12 +238,12 @@ chapters:
       - kind: say
         who: robot
         focus: [reads, calc]
-        text: "Two. Our small model does not follow its notebook. With the notebook in its prompt it gets {reads.stream.top1}. The calculator gets {calc.stream.top1}."
+        text: "Two. The small model of this replay did not follow its notebook. With the notebook in its prompt it gets {reads.stream.top1}. The calculator gets {calc.stream.top1}."
         small: "Right answers: {reads.stream} and {calc.stream}. The difference: {paired.reads_vs_calc.diff} points (range {paired.reads_vs_calc.range})."
       - kind: say
         who: robot
-        text: "New on 23 November: we trained the small model again. In a test with made-up notes it now follows {obey_new} notes. Before: {obey}."
-        small: "But it also follows {fooled_new} notes that it should ignore. Before: {fooled}. So it has not answered the test emails yet, and it is not in this replay."
+        text: "But it can learn it. After a new training try it follows {obey_new} made-up notes. Before: {obey}."
+        small: "Now it follows too much: also {fooled_new} notes it should ignore, before {fooled}. So it has not answered the test emails yet. It is not in this replay."
       - kind: say
         who: brain
         focus: [replay, noreplay]
@@ -407,6 +407,12 @@ scores:
     - {key: old_age_15, label: "Old rule: a customer takes only young ships"}
     - {key: old_ballast, label: "Old rule: no very long empty trip"}
     - {key: old_refuses_ship, label: "Old rule: a customer refuses one ship"}
+  notes_title: "The test with made-up notes"
+  notes_hint: "Old emails, each with one made-up note. {obey.n} notes should change the answer, {fooled.n} should not. The new training try is in no run of this replay."
+  notes_old: "The model of this replay"
+  notes_new: "The new training try"
+  notes_follow: "Follows a note it should follow"
+  notes_ignore: "Follows a note it should ignore"
   paired_title: "Two versions on the same emails"
   paired_hint: "A minus B, in points. A difference is clear when its range does not include 0."
   world2_title: "The repeat world"
@@ -442,7 +448,7 @@ about:
         - "A small model ({meta.model}) on a laptop."
         - "Notebook + simple code was built after our first results. In the repeat world it gets {world2.paired.filter_vs_calc.diff} points over the calculator (range {world2.paired.filter_vs_calc.range}): {world2.paired.filter_vs_calc.clear}."
         - "The planned versions do not beat the calculator: trained once {paired.once_vs_calc.diff} points ({paired.once_vs_calc.clear}), model reads the notebook {paired.reads_vs_calc.diff} points ({paired.reads_vs_calc.clear})."
-        - "New on 23 November, not in this replay: a newer training try follows {obey_new} made-up notes. The model of this replay follows {obey}. But the new one also follows {fooled_new} notes it should ignore, before {fooled}. It has not run on the stream emails (`results/brain2_try6b_gates.json`)."
+        - "The model of this replay followed {obey} made-up notes in a test. A newer training try follows {obey_new}, but also {fooled_new} notes it should ignore (before {fooled}). It fails two of our four checks, so it has not run on the stream emails (`results/brain2_try6b_gates.json`)."
         - "Forgetting: without replay the model lost {paired.replay_vs_noreplay.abs} points in world 1, all in one week. In the repeat world: {world2.paired.replay_vs_noreplay.diff} points (range {world2.paired.replay_vs_noreplay.range}), {world2.paired.replay_vs_noreplay.clear}. So it is one event, not a proven effect. Nobody wrote a prediction for the repeat-world runs of this pair before they ran."
         - "No version that learns from corrections picked up the silent habit of Parana Grains."
         - "Most predicted numbers landed inside their range, but many of the predicted calls clear or not clear were wrong (`docs/STATUS_EXT.md`, section 9)."
