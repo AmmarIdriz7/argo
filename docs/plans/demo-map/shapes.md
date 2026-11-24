@@ -33,7 +33,7 @@ Moves for the sea paths: to the 8 neighbours, the target must be sea. A diagonal
 
 ## `viewer/demo/data.js` → `window.ARGO_DEMO` (built by `make demo`)
 
-One line of JSON with sorted keys. Top-level keys: `decisions`, `events`, `facts`, `fleet`, `meta`, `notebook`, `paired`, `ports`, `quiz`, `requests`, `scores`, `systems`, `vessels`, `world2`, and from step 4 on `story`.
+One line of JSON with sorted keys. Top-level keys: `decisions`, `events`, `facts`, `fleet`, `meta`, `notebook`, `paired`, `ports`, `quiz`, `requests`, `scores`, `systems`, `vessels`, `world2`, and from step 4 on `story` (its parts: `chapters`, `glossary`, `about`, `scores`, and `tour`: the short tour, one list of beats like a chapter).
 
 Dates: times are `"2026-10-01T07:17:00Z"` (UTC). Day-only fields are `"YYYY-MM-DD"`.
 

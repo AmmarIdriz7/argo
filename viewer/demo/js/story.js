@@ -6,6 +6,7 @@
    ARGO.story.open(c, b, animate)   shows that beat and takes over next and back (ARGO.ui.control)
    ARGO.story.resume()       back to the story where it was left (the Story button, Esc on Scores or About)
    ARGO.story.chapters       the chapters of data.js;  ARGO.story.where() -> {c, b}
+   ARGO.story.step(prev, beat), blank(chapter), play(state), finish()   the same machine for the short tour (js/tour.js)
 
    Beat kinds: title and end (a card over the whole screen), say, the episode beats mail, table, filter, answer,
    reply, note (made by ARGO.episode with the story's words), event (news or memo with its exact text, and the
@@ -178,13 +179,15 @@ ARGO.story = (function () {
     return e;
   }
 
+  // the empty screen before the first beat of a chapter (or of the short tour, js/tour.js)
+  function blank(ch) { return { top: chapterTop(ch), map: { camera: { whole: true }, at: W.order[0] }, panel: { tab: 'email', rid: null }, say: {} }; }
   var cache = {};
   function stateAt(c, b) {
     var ch = CH[c];
     if (!ch || !ch.beats[b]) throw new Error('no beat ' + (b + 1) + ' in chapter ' + c);
     var key = c + '.' + b;
     if (!cache[key]) {
-      var st = b > 0 ? stateAt(c, b - 1) : { top: chapterTop(ch), map: { camera: { whole: true }, at: W.order[0] }, panel: { tab: 'email', rid: null }, say: {} };
+      var st = b > 0 ? stateAt(c, b - 1) : blank(ch);
       st = step(st, ch.beats[b]);
       st.dots = { i: b, n: ch.beats.length };
       st.story = { c: c, b: b };
@@ -236,8 +239,9 @@ ARGO.story = (function () {
     }
     if (st.kind === 'mail') envelope(st);
   }
-  function envelope(st) {   // from the load port on the map to the date in the top bar
-    var box = document.getElementById('mapbox').getBoundingClientRect(), to = document.getElementById('when').getBoundingClientRect();
+  function envelope(st) {   // from the load port on the map to the date in the top bar (the tour: to step 1 of its panel)
+    var box = document.getElementById('mapbox').getBoundingClientRect();
+    var to = (document.querySelector('#app.tour .lstep.s1 .lava') || document.getElementById('when')).getBoundingClientRect();
     var p = W.screenOf(D.requests[st.rid].cargo.load), S = ARGO.S;
     var env = ARGO.sprites.big(ARGO.sprites.get('envelope'), 2 * S);
     env.className = 'flying';
@@ -251,7 +255,7 @@ ARGO.story = (function () {
 
   // next ends every running animation first; the mode buttons of the top bar and of the end card (js/modes.js)
   ARGO.ui.hooks.finish = finish;
-  ARGO.ui.hooks.mode = function (name) { if (name === 'story') resume(); else ARGO.modes.open(name); };
+  ARGO.ui.hooks.mode = function (name) { if (name === 'story') resume(); else if (name === 'tour') ARGO.tour.open(0, false); else ARGO.modes.open(name); };
   function resume() { open(pos.c, pos.b, false); }
 
   // ---------- self-test item 1: every beat of every chapter renders, and shows EXTRA when it names that system ----------
@@ -273,5 +277,6 @@ ARGO.story = (function () {
   });
 
   return { chapters: CH, stateAt: stateAt, open: open, resume: resume, where: function () { return { c: pos.c, b: pos.b }; },
-    busy: function () { return live.length > 0; } };
+    busy: function () { return live.length > 0; },
+    step: step, blank: blank, play: play, finish: finish };   // for the short tour (js/tour.js): the same beats, its own path
 })();

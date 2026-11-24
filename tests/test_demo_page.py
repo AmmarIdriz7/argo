@@ -43,7 +43,7 @@ def test_page_selftest_is_ok():
     assert m, "the page wrote no self-test result"
     res = json.loads(m.group(1).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
     assert res["ok"], json.dumps(res["problems"], indent=1)
-    assert {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10"} <= set(res["items"])
+    assert {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"} <= set(res["items"])  # 11: the short tour
 
 
 @pytest.mark.skipif(not Path(CHROME).exists() or not (DEMO / "data.js").exists(),
@@ -64,4 +64,5 @@ def test_page_animations_end_in_their_static_picture(motion):
     res = json.loads(m.group(1).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
     assert res["motion"] == motion
     assert res["ok"], json.dumps(res["problems"], indent=1)
-    assert res["steps"] >= (140 if motion == "full" else 75)  # 67 beats (twice with full motion), free play, person
+    # the tour (17 steps) and the story (67 beats), each twice with full motion, then free play and the person
+    assert res["steps"] >= (175 if motion == "full" else 90)

@@ -255,6 +255,115 @@ chapters:
           - {mode: person, label: "Play as the person"}
           - {mode: about, label: "About the numbers"}
 
+# ---------------------------------------------------------------- the short tour (the page opens with it)
+# One clear path for people who do not know the project. The loop "an email comes in, Argo drafts the reply, a
+# person checks the draft, Argo remembers" is shown twice, in a mail window, with two emails of the same customer.
+# Then one result and the second memory. The draft is a fixed sentence around the ship Argo chose in the run.
+# The same beat kinds and the same rules as the chapters (no typed result). Extra keys, read by viewer/demo/js/tour.js:
+#   step:     the steps of the loop that are lit in the side panel: 1 to 4, or a list. Default: from the beat kind.
+#   overview: true: the side panel explains the four steps. Without it the panel shows the email of the beat.
+#   inbox:    true (with overview): the side panel lists the emails of the first day, as a mail program does
+#   without:  for compare: the title of a strip on the map with the other version's ship and its verdict
+#   bars:     a card over the map, one bar per system: its right answers on the stream. label: its plain name.
+#   buttons:  on a title or end card. mode: next (go on), tour (from the start) or story (the full version).
+tour:
+  id: tour
+  title: "The short tour"
+  beats:
+    - kind: title
+      big: true
+      title: "ARGO HARBOR"
+      text: "How an AI assistant learns from being corrected."
+      small: "A replay of real test runs, shown in a mock-up of a mail program. No model runs on this page."
+      buttons:
+        - {mode: next, label: "Start ▶", main: true}
+    - kind: say
+      overview: true
+      inbox: true
+      step: 1
+      fit: [NLRTM, ESCAR, TNSFA, TRALI, EGALY]
+      text: "This is the inbox of a shipping company. All day, customers write: please move our cargo."
+      small: "The company is made up. It has {fleet.start} ships. Someone must answer each email and offer the right ship."
+    - kind: say
+      who: argo
+      overview: true
+      step: [2, 3]
+      text: "I am Argo, an AI assistant. For each email I draft the reply. A person checks my draft before it is sent."
+      small: "The person knows things that Argo does not know yet."
+    - kind: say
+      overview: true
+      step: 4
+      text: "The problem: an AI model does not learn from a correction by itself. Next time it makes the same mistake."
+      small: "So Argo gets a memory. Watch the four steps at the top, with two emails from our test run."
+    - kind: mail
+      rid: REQ-01479
+      text: "1 October. Anatolia Steel asks for a ship: scrap steel from Rotterdam to Turkey."
+      small: "Step 1: an email comes in."
+    - kind: answer
+      text: "My draft: we offer {filter.ship}."
+      small: "Step 2: Argo picks the ship that earns the most money. Its real answer is the ship. The letter around it is a fixed text."
+    - kind: reply
+      who: narrator
+      text: "The person does not send this draft. The person edits it, and says why."
+      small: "Step 3: a person checks every draft. The reply goes out with {filter.final}."
+    - kind: note
+      text: "Argo writes the rule into its notebook."
+      small: "Step 4: Argo remembers. It reads this notebook before every new answer."
+    - kind: mail
+      rid: REQ-01539
+      text: "Six days later. The same customer writes again."
+      small: "Will Argo make the same mistake?"
+    - kind: filter
+      step: [2, 4]
+      text: "Before it drafts, Argo reads its notebook. The note rules out the two ships that are too old."
+      small: "Simple code applies the notes before the AI model answers."
+    - kind: answer
+      text: "My draft: we offer {filter.ship}."
+      small: "The only ship that is young enough."
+    - kind: reply
+      who: narrator
+      text: "The person reads the draft and sends it as it is."
+      small: "One correction was enough."
+    - kind: compare
+      systems: [calc]
+      without: "Without the notebook"
+      text: "Without the notebook the draft offers {calc.ship}: the ship that earns the most money. {calc.verdict}."
+      small: "And the person would have to explain the same rule again."
+    - kind: say
+      overview: true
+      step: []
+      systems: [calc, filter]
+      bars:
+        title: "Right answers on all test emails"
+        rows:
+          - {system: calc, label: "No memory: always the best money"}
+          - {system: filter, label: "Argo with its notebook"}
+      text: "On all {meta.n} test emails, the notebook makes Argo right more often."
+      small: "Limits: a made-up company. In a second test world the gain was smaller ({world2.paired.filter_vs_calc.diff} points, {world2.paired.filter_vs_calc.clear}). EXTRA: we built this version after our first results."
+    - kind: montage
+      montage: silent
+      fit: [BRSSZ, BRPNG, BRRIG]
+      overview: true
+      step: 3
+      text: "Some things nobody says out loud. Here the person only wrote: no, take the other ship."
+      small: "{silent.n} times for one customer, and never a reason. There is no rule Argo could write down."
+    - kind: say
+      who: brain
+      overview: true
+      step: 4
+      text: "For habits like this Argo has a second memory: the AI model itself. We retrain it on the corrections."
+      small: "Honest result: this part does not work yet. The retrained model got this habit right on {replay.change.no_scrubber} emails."
+      faces:
+        - {face: notebook, label: "1 · The notebook", text: "For rules that someone says out loud. This works."}
+        - {face: brain, label: "2 · The model", text: "For habits nobody explains. Not solved yet."}
+    - kind: end
+      title: "That is Argo."
+      text: "It suggests. A person corrects. It remembers. Next time it knows."
+      small: "A course project at UC Berkeley. Every answer you saw was given in a real test run."
+      buttons:
+        - {mode: tour, label: "Start again"}
+        - {mode: story, label: "All details: every email and number"}
+
 # One sentence for each word of plan 6.8. The page shows it when you point at the word.
 glossary:
   - {term: empty trip, text: "The trip a ship makes without cargo to the port where it loads (shipping people say ballast)."}

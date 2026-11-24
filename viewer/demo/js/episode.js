@@ -192,5 +192,5 @@ ARGO.episode = (function () {
 
   function finished(rid, sys, opts) { return at(rid, sys, 'done', opts); }
 
-  return { kinds: kinds, finished: finished, at: at, LOG: LOG, origin: origin, shipName: shipName, num: num };
+  return { kinds: kinds, finished: finished, at: at, LOG: LOG, origin: origin, shipName: shipName, num: num, cargoWord: cargoWord };
 })();

@@ -20,3 +20,6 @@ data/expert/
 # raw deliveries (unpacked into argo-sim/)
 drive-download-*.zip
 .venv
+
+# the link of viewer/demo to its Vercel project (made by the vercel command line tool)
+.vercel

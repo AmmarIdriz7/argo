@@ -261,6 +261,25 @@ def test_about_and_scores_parts_are_filled_and_checked(data):
     assert "about" not in demo_story.build_story({"chapters": []}, data)
 
 
+def test_the_short_tour_is_built_like_a_chapter(data):
+    tour = {"id": "tour", "title": "Tour", "beats": [
+        {"kind": "title", "title": "T", "buttons": [{"mode": "next", "label": "Start"}]},
+        {"kind": "mail", "rid": "REQ-01479", "system": "b", "step": 1},
+        {"kind": "answer", "text": "I suggest {b.ship}."},
+        {"kind": "say", "overview": True, "step": [], "systems": ["a", "b"], "text": "{a.stream.n} emails.",
+         "bars": {"title": "Right answers", "rows": [{"system": "a", "label": "No memory"}]}}]}  # fmt: skip
+    out = demo_story.build_story({"chapters": [], "tour": tour}, data)["tour"]
+    assert (out["id"], out["title"], len(out["beats"])) == ("tour", "Tour", 4)
+    assert out["beats"][2] == {"kind": "answer", "text": "I suggest Kehrwieder.", "system": "b", "rid": "REQ-01479",
+                               "extra": ["b"]}  # fmt: skip
+    assert out["beats"][3]["text"] == "3 emails." and out["beats"][3]["extra"] == ["b"]  # b is in `systems`
+    assert out["beats"][3]["bars"] == tour["beats"][3]["bars"] and out["beats"][0]["buttons"] == tour["beats"][0]["buttons"]
+    assert "tour" not in demo_story.build_story({"chapters": []}, data)
+    bad = {"chapters": [], "tour": {"beats": [{"kind": "say", "text": "Right on 12 of 30."}]}}
+    with pytest.raises(demo_story.StoryError, match="tour beat 1: typed result"):
+        demo_story.build_story(bad, data)
+
+
 def test_story_count_below_20_gets_the_mark():
     assert demo_story.fmt("x", {"right": 7, "n": 20}) == "7 of 20"
     assert demo_story.fmt("x", {"k": 14, "n": 14}) == "14 of 14 (too few to trust)"

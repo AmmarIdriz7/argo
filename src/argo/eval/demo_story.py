@@ -22,6 +22,7 @@ Rules (the build stops with StoryError and names the beat):
 - a typed result in a raw text: a % sign, or "of" between two numbers or placeholders (use `{a of b}`, which adds
   the mark "too few to trust" when n is below 20). Dates and week numbers are fine.
 Every beat gets `extra`: the extra systems (EXTRA tag) it names, in its words or in `system` / `systems`.
+The part `tour` (the short tour the page opens with) is one more list of beats, built like a chapter.
 The parts `about` (the About panel) and `scores` (the Scores page) are filled the same way (fill_tree).
 """
 
@@ -172,59 +173,70 @@ def extras_named(beat: dict, raw: list[str], filled: list[str], systems: dict) -
     return out
 
 
+def build_beats(ch: dict, name: str, data: dict, view: dict, news: set) -> list[dict]:
+    """The beats of one chapter (or of the short tour): every text filled in and checked."""
+    rid, system, beats = None, "filter", []
+    for bi, beat in enumerate(ch["beats"]):
+        where = f"{name} beat {bi + 1}"
+        kind = beat.get("kind")
+        if kind not in KINDS:
+            raise StoryError(f"{where}: unknown beat kind {kind!r}")
+        rid = beat.get("rid", rid)
+        if kind in EPISODE_KINDS | {"compare"}:
+            system = beat.get("system", system)
+            beat = {**beat, "system": system}
+        if rid and rid not in data["requests"]:
+            raise StoryError(f"{where}: unknown email {rid}")
+        if kind in EPISODE_KINDS | {"compare"} and not beat.get("news") and not rid:
+            raise StoryError(f"{where}: a {kind} beat needs an email (rid)")
+        if beat.get("news") and beat["news"] not in news:
+            raise StoryError(f"{where}: unknown news or memo {beat['news']}")
+        for s in [beat.get("system")] + list(beat.get("systems") or []):
+            if s and s not in data["systems"]:
+                raise StoryError(f"{where}: unknown system {s}")
+        out, raw, filled = {}, [], []
+        for k, v in beat.items():
+            if k in TEXT_KEYS and isinstance(v, str):
+                raw.append(v)
+                out[k] = fill(v, view, rid, where)
+                filled.append(out[k])
+            elif k == "faces":
+                out[k] = []
+                for f in v:
+                    raw += [f.get("label", ""), f.get("text", "")]
+                    out[k].append({**f, **{t: fill(f[t], view, rid, where) for t in ("label", "text") if t in f}})
+                    filled += [out[k][-1].get("label", ""), out[k][-1].get("text", "")]
+            else:
+                out[k] = v
+        if kind in EPISODE_KINDS | {"compare"} and not beat.get("news"):
+            out["rid"] = rid
+            if system not in data["decisions"] or rid not in data["decisions"][system]:
+                raise StoryError(f"{where}: no run log of {system} for {rid}")
+        out["extra"] = extras_named(beat, raw, filled, data["systems"])
+        beats.append(out)
+    return beats
+
+
 def build_story(story: dict, data: dict) -> dict:
     """The story part of data.js: chapters with their beats, every text filled in, and the glossary."""
     view = dict(data)
     view["event"] = {e["key"]: e for e in data["events"]}
     news = {e["source_id"] for e in data["events"] if e["source_id"]}
-    chapters = []
-    for ci, ch in enumerate(story["chapters"]):
-        rid, system, beats = None, "filter", []
-        for bi, beat in enumerate(ch["beats"]):
-            where = f"chapter {ci} ({ch['id']}) beat {bi + 1}"
-            kind = beat.get("kind")
-            if kind not in KINDS:
-                raise StoryError(f"{where}: unknown beat kind {kind!r}")
-            rid = beat.get("rid", rid)
-            if kind in EPISODE_KINDS | {"compare"}:
-                system = beat.get("system", system)
-                beat = {**beat, "system": system}
-            if rid and rid not in data["requests"]:
-                raise StoryError(f"{where}: unknown email {rid}")
-            if kind in EPISODE_KINDS | {"compare"} and not beat.get("news") and not rid:
-                raise StoryError(f"{where}: a {kind} beat needs an email (rid)")
-            if beat.get("news") and beat["news"] not in news:
-                raise StoryError(f"{where}: unknown news or memo {beat['news']}")
-            for s in [beat.get("system")] + list(beat.get("systems") or []):
-                if s and s not in data["systems"]:
-                    raise StoryError(f"{where}: unknown system {s}")
-            out, raw, filled = {}, [], []
-            for k, v in beat.items():
-                if k in TEXT_KEYS and isinstance(v, str):
-                    raw.append(v)
-                    out[k] = fill(v, view, rid, where)
-                    filled.append(out[k])
-                elif k == "faces":
-                    out[k] = []
-                    for f in v:
-                        raw += [f.get("label", ""), f.get("text", "")]
-                        out[k].append({**f, **{t: fill(f[t], view, rid, where) for t in ("label", "text") if t in f}})
-                        filled += [out[k][-1].get("label", ""), out[k][-1].get("text", "")]
-                else:
-                    out[k] = v
-            if kind in EPISODE_KINDS | {"compare"} and not beat.get("news"):
-                out["rid"] = rid
-                if system not in data["decisions"] or rid not in data["decisions"][system]:
-                    raise StoryError(f"{where}: no run log of {system} for {rid}")
-            out["extra"] = extras_named(beat, raw, filled, data["systems"])
-            beats.append(out)
-        chapters.append({"id": ch["id"], "title": fill(ch["title"], view, None, f"chapter {ci} title"), "beats": beats})
+    chapters = [
+        {"id": ch["id"], "title": fill(ch["title"], view, None, f"chapter {ci} title"),
+         "beats": build_beats(ch, f"chapter {ci} ({ch['id']})", data, view, news)}
+        for ci, ch in enumerate(story["chapters"])
+    ]  # fmt: skip
     glossary = []
     for g in story.get("glossary", []):
         if not g.get("term") or not g.get("text"):
             raise StoryError(f"glossary: every word needs a term and a text: {g!r}")
         glossary.append({"term": g["term"], "text": fill(g["text"], view, None, f"glossary {g['term']}")})
     out = {"chapters": chapters, "glossary": glossary}
+    if story.get("tour"):  # the short tour the page opens with: one list of beats, the same rules
+        t = story["tour"]
+        out["tour"] = {"id": t.get("id", "tour"), "title": fill(t.get("title", ""), view, None, "tour title"),
+                       "beats": build_beats(t, "tour", data, view, news)}  # fmt: skip
     for part in ("about", "scores"):  # the About panel and the Scores page (plan 5.6, 5.7): the same rules
         if story.get(part):
             out[part] = fill_tree(story[part], view, part)

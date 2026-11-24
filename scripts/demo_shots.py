@@ -27,7 +27,7 @@ MAX_WAIT_S = 1800
 
 # (name, URL query, window size). Later steps add the story beats here.
 SHOTS: list[tuple[str, str, tuple[int, int]]] = [
-    ("whole", "static=1", (1280, 720)),
+    ("whole", "mode=story&c=0&b=2&static=1", (1280, 720)),
     ("r01539", "r=REQ-01539&static=1", (1280, 720)),
     ("r01573", "r=REQ-01573&static=1", (1280, 720)),
     ("r01616", "r=REQ-01616&static=1", (1280, 720)),
@@ -120,6 +120,18 @@ SHOTS += [
     ("small-mode-scores", "mode=scores&static=1", SMALL),
     ("small-mode-person-last", "mode=person&static=1&q=8&pick=B", SMALL),
 ]
+
+
+# the short tour (what the page opens with): every step at 1280 x 720, some at the big and at the smallest window
+def tour_shots() -> list[tuple[str, str, tuple[int, int]]]:
+    js = (REPO / "viewer/demo/data.js").read_text()
+    n = len(json.loads(js[js.index("{") : js.rindex("}") + 1])["story"].get("tour", {}).get("beats", []))
+    out = [(f"tour-{t:02d}", f"t={t}&static=1", (1280, 720)) for t in range(1, n + 1)]
+    out += [(f"tour-big-{t:02d}", f"t={t}&static=1", (1920, 1080)) for t in (1, 3, 8, 13, 14)]
+    return out + [(f"tour-small-{t:02d}", f"t={t}&static=1", SMALL) for t in (3, 8, 13, 14)]
+
+
+SHOTS += tour_shots()
 
 
 def chrome_cmd(url: str, size: tuple[int, int], png: Path) -> list[str]:

@@ -11,11 +11,12 @@
      ?animtest=1&frames=timer   play the story and some modes with animation; check that each ends in its static
                             picture and that the page is quiet when idle (js/animtest.js, <pre id="animtest">)
      ?frames=timer   animations use a plain 16 ms timer instead of the browser's frame timer (for headless Chrome)
-     ?c=2&b=9    the story at chapter 2, beat 9 (beats count from 1, as in the plan). No option: the story from the start.
+     No option: the short tour from its title (js/tour.js).   ?t=5   the short tour at step 5 (the title is 1)
+     ?c=2&b=9    the story at chapter 2, beat 9 (beats count from 1, as in the plan).   ?mode=story   the story from the start
      ?mode=scores (&scroll=tables: scrolled to the tables)   ?mode=about
      ?mode=person&q=3   quiz email 3 (from 1) before the pick;  &pick=B (or X) after that pick   (js/modes.js)
-   Keys: → Space Enter next, ← back, 0 to 6 chapters, E T N tabs, F S Q free play / scores / play as the person,
-         A or ? about, Esc closes a card.
+   Keys: → Space Enter next, ← back. Outside the short tour also: 0 to 6 chapters, E T N tabs, F S Q free play /
+         scores / play as the person, A or ? about, Esc closes a card.
    The pixel scale S: one game pixel is S screen pixels. S = 2 below 1600 px window width, 3 from 1600 px.
 */
 var ARGO = window.ARGO || (window.ARGO = {});
@@ -27,7 +28,7 @@ var ARGO = window.ARGO || (window.ARGO = {});
     static: q.get('static') === '1', scale: parseInt(q.get('scale'), 10) || 0, sheet: q.get('sheet') === '1',
     pick: q.get('pick'), fit: q.get('fit'), mode: q.get('mode'), r: q.get('r'), s: q.get('s'), p: q.get('p'),
     tab: q.get('tab'), c: q.get('c'), b: q.get('b'), selftest: q.get('selftest') === '1', q: q.get('q'), scroll: q.get('scroll'),
-    animtest: q.get('animtest') === '1', frames: q.get('frames')
+    animtest: q.get('animtest') === '1', frames: q.get('frames'), t: q.get('t')
   };
   var D = ARGO.data, root = document.documentElement.style, size = null;
   function $(id) { return document.getElementById(id); }
@@ -44,6 +45,7 @@ var ARGO = window.ARGO || (window.ARGO = {});
     // the map column gets a whole number of pixels, so the canvas never sits on half a pixel
     var gap = 4 * s, inner = Math.max(1100, w) - 2 * gap - (gap + s);
     root.setProperty('--map-w', Math.round(inner * 0.62) + 'px');
+    root.setProperty('--tour-map-w', Math.round(inner * 0.43) + 'px');   // the short tour: the mail program is the wide part
   }
   function sizeMap() {
     var box = $('mapbox');
@@ -73,7 +75,11 @@ var ARGO = window.ARGO || (window.ARGO = {});
       if (o.s && !D.decisions[o.s]) console.warn('no run log for system ' + o.s);
       return ARGO.modes.open('free', { rid: rid, sys: sys, kind: o.p, tab: o.tab });
     }
-    story();
+    if (o.mode === 'story' || o.c || o.b) return story();
+    var n = ARGO.tour.beats.length, t = Math.max(1, Math.min(n, parseInt(o.t, 10) || 1));   // the short tour is the default
+    if (o.t && String(t) !== o.t) console.warn('no tour step t=' + o.t);
+    if (!n) return story();
+    ARGO.tour.open(t - 1, false);
   }
   // ?pick=AB-04 or ?pick=NLRTM opens the card of this ship or port (for the screenshots)
   function pick(id) {
@@ -90,6 +96,7 @@ var ARGO = window.ARGO || (window.ARGO = {});
     if (e.target.closest && e.target.closest('button') && (k === ' ' || k === 'Enter')) return;   // a focused button gets its own click
     if (k === 'ArrowRight' || k === ' ' || k === 'Enter') { e.preventDefault(); ARGO.ui.next(); }
     else if (k === 'ArrowLeft') { e.preventDefault(); ARGO.ui.back(); }
+    else if ((ARGO.ui.current() || {}).tour) return;   // the short tour has one path: next and back only
     else if (/^[0-9]$/.test(k) && +k < ARGO.story.chapters.length) ARGO.story.open(+k, 0, true);
     else if (tabs[k.toLowerCase()]) ARGO.ui.showTab(tabs[k.toLowerCase()]);
     else if (modes[k.toLowerCase()] && ARGO.ui.hooks.mode) ARGO.ui.hooks.mode(modes[k.toLowerCase()]);

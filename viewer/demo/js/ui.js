@@ -40,6 +40,9 @@
    }
    The story adds to `say`: extra: ["Notebook + simple code"] (an EXTRA tag right after that name in the text),
    and to the notebook state: retiredNow: [entry ids] (retired at this moment: shown first, struck through).
+   js/tour.js adds: tour: {b, on, overview, inbox, notes} (the short tour: the side panel is a mail window, see tourPanel),
+   card.bars: {title, rows: [{system, label}]}, card.mark: "RIGHT" | "WRONG" (a verdict on a strip card),
+   dots.count (a counter "3 / 15" instead of dots), and a cover button with mode "next".
    js/modes.js adds: mode: "free" | "scores" | "about" | "person" (no mode: the story), with free: {rid, sys, beat}
    or person: {q, pick, picks}. It draws these parts itself (ARGO.ui.hooks.before, called first by render).
 
@@ -73,7 +76,7 @@ ARGO.ui = (function () {
   var SHORT = { calc: 'Calculator', once: 'Trained once', reads: 'Reads notebook', filter: 'Notebook + code', replay: 'Weekly, replay', noreplay: 'Weekly, no replay' };
   var WHY = { max_age: 'too old', named_ship: 'ship named in a note', port_closed: 'port closed', customer_blocked: 'customer blocked' };
   var GROUPS = [['fact', 'Facts'], ['rule', 'Rules'], ['example', 'Examples']];
-  var state = null, typing = null, control = { next: null, back: null }, hooks = { mode: null, finish: null, before: null };
+  var state = null, typing = [], control = { next: null, back: null }, hooks = { mode: null, finish: null, before: null };
   var POS = {};
   W.order.forEach(function (rid, i) { POS[rid] = i; });
 
@@ -94,13 +97,15 @@ ARGO.ui = (function () {
     how = how || {};
     finishTyping(true);
     state = st || {};
+    $('app').classList.toggle('tour', !!state.tour);   // the short tour: no tabs, no mode buttons, one big Next button
     if (hooks.before) hooks.before(state);   // modes.js: the timeline, the Scores and About page (may resize the map)
     top(state.top);
     if (!how.noMap) {
       W.render(state.map || {}, { animate: how.animate });
       if (how.animate && state.sail && !reduced()) W.sail(state.sail.ship, state.sail.stops);
     }
-    panel(state.panel);
+    path(state.tour);
+    panel(state.panel, how.animate && !reduced());
     dialogue(state.say || {}, how.animate && !reduced());
     dots(state.dots);
     card(state.card);
@@ -126,12 +131,22 @@ ARGO.ui = (function () {
   }
 
   // ---------- side panel ----------
-  function panel(p) {
+  function panel(p, animate) {
     p = p || {};
     var tab = p.tab || 'email', body = $('tabbody');
     [].forEach.call(document.querySelectorAll('#side .tab'), function (b) { b.classList.toggle('on', !p.numbers && !p.list && b.dataset.tab === tab); });
     body.textContent = '';
     body.scrollTop = 0;
+    body.className = state.tour ? 'loop' + (state.tour.inbox ? ' inbox' : state.tour.overview ? ' overview' : '') : '';
+    if (state.tour) {   // the hidden tabs keep nothing from the screen before
+      $('nbcount').textContent = '-';
+      document.querySelector('#side .tab[data-tab="notebook"]').classList.remove('ping');
+      tourPanel(body, state); compareStrip(null); tips(body);
+      if (animate && state.kind === 'answer' && body.querySelector('.dtext')) typeDraft(body.querySelector('.dtext'));   // Argo writes
+      var mp = body.querySelector('.mpane');   // a small window: the newest thing Argo shows must be in view
+      if (mp) mp.scrollTop = mp.scrollHeight;
+      return;
+    }
     if (p.numbers || p.list) {   // a chart is on the map: its numbers as a table here; or a plain list of the story
       $('nbcount').textContent = '-';
       if (p.numbers) ARGO.charts.table(body, p.numbers);
@@ -332,6 +347,161 @@ ARGO.ui = (function () {
     });
   }
 
+  // ---------- the short tour (js/tour.js): the side panel is a mail program with Argo in it ----------
+  // A mock-up of how Argo could sit in a mail program: the list of emails on the left, the open email (its exact
+  // text) on the right, and under it Argo, the assistant: it drafts the reply, the person sends or edits the
+  // draft, Argo keeps the correction. Kept light: one thing per step is new, the rest is quiet or folded.
+  // What is from the run log: Argo's ship, the ships a note removed, the words
+  // and the choice of the person, the note. What is ours: the letter around the ship, the buttons, Argo's short
+  // lines. The four steps of the loop are the path in the top bar (path()).
+  var LOOP = [['An email comes in', 'A customer wants cargo moved.'], ['Argo drafts the reply', 'It offers one of our ships.'],
+    ['A person checks the draft', 'Send it. Or edit it, and say why.'], ['Argo remembers', 'The correction goes into its notebook.']];
+  var WHO = ['envelope', 'lighthouse', 'person', 'notebook'];   // who acts in each step
+  var STAMP = { ACCEPTED: 'APPROVED', CHANGED: 'CORRECTED' };   // the words of a draft that somebody checks
+  function shipWords(id) { return D.vessels[id].name + ' (built ' + D.vessels[id].built + ')'; }
+  function avatar(i) {
+    var a = el('div', 'lava');
+    a.appendChild(i ? ARGO.sprites.big(ARGO.sprites.face(WHO[i]), ARGO.S) : ARGO.sprites.big(ARGO.sprites.get(WHO[i]), 2 * ARGO.S));
+    return a;
+  }
+  function firstName(sender) { var n = sender.split('@')[0]; return n.charAt(0).toUpperCase() + n.slice(1); }
+  // the reply as a letter. Argo's real answer is only the ship: the letter around it is a fixed template.
+  // `fin`: the ship the person took. When it differs, the offered ship is struck and the right one stands next to it.
+  function draft(parent, r, offer, fin) {
+    var p = add(parent, 'div', 'dtext');
+    function ship(id, cls) { return add(p, id === offer && cls ? 's' : 'b', cls, id === 'NO_SHIP' ? 'no ship' : shipWords(id)); }
+    p.appendChild(document.createTextNode('Dear ' + firstName(r.sender) + ', ' + (offer === 'NO_SHIP' ? 'sorry, we have ' : 'we can offer our ship ')));
+    ship(offer, fin && fin !== offer ? 'verdict gone' : null);
+    if (fin && fin !== offer) { p.appendChild(document.createTextNode(' ')); ship(fin, 'verdict'); }
+    p.appendChild(document.createTextNode(' for this cargo.'));
+    return p;
+  }
+  // open: with its exact text. Folded (when the step "Argo remembers" is not lit): only its head line.
+  function note(parent, e, nb, open) {
+    var fresh = (nb.fresh || []).indexOf(e.id) >= 0, fired = (nb.fired || []).indexOf(e.id) >= 0;
+    var it = add(parent, 'div', 'note' + (fired ? ' fired' : '') + (fresh ? ' fresh' : '')), meta = add(it, 'div', 'meta');
+    if (fresh) meta.appendChild(el('span', 'badge-new', 'NEW'));
+    if (fired) add(meta, 'span', 'usednow', 'USED NOW');
+    add(meta, 'span', null, 'Notebook · from the ' + ARGO.episode.origin(e));
+    if (open) add(it, 'div', 'ntext', e.text); else it.classList.add('folded');
+  }
+  // the path in the top bar: the four steps, the ones of the moment lit
+  function path(t) {
+    var box = $('path');
+    box.textContent = '';
+    if (!t) return;
+    LOOP.forEach(function (l, i) {
+      if (i) add(box, 'span', 'parrow', '>');
+      var c = add(box, 'span', 'pstep' + (t.on.indexOf(i + 1) >= 0 ? ' on' : ''));
+      add(c, 'b', null, String(i + 1));
+      c.appendChild(document.createTextNode(l[0]));
+    });
+  }
+  function tourPanel(body, st) {
+    var t = st.tour, p = st.panel || {}, tb = p.table || {}, nb = p.notebook || {}, r = t.overview ? null : D.requests[p.rid];
+    var d = r && D.decisions[st.system][p.rid], last = Math.max.apply(null, t.on.concat([0]));
+    var day = (r || D.requests[W.order[0]]).t, bar = add(body, 'div', 'mbar');   // the title bar of the mail program
+    bar.appendChild(ARGO.sprites.big(ARGO.sprites.get('envelope'), ARGO.S));
+    add(bar, 'span', 'mname', 'Mail');
+    add(bar, 'span', 'mwhere', 'Inbox · ' + W.fmtDay(day));
+    var cols = add(body, 'div', 'mcols'), list = add(cols, 'div', 'mlist'), pane = add(cols, 'div', 'mpane');
+    // the list: the emails of this day, the newest on top, the open one marked (at most 9: the ones around it)
+    var today = W.order.filter(function (id) { return D.requests[id].t.slice(0, 10) === day.slice(0, 10); }).reverse();
+    var at = Math.max(0, today.indexOf(p.rid)), from = Math.max(0, Math.min(today.length - 8, at - 3));
+    today.slice(from, from + 8).forEach(function (id) {
+      var q = D.requests[id], open = !!r && id === p.rid, row = add(list, 'div', 'mrow' + (open ? ' open' : ''));
+      add(row, 'span', 'mdot');
+      if (open) add(row, 'span', 'mfrom', q.sender);
+      add(row, 'span', 'msubj', q.subject);
+      add(row, 'span', 'mtime', q.t.slice(11, 16));
+      if (open && tb.stamp) add(row, 'span', 'mdone', 'replied');
+    });
+    if (t.inbox) {   // no email is open yet
+      var none = add(pane, 'div', 'mempty');
+      none.appendChild(ARGO.sprites.big(ARGO.sprites.get('envelope'), 4 * ARGO.S));
+      add(none, 'div', 'mbig', today.length + ' emails today');
+      add(none, 'div', 'lhint', 'Each one asks: which of your ships can carry my cargo?');
+      return;
+    }
+    if (!r) {   // the overview: the four steps and who acts in each; steps after the lit ones are still to come
+      pane.classList.add('about');
+      add(pane, 'div', 'mbig', 'How Argo works: four steps');
+      LOOP.forEach(function (l, i) {
+        var bl = add(pane, 'div', 'lstep' + (t.on.indexOf(i + 1) >= 0 ? ' on' : '') + (last && i + 1 > last ? ' todo' : ''));
+        bl.appendChild(avatar(i));
+        var main = add(bl, 'div', 'lmain'), h = add(main, 'div', 'lhead');
+        add(h, 'span', 'lnum', String(i + 1));
+        add(h, 'span', 'ltitle', l[0]);
+        add(main, 'div', 'lhint', l[1]);
+      });
+      add(pane, 'div', 'loopfoot', 'Then the next email comes in, and the four steps start again.');
+      return;
+    }
+    // the open email: subject, sender and time, and its exact text (the customer's name is marked)
+    var msg = add(pane, 'div', 'mmsg'), text = add(pane, 'div', 'mtext');
+    add(msg, 'div', 'msubject', r.subject);
+    var who = add(msg, 'div', 'mfromline');
+    add(who, 'b', null, r.sender);
+    add(who, 'span', null, W.fmtDay(r.t) + ', ' + r.t.slice(11, 16));
+    r.body.split(r.customer).forEach(function (part, i) {
+      if (i) add(text, 'mark', null, r.customer);
+      text.appendChild(document.createTextNode(part));
+    });
+    // Argo, the assistant, under the email
+    var argo = add(pane, 'div', 'margo'), head = add(argo, 'div', 'ahead'), lists = notebookLists(nb);
+    var shown = Object.keys((st.map || {}).badges || {}).length > 0, fresh = t.notes.map(findEntry).filter(function (e) { return e && (nb.fresh || []).indexOf(e.id) >= 0; });
+    var used = t.notes.map(findEntry).filter(function (e) { return e && (nb.fired || []).indexOf(e.id) >= 0; });
+    head.appendChild(avatar(1));
+    var ht = add(head, 'div', 'atitle');
+    add(ht, 'b', null, 'Argo');
+    add(ht, 'span', 'asub', !shown ? 'I can draft the reply for you.' : !tb.choice ? 'Before I draft, I read my notebook.'
+      : !tb.stamp ? 'Here is my draft. Send it, or edit it.' : fresh.length ? 'Noted. I wrote it into my notebook.'
+        : d.reply.ok ? 'The draft is sent as it is.' : 'The reply is sent with the ship you chose.');
+    if (!shown) {
+      var go = add(head, 'button', 'abtn go', 'Draft reply');
+      go.addEventListener('click', function () { next(); });
+    } else if (lists) add(head, 'span', 'acount', 'notebook: ' + lists.active.length + (lists.active.length === 1 ? ' note' : ' notes'));
+    if (!shown) return;
+    text.classList.add('folded');   // Argo works now: the email folds to its first lines
+    pane.classList.add('working');
+    var open = t.on.indexOf(4) >= 0;
+    used.forEach(function (e) { note(argo, e, nb, open); });   // a note Argo read before it drafted
+    // the ships, only when a note took some out: that is what the notebook changes. Else the draft says it all.
+    var removed = tb.removed || {};
+    if (Object.keys(removed).length) {
+      var ships = add(argo, 'div', 'lships');
+      r.table.forEach(function (x) {
+        var id = x[1], v = D.vessels[id], row = add(ships, 'div', 'lrow' + (removed[id] ? ' removed' : '')), mk = add(row, 'span', 'mk');
+        if (tb.choice === id) mk.appendChild(ARGO.sprites.big(ARGO.sprites.get('cursor', { swap: { C: '--gold' } }), ARGO.S));
+        add(row, 'span', 'ln', x[0]);
+        add(row, 'span', 'nm', v.name);
+        add(row, 'span', 'yr', 'built ' + v.built);
+        add(add(row, 'span', 'tags'), 'span', 'why', removed[id] ? removed[id].map(function (g) { return WHY[g.filter] || g.filter.replace(/_/g, ' '); }).join(', ') : '');
+        row.addEventListener('mouseenter', function () { W.light(id); });
+        row.addEventListener('mouseleave', function () { W.light(null); });
+      });
+    }
+    if (!tb.choice) return;
+    // the reply: to whom, draft or sent, and the letter
+    var box = add(argo, 'div', 'mdraft' + (tb.stamp ? ' sent' : '')), re = add(box, 'div', 'mre');
+    add(re, 'span', null, 'Reply to ' + r.sender);
+    add(re, 'span', 'mstate' + (tb.stamp ? ' sent' : ''), tb.stamp ? 'SENT' : 'DRAFT');
+    draft(box, r, tb.choice, tb.right);
+    // the person: two buttons. Before the reply both wait; after it the one the person took is pressed.
+    var check = add(argo, 'div', 'mcheck'), ok = tb.stamp === 'ACCEPTED';
+    check.appendChild(avatar(2));
+    var cm = add(check, 'div', 'cmain'), btns = add(cm, 'div', 'cbtns');
+    [['Send', ok], ['Edit draft', !ok]].forEach(function (x) {
+      var bt = add(btns, 'button', 'abtn' + (tb.stamp ? (x[1] ? ' took verdict' : ' nottaken') : ''), x[0]);
+      if (!tb.stamp) bt.addEventListener('click', function () { next(); });
+    });
+    if (tb.stamp) {
+      add(btns, 'span', 'stamp verdict ' + (ok ? 'ok' : 'changed'), STAMP[tb.stamp] || tb.stamp);
+      add(cm, 'div', 'lquote', '"' + d.reply.msg + '"');
+    } else add(btns, 'span', 'lhint', 'The person decides.');
+    fresh.forEach(function (e) { note(argo, e, nb, true); });   // the note Argo writes after a correction
+  }
+
   // ---------- dialogue box ----------
   function dialogue(s, animate) {
     var who = FACES[s.who] ? s.who : 'narrator', frame = $('faceframe');
@@ -377,28 +547,38 @@ ARGO.ui = (function () {
   }
   function dots(d) {
     var box = $('dots'), out = [];
+    if (d && d.count) { box.textContent = d.i + ' / ' + d.n; return; }   // the short tour: "3 / 15"
     if (d) for (var i = 0; i < d.n; i++) out.push(i === d.i ? '◆' : i < d.i ? '●' : '○');
     box.textContent = out.join(' ');
   }
-  // the typewriter: two letters every 30 ms, then it stops (no timer runs when nothing types)
-  function type(target, text) {
-    var i = 0;
-    typing = { el: target, text: text, t: 0 };
+  // the typewriter: two letters every 30 ms, then it stops (no timer runs when nothing types). Several can run
+  // at once (the dialogue box, the draft in the tour's mail window). done(silent) leaves the final content.
+  function typeInto(target, text, done) {
+    var i = 0, job = { t: 0, done: done };
+    typing.push(job);
     target.textContent = '';
     (function step() {
-      if (!typing) return;
+      if (typing.indexOf(job) < 0) return;
       i = Math.min(text.length, i + 2);
       target.textContent = text.slice(0, i);
-      if (i >= text.length) finishTyping(); else typing.t = setTimeout(step, 30);
+      if (i >= text.length) { typing.splice(typing.indexOf(job), 1); done(false); } else job.t = setTimeout(step, 30);
     })();
   }
+  function type(target, text) {
+    typeInto(target, text, function (silent) { if (!silent) { target.textContent = text; tips(target); } extraTags(target); });
+  }
+  // the draft of the tour: its words are typed into a stand-in; at the end the real draft (with its marks) is shown
+  function typeDraft(node) {
+    var ghost = el('div', node.className + ' typed');
+    node.hidden = true;
+    node.parentNode.insertBefore(ghost, node);
+    typeInto(ghost, node.textContent, function () { ghost.remove(); node.hidden = false; });
+  }
   function finishTyping(silent) {
-    if (!typing) return false;
-    clearTimeout(typing.t);
-    var t = typing;
-    typing = null;
-    if (!silent) { t.el.textContent = t.text; tips(t.el); }
-    extraTags(t.el);
+    if (!typing.length) return false;
+    var jobs = typing;
+    typing = [];
+    jobs.forEach(function (j) { clearTimeout(j.t); j.done(!!silent); });
     return true;
   }
   function next() {
@@ -413,14 +593,27 @@ ARGO.ui = (function () {
     var box = $('overlay');
     box.textContent = '';
     box.hidden = !c;
-    box.className = 'panel' + (c && c.place === 'top' ? ' strip' : '') + (c && c.faces ? ' faces' : '');
+    box.className = 'panel' + (c && c.place === 'top' ? ' strip' : '') + (c && c.faces ? ' faces' : '') + (c && c.bars ? ' bars' : '');
     $('mapbox').classList.toggle('carded', !!c && !c.place && !c.faces);   // a card in the middle hides the map legend
     if (!c) return;
     if (c.icon) box.appendChild(ARGO.sprites.big(ARGO.sprites.get(c.icon), 3 * ARGO.S));
     var words = c.place === 'top' ? add(box, 'div', 'words') : box;
     if (c.title) add(words, 'h3', null, c.title);
     if (c.text) add(words, 'p', 'ctext', c.text);
+    if (c.mark) add(box, 'span', 'vd verdict ' + (c.mark === 'RIGHT' ? 'right' : 'wrong'), c.mark);   // the tour: another version's answer
     if (c.small) add(words, 'p', 'hint', c.small);
+    if (c.bars) {   // the short tour: one fat bar per system, its right answers on the stream, with n
+      add(box, 'h3', null, c.bars.title);
+      c.bars.rows.forEach(function (x) {
+        var sc = D.scores[x.system].stream, row = add(box, 'div', 'brow' + (D.systems[x.system].extra ? ' hero' : ''));
+        var lab = add(row, 'div', 'bl', x.label);
+        if (D.systems[x.system].extra) { lab.appendChild(document.createTextNode(' ')); lab.appendChild(extraTag()); }
+        var plot = add(row, 'div', 'bplot');
+        add(plot, 'div', 'bar').style.width = sc.top1 + '%';
+        add(plot, 'span', 'bv', sc.top1.toFixed(1) + '%');
+        add(row, 'div', 'bn', ARGO.charts.rightOf(sc.right, sc.n) + ' emails');
+      });
+    }
     (c.faces || []).forEach(function (f) {
       var fc = add(box, 'div', 'face');
       fc.appendChild(ARGO.sprites.big(ARGO.sprites.face(f.face), 3 * ARGO.S));
@@ -444,9 +637,9 @@ ARGO.ui = (function () {
     if (c.buttons) {
       var row = add(inner, 'div', 'buttons');
       c.buttons.forEach(function (b) {
-        var bt = add(row, 'button', 'btn big', b.label);
+        var bt = add(row, 'button', 'btn big' + (b.main ? ' go' : ''), b.label);
         bt.dataset.mode = b.mode;
-        bt.addEventListener('click', function (e) { e.stopPropagation(); if (hooks.mode) hooks.mode(b.mode); });
+        bt.addEventListener('click', function (e) { e.stopPropagation(); if (b.mode === 'next') next(); else if (hooks.mode) hooks.mode(b.mode); });
       });
     }
     if (c.small) add(inner, 'p', 'hint', c.small);
@@ -533,6 +726,7 @@ ARGO.ui = (function () {
     $('cover').addEventListener('click', function () { next(); });
     $('backbtn').addEventListener('click', function (e) { e.stopPropagation(); back(); });
     $('nextbtn').addEventListener('click', function (e) { e.stopPropagation(); next(); });
+    $('deep').addEventListener('click', function () { if (hooks.mode) hooks.mode('story'); });
     W.hooks.hover = function (h) {
       [].forEach.call(document.querySelectorAll('.srow[data-ship]'), function (row) {
         row.classList.toggle('lit', !!h && h.kind === 'ship' && row.dataset.ship === h.id);
@@ -544,7 +738,7 @@ ARGO.ui = (function () {
   return {
     init: init, render: render, next: next, back: back, showTab: showTab, closeCard: closeCard, setMode: setMode, tips: tips, tagExtra: tagExtra,
     control: function (c) { control = c || { next: null, back: null }; },
-    typing: function () { return !!typing; }, current: function () { return state; }, hooks: hooks
+    typing: function () { return typing.length > 0; }, current: function () { return state; }, hooks: hooks
   };
 })();
 ARGO.render = ARGO.ui.render;

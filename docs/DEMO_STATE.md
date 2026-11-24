@@ -121,3 +121,120 @@ For Ammar: the demo build goes on anyway, it needs little memory. But the laptop
 - [x] `argo-sim/`, `sim-ext/`, `schemas.py`, `interfaces.py`, `src/argo/context`, `src/argo/models` are unchanged (`git diff` against the start commit is empty for them). `argo-brain2`: every builder was told not to read or write there; the lead ran no command there. Not checked from inside that folder, on purpose.
 - [x] Every beat picture at 1280 x 720 was looked at (by the builders, and by the lead as contact sheets).
 - [x] `docs/DEMO.md` and `docs/DEMO_STATE.md` written, `docs/AI_USE_LOG.md` has its line.
+
+## 23 Nov, afternoon: the short tour (after Ammar looked at it)
+
+Ammar opened the page and said: nice, but too hard to understand. It needs one clear path, one core process and a button to walk through. Less distraction. It is a demo for people to understand why and what we do, not for experts.
+
+What changed (about 14:05 to 14:35, by the lead session, no helper agents, no model job running):
+
+- **The page now opens with a short tour.** 17 beats: a title, 15 steps, an end card. One big Next button. The old page is still there as "the full version": a small link "all details" at the top right, and a button on the end card.
+- **The core process is the side panel.** No tabs, no ship table with seven columns, no compare strip. Four blocks instead: 1 an email asks for a ship, 2 Argo suggests a ship, 3 a person checks, 4 Argo remembers. A block fills in when its step happens. The step of the moment is gold.
+- **One example, shown twice.** Anatolia Steel on 1 October (Argo is wrong, the person explains the age rule, Argo writes the note) and on 7 October (the note removes the two old ships, Argo is right). Then "without the notebook" (the calculator takes Hanse Pioneer, wrong), one card with two bars, one step on the silent habit, one on the second memory, the end.
+- Top bar in the tour: only the name and the link. No mode buttons, no date, no "Answering" line. Keys in the tour: only next and back.
+
+Decisions:
+
+- The tour is built from the same beats and the same run files as the story (`configs/demo_story.yaml`, part `tour`; `viewer/demo/js/tour.js` is the player, about 100 lines). So the rules hold: no typed number, exact reply and note texts, nothing right or wrong before the reply.
+- **EXTRA tag.** The plan says the tag is always next to "Notebook + simple code". The tour does not name versions at all, to stay simple. It shows the tag once, on the bar of the result card (step 13), with the sentence "we built this version after our first results". Step 9 says "Simple code applies the notes before the AI model answers." The full version is unchanged. This is a choice against the letter of the plan rule; Ammar should say if he wants the tag on every tour step.
+- The tour says what does not work: the smaller, not clear gain in the second world (step 13) and "this part does not work yet", 0 of 29 (step 15).
+- "Without the notebook" is the calculator (always the best money). The words on screen say that: "the ship that earns the most money".
+- Not in the tour: port closure, retraining and replay, week 6, the small model that does not follow its notes. They stay in the full story.
+- The ship rows show only name, build year and line letter. Money, size, empty trip and spare days are in the full version.
+
+Checked: `make check` 355 passed. `make demo` 276 checks passed. Page self-test ok with the new item 11 (the tour). Animation check ok, full and reduced motion, and once in real time (180 steps, 0 problems, 152 s). Every tour step looked at as a picture at 1280 x 720, five at 1920 x 1080, four at 1100 x 650 (there the panel scrolls to the lit step).
+
+Not checked: a person from outside has not tried the tour. Safari. A projector.
+
+Not committed yet when this was written.
+
+## 23 Nov, later afternoon: the mail window (second remark of Ammar)
+
+Ammar: better. Maybe include an email client and drafting the answers, to make it simpler to understand and follow.
+
+What changed (about 14:45 to 15:20, lead session, no helper agents, no model job running):
+
+- **The side panel of the tour is a mail window now.** A dark title bar "MAIL" with the inbox date. The four steps are the same loop in mail words: 1 an email comes in, 2 Argo drafts the reply, 3 a person checks the draft, 4 Argo remembers.
+- **Step 1 of the tour shows the inbox:** the 8 emails of 1 October with their real senders, times and subjects.
+- **The email** shows sender, time and subject (exact) and one line "In short: ..." in plain words.
+- **The draft** is a small letter under the ship list: "Re: <subject>" and the sentence "We offer our ship <name> (built <year>) for this cargo." It is typed letter by letter when Argo answers. It carries the mark DRAFT, and SENT after the person's reply. When the person changes the ship, the offered ship is struck through and the right one stands next to it.
+- The map column is narrower in the tour (54% instead of 62%), the mail window wider. The camera now keeps the sea route of the cargo in view (`camera.routes` in `world.js`, used by the tour only).
+
+Decisions:
+
+- **The letter is decoration, the ship is real.** In the runs Argo answers with a ship id, and the person accepts or changes it. No letter is written and nothing is sent. The page says so once, at the first draft (step 5): "Its real answer is the ship. The sentence around it is a fixed text." `docs/DEMO.md` section 4 lists the draft sentence, DRAFT / SENT and the line "In short" as decoration. Ammar should say if he wants this said more clearly on the page, or less.
+- The ship list stays in step 2 (name, build year, "too old"): without it nobody sees what the note does.
+- The typewriter of the page can now run in two places at once (dialogue box and draft). One press of Next still ends both.
+
+Checked: `make check` 355 passed. Page self-test ok (item 11: nothing cut off at 1280 x 720). Animation check ok, full and reduced motion, and in real time (180 steps, 0 problems, 154 s). Every tour step looked at again as a picture at 1280 x 720, and samples at 1920 x 1080 and 1100 x 650.
+
+Not committed yet when this was written.
+
+## 23 Nov, around 15:00: clearer mail views (third remark of Ammar)
+
+Ammar sent a picture of the mail window at the draft step and said: improve these mail views, so that it is more clear what is going on, and so that they support the storyline.
+
+What changed (lead session, no helper agents, no model job running):
+
+- **Who acts.** Each of the four steps has a small picture in a frame: the envelope (the customer's email), the lighthouse (Argo), the person, the notebook.
+- **The email** is open while it is the step of the moment: From, Subject, and "In short: <customer> wants <tonnes> of <cargo> moved from <port> to <port>. Which ship can we offer?" After that it folds to one line, as an older mail in a thread does.
+- **Argo's step says what Argo looks at:** "3 of our ships can carry it. Best money first:" above the ship list. A ship that a note took out says why and who said so: "too old, says the notebook".
+- **The reply** says to whom it goes and its state: "Reply to <sender>", then "DRAFT, NOT SENT YET" and later "SENT".
+- **The person's stamp** in the tour is APPROVED or CORRECTED (the words of somebody who checks a draft). The full version keeps ACCEPTED and CHANGED.
+- **The note** says what happens to it: "Argo writes into its notebook, from the correction on 1 Oct" or "Argo reads its note from the correction on 1 Oct".
+- The draft sentence is shorter ("We offer our ship ... for this cargo."), and the top bar of the tour is lower, so that everything fits at 1280 x 720.
+
+Checked: `make check`, the page self-test (nothing cut off at 1280 x 720), the animation check (full, reduced, and in real time), and the pictures of every tour step.
+
+Not committed yet when this was written.
+
+## 23 Nov, about 15:30: a real mail program with Argo in it (fourth remark of Ammar)
+
+Ammar: not "in short". A real email window like Outlook, where you see Argo at the bottom say "draft" and "edit draft", like Copilot. It should help to see the workflow of such a manager, and it is then a prototype of how Argo would look. Between a game that is fun to understand and a real product demo.
+
+What changed (lead session, no helper agents, no model job running):
+
+- **The right side of the tour is a mock-up of a mail program.** Left: the list of the emails of the day (newest on top, the open one marked, "replied" after the reply). Right: the open email with subject, sender, time and its **exact text** (the customer's name marked in gold).
+- **Argo is the assistant under the email.** First a line "I can draft the reply for you." and the button "Draft reply". Then the ships that can carry it, and the draft ("Reply to <sender>", DRAFT). Then the person with the buttons "Send" and "Edit draft": after the reply the one the person took is pressed, with the person's exact words and the stamp. After a correction: the note, NEW. Six days later: the note first, USED NOW, then the ships with "too old, says the notebook".
+- The buttons in the mail program go one step on, like Next. Before the reply both buttons of the person look the same, so nothing shows the answer early.
+- **The four steps are a path in the top bar now**, not blocks in the panel.
+- The mail program is the wide part (57% of the width), the map the narrow one. The dialogue box is a little lower.
+- The line "In short" and the folded email are gone.
+
+Decisions:
+
+- **Mock-up, said on the page.** The title card says "shown in a mock-up of a mail program", step 5 says that the real answer is the ship and the letter is a fixed text. `docs/DEMO.md` section 4 lists what is from the runs and what is ours.
+- The greeting uses the part of the sender's address before the @ ("rita@..." gives "Dear Rita"). That is a guess of ours, part of the fixed letter.
+- "notebook: N notes" in Argo's part is the real number of active notes at that email (1, then 2, and 9 six days later: the others came from news and other corrections).
+- A used note is open (with its text) at the step where Argo reads it, and folds to its head line afterwards, so that the email stays in view.
+- Found on the way: the hidden map legend kept old content (the animation check saw the difference). It is cleared now when hidden.
+
+Checked: `make check`, page self-test (item 11 also checks that email and Argo fit under each other and that the path fits in the top bar), animation check (full, reduced, and in real time), pictures of every tour step at 1280 x 720 and samples at 1920 x 1080 and 1100 x 650.
+
+Not committed yet when this was written.
+
+## 23 Nov, about 15:50: lighter (fifth remark of Ammar)
+
+Ammar: better, but a bit more lightweight. Now it is hard to get an overview.
+
+What changed:
+
+- **One new thing per step.** While Argo works, the email folds to its first three lines and fades. Argo's part takes the room.
+- **The list of emails** is one quiet grey line per email (subject and time). Only the open email shows its sender, in dark.
+- **The ship list is gone from the first email.** The draft names the ship, the map shows both. The ship list comes back six days later, where it carries the point: two ships struck through, "too old", right under the note that says so.
+- No caption above the ships, no RIGHT and WRONG marks in the mail program (the struck ship in the letter, SENT and the stamp say it). No scroll bars. More space between the parts.
+- **The dialogue box no longer repeats the person's words** at the two reply steps. The narrator says what the person does ("The person does not send this draft. The person edits it, and says why."). The exact words are in the mail program, next to the pressed button.
+
+Checked: `make check`, page self-test, animation check (also in real time), pictures of every tour step.
+
+Not committed yet when this was written.
+
+## 23 Nov, 15:24: published on Vercel (Ammar asked for it)
+
+- The page is public at https://argo-harbor.vercel.app. Vercel project `argo-harbor`, in Ammar's own account (not in the team account that the login also has).
+- Sent: only the files of `viewer/demo/` (page, data, map, fonts, scripts: 1.4 MB). Checked before: no name, no home path and no real email address in these files. The emails in the data are the pretend emails of the made-up company.
+- The plan was a preview first and the public address only after a yes. But Vercel gives the first deployment of a new project the public address by itself. So the page was public at once. It is what Ammar asked for, but it was not the step that was meant.
+- Checked: all files answer with 200 at the public address, and one picture of the live page (tour step 5) looks like the local one.
+- The command line tool made a file `.env.local` with a token in `viewer/demo/`. It is deleted. `.vercel` is in `.gitignore`.
+- The public page is the working state of 23 Nov 15:20, which is not committed yet.
+

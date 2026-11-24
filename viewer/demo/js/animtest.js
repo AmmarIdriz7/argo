@@ -2,6 +2,7 @@
 
    Rule 9.2: every animation ends in exactly the static picture of its beat. This check plays with animation,
    as a presenter would, and compares each end picture with the static one:
+     0. the short tour (what the page opens with), one press of → per step, then again with two quick presses;
      1. the whole story, one press of → per beat;
      2. the whole story again, with two quick presses per beat: the second press must end the typing and every
         animation at once, and stay on the same beat;
@@ -22,7 +23,7 @@ var ARGO = window.ARGO || (window.ARGO = {});
 ARGO.animtest = (function () {
   'use strict';
   var LIMIT = 8000, IDLE_MS = 3000, MAX_PAINTS = 7;   // shimmer: 2 redraws a second for 3 s, plus one at the edge
-  var IDLE_AT = { 'c1 b5': 1, 'c3 b2': 1, 'c5 b4': 1 };   // a ship sails, a barrier blinks, a chart is measured
+  var IDLE_AT = { 'c1 b5': 1, 'c3 b2': 1, 'c5 b4': 1, 't7': 1, 't15': 1 };   // a ship sails, a barrier blinks, a chart is measured; the tour: a ship sails, the reply cards
   var PARTS = ['top', 'mapbox', 'side', 'strip', 'page', 'dialogue', 'cover'];
   var problems = [], idles = [];
   function $(id) { return document.getElementById(id); }
@@ -62,13 +63,15 @@ ARGO.animtest = (function () {
   }
   function shot(list, tag) {
     var st = ARGO.ui.current(), s = { tag: tag, snap: snap() };
-    if (st.mode === 'free') s.free = st.free;
+    if (st.tour) s.tour = st.tour.b;
+    else if (st.mode === 'free') s.free = st.free;
     else if (st.mode === 'person') s.person = st.person;
     else s.story = ARGO.story.where();
     list.push(s);
   }
   function staticSnap(s) {   // the same screen, drawn without animation
-    if (s.story) ARGO.story.open(s.story.c, s.story.b, false);
+    if (s.tour !== undefined) ARGO.tour.open(s.tour, false);
+    else if (s.story) ARGO.story.open(s.story.c, s.story.b, false);
     else {
       ARGO.ui.setMode(s.free ? 'free' : 'person');
       ARGO.render(s.free ? ARGO.modes.freeState(s.free.rid, s.free.sys, s.free.beat) : ARGO.modes.personState(s.person.q, s.person.pick, s.person.picks));
@@ -96,23 +99,29 @@ ARGO.animtest = (function () {
     });
   }
 
-  // ---------- 1 and 2: the story ----------
-  function storyRun(name, twice, shots) {
-    var list = [];
-    ARGO.story.chapters.forEach(function (ch, c) { ch.beats.forEach(function (x, b) { list.push([c, b]); }); });
+  // ---------- 0, 1 and 2: the tour and the story. A path: its steps by name, how to start it, where it is now ----------
+  function storyPath() {
+    var steps = [];
+    ARGO.story.chapters.forEach(function (ch, c) { ch.beats.forEach(function (x, b) { steps.push('c' + c + ' b' + (b + 1)); }); });
+    return { steps: steps, start: function () { ARGO.story.open(0, 0, true); }, where: function () { var w = ARGO.story.where(); return 'c' + w.c + ' b' + (w.b + 1); } };
+  }
+  function tourPath() {
+    return { steps: ARGO.tour.beats.map(function (x, b) { return 't' + (b + 1); }), start: function () { ARGO.tour.open(0, true); },
+      where: function () { return (ARGO.ui.current().tour ? 't' : 'not the tour ') + (ARGO.tour.where() + 1); } };
+  }
+  function pathRun(name, path, twice, shots) {
     var i = 0;
     function step() {
-      if (i >= list.length) return null;
-      var c = list[i][0], b = list[i][1], where = 'c' + c + ' b' + (b + 1), tag = name + ' ' + where;
-      if (i === 0) ARGO.story.open(0, 0, true); else press();
+      if (i >= path.steps.length) return null;
+      var where = path.steps[i], tag = name + ' ' + where;
+      if (i === 0) path.start(); else press();
       if (reduced() && busy()) problems.push(tag + ': something moves with reduced motion');
       var go = !twice ? null : wait(30).then(function () {
         press();
         if (busy()) problems.push(tag + ': the second press did not end every animation');
       });
       return Promise.resolve(go).then(function () { return settle(tag); }).then(function () {
-        var w = ARGO.story.where();
-        if (w.c !== c || w.b !== b) problems.push(tag + ': ended on c' + w.c + ' b' + (w.b + 1));
+        if (path.where() !== where) problems.push(tag + ': ended on ' + path.where());
         shot(shots, tag);
         i++;
         return !twice && IDLE_AT[where] ? idle(tag) : null;
@@ -177,8 +186,10 @@ ARGO.animtest = (function () {
       pre.textContent = JSON.stringify(out);
       document.body.appendChild(pre);
     }
-    Promise.resolve(storyRun('story', false, shots))
-      .then(function () { return reduced() ? null : storyRun('story twice', true, twice); })
+    Promise.resolve(pathRun('tour', tourPath(), false, shots))
+      .then(function () { return reduced() ? null : pathRun('tour twice', tourPath(), true, twice); })
+      .then(function () { return pathRun('story', storyPath(), false, shots); })
+      .then(function () { return reduced() ? null : pathRun('story twice', storyPath(), true, twice); })
       .then(function () { return freeRun(shots); })
       .then(function () { return personRun(shots); })
       .catch(function (e) { problems.push('error: ' + e.message); })

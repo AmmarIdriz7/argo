@@ -7,6 +7,7 @@
    The state (every field is optional):
      camera:   {whole: true}               the whole map (the default)
                {fit: ["NLRTM", "TRALI"]}   the closest whole-number zoom that shows these ports
+               {fit: [...], routes: [["NLRTM", "TRALI"]]}   and these sea paths too (the short tour)
      at:       "REQ-01539"     the fleet is drawn as it was at this email (default: the first email)
      ports:    {NLRTM: "load", TRALI: "discharge", TNSFA: "normal"}
                load gets a green L flag, discharge a checked D flag. Every port named here gets a name label.
@@ -273,9 +274,20 @@ ARGO.world = (function () {
       });
       padX = 44 * S; padT = 26 * S; padB = 22 * S;
     }
+    // routes (the short tour): these sea paths must be in view too, with a small edge of their own
+    var rx0 = x0, ry0 = y0, rx1 = x1, ry1 = y1, rp = c.fit && c.routes ? 8 * S : 0;
+    if (rp) c.routes.forEach(function (r) {
+      path(r[0], r[1]).forEach(function (q) { rx0 = Math.min(rx0, q[0]); ry0 = Math.min(ry0, q[1]); rx1 = Math.max(rx1, q[0] + 1); ry1 = Math.max(ry1, q[1] + 1); });
+    });
     var z = ZOOMS[0];
-    ZOOMS.forEach(function (k) { if ((x1 - x0) * k + 2 * padX <= VW && (y1 - y0) * k + padT + padB <= VH) z = k; });
+    ZOOMS.forEach(function (k) {
+      if ((x1 - x0) * k + 2 * padX <= VW && (y1 - y0) * k + padT + padB <= VH && (rx1 - rx0) * k + 2 * rp <= VW && (ry1 - ry0) * k + 2 * rp <= VH) z = k;
+    });
     var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - (padT - padB) / 2 / z;
+    if (rp) {   // the centre of ports and routes together, as far as the port labels keep their room
+      cx = Math.max(x1 - (VW / 2 - padX) / z, Math.min(x0 + (VW / 2 - padX) / z, (rx0 + rx1) / 2));
+      cy = Math.max(y1 - (VH / 2 - padB) / z, Math.min(y0 + (VH / 2 - padT) / z, (ry0 + ry1) / 2));
+    }
     if (W * z > VW) cx = Math.max(VW / 2 / z, Math.min(W - VW / 2 / z, cx));
     else {   // the map is narrower than the box: the map at the right edge, the legend in the column on the left
       var free = VW - W * z, left = free >= (LEGEND_W + 8) * S ? free : free / 2;
@@ -533,7 +545,8 @@ ARGO.world = (function () {
 
   function drawLegend() {
     var o = layout.o, mapLeft = -o.ox;
-    if (mapLeft < LEGEND_W * S + 8 * S) { legendEl.hidden = true; return; }
+    function none() { legendEl.hidden = true; legendEl.textContent = ''; legendEl.removeAttribute('style'); }   // nothing left behind
+    if (mapLeft < LEGEND_W * S + 8 * S) return none();
     var fleet = fleetAt(state.at), ids = Object.keys(fleet);
     var lq = ids.filter(function (s) { return s.indexOf('LQ-') === 0; }).length, busy = ids.filter(function (s) { return fleet[s].busy; }).length;
     legendEl.textContent = '';
@@ -555,7 +568,7 @@ ARGO.world = (function () {
     hint.textContent = 'Each ship is drawn at the port where it is free.' + (layout.more.length ? ' +n: more ships there.' : '') + ' Click a ship or a port.';
     legendEl.appendChild(hint);
     legendEl.hidden = false;
-    if (legendEl.offsetHeight > VH - 8 * S) { legendEl.hidden = true; return; }   // a short map box (small window): no room
+    if (legendEl.offsetHeight > VH - 8 * S) return none();   // a short map box (small window): no room
     legendEl.style.left = Math.round(Math.max(4 * S, (mapLeft - legendEl.offsetWidth) / 2)) + 'px';
     legendEl.style.top = Math.round((VH - legendEl.offsetHeight) / 2) + 'px';
   }
