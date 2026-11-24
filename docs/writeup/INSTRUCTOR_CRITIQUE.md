@@ -9,7 +9,7 @@ Rules for this page:
 
 ---
 
-> **Update 23 Nov (by Claude, after this critique).** The critique says in several places that the small model cannot read its notebook (obey 51.3%, n=78). A new training try without distractor notes (try 6b) obeys 91.0% (71/78) and is fooled by 92.3% of the distractors (36/39); it ran on no stream (`results/brain2_try6b_gates.json`). The grades and the stream numbers below are unchanged.
+> **Status, 23 Nov.** The obey numbers in this critique are brought up to date with try 6b (rows LG2 and item 5 below): trained without distractor notes, the model obeys 91.0% (71/78) and is fooled by 92.3% of the distractors (36/39); it ran on no stream (`results/brain2_try6b_gates.json`). The grades and the stream numbers are unchanged.
 
 ## 1. Grade estimate
 
@@ -222,7 +222,7 @@ Reasons, against the central question (*accumulate experience after deployment w
 | Goal | Evidence now | Grade on this goal | Change since 21 Nov |
 |---|---|---|---|
 | LG1 shift, online adaptation, forgetting | First real forgetting result: no replay vs replay −6.3 on the stream (range −9.7 to −3.3, n=331), all from one week (6 of 36 right in week 6; line B on 29 of 30, `runs/ext1-v4b-noreplay-r-full/log.jsonl`). The old-skills exam missed it (87/98 in weeks 0, 4, 8 for both). V4c-move loses old skills (80/98 vs 90/98, paired −10.2, range −18.4 to −3.1). Change exams with clean controls and an `end` round give backward transfer per change (Appendix C5). | Very good | up (was "no result") |
-| LG2 compare memory types | Notebook vs weights vs both, on two new worlds. The answer is diagnostic: the notebook content is right (filter +11.5 vs B3 on ext-1, range 6.3 to 16.6; post-hoc but predicted), the small model cannot read it (obey 51.3%, n=78, `results/brain2_obey_compare.json`), and the only habit that reached the weights was the wrong one ("decline Parana": 20/24 declines, 0/26 ships at round `end`). | Very good | up |
+| LG2 compare memory types | Notebook vs weights vs both, on two new worlds. The answer is diagnostic: the notebook content is right (filter +11.5 vs B3 on ext-1, range 6.3 to 16.6; post-hoc but predicted), the small model of the stream runs follows only half of it (obey 51.3%, n=78, `results/brain2_obey_compare.json`), while an adapter trained without distractors follows 91.0% but is fooled by 92.3% (try 6b, n=78 and 39, `results/brain2_try6b_gates.json`, no stream run), and the only habit that reached the weights was the wrong one ("decline Parana": 20/24 declines, 0/26 ships at round `end`). | Very good | up |
 | LG3 test-time, in-context, meta-learning, agents | Section 7.2 now uses the course terms: notebook = test-time learning without gradients (Reflexion), made-up-note training = learning to read context, and the obey test decides whether it works. | Good | up (was "weak tie") |
 | LG4 benefits and risks of updating systems | Measured: wrong corrections damage about 7 later emails each on ext-1 without undo, about 1 with a weekly undo by id (p = 0.05, `results/control_test.json`). The no-replay collapse is a measured risk of updating, and the label-free alarm caught it (0 of 30 accepted in week 6). Still no person outside the team. | Good | up (was "discussion only") |
 | LG5 design and prototype | Full loop, 3 worlds, 24 more jobs, 0 guard kills, peak 4.75 GB (`runs/ext-guard.log`). | Excellent | same |
@@ -243,7 +243,7 @@ Why it is an A and not yet an A+:
 | 2. Reframe around the real finding | **Done.** Title: "stores the right lessons but cannot use them". | `PAPER_DRAFT.md`, title, abstract, Section 1 |
 | 3. Measured control experiment | **Done (post-hoc, not predicted).** | `results/control_test.json`, `results/paper/F9_control_test.png`, paper 6.5 |
 | 4. Error analysis | **Done** for the night run and ext-1. | `results/error_analysis.json`, `results/error_analysis_ext1.json`, paper 6.6 |
-| 5. Shuffle test on ext and same-email obey test | **Done.** V2-r keeps 65.6% with shuffled rows (paired −3.9, range −6.9 to −0.9); try 4 vs try 5 on the same 117 emails: 51.3% vs 26.9%. | `runs/ext1-v2r-shuffled-full`, `results/brain2_obey_compare.json` |
+| 5. Shuffle test on ext and same-email obey test | **Done.** V2-r keeps 65.6% with shuffled rows (paired −3.9, range −6.9 to −0.9); try 4 vs try 5 vs try 6b on the same 117 emails: obey 51.3% vs 26.9% vs 91.0%, fooled 15.4% vs 10.3% vs 92.3%. | `runs/ext1-v2r-shuffled-full`, `results/brain2_obey_compare.json`, `results/brain2_try6b_gates.json` |
 | 6. Course concepts by name | **Done.** Lectures 1, 2-3, 5, 6, 7, 8, 9-10; Lecture 1's five questions answered in 7.6. | paper Sections 2 and 7 |
 | 7. Figures in the text, length | **Mostly done.** 12 figures cited; about 5,700 words with headings (was about 9,300). | `results/paper/index.txt` |
 | 8. Clean rerun, AI log, contribution lines | **Not done.** AI disclosure stays a placeholder (Ammar's decision, final touch). | paper, `[[TEAM]]` markers |

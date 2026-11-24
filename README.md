@@ -7,17 +7,48 @@ Every cargo request raises one question: which of our ships should take it? The 
 
 We test it in a simulated shipping company where we know the right ship for every request: six months of history, then eight weeks in which a port closes and reopens, ships are bought, emission costs shift the trade-offs and a customer is blacklisted.
 
-## Status
+## Status (23 Nov)
 
-**21 Nov:** the night run of 20 to 21 Nov built Argo on Paul's data (version 1, in `argo-sim/`): data door, baselines B0 to B5, the model versions V1 to V4c (which ones finished: see STATUS), the notebook, librarian and router, the report and a play page. What ran and the numbers: [docs/STATUS.md](docs/STATUS.md). How the night was planned: [docs/NIGHT_RUN.md](docs/NIGHT_RUN.md).
+All versions are built and have run in two test worlds. No planned version beats the calculator yet. Since 23 Nov the model can follow its notes, but it follows the wrong ones too. Full report: [docs/STATUS_EXT.md](docs/STATUS_EXT.md).
 
-**19 Nov:** plan, experiment design and data contracts. (The plan expected our own simulator. Paul's simulator replaced it.)
+**The 8 test weeks, world ext-1** (right ships per 100 emails; `docs/STATUS_EXT.md`, section 2):
+
+| Version | All test emails (n=331) | Just after a change (n=600) |
+|---|---|---|
+| Calculator, the bar to beat (B3) | 69.8 | 59.5 |
+| Untrained model (V1) | 32.6 | 20.7 |
+| Trained model (V2-r) | 69.5 | 59.5 |
+| + notebook (V4a-r) | 64.4 | 58.5 |
+| + weekly retraining, with replay (V4b-r) | 67.7 | 57.7 |
+| + weekly retraining, no replay (V4b-r) | 61.3 | 50.7 |
+| Notebook + weekly retraining (V4c-r) | 67.4 | 60.2 |
+| Extra, not planned: notebook applied by simple code (V4a-filter-r) | 81.3 | 75.3 |
+| Limit: calculator with every written rule (B4) | 87.0 | 87.2 |
+
+In the second world (ext-seed2) the picture is the same, and the extra gains less (+3.9 points on all emails, not clear). The bad no-replay week of ext-1 did not repeat there.
+
+**The model's own tests on past emails** (238 dev emails for the table, 117 dev emails with one made-up note each; `docs/STATUS_EXT.md`, section 7):
+
+| Test | Bar | Try 4 (the "+ notebook" model in the runs) | Try 5 (the plain model in the runs) | Try 6b (new on 23 Nov, in no run yet) |
+|---|---|---|---|---|
+| Right ship, sorted table | at least 87.1 | 88.7 | 89.5 | 88.2 |
+| Right ship, shuffled table | at least 85 | 81.1 | 88.2 | 82.8 |
+| Follows a note that changes the answer | at least 80% | 51.3% (40 of 78) | 26.9% (21 of 78) | **91.0% (71 of 78)** |
+| Fooled by a note that should not matter | at most 10% | 15.4% (6 of 39) | 10.3% (4 of 39) | **92.3% (36 of 39)** |
+
+Try 6b was trained with no notes to ignore. It shows that the small model is able to follow notes. It cannot go into a test-week run as it is, because it fails two of the four tests. The plan for the next step is [docs/plans/overnight-obey-fix.md](docs/plans/overnight-obey-fix.md); nothing of it is built or run yet.
+
+A bigger model was not better in the one try we ran: a 7B model on free Colab got 68.9 right of 100 dev emails, our 3B model 71.0 with the same settings (`docs/COLAB_CHECK.md` on branch `d/colab-check`). That try did not test notes.
 
 ## Start here
 
 | If you want to | Read |
 |---|---|
-| See what ran and the numbers | [docs/STATUS.md](docs/STATUS.md) |
+| See the newest numbers (two test worlds, 22 to 23 Nov) | [docs/STATUS_EXT.md](docs/STATUS_EXT.md) |
+| See the first night run on Paul's data (21 Nov) | [docs/STATUS.md](docs/STATUS.md) |
+| See the training tries and the plan for the next one | [docs/plans/overnight-3b.md](docs/plans/overnight-3b.md), [docs/plans/overnight-obey-fix.md](docs/plans/overnight-obey-fix.md) |
+| Read the paper draft | [docs/writeup/PAPER_DRAFT.md](docs/writeup/PAPER_DRAFT.md) |
+| See Tuesday's slides and questions | [docs/tuesday/](docs/tuesday/) |
 | Know what we found in Paul's data | [docs/FOR_PAUL.md](docs/FOR_PAUL.md) |
 | Know who does what by when (19 Nov, partly old) | [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md) |
 | Understand the experiment | [docs/EXPERIMENT_DESIGN.md](docs/EXPERIMENT_DESIGN.md) |
@@ -124,6 +155,6 @@ The question for the night: can the brain learn to follow a note in its notebook
 - **What we learn:** the model is not too small. Our training mix was the problem. The numbers are at the end of `docs/plans/overnight-3b.md`.
 - **Plan for the next night:** `docs/plans/overnight-obey-fix.md`. Main ideas: show the model only the notes that are about this email, use every correction more than once, and let the model only check ships while the calculator ranks them. Nothing of it is built or run yet.
 - All branches are on GitHub, also `d/overnight-3b` and the demo branch `e/demo-map`.
-- **Evening: the result is written into every place that named the old one.** Slide 3 of the Tuesday deck and the presenter guide show the note test before and after. The demo page has one new step in chapter 6 (branch `e/demo-map`, published again). Here: `docs/STATUS_EXT.md` (section 7), the paper draft (abstract, 6.2, Appendix B), the tries figure (`results/paper/F3_brain2_tries.png`) and `docs/tuesday/`. No stream number changed, because try 6b ran on no stream.
+- **Evening: every place that names our results is brought up to date.** Slide 3 of the Tuesday deck is rebuilt (test weeks on the left, the note test on the right) and the presenter guide follows it. The demo page tells the new state in chapters 2 and 6, on its Scores page and in About (branch `e/demo-map`, published again). Here: the Status part at the top of this file, `docs/STATUS_EXT.md` (section 7), the paper draft (abstract, 6.2, 7.2, 9, Appendix B, title), the tries figure (`results/paper/F3_brain2_tries.png`) and `docs/tuesday/`. No stream number changed, because try 6b ran on no stream.
 
 **Next:** Ammar decides on the open points at the end of `docs/plans/overnight-obey-fix.md`. Then the code is built and the night runs. Try 6 (fair mix) can still run on a team laptop with `bash scripts/run_try.sh try6`.

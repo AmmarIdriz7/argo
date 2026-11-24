@@ -4,7 +4,7 @@ Written 23 Nov 2026. Plan and background: `docs/plans/overnight-3b.md`.
 
 ## What this is
 
-Our model (the "brain") reads the ship table well. But it follows a note in its notebook only about half the time (51.3%, 40 of 78, try 4). The goal is 80%. These two training runs test why:
+Our model (the "brain") reads the ship table well. The version in our runs (try 4) follows a note in its notebook only about half the time (51.3%, 40 of 78). The goal is 80%. Two training runs test why. **try6b has run (23 Nov): it follows 71 of 78 notes, but also 36 of 39 notes it should ignore. try6 has not run yet.**
 
 | Run | Training notes | Question it answers |
 |---|---|---|
@@ -13,7 +13,16 @@ Our model (the "brain") reads the ship table well. But it follows a note in its 
 
 Both use only the history data (the 6 months before the test). They never touch the test stream.
 
-**Result of try6b (23 Nov, on a second laptop, 105 minutes):** it follows a note in 71 of 78 cases (91.0%). So the small model can learn it. As expected it is also fooled much more: 36 of 39 notes that should be ignored. It passes R1 and R3 and fails R2 and R4 (`results/brain2_try6b_gates.json`, `docs/plans/overnight-3b.md`). **try6 has not run yet.**
+## Results so far
+
+| | try 4 (in our runs) | try6b (ran 23 Nov, second laptop, 105 minutes) | try6 | Bar |
+|---|---|---|---|---|
+| Follows a note that changes the answer | 40 of 78 (51.3%) | 71 of 78 (91.0%) | not run | at least 80% |
+| Fooled by a note that should not matter | 6 of 39 (15.4%) | 36 of 39 (92.3%) | not run | at most 10% |
+| Right ship, sorted table (238 dev emails) | 88.7 | 88.2 | not run | at least 87.1 |
+| Right ship, shuffled table | 81.1 | 82.8 | not run | at least 85 |
+
+So the small model can learn to follow notes. As expected, try6b is fooled much more, so it cannot be used as it is (`results/brain2_try6b_gates.json`, `docs/plans/overnight-3b.md`).
 
 ## What you need
 
