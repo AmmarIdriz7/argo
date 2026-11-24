@@ -340,14 +340,14 @@ ARGO.modes = (function () {
         return { text: v.right + ' of ' + v.n, cls: few ? 'few' : '', tip: D.systems[s].name + ': ' + rightOf(v.right, v.n) };
       })), few ? 'few' : '');
     });
-    // the test with made-up notes: the model of the replay and the newest training try (facts.obey, facts.obey_new)
+    // the test with made-up notes: the model of the replay and try 6b, trained to follow notes (facts.obey, facts.obey_new)
     var F = D.facts;
     if (F.obey && F.obey_new) {
       var s3 = add(page, 'section', 'psec');
       s3.id = 'sc-notes';
       add(s3, 'h3', null, T.notes_title || 'The test with made-up notes');
       words(s3, 'p', 'hint', T.notes_hint || '');
-      var nt = table(s3, 'notes', ['', T.notes_old || 'The model of this replay', T.notes_new || 'The new training try']);
+      var nt = table(s3, 'notes', ['', T.notes_old || 'The model of this replay', T.notes_new || 'Trained to follow notes']);
       cells(nt, [{ text: T.notes_follow || 'Follows a note it should follow', cls: 'lab' }, rightOf(F.obey.k, F.obey.n), rightOf(F.obey_new.k, F.obey_new.n)]);
       cells(nt, [{ text: T.notes_ignore || 'Follows a note it should ignore', cls: 'lab' }, rightOf(F.fooled.k, F.fooled.n), rightOf(F.fooled_new.k, F.fooled_new.n)]);
     }

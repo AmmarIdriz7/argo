@@ -97,7 +97,7 @@ chapters:
       - kind: say
         who: robot
         text: "The notebook holds the right lesson. But the small model of this run did not follow it. In a test with made-up notes it followed {obey}."
-        small: "A newer training try follows {obey_new}, but also {fooled_new} notes it should ignore. It is not in this replay yet."
+        small: "Later we trained a model to follow notes. It followed too many: on the stream emails it said no ship {night2.notebook.no_ship} times. Not in this replay."
       - kind: say
         pulse: true
         text: "So here simple code applies the notes before the model answers. We call this version notebook + simple code."
@@ -242,8 +242,8 @@ chapters:
         small: "Right answers: {reads.stream} and {calc.stream}. The difference: {paired.reads_vs_calc.diff} points (range {paired.reads_vs_calc.range})."
       - kind: say
         who: robot
-        text: "But it can learn it. After a new training try it follows {obey_new} made-up notes. Before: {obey}."
-        small: "Now it follows too much: also {fooled_new} notes it should ignore, before {fooled}. So it has not answered the test emails yet. It is not in this replay."
+        text: "We then trained it to follow notes. It followed too many: it said no ship {night2.notebook.no_ship} times."
+        small: "Weekly retraining fixed that: notebook + retraining with this model got {night2.both.stream}, the calculator {night2.calc.stream} ({night2.both_vs_calc.clear}). Not in this replay."
       - kind: say
         who: brain
         focus: [replay, noreplay]
@@ -408,9 +408,9 @@ scores:
     - {key: old_ballast, label: "Old rule: no very long empty trip"}
     - {key: old_refuses_ship, label: "Old rule: a customer refuses one ship"}
   notes_title: "The test with made-up notes"
-  notes_hint: "Old emails, each with one made-up note. {obey.n} notes should change the answer, {fooled.n} should not. The new training try is in no run of this replay."
+  notes_hint: "Old emails, each with one made-up note. {obey.n} notes should change the answer, {fooled.n} should not. The model trained to follow notes is not in this replay. On the stream emails it said no ship {night2.notebook.no_ship} times."
   notes_old: "The model of this replay"
-  notes_new: "The new training try"
+  notes_new: "Trained to follow notes"
   notes_follow: "Follows a note it should follow"
   notes_ignore: "Follows a note it should ignore"
   paired_title: "Two versions on the same emails"
@@ -448,7 +448,8 @@ about:
         - "A small model ({meta.model}) on a laptop."
         - "Notebook + simple code was built after our first results. In the repeat world it gets {world2.paired.filter_vs_calc.diff} points over the calculator (range {world2.paired.filter_vs_calc.range}): {world2.paired.filter_vs_calc.clear}."
         - "The planned versions do not beat the calculator: trained once {paired.once_vs_calc.diff} points ({paired.once_vs_calc.clear}), model reads the notebook {paired.reads_vs_calc.diff} points ({paired.reads_vs_calc.clear})."
-        - "The model of this replay followed {obey} made-up notes in a test. A newer training try follows {obey_new}, but also {fooled_new} notes it should ignore (before {fooled}). It fails two of our four checks, so it has not run on the stream emails (`results/brain2_try6b_gates.json`)."
+        - "The model of this replay followed {obey} made-up notes in a test. A model trained to follow notes (try 6b) followed {obey_new}, but also {fooled_new} notes it should ignore, before {fooled} (`results/brain2_try6b_gates.json`). On the stream emails, with only the notes about each email, it said no ship {night2.notebook.no_ship} times. Just after a change it was right on {night2.notebook.change} emails ({night2.notebook.change.top1}), the calculator on {night2.calc.change} ({night2.calc.change.top1})."
+        - "Weekly retraining, with every correction used 10 times, repaired that model. Notebook + weekly retraining with it got {night2.both.stream} right on the stream, the calculator {night2.calc.stream}. The difference: {night2.both_vs_calc.diff} points (range {night2.both_vs_calc.range}), {night2.both_vs_calc.clear}. Just after a change: {night2.both.change} right, the calculator {night2.calc.change}. This version was not run in the second world. We made these runs after our first results. They are not in this replay (`results/night2_facts.json`)."
         - "Forgetting: without replay the model lost {paired.replay_vs_noreplay.abs} points in world 1, all in one week. In the repeat world: {world2.paired.replay_vs_noreplay.diff} points (range {world2.paired.replay_vs_noreplay.range}), {world2.paired.replay_vs_noreplay.clear}. So it is one event, not a proven effect. Nobody wrote a prediction for the repeat-world runs of this pair before they ran."
         - "No version that learns from corrections picked up the silent habit of Parana Grains."
         - "Most predicted numbers landed inside their range, but many of the predicted calls clear or not clear were wrong (`docs/STATUS_EXT.md`, section 9)."

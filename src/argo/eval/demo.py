@@ -268,6 +268,35 @@ def gate_counts(gates: dict) -> tuple[dict, dict]:
     return obey, fooled
 
 
+def night2_data(facts: dict, spec: dict, replay: dict[str, dict]) -> dict:
+    """The stream runs of the night of 23 to 24 Nov (results/night2_facts.json of scripts/night2_facts.py).
+
+    They are not in this replay: only their counts are shown. `spec` is `facts.night2` of the config:
+    `versions` maps a short name to a version of the facts file, `paired` names A minus B on the stream.
+    `replay` maps the run ids of this replay to their stream counts: a run that is in both must give the
+    same counts, so the facts file is about the same world and the same runs.
+    """
+    w, names = facts["worlds"][spec["world"]], spec["versions"]
+    out: dict = {}
+    for key, version in names.items():
+        v = w[version]
+        out[key] = {"run": v["run"],
+                    "stream": {k: v["stream"][k] for k in ("right", "n", "top1")},
+                    "change": {k: v["change@own"][k] for k in ("right", "n", "top1")},  # just after a change
+                    "no_ship": {"k": v["stream_no_ship_answers"], "n": v["stream_decisions_by_model"]}}  # fmt: skip
+        same = replay.get(v["run"])
+        if same and (same["right"], same["n"]) != (v["stream"]["right"], v["stream"]["n"]):
+            raise ValueError(f"night2 {key}: run {v['run']} gives {same['right']} of {same['n']} in this replay, "
+                             f"{v['stream']['right']} of {v['stream']['n']} in {spec['file']}")  # fmt: skip
+    for p in spec.get("paired", []):
+        c = facts["paired"][spec["world"]][f"{names[p['a']]} - {names[p['b']]} @ stream"]
+        if c["clear"] != (not (c["lo"] <= 0 <= c["hi"])):
+            raise ValueError(f"night2 {p['id']}: 'clear' does not fit the range {c['lo']} to {c['hi']}")
+        out[p["id"]] = {"a": p["a"], "b": p["b"], "n": c["n"], "diff": c["diff"], "lo": c["lo"], "hi": c["hi"],
+                        "clear": c["clear"]}  # fmt: skip
+    return out
+
+
 def facts_data(cfg: dict, data: dict, ids: list[str]) -> dict:
     f = cfg.get("facts", {})
     reqs, out = data["requests"], {}
@@ -284,8 +313,14 @@ def facts_data(cfg: dict, data: dict, ids: list[str]) -> dict:
         a = json.loads((REPO / f["obey"]["file"]).read_text())["adapters"][f["obey"]["adapter"]]
         out["obey"] = {"k": a["obey_k"], "n": a["obey_n"]}
         out["fooled"] = {"k": a["fooled_k"], "n": a["fooled_n"]}
-    if f.get("obey_new"):  # a newer training try on the same emails; it is in no run of the replay
+    if f.get("obey_new"):  # try 6b, trained to follow notes, on the same emails; it is in no run of the replay
         out["obey_new"], out["fooled_new"] = gate_counts(json.loads((REPO / f["obey_new"]["file"]).read_text()))
+    if f.get("night2"):  # try 6b on the stream emails (24 Nov); these runs are not in the replay either
+        world = cfg["world"].get("key")
+        if f["night2"]["world"] != world:
+            raise ValueError(f"night2: the facts are for world {f['night2']['world']}, the replay is {world}")
+        replay = {s["run"]["run_id"]: s["stream"] for s in data["scores"].values()}
+        out["night2"] = night2_data(json.loads((REPO / f["night2"]["file"]).read_text()), f["night2"], replay)
     start = data["meta"]["stream"]["first"]
     new = {v: x for v, x in data["vessels"].items() if x["from"][:10] > start}
     left = [{"ship": v, "name": x["name"], "day": x["until"][:10]} for v, x in data["vessels"].items()

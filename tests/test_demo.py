@@ -298,4 +298,64 @@ def test_try6b_gate_file_matches_the_story_numbers():
     """The real file of try 6b (23 Nov): 71 of 78 notes followed, 36 of 39 distractors followed."""
     g = json.loads((demo.REPO / "results" / "brain2_try6b_gates.json").read_text())
     assert demo.gate_counts(g) == ({"k": 71, "n": 78}, {"k": 36, "n": 39})
-    assert g["pass"] == {"R1": True, "R2": False, "R3": True, "R4": False}  # so it is in no stream run
+    assert g["pass"] == {"R1": True, "R2": False, "R3": True, "R4": False}  # it ran on the stream anyway (decision O3)
+
+
+def night2_version(right, top1, change_right, change_top1, no_ship, run):
+    return {"run": run, "stream": {"right": right, "n": 10, "top1": top1, "range": [0.0, 100.0]},
+            "change@own": {"right": change_right, "n": 20, "top1": change_top1, "range": [0.0, 100.0]},
+            "stream_no_ship_answers": no_ship, "stream_decisions_by_model": 8}  # fmt: skip
+
+
+NIGHT2_FAKE = {
+    "worlds": {"w": {"nb": night2_version(4, 40.0, 5, 25.0, 6, "nb-run"), "base": night2_version(7, 70.0, 12, 60.0, 0, "calc-run")}},
+    "paired": {"w": {"nb - base @ stream": {"n": 10, "diff": -30.0, "lo": -50.0, "hi": -10.0, "clear": True}}},
+}  # fmt: skip
+NIGHT2_SPEC = {"file": "x.json", "world": "w", "versions": {"notebook": "nb", "calc": "base"},
+               "paired": [{"id": "nb_vs_calc", "a": "notebook", "b": "calc"}]}  # fmt: skip
+
+
+def test_night2_counts_by_hand():
+    """The stream runs of 24 Nov from a facts file: counts with their n, 'no ship' of the model's answers, paired."""
+    out = demo.night2_data(NIGHT2_FAKE, NIGHT2_SPEC, {"calc-run": {"right": 7, "n": 10}})
+    assert out["notebook"] == {"run": "nb-run", "stream": {"right": 4, "n": 10, "top1": 40.0},
+                               "change": {"right": 5, "n": 20, "top1": 25.0}, "no_ship": {"k": 6, "n": 8}}  # fmt: skip
+    assert out["calc"]["stream"] == {"right": 7, "n": 10, "top1": 70.0} and out["calc"]["no_ship"] == {"k": 0, "n": 8}
+    want = {"a": "notebook", "b": "calc", "n": 10, "diff": -30.0, "lo": -50.0, "hi": -10.0, "clear": True}
+    assert out["nb_vs_calc"] == want
+    # a run that is also in the replay must give the same counts there
+    with pytest.raises(ValueError, match="night2 calc: run calc-run gives 6 of 10 in this replay, 7 of 10 in x.json"):
+        demo.night2_data(NIGHT2_FAKE, NIGHT2_SPEC, {"calc-run": {"right": 6, "n": 10}})
+    # 'clear' must fit the range
+    bad = json.loads(json.dumps(NIGHT2_FAKE))
+    bad["paired"]["w"]["nb - base @ stream"]["clear"] = False
+    with pytest.raises(ValueError, match="night2 nb_vs_calc: 'clear' does not fit the range -50.0 to -10.0"):
+        demo.night2_data(bad, NIGHT2_SPEC, {})
+
+
+def test_night2_facts_file_matches_the_story_numbers():
+    """The real copy of results/night2_facts.json and the real config: try 6b said no ship on 236 of 277 stream
+    emails (ext1-v4a-n6b-full), 155 of 600 right just after a change; try 6b + weekly retraining 240 of 331 on the
+    stream (ext1-v4c-n-s10-full), the calculator 231 of 331, +2.7 points (-1.8 to 7.6), not clear."""
+    import yaml
+
+    spec = yaml.safe_load((demo.REPO / "configs" / "demo.yaml").read_text())["facts"]["night2"]
+    facts = json.loads((demo.REPO / spec["file"]).read_text())
+    out = demo.night2_data(facts, spec, {"ext1-b3-full": {"right": 231, "n": 331}})
+    nb, both, calc = out["notebook"], out["both"], out["calc"]
+    assert (nb["run"], nb["no_ship"], nb["change"]) == (
+        "ext1-v4a-n6b-full", {"k": 236, "n": 277}, {"right": 155, "n": 600, "top1": 25.8})  # fmt: skip
+    assert (both["run"], both["stream"]) == ("ext1-v4c-n-s10-full", {"right": 240, "n": 331, "top1": 72.5})
+    assert (calc["run"], calc["stream"]) == ("ext1-b3-full", {"right": 231, "n": 331, "top1": 69.8})
+    p = out["both_vs_calc"]
+    assert (p["n"], p["diff"], p["lo"], p["hi"], p["clear"]) == (331, 2.7, -1.8, 7.6, False)
+
+
+def test_night2_placeholders_fill_the_story(data):
+    view = {**data, "facts": {**data["facts"], "night2": demo.night2_data(NIGHT2_FAKE, NIGHT2_SPEC, {})}}
+    beat = {"kind": "say", "text": "No ship {night2.notebook.no_ship} times. {night2.notebook.change.top1} after a change.",
+            "small": "{night2.nb_vs_calc.diff} points (range {night2.nb_vs_calc.range}), {night2.nb_vs_calc.clear}."}  # fmt: skip
+    out = demo_story.build_story({"chapters": [{"id": "x", "title": "X", "beats": [beat]}]}, view)
+    b = out["chapters"][0]["beats"][0]
+    assert b["text"] == "No ship 6 of 8 (too few to trust) times. 25.0% after a change."
+    assert b["small"] == "−30.0 points (range −50.0 to −10.0), a clear difference."

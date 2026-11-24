@@ -47,7 +47,8 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
 ALIASES = [("{s}.stream", "scores.{s}.stream"), ("{s}.change", "scores.{s}.changes"), ("{s}.week", "scores.{s}.by_week"),
            ("{s}.name", "systems.{s}.name"), ("world2.{s}.stream", "world2.scores.{s}.stream"),
            ("week6", "facts.week6"), ("silent", "facts.silent"), ("obey", "facts.obey"), ("fleet", "facts.fleet"),
-           ("fooled", "facts.fooled"), ("obey_new", "facts.obey_new"), ("fooled_new", "facts.fooled_new")]  # fmt: skip
+           ("fooled", "facts.fooled"), ("obey_new", "facts.obey_new"), ("fooled_new", "facts.fooled_new"),
+           ("night2", "facts.night2")]  # fmt: skip
 
 
 class StoryError(ValueError):

@@ -55,9 +55,18 @@ facts:
   week: 6                                   # the week of chapter 5
   silent: {system: filter, prefix: "No. Take"}   # replies without a reason (chapter 4 montage)
   obey: {file: results/brain2_obey_compare.json, adapter: runs/brain2/try4/best}   # the model of the replay
-  # Try 6b of 23 Nov (docs/plans/overnight-3b.md on branch d/overnight-3b): the same 117 dev emails, a newer
-  # training try. It fails gates R2 and R4, so it is in no stream run and in no run of this replay.
+  # Try 6b of 23 Nov (docs/plans/overnight-3b.md on branch d/overnight-3b): trained to follow notes, tested on the
+  # same 117 dev emails (no note rule). It failed gates R2 and R4. It is in no run of this replay.
   obey_new: {file: results/brain2_try6b_gates.json}
+  # The stream runs of the night of 23 to 24 Nov (docs/plans/night-23nov.md on branch d/overnight-3b), made after
+  # our first results: try 6b with the note rule (notebook), and try 6b + note rule + every correction 10 times
+  # in the weekly retraining (both). They are not in this replay: only their counts are shown. The file is a copy of
+  # results/night2_facts.json of that branch (scripts/night2_facts.py).
+  night2:
+    file: results/night2_facts.json
+    world: ext-1
+    versions: {notebook: notebook_n6b, both: both_n6b_s10, calc: calc}
+    paired: [{id: both_vs_calc, a: both, b: calc}]
 
 quiz: [REQ-01475, REQ-01539, REQ-01573, REQ-01630, REQ-01689, REQ-01612, REQ-01806, REQ-01572]
 
@@ -104,6 +113,19 @@ expect:
     facts.fooled: {k: 6, n: 39}
     facts.obey_new: {k: 71, n: 78}
     facts.fooled_new: {k: 36, n: 39}
+    facts.night2.notebook.run: ext1-v4a-n6b-full
+    facts.night2.notebook.stream:  {right: 135, n: 331, top1: 40.8}
+    facts.night2.notebook.change:  {right: 155, n: 600, top1: 25.8}
+    facts.night2.notebook.no_ship: {k: 236, n: 277}
+    facts.night2.both.run: ext1-v4c-n-s10-full
+    facts.night2.both.stream:  {right: 240, n: 331, top1: 72.5}
+    facts.night2.both.change:  {right: 353, n: 600, top1: 58.8}
+    facts.night2.both.no_ship: {k: 63, n: 277}
+    facts.night2.calc.run: ext1-b3-full
+    facts.night2.calc.stream:  {right: 231, n: 331, top1: 69.8}
+    facts.night2.calc.change:  {right: 357, n: 600, top1: 59.5}
+    facts.night2.calc.no_ship: {k: 0, n: 277}
+    facts.night2.both_vs_calc: {a: both, b: calc, n: 331, diff: 2.7, lo: -1.8, hi: 7.6, clear: false}
     facts.fleet.start: 14
     facts.fleet.new: 8
     facts.fleet.new_from: "2026-10-15"
