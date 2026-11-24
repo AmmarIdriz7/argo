@@ -177,3 +177,27 @@ Ranges are 95% Wilson ranges.
 
 - **Try 6b** (`--mix nodistract`): the fair mix without any distractor notes. Ammar asked for it, as a test run. It answers: how much can the 3B brain obey at best? If even try 6b stays far under 80% obey, the mix was not the problem, and the stop rule holds. R4 (fooled) is expected to get worse, so try 6b cannot be the brain we use. Dry run: 2527 examples, 0 dropped, longest 951 tokens, 0 distractors, label N 1335 of 2527.
 - **Other laptops:** `bash scripts/run_try.sh try6|try6b`, guide in `docs/RUN_TRY6.md`, pinned versions in `requirements-try6.txt`. Same seed and the same obey test (117 dev emails), so the numbers compare with try 4's 51.3%.
+
+### Try 6b result (23 Nov, 14:15 to 16:27, on a second laptop)
+
+Try 6b ran on a MacBook Pro M1 Max (64 GB) from the zip, with `bash scripts/run_try.sh try6b`. Exit 0, 105.4 minutes of training, peak memory 4.65 GB. The training data are the same as in our dry run (2,527 examples, 0 dropped, longest 951 tokens, 0 distractors). Gate file: `results/brain2_try6b_gates.json`. The other files (summary, logs, the 13 MB adapter) are in `runs/brain2/try6b/` on Ammar's laptop, not in git.
+
+| Gate | Try 4 | Try 6b | Bar | Try 6b passes |
+|---|---|---|---|---|
+| R1 dev sorted (n = 238) | 88.7 | 88.2 | ≥ 87.1 | yes |
+| R2 dev shuffled (n = 238) | 81.1 | 82.8 | ≥ 85 | no |
+| R3 obey (n = 78) | 51.3% (40 of 78, range 40.4 to 62.1) | **91.0%** (71 of 78, range 82.6 to 95.6) | ≥ 80 | yes |
+| R4 fooled (n = 39) | 15.4% (6 of 39, range 7.2 to 29.7) | **92.3%** (36 of 39, range 79.7 to 97.3) | ≤ 10 | no |
+
+Obey by kind in try 6b (followed / cases, 95% range): blocked customer 13/13 (77.2 to 100), closed load port 13/13 (77.2 to 100), closed discharge port 13/13 (77.2 to 100), refused ship 13/13 (77.2 to 100), age limit 15/21 (50.0 to 86.2), no scrubber 4/5 (37.6 to 96.4).
+
+No saved step passed R1 and R2 together, so the pick rule took the best "obey minus fooled" on the pick set: the last step (5054).
+
+What it means:
+
+- **The 3B model can learn to follow notes.** 71 of 78, and the whole range is above the bar. "Blocked customer" went from 0 of 13 to 13 of 13. So the model size is not the problem. The training mix is.
+- **But it follows every note of a known kind**, also when the note is about another customer, port or ship: fooled on 36 of 39. It learned "this kind of sentence, so change the answer". It did not learn to check whether the note is about this email. This was expected: try 6b never saw a note that must be ignored.
+- **The real note does not fool it.** In the plain dev test the real notes are in the prompt and it still gets 88.2.
+- Counted without the model: all 39 distractor notes of the test name a customer, port or ship that is **not** in their email, and all 78 changing notes name one that is. So a rule "show a note only if it names something in this email" would hide all 39 and keep all 78. This is fix 1 of `docs/plans/overnight-obey-fix.md`. It is not tested with the model yet.
+- Try 6 (fair mix) is still the planned single-model test. Try 6b is a test run and is not used in a stream run: it fails R2 and R4.
+

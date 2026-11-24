@@ -3,6 +3,7 @@
 Branch `d/overnight-3b`. Written 23 Nov 2026, second version the same day. Status: **plan only, nothing built or run.**
 It comes after `docs/plans/overnight-3b.md` (tries 6 and 6b) and does not replace it.
 The first version looked only at the notebook. This version covers all three problems.
+**Added at 17:00:** the result of try 6b, see "New: try 6b came back" below. The guesses further down were written before it.
 
 ## The three problems, in plain words
 
@@ -86,6 +87,27 @@ Fooled = the answer **changes** when the distractor is added (same email, with a
 
 With fix 1, R4 gets easy by construction, because most distractors are never shown. We say that openly, and we report how many of the 39 distractors the note rule removed and how the model did on the rest.
 
+## New: try 6b came back (23 Nov, 17:00)
+
+Try 6b (trained with no distractor notes) ran on a second laptop. Numbers with ranges: end of `docs/plans/overnight-3b.md`. Gate file: `results/brain2_try6b_gates.json`.
+
+| | Try 4 | Try 6b | Bar |
+|---|---|---|---|
+| Follows a note that changes the answer (n = 78) | 40 (51.3%) | **71 (91.0%)** | ≥ 80% |
+| Fooled by a note that should not matter (n = 39) | 6 (15.4%) | **36 (92.3%)** | ≤ 10% |
+| Dev sorted / shuffled (n = 238) | 88.7 / 81.1 | 88.2 / 82.8 | ≥ 87.1 / ≥ 85 |
+
+What this changes here:
+
+- **Problem 3 is half solved.** The model can follow notes. What is left: it cannot tell whether a note is about this email.
+- **Blunt fix 1 gets a direct test, with no training.** Counted without the model: all 39 distractor notes name a customer, port or ship that is not in their email, and all 78 changing notes name one that is. So the note rule would hide all 39 and keep all 78. New step 0b: the try 6b adapter with the note rule.
+- **That also shows a hole in our test.** With the note rule the 39 distractors are removed by plain text matching, so R4 says nothing about the model any more. We add a harder test: 39 **near misses** on the same 39 emails (a note about the right customer that does not bite on this request, or a ship of the table refused by another customer). It is reported next to R4.
+- **The old R4 has a floor.** On dev emails with a ship table, try 6b is wrong on 17 of 100 with no made-up note at all (sorted, n = 166). Every such miss on a distractor email counts as "fooled". So the old R4 can stay above 10% even when no distractor is shown. The paired measure (the answer changes) does not have this problem.
+- **R2 is still open for this adapter** (82.8, bar 85, about 6 emails short). The note rule does not help there.
+- **For try 8 and the check adapter:** train without far distractors, as planned, but with near misses. Try 6b shows what happens without them.
+
+Guess, written **after** seeing try 6b: the try 6b adapter with the note rule gets 85 to 92% obey, 8 to 20% on the old "fooled", 0 to 8% on the paired "fooled", and stays at 82.8 on dev shuffled. So it likely fails R2 and maybe the old R4. On the near misses I expect it to be fooled most of the time.
+
 ## The night, in order
 
 All model jobs through `scripts/guard.py`, one at a time.
@@ -93,6 +115,7 @@ All model jobs through `scripts/guard.py`, one at a time.
 | Step | What | Model time |
 |---|---|---|
 | 0 | No model. Build a **selection set**: 240 obey cases on history/train emails (160 changing notes, 80 distractors), new seed. Write the counts above into `results/obey_diagnosis.json`. Build the check data and the try 8 data. Dry runs: counts, 0 dropped for length. | 0 |
+| 0b | **Try 6b adapter with the note rule**, no training: the 117 dev test emails once, the 39 near misses once, dev sorted and shuffled. | about 25 min |
 | 1 | **Listen** (try 4 and try 5, selection set): scores with and without the note, best alpha, paired "fooled". | about 20 min |
 | 2 | **Check, no training** (base model, selection set, two wordings): yes/no right per row, then obey and fooled for the whole chain. | about 30 min |
 | 3 | **Train the check adapter.** | about 45 min |

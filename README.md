@@ -116,4 +116,13 @@ The question for the night: can the brain learn to follow a note in its notebook
 - **03:00:** the rule was "stop if it is still not ready after one hour". So we stopped. **No model job ran, and there are no new numbers.** The best is still try 4: it follows a note 51.3% of the time (40 of 78, range 40.4 to 62.1).
 - **03:05:** results written at the end of `docs/plans/overnight-3b.md`, plus a line in `docs/AI_USE_LOG.md`. Nothing was pushed.
 
-**Next:** close apps until the memory check says READY, then run the scan and try 6. The commands are at the end of `docs/plans/overnight-3b.md`. Try 7 runs only if try 6 beats 51.3%.
+**23 Nov, day**
+
+- **Try 6b ran on a second laptop** (M1 Max, 14:15 to 16:27), from a zip with the code and a short guide (`docs/RUN_TRY6.md`). Try 6b trains without any note that must be ignored. It was a test, not a version we planned to use.
+- **Result: the model can follow notes.** It follows a note that changes the answer in 71 of 78 cases (91.0%, range 82.6 to 95.6). Try 4 had 40 of 78. The bar is 80%.
+- **The catch:** it now follows every note, also notes about another customer, port or ship. It is fooled in 36 of 39 cases (bar: at most 10%). It also misses one of the two table checks (82.8, bar 85).
+- **What we learn:** the model is not too small. Our training mix was the problem. The numbers are at the end of `docs/plans/overnight-3b.md`.
+- **Plan for the next night:** `docs/plans/overnight-obey-fix.md`. Main ideas: show the model only the notes that are about this email, use every correction more than once, and let the model only check ships while the calculator ranks them. Nothing of it is built or run yet.
+- All branches are on GitHub, also `d/overnight-3b` and the demo branch `e/demo-map`.
+
+**Next:** Ammar decides on the open points at the end of `docs/plans/overnight-obey-fix.md`. Then the code is built and the night runs. Try 6 (fair mix) can still run on a team laptop with `bash scripts/run_try.sh try6`.
