@@ -50,7 +50,7 @@ The Makefile sets `PYTHONPATH=src` (macOS can hide the editable-install `.pth`) 
 - **Honest numbers.** Every number in a report comes from a file in `runs/` or `results/`. Show n. Mark n below 20 as "too few to trust".
 - **Reproducible.** Fixed seeds. Every run folder records the git commit and the config hash.
 - **No paid API, no cloud sign-up.** Models run locally.
-- **Never commit** `data/expert/`, model weights, or `.env`.
+- **Never commit** `data/expert/`, model weights, or `.env`. One exception (decision P1, 24 Nov, Ammar): the four trained adapters in `runs/brain2/{try4,try5,try6b,try8}/best/`, listed in `.gitignore`. Other weights go on a GitHub release, never into git.
 - **Git:** work on a branch, do not push to `main`, no force push.
 - **Tests with every change.** Prefer a small test with a hand-computed answer over a large one.
 - **Plain, small code.** Three people have to be able to explain it in a writeup.

@@ -27,10 +27,10 @@ Other folders:
 
 ## What is not in git
 
-- **Model weights** (`adapters.safetensors`, 13 MB per adapter, 3.3 GB in all on Ammar's laptop). The repo never holds weights. Ask Ammar if you need one.
-- **The training data copies** (`.../data/train.jsonl`). Every training builds them again from the code, the config and the seed.
+- **Most model weights** (`adapters.safetensors`, 13 MB each). Only the four trained adapters in `brain2/{try4,try5,try6b,try8}/best/` are in git. The 90 weekly adapters of `brain/` and `v4c-brain/` are on the GitHub release `weights-2026-11-24`: unzip them in the repo folder. The checkpoints between the best ones and the first-night weights stay on Ammar's laptop (decision P1 in `docs/DECISIONS.md`).
+- **Most training data copies** (`.../data/train.jsonl`). Every training builds them again from the code, the config and the seed. The data of try 4, 5 and 8 is in git (`brain2/<try>/work/data/train.jsonl`), so you can read what those models learned from.
 - **The test worlds** (`data/worlds/`). Build them with the command in `docs/DATA_EXT.md`.
 
 ## Before you train or run
 
-Read `CLAUDE.md` first: model jobs only through `scripts/guard.py`, LoRA only through `scripts/mlx_lora.py`, and one model at a time. Every new run gets a new run id; never write into an old folder. For a run on the test weeks, write your guess in `docs/writeup/` and commit it before the run. The last plan and its results are in `docs/plans/night-23nov.md`.
+Read `CLAUDE.md` first: model jobs only through `scripts/guard.py`, LoRA only through `scripts/mlx_lora.py`, and one model at a time. Every new run gets a new run id; never write into an old folder. How the training works and why we are stuck: `docs/TRAINING_EXPLAINED.md`. For a run on the test weeks, write your guess in `docs/writeup/` and commit it before the run. The last plan and its results are in `docs/plans/night-23nov.md`.

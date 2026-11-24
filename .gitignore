@@ -25,6 +25,15 @@ data/expert/
 .models/
 *.safetensors
 *.gguf
+# except the four trained adapters the configs and slides use (13 MB each, decision P1 in docs/DECISIONS.md)
+!runs/brain2/try4/best/adapters.safetensors
+!runs/brain2/try5/best/adapters.safetensors
+!runs/brain2/try6b/best/adapters.safetensors
+!runs/brain2/try8/best/adapters.safetensors
+# and the training data of try 4, 5 and 8, so you can read exactly what each model learned from
+!runs/brain2/try4/work/data/train.jsonl
+!runs/brain2/try5/work/data/train.jsonl
+!runs/brain2/try8/work/data/train.jsonl
 
 # raw deliveries (unpacked into argo-sim/)
 drive-download-*.zip
