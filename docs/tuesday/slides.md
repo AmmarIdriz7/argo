@@ -15,8 +15,8 @@ The questions for the professor are not on the slides any more. The list is in `
 Title on the slide: **Can an AI assistant keep learning on the job?**
 
 ```
-SAY (about 35 seconds):
-“Argo is an AI assistant for a shipping company. Cargo emails come in. Argo suggests which ship to send, and a person accepts or corrects it. The problem: the world keeps changing, so a model trained once is soon wrong. Our question: when a person corrects Argo, where should that lesson go? Into a notebook that Argo reads with every email? Or into the model’s weights, by retraining every week?”
+SAY (about 25 seconds):
+“Argo is an AI assistant for a shipping company. Emails ask for a ship. Argo suggests one, and a person accepts or corrects it. But the world keeps changing, so a model trained once is soon wrong. Our question: when a person corrects Argo, where should that lesson go? Into a notebook that Argo reads? Or into the model’s weights, by retraining every week?”
 ```
 
 ## Slide 2. How we test it
@@ -24,8 +24,8 @@ SAY (about 35 seconds):
 Title on the slide: **We built a simulated shipping company, so we know the right ship for every email**
 
 ```
-SAY (about 40 seconds):
-“To test this we built a simulated shipping company. So for every email we know the right ship. Argo learns from six months of past emails. Then come eight test weeks where the world changes: a port closes, a customer adds a rule, new ships arrive. We compare four versions. A calculator that never learns: that is the bar to beat. A small model, trained on the past emails. The same model with a notebook. And the model retrained every week.”
+SAY (about 30 seconds):
+“We built a simulated shipping company, so we know the right ship for every email. Argo learns from six months of past emails. Then come eight test weeks where things change: a port closes, a customer adds a rule, new ships arrive. We compare four versions: a calculator that never learns, a trained model, the model with a notebook, and the model retrained every week.”
 
 IF ASKED:
 - Two test worlds with different emails. Each has about 300 normal emails and 600 emails around the changes.
@@ -39,8 +39,8 @@ IF ASKED:
 Title on the slide: **Training lifts the model from 21 to 60. It does not learn the changes yet.**
 
 ```
-SAY (about 40 seconds):
-“Here is the result: right ships per 100 emails, just after something changed. Untrained, the model gets about 20. After training on past emails it gets 60. So training the weights works, and the model now matches the calculator. But it does not learn the changes yet. With the notebook: no gain. With weekly retraining: no gain. Our goal for the final is to get above the calculator, with notebook and weights. The limit is 87.”
+SAY (about 30 seconds):
+“This is the result: right ships per 100 emails, just after something changed. Untrained, the model gets 20. Trained, it gets 60, the same as the calculator. So training works. But the notebook and weekly retraining add nothing yet. Our goal for the final: get above the calculator. The limit is 87.”
 
 IF ASKED:
 - The chart is test world 1, 600 test emails around the changes. Training lifts the model by 38.8 points, range 32.3 to 45.2.
