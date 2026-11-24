@@ -125,6 +125,92 @@ cd /Users/ammaridriz/argo-brain2 && bash scripts/night2.sh
 
 Look at it any time: `tail -f runs/night2/night.log`. The table for the slide: `.venv/bin/python scripts/night2_report.py`.
 
-## Results
+## Results (24 Nov, 05:20)
 
-(Filled in after the night.)
+The night ran from 00:17 to 04:51, plus one extra run until 05:10. Every job ended with exit 0. The memory guard stopped nothing (highest peak 4.66 GB). No weekly training failed. The battery never had to pause. All numbers below are in `results/night2_facts.json` (made by `scripts/night2_facts.py`), each with its run.
+
+**Slide 3 does not change.** By the rule written before the night, a bar changes only if the new run is better just after a change. Both new runs are lower: "+ notebook" 25.8 (the bar stays at 58.5), "+ weekly retraining" 57.2 (the bar stays at 57.7).
+
+### Test weeks, world ext-1
+
+Right answers per 100. In brackets: points against the calculator on the same emails, with the 95% range. "Clear" means the range does not include 0.
+
+| Version | Run | All test emails (n = 331) | Just after a change (n = 600) | "No ship" answers (of 277) |
+|---|---|---|---|---|
+| Calculator | `ext1-b3-full` | 69.8 | 59.5 | 0 |
+| + notebook, before (try 4) | `ext1-v4a-r-full` | 64.4 (−5.4, −9.4 to −1.5) | 58.5 (−1.0, −3.8 to 1.8) | 19 |
+| + notebook, try 6b + note rule | `ext1-v4a-n6b-full` | **40.8** (−29.0, −36.6 to −21.1) | **25.8** (−33.7, −40.0 to −27.2) | **236** |
+| + notebook, try 8 + note rule (extra, see below) | `ext1-v4a-t8-full` | 61.3 (−8.5, −14.5 to −2.1) | 48.7 (−10.8, −15.8 to −5.5) | 132 |
+| + weekly retraining, before | `ext1-v4b-replay-r-full` | 67.7 (−2.1, −3.6 to −0.6) | 57.7 (−1.8, −3.7 to −0.2) | 10 |
+| + weekly retraining, every correction 10 times | `ext1-v4b-replay-s10-full` | 70.7 (+0.9, −2.4 to 4.5) | 57.2 (−2.3, −5.5 to 1.0) | 29 |
+| Both, before | `ext1-v4c-r-full` | 67.4 (−2.4, −5.1 to 0.3) | 60.2 (+0.7, −1.7 to 3.0) | 15 |
+| **Both: try 6b + note rule + every correction 10 times** | `ext1-v4c-n-s10-full` | **72.5** (+2.7, −1.8 to 7.6) | 58.8 (−0.7, −4.8 to 3.7) | 63 |
+
+More, on the same emails: the new "both" against the old "both" is +5.1 on all test emails (0.6 to 9.7, **clear**) and −1.3 just after a change (−5.2 to 2.3). Every correction 10 times against once: +3.0 on all test emails (−0.6 to 6.6) and −0.5 just after a change (−4.0 to 3.2), both not clear.
+
+Old skills (98 old emails, asked after weeks 4 and 8): every correction 10 times keeps 92 and 93 right (before: 87 and 87). The new "both" keeps 96 and 92 (before: 86 and 90).
+
+Right per 100 in each week, all test emails:
+
+| Week | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| Calculator | 79.1 | 76.2 | 77.5 | 53.1 | 65.7 | 83.3 | 64.4 | 63.4 |
+| + notebook, try 6b + rule | 65.1 | 59.5 | 30.0 | 30.6 | 31.4 | 33.3 | 42.2 | 31.7 |
+| Both, try 6b + rule + 10 copies | 65.1 | 78.6 | 80.0 | 69.4 | 65.7 | 77.8 | 71.1 | 73.2 |
+
+### Test weeks, world ext-seed2 (the repeat)
+
+| Version | Run | All test emails (n = 308) | Just after a change (n = 600) |
+|---|---|---|---|
+| Calculator | `seed2-b3-full` | 76.6 | 59.8 |
+| + notebook, before (try 4) | `seed2-v4a-r-full` | 72.4 | 56.7 |
+| + notebook, try 6b + note rule | `seed2-v4a-n6b-full` | 41.6 (−35.1, −43.2 to −26.9) | 23.5 (−36.3, −42.3 to −30.0) |
+| + weekly retraining, before | `seed2-v4b-replay-r-full` | 76.6 | 59.0 |
+| + weekly retraining, every correction 10 times | `seed2-v4b-replay-s10-full` | 76.0 (−0.6, −4.2 to 2.6) | 59.7 (−0.2, −2.5 to 2.3) |
+
+"Both" was not run in this world.
+
+### Checks on old emails (117 dev emails, note rule on)
+
+| | Try 6b | Try 8 | Bar |
+|---|---|---|---|
+| Right ship, sorted table (n = 238) | 85.7 | 88.2 | ≥ 87.1 |
+| Right ship, shuffled table | 84.9 | 85.3 | ≥ 85 |
+| Follows a note that changes the answer (n = 78) | 70 (89.7%) | 56 (71.8%) | ≥ 80% |
+| Far notes that should not matter: shown (n = 39) | 0 | 0 | |
+| Near misses: the answer changes (n = 39) | 31 (79.5%) | 6 (15.4%) | |
+
+Try 8 failed the note test, so by the plan it did not run on the test weeks. Because try 6b collapsed in step 2, we added `ext1-v4a-t8-full` as an **extra** after the plan's steps, with a guess committed before it ran (`docs/writeup/PREDICTIONS_NIGHT2.md`). It does not feed the slide.
+
+### What we learned
+
+1. **A model trained to follow notes follows every note.** In the test weeks try 6b said "no ship" on 236 of 277 emails. Every wrong "no ship" had at least one note in its prompt: mostly notes Argo wrote from its own corrections, and general news such as the acquisition of Lindqvist Bulk. Our check on old emails could not see this: with the note rule, 699 of the 727 old training emails have no note at all. The same happened in the second world.
+2. **Training it to ignore near misses helps, but not enough.** Try 8 ignores most near misses on old emails, but in the test weeks it still says "no ship" on 132 of 277 emails. It never saw notes like Argo's own correction notes in training.
+3. **Using every correction 10 times changes little.** No clear difference in either world. It keeps old skills a bit better.
+4. **Weekly retraining repaired the broken notebook model.** In "both", the model starts like try 6b (week 1: 65.1) and is back after the first retraining. On all test emails it is the best planned version so far (72.5 against 69.8 for the calculator, not a clear difference), and clearly better than the old "both". Just after a change there is no gain. It has not been repeated in the second world.
+
+### Guesses against results (`docs/writeup/PREDICTIONS_NIGHT2.md`)
+
+| Guess | Result | Hit? |
+|---|---|---|
+| Try 6b + rule: follows 85 to 92% | 89.7% | hit |
+| Try 6b + rule: fooled, old count 8 to 20%; paired 0% | 10.3%; 0% | hit, hit |
+| Try 6b: near misses 60 to 90% | 79.5% | hit |
+| Try 6b + rule: table 87 to 89 sorted, 81 to 84 shuffled | 85.7, 84.9 | miss, miss (just) |
+| Try 8: table sorted 86 to 90; follows 70 to 88%; near misses 15 to 45% | 88.2; 71.8%; 15.4% | hit, hit, hit |
+| Try 8 passes both checks (about 2 in 5) | no | |
+| + notebook, try 6b: 66 (58 to 74) / 61 (52 to 69) | 40.8 / 25.8 | miss, miss |
+| + weekly retraining x 10: 67 (61 to 72) / 59 (54 to 64) | 70.7 / 57.2 | hit, hit |
+| Both: 66 (58 to 74) / 61 (53 to 69) | 72.5 / 58.8 | hit, hit |
+| Try 8 extra, first guess: 70 (62 to 78) / 63 (55 to 71) | 61.3 / 48.7 | miss, miss |
+| Try 8 extra, after step 2: 60 (45 to 70) just after a change | 48.7 | hit |
+| Second world, + notebook: 72 (64 to 80) / 58 (50 to 66) | 41.6 / 23.5 | miss, miss |
+| Second world, weekly x 10: 75 (70 to 79) / 59 (54 to 63) | 76.0 / 59.7 | hit, hit |
+
+The big miss is the one I wrote down as the main risk: notes that do not apply make a note-following model decline good emails.
+
+### What comes next
+
+1. Teach the notebook model which notes apply with notes that look like real ones: Argo's own correction notes and general news, not only invented near misses.
+2. Run "both" (notebook + weekly retraining) again in the second world, and with a better notebook model.
+3. If it still does not beat the calculator just after a change, the paper says so, with these numbers.
