@@ -45,7 +45,10 @@ SAY (about 30 seconds):
 IF ASKED:
 - The chart is test world 1, 600 test emails around the changes. Training lifts the model by 38.8 points, range 32.3 to 45.2.
 - Test world 2 (no untrained run there): trained 58.7, + notebook 56.7, + weekly retraining 59.0, calculator 59.8, limit 85.8.
-- Why does the notebook not help yet? The model in these runs followed a note only 1 time in 2 (40 of 78 in a test with made-up notes). A newer training try follows 71 of 78, but it also follows 36 of 39 notes it should ignore. We are testing fixes for both.
+- WHY IS THERE NO GAIN? In the past emails the most profitable ship is right 4 times in 5. The model learned that habit. Notes and corrections have to win against it, and so far they lose.
+- Why does the notebook not help? The model followed a note only 1 time in 2 (40 of 78 in a test with made-up notes). We also showed it notes that were not about the email, so it learned to skip notes. A newer training try follows 71 of 78, but it also follows 36 of 39 notes it should ignore.
+- Why does weekly retraining not help? A new rule is in only about 4 of the 35 new emails a week, and each is used once. That is too little to move the model.
+- OUTLOOK, UNTIL WE SUBMIT: Notebook: the model gets only the notes about this email, and we train it to ignore notes that do not apply. Weights: every correction is used 10 times in the weekly retraining, and we train more on the exceptions. Every result is repeated in the second test world. If it still does not beat the calculator, the paper explains why with these numbers.
 - Is the model too small? Not for following notes: “customer blocked” went from 0 of 13 to 13 of 13 in that test.
 - The trained model reads the ship table: with shuffled rows it still finds the most profitable ship 90% of the time.
 - Forgetting: retraining without replay had one bad week in world 1 (about 6 fewer right per 100). Not in world 2.
