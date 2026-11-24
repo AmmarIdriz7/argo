@@ -1,0 +1,10 @@
+{"time": "2026-11-21T11:04:17", "event": "start", "name": "b2-try1", "cmd": ["env", "PYTHONPATH=src", "HF_HUB_OFFLINE=1", ".venv/bin/python", "scripts/train_brain2.py", "--name", "try1", "--shuffle"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-21T11:31:02", "event": "end", "name": "b2-try1", "reason": null, "exit": 0, "peak_gb": 4.2}
+{"time": "2026-11-21T11:33:40", "event": "start", "name": "b2-try1b", "cmd": ["env", "PYTHONPATH=src", "HF_HUB_OFFLINE=1", ".venv/bin/python", "scripts/train_brain2.py", "--name", "try1b", "--shuffle", "--rank"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-21T12:01:05", "event": "end", "name": "b2-try1b", "reason": null, "exit": 0, "peak_gb": 4.19}
+{"time": "2026-11-21T12:01:05", "event": "start", "name": "b2-try2", "cmd": ["env", "PYTHONPATH=src", "HF_HUB_OFFLINE=1", ".venv/bin/python", "scripts/train_brain2.py", "--name", "try2", "--shuffle", "--rank", "--notebook", "--augment", "900"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-21T12:51:34", "event": "end", "name": "b2-try2", "reason": null, "exit": 0, "peak_gb": 4.27}
+{"time": "2026-11-21T12:51:57", "event": "start", "name": "b2-try3", "cmd": ["env", "PYTHONPATH=src", "HF_HUB_OFFLINE=1", ".venv/bin/python", "scripts/train_brain2.py", "--shuffle", "--rank", "--notebook", "--augment", "900", "--name", "try3", "--lr", "5e-5"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-21T13:43:02", "event": "end", "name": "b2-try3", "reason": null, "exit": 0, "peak_gb": 4.26}
+{"time": "2026-11-21T13:43:02", "event": "start", "name": "b2-try4", "cmd": ["env", "PYTHONPATH=src", "HF_HUB_OFFLINE=1", ".venv/bin/python", "scripts/train_brain2.py", "--shuffle", "--rank", "--notebook", "--augment", "900", "--name", "try4", "--oversample-fake", "2"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-21T15:08:26", "event": "end", "name": "b2-try4", "reason": null, "exit": 0, "peak_gb": 4.28}

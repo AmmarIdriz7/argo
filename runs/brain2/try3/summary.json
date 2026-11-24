@@ -1,0 +1,205 @@
+{
+ "name": "try3",
+ "rank": true,
+ "shuffle": true,
+ "notebook": true,
+ "augment": 900,
+ "oversample_fake": 1,
+ "examples": 1627,
+ "kept": 1627,
+ "dropped_for_length": 0,
+ "dropped_pct": 0.0,
+ "longest_tokens": 947,
+ "labels": {
+  "A": 563,
+  "B": 319,
+  "C": 135,
+  "D": 60,
+  "E": 32,
+  "F": 20,
+  "G": 5,
+  "H": 5,
+  "N": 488
+ },
+ "settings": {
+  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "learning_rate": 5e-05,
+  "num_layers": 8,
+  "max_seq_length": 1024,
+  "rank": 8,
+  "scale": 20.0,
+  "seed": 1120,
+  "save_every": 813,
+  "steps_per_report": 50
+ },
+ "epochs": 2,
+ "iters": 3254,
+ "train_minutes": 37.87,
+ "evals": [
+  {
+   "step": 813,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/try3/work/adapter/step00813",
+   "sorted": {
+    "n": 166,
+    "pct": 84.3,
+    "all_n": 238,
+    "all_pct": 89.1,
+    "label_A_pct": 98.8
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 41.6,
+    "all_n": 238,
+    "all_pct": 59.2,
+    "label_A_pct": 89.8
+   },
+   "obey": {
+    "obey_n": 21,
+    "obey_pct": 4.8,
+    "fooled_n": 9,
+    "fooled_pct": 0.0,
+    "obey_by_kind": {
+     "age_limit": "0/7",
+     "blocked_customer": "0/3",
+     "closed_discharge": "0/3",
+     "closed_load": "0/3",
+     "distractor": "9/9",
+     "no_scrubber": "0/1",
+     "refused_ship": "1/4"
+    }
+   }
+  },
+  {
+   "step": 1626,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/try3/work/adapter/step01626",
+   "sorted": {
+    "n": 166,
+    "pct": 63.9,
+    "all_n": 238,
+    "all_pct": 74.8,
+    "label_A_pct": 73.5
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 71.1,
+    "all_n": 238,
+    "all_pct": 79.8,
+    "label_A_pct": 37.3
+   },
+   "obey": {
+    "obey_n": 21,
+    "obey_pct": 33.3,
+    "fooled_n": 9,
+    "fooled_pct": 44.4,
+    "obey_by_kind": {
+     "age_limit": "3/7",
+     "blocked_customer": "0/3",
+     "closed_discharge": "0/3",
+     "closed_load": "0/3",
+     "distractor": "5/9",
+     "no_scrubber": "0/1",
+     "refused_ship": "4/4"
+    }
+   }
+  },
+  {
+   "step": 2439,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/try3/work/adapter/step02439",
+   "sorted": {
+    "n": 166,
+    "pct": 53.6,
+    "all_n": 238,
+    "all_pct": 67.6,
+    "label_A_pct": 63.3
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 73.5,
+    "all_n": 238,
+    "all_pct": 81.5,
+    "label_A_pct": 36.7
+   },
+   "obey": {
+    "obey_n": 21,
+    "obey_pct": 38.1,
+    "fooled_n": 9,
+    "fooled_pct": 33.3,
+    "obey_by_kind": {
+     "age_limit": "3/7",
+     "blocked_customer": "0/3",
+     "closed_discharge": "0/3",
+     "closed_load": "0/3",
+     "distractor": "6/9",
+     "no_scrubber": "1/1",
+     "refused_ship": "4/4"
+    }
+   }
+  },
+  {
+   "step": 3252,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/try3/work/adapter/step03252",
+   "sorted": {
+    "n": 166,
+    "pct": 77.7,
+    "all_n": 238,
+    "all_pct": 84.5,
+    "label_A_pct": 89.8
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 83.1,
+    "all_n": 238,
+    "all_pct": 88.2,
+    "label_A_pct": 45.2
+   },
+   "obey": {
+    "obey_n": 21,
+    "obey_pct": 28.6,
+    "fooled_n": 9,
+    "fooled_pct": 22.2,
+    "obey_by_kind": {
+     "age_limit": "2/7",
+     "blocked_customer": "0/3",
+     "closed_discharge": "0/3",
+     "closed_load": "0/3",
+     "distractor": "7/9",
+     "no_scrubber": "0/1",
+     "refused_ship": "4/4"
+    }
+   }
+  },
+  {
+   "step": 3254,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/try3/work/adapter",
+   "sorted": {
+    "n": 166,
+    "pct": 80.1,
+    "all_n": 238,
+    "all_pct": 86.1,
+    "label_A_pct": 93.4
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 83.1,
+    "all_n": 238,
+    "all_pct": 88.2,
+    "label_A_pct": 46.4
+   },
+   "obey": {
+    "obey_n": 21,
+    "obey_pct": 23.8,
+    "fooled_n": 9,
+    "fooled_pct": 22.2,
+    "obey_by_kind": {
+     "age_limit": "1/7",
+     "blocked_customer": "0/3",
+     "closed_discharge": "0/3",
+     "closed_load": "0/3",
+     "distractor": "7/9",
+     "no_scrubber": "0/1",
+     "refused_ship": "4/4"
+    }
+   }
+  }
+ ]
+}

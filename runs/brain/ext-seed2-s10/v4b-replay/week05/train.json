@@ -1,0 +1,14 @@
+{
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/brain/ext-seed2-s10/v4b-replay/week05/adapter",
+ "iters": 432,
+ "seconds": 343.9,
+ "exit": 0,
+ "train": 432,
+ "valid": 0,
+ "labels": {
+  "A": 292,
+  "B": 82,
+  "C": 1,
+  "N": 57
+ }
+}

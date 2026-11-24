@@ -1,0 +1,19 @@
+{
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/try2/work/adapter",
+ "iters": 3254,
+ "seconds": 2260.4,
+ "exit": 0,
+ "train": 1627,
+ "valid": 0,
+ "labels": {
+  "A": 563,
+  "B": 319,
+  "C": 135,
+  "D": 60,
+  "E": 32,
+  "F": 20,
+  "G": 5,
+  "H": 5,
+  "N": 488
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "run_id": "seed2-v4a-filter-r-full",
+ "finished": "2026-11-22T12:09:52+00:00",
+ "seconds": 862.7,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 345,
+   "pct": 69.0
+  },
+  "change@own": {
+   "n": 600,
+   "right": 436,
+   "pct": 72.7
+  },
+  "retention@0": {
+   "n": 89,
+   "right": 76,
+   "pct": 85.4
+  },
+  "stream": {
+   "n": 308,
+   "right": 248,
+   "pct": 80.5
+  },
+  "weekly": {
+   "n": 214,
+   "right": 161,
+   "pct": 75.2
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

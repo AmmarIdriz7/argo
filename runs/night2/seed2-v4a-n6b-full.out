@@ -1,0 +1,2 @@
+[V4a] notebook adapter runs/brain2/try6b/best
+{"run_id": "seed2-v4a-n6b-full", "finished": "2026-11-24T11:56:41+00:00", "seconds": 932.9, "quick_top1": {"change@end": {"n": 500, "right": 86, "pct": 17.2}, "change@own": {"n": 600, "right": 141, "pct": 23.5}, "retention@0": {"n": 89, "right": 76, "pct": 85.4}, "stream": {"n": 308, "right": 128, "pct": 41.6}, "weekly": {"n": 214, "right": 80, "pct": 37.4}}, "scores": "metrics.score_run ok"}

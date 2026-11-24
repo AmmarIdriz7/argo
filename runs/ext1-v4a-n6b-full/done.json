@@ -1,0 +1,33 @@
+{
+ "run_id": "ext1-v4a-n6b-full",
+ "finished": "2026-11-24T08:36:13+00:00",
+ "seconds": 893.2,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 90,
+   "pct": 18.0
+  },
+  "change@own": {
+   "n": 600,
+   "right": 155,
+   "pct": 25.8
+  },
+  "retention@0": {
+   "n": 98,
+   "right": 83,
+   "pct": 84.7
+  },
+  "stream": {
+   "n": 331,
+   "right": 135,
+   "pct": 40.8
+  },
+  "weekly": {
+   "n": 189,
+   "right": 86,
+   "pct": 45.5
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

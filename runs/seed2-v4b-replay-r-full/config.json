@@ -1,0 +1,19 @@
+{
+ "run_id": "seed2-v4b-replay-r-full",
+ "system": "V4b-replay",
+ "tier": "full",
+ "git_commit": "138e279",
+ "config_hash": "ca355ff50616",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try5/best",
+ "data_version": "argo-ext-1.0-seed20261202",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention",
+  "change"
+ ],
+ "started": "2026-11-22T13:32:11+00:00",
+ "finished": "2026-11-22T13:54:47+00:00",
+ "data_dir": "data/worlds/ext-seed2",
+ "sim_dir": "sim-ext"
+}

@@ -8,7 +8,17 @@ __pycache__/
 
 # generated: reproducible from config + seed
 data/worlds/
-runs/
+
+# runs/ is shared with the team: configs, logs, answers per email, scores, gates (runs/README.md).
+# Not shared: model weights (*.safetensors below) and optimizer states, the model lock,
+# and the training-data copies that every training builds again from code + config + seed.
+runs/**/*.pt
+runs/**/*.bin
+runs/**/*.pth
+runs/**/model.lock
+runs/**/data/train.jsonl
+runs/**/data/valid.jsonl
+runs/**/data/test.jsonl
 
 # never commit: real or expert data, model weights
 data/expert/

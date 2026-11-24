@@ -1,0 +1,2 @@
+[V3-filter] notebook adapter runs/brain2/try4/best
+{"run_id": "ext1-v3-filter-r-full", "finished": "2026-11-22T09:02:35+00:00", "seconds": 853.7, "quick_top1": {"change@end": {"n": 500, "right": 368, "pct": 73.6}, "change@own": {"n": 600, "right": 435, "pct": 72.5}, "retention@0": {"n": 98, "right": 86, "pct": 87.8}, "stream": {"n": 331, "right": 251, "pct": 75.8}, "weekly": {"n": 189, "right": 144, "pct": 76.2}}, "scores": "metrics.score_run ok"}

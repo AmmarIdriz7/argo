@@ -1,0 +1,130 @@
+{
+ "name": "try1b",
+ "rank": true,
+ "shuffle": true,
+ "notebook": false,
+ "augment": 0,
+ "oversample_fake": 1,
+ "examples": 727,
+ "kept": 727,
+ "dropped_for_length": 0,
+ "dropped_pct": 0.0,
+ "longest_tokens": 925,
+ "labels": {
+  "A": 324,
+  "B": 175,
+  "C": 68,
+  "D": 33,
+  "E": 16,
+  "F": 8,
+  "G": 2,
+  "H": 2,
+  "N": 99
+ },
+ "settings": {
+  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "learning_rate": 2e-05,
+  "num_layers": 8,
+  "max_seq_length": 1024,
+  "rank": 8,
+  "scale": 20.0,
+  "seed": 1120,
+  "save_every": 363,
+  "steps_per_report": 50
+ },
+ "epochs": 2,
+ "iters": 1454,
+ "train_minutes": 16.02,
+ "evals": [
+  {
+   "step": 363,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/try1b/work/adapter/step00363",
+   "sorted": {
+    "n": 166,
+    "pct": 84.3,
+    "all_n": 238,
+    "all_pct": 89.1,
+    "label_A_pct": 98.8
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 80.7,
+    "all_n": 238,
+    "all_pct": 86.6,
+    "label_A_pct": 47.6
+   }
+  },
+  {
+   "step": 726,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/try1b/work/adapter/step00726",
+   "sorted": {
+    "n": 166,
+    "pct": 68.1,
+    "all_n": 238,
+    "all_pct": 77.7,
+    "label_A_pct": 75.3
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 80.7,
+    "all_n": 238,
+    "all_pct": 86.6,
+    "label_A_pct": 41.6
+   }
+  },
+  {
+   "step": 1089,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/try1b/work/adapter/step01089",
+   "sorted": {
+    "n": 166,
+    "pct": 84.9,
+    "all_n": 238,
+    "all_pct": 89.5,
+    "label_A_pct": 99.4
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 84.9,
+    "all_n": 238,
+    "all_pct": 89.5,
+    "label_A_pct": 48.2
+   }
+  },
+  {
+   "step": 1452,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/try1b/work/adapter/step01452",
+   "sorted": {
+    "n": 166,
+    "pct": 84.3,
+    "all_n": 238,
+    "all_pct": 89.1,
+    "label_A_pct": 98.8
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 84.3,
+    "all_n": 238,
+    "all_pct": 89.1,
+    "label_A_pct": 48.8
+   }
+  },
+  {
+   "step": 1454,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/try1b/work/adapter",
+   "sorted": {
+    "n": 166,
+    "pct": 84.9,
+    "all_n": 238,
+    "all_pct": 89.5,
+    "label_A_pct": 99.4
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 83.7,
+    "all_n": 238,
+    "all_pct": 88.7,
+    "label_A_pct": 48.2
+   }
+  }
+ ]
+}

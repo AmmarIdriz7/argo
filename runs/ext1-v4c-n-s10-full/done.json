@@ -1,0 +1,43 @@
+{
+ "run_id": "ext1-v4c-n-s10-full",
+ "finished": "2026-11-24T11:41:07+00:00",
+ "seconds": 2990.7,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 305,
+   "pct": 61.0
+  },
+  "change@own": {
+   "n": 600,
+   "right": 353,
+   "pct": 58.8
+  },
+  "retention@0": {
+   "n": 98,
+   "right": 83,
+   "pct": 84.7
+  },
+  "retention@4": {
+   "n": 98,
+   "right": 96,
+   "pct": 98.0
+  },
+  "retention@8": {
+   "n": 98,
+   "right": 92,
+   "pct": 93.9
+  },
+  "stream": {
+   "n": 331,
+   "right": 240,
+   "pct": 72.5
+  },
+  "weekly": {
+   "n": 189,
+   "right": 131,
+   "pct": 69.3
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

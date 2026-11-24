@@ -1,0 +1,19 @@
+{
+ "run_id": "seed2-v4c-r-full",
+ "system": "V4c",
+ "tier": "full",
+ "git_commit": "83d2b08",
+ "config_hash": "ca355ff50616",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try4/best (notebook adapter)",
+ "data_version": "argo-ext-1.0-seed20261202",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention",
+  "change"
+ ],
+ "started": "2026-11-22T12:09:56+00:00",
+ "finished": "2026-11-22T12:38:16+00:00",
+ "data_dir": "data/worlds/ext-seed2",
+ "sim_dir": "sim-ext"
+}

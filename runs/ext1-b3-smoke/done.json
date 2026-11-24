@@ -1,0 +1,18 @@
+{
+ "run_id": "ext1-b3-smoke",
+ "finished": "2026-11-22T06:45:44+00:00",
+ "seconds": 0.6,
+ "quick_top1": {
+  "stream": {
+   "n": 85,
+   "right": 66,
+   "pct": 77.6
+  },
+  "weekly": {
+   "n": 47,
+   "right": 36,
+   "pct": 76.6
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

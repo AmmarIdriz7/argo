@@ -1,0 +1,2 @@
+[V4a] notebook adapter runs/brain2/try8/best
+{"run_id": "ext1-v4a-t8-full", "finished": "2026-11-24T13:10:20+00:00", "seconds": 1077.5, "quick_top1": {"change@end": {"n": 500, "right": 225, "pct": 45.0}, "change@own": {"n": 600, "right": 292, "pct": 48.7}, "retention@0": {"n": 98, "right": 93, "pct": 94.9}, "stream": {"n": 331, "right": 203, "pct": 61.3}, "weekly": {"n": 189, "right": 112, "pct": 59.3}}, "scores": "metrics.score_run ok"}

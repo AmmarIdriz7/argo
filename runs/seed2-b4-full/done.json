@@ -1,0 +1,33 @@
+{
+ "run_id": "seed2-b4-full",
+ "finished": "2026-11-22T11:20:18+00:00",
+ "seconds": 1.6,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 417,
+   "pct": 83.4
+  },
+  "change@own": {
+   "n": 600,
+   "right": 515,
+   "pct": 85.8
+  },
+  "retention@0": {
+   "n": 89,
+   "right": 79,
+   "pct": 88.8
+  },
+  "stream": {
+   "n": 308,
+   "right": 267,
+   "pct": 86.7
+  },
+  "weekly": {
+   "n": 214,
+   "right": 182,
+   "pct": 85.0
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

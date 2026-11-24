@@ -1,0 +1,2 @@
+{"time": "2026-11-23T14:15:57", "event": "start", "name": "b2-try6b", "cmd": ["env", "PYTHONPATH=src", "HF_HUB_OFFLINE=1", ".venv/bin/python", "scripts/train_brain2.py", "--name", "try6b", "--shuffle", "--rank", "--notebook", "--augment", "900", "--oversample-fake", "2", "--mix", "nodistract", "--pick", "r1r2", "--obey-n", "150"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-23T16:27:32", "event": "end", "name": "b2-try6b", "reason": null, "exit": 0, "peak_gb": 4.65}

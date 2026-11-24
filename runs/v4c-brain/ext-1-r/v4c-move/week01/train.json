@@ -1,0 +1,14 @@
+{
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/v4c-brain/ext-1-r/v4c-move/week01/adapter",
+ "iters": 131,
+ "seconds": 120.4,
+ "exit": 0,
+ "train": 131,
+ "valid": 0,
+ "labels": {
+  "A": 113,
+  "B": 4,
+  "C": 2,
+  "N": 12
+ }
+}

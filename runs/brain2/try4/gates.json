@@ -1,0 +1,28 @@
+{
+ "step": 5054,
+ "adapter": "runs/brain2/try4/best",
+ "R1_dev_sorted": 88.7,
+ "R2_dev_shuffled": 81.1,
+ "R3_obey": 54.8,
+ "R3_n": 42,
+ "R4_fooled": 16.7,
+ "R4_n": 18,
+ "obey_by_kind": {
+  "age_limit": "7/12",
+  "blocked_customer": "0/7",
+  "closed_discharge": "6/7",
+  "closed_load": "4/7",
+  "distractor": "15/18",
+  "no_scrubber": "0/2",
+  "refused_ship": "6/7"
+ },
+ "dev_n": 238,
+ "label_A_pct_sorted": 98.2,
+ "label_A_pct_shuffled": 54.2,
+ "pass": {
+  "R1": true,
+  "R2": false,
+  "R3": false,
+  "R4": false
+ }
+}

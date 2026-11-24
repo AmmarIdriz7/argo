@@ -1,0 +1,43 @@
+{
+ "run_id": "ext1-v4b-replay-r-full",
+ "finished": "2026-11-22T09:32:15+00:00",
+ "seconds": 1777.3,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 314,
+   "pct": 62.8
+  },
+  "change@own": {
+   "n": 600,
+   "right": 346,
+   "pct": 57.7
+  },
+  "retention@0": {
+   "n": 98,
+   "right": 87,
+   "pct": 88.8
+  },
+  "retention@4": {
+   "n": 98,
+   "right": 87,
+   "pct": 88.8
+  },
+  "retention@8": {
+   "n": 98,
+   "right": 87,
+   "pct": 88.8
+  },
+  "stream": {
+   "n": 331,
+   "right": 224,
+   "pct": 67.7
+  },
+  "weekly": {
+   "n": 189,
+   "right": 127,
+   "pct": 67.2
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

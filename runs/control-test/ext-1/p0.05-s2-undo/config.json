@@ -1,0 +1,19 @@
+{
+ "run_id": "control-ext-1-p0.05-s2-undo",
+ "system": "V4a-filter",
+ "tier": "full",
+ "git_commit": "86410a3+dirty",
+ "config_hash": "2a167a3f72c6",
+ "model": "fake first-line ranker",
+ "data_version": "argo-ext-1.0",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention",
+  "change"
+ ],
+ "started": "2026-11-22T08:00:58+00:00",
+ "finished": "2026-11-22T08:00:59+00:00",
+ "data_dir": "data/worlds/ext-1",
+ "sim_dir": "sim-ext"
+}

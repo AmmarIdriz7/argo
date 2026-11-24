@@ -1,0 +1,2 @@
+{"test_emails": 117, "kind_n": {"age_limit": 21, "blocked_customer": 13, "closed_discharge": 13, "closed_load": 13, "distractor": 39, "no_scrubber": 5, "refused_ship": 13}, "same_kind_n_as_try5_gates": true, "config": "configs/night.yaml", "seed": 20261127, "obey_n_asked": 150, "pick_n": 30, "rank_column": true}
+{"runs/brain2/try4/best": {"obey_pct": 51.3, "obey_range95": [40.4, 62.1], "fooled_pct": 15.4, "fooled_range95": [7.2, 29.7]}, "runs/brain2/try5/best": {"obey_pct": 26.9, "obey_range95": [18.3, 37.7], "fooled_pct": 10.3, "fooled_range95": [4.1, 23.6]}}

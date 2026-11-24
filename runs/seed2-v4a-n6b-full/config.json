@@ -1,0 +1,19 @@
+{
+ "run_id": "seed2-v4a-n6b-full",
+ "system": "V4a",
+ "tier": "full",
+ "git_commit": "a2402e5",
+ "config_hash": "f7c761bb0ec5",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try6b/best",
+ "data_version": "argo-ext-1.0-seed20261202",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention",
+  "change"
+ ],
+ "started": "2026-11-24T11:41:08+00:00",
+ "finished": "2026-11-24T11:56:41+00:00",
+ "data_dir": "data/worlds/ext-seed2",
+ "sim_dir": "sim-ext"
+}

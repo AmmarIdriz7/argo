@@ -1,0 +1,18 @@
+{
+ "run_id": "ext1-v4a-r-smoke",
+ "finished": "2026-11-22T06:47:23+00:00",
+ "seconds": 99.7,
+ "quick_top1": {
+  "stream": {
+   "n": 85,
+   "right": 58,
+   "pct": 68.2
+  },
+  "weekly": {
+   "n": 47,
+   "right": 33,
+   "pct": 70.2
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

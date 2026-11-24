@@ -1,0 +1,43 @@
+{
+ "run_id": "seed2-v4b-replay-s10-full",
+ "finished": "2026-11-24T12:51:00+00:00",
+ "seconds": 3257.4,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 303,
+   "pct": 60.6
+  },
+  "change@own": {
+   "n": 600,
+   "right": 358,
+   "pct": 59.7
+  },
+  "retention@0": {
+   "n": 89,
+   "right": 78,
+   "pct": 87.6
+  },
+  "retention@4": {
+   "n": 89,
+   "right": 80,
+   "pct": 89.9
+  },
+  "retention@8": {
+   "n": 89,
+   "right": 83,
+   "pct": 93.3
+  },
+  "stream": {
+   "n": 308,
+   "right": 234,
+   "pct": 76.0
+  },
+  "weekly": {
+   "n": 214,
+   "right": 138,
+   "pct": 64.5
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

@@ -1,0 +1,18 @@
+{
+ "run_id": "control-paul-v1-p0.05-s6-undo",
+ "system": "V4a-filter",
+ "tier": "full",
+ "git_commit": "86410a3+dirty",
+ "config_hash": "240868a8033b",
+ "model": "fake first-line ranker",
+ "data_version": "course-1.0",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention"
+ ],
+ "started": "2026-11-22T08:00:36+00:00",
+ "finished": "2026-11-22T08:00:36+00:00",
+ "data_dir": "argo-sim/data",
+ "sim_dir": "argo-sim"
+}

@@ -1,0 +1,14 @@
+{
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/brain/ext-1-r/v4b-replay/week06/adapter",
+ "iters": 90,
+ "seconds": 80.9,
+ "exit": 0,
+ "train": 90,
+ "valid": 0,
+ "labels": {
+  "A": 78,
+  "B": 3,
+  "C": 2,
+  "N": 7
+ }
+}

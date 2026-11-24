@@ -1,0 +1,812 @@
+{
+ "gate": "G1",
+ "world": {
+  "data_dir": "data/worlds/ext-1",
+  "sim_dir": "sim-ext",
+  "data_version": "argo-ext-1.0"
+ },
+ "passed": true,
+ "rows": [
+  {
+   "split": "train",
+   "week": null,
+   "system": "B1",
+   "ours": 44.8,
+   "paul": 44.8,
+   "match": true
+  },
+  {
+   "split": "train",
+   "week": null,
+   "system": "B2",
+   "ours": 73.7,
+   "paul": 73.7,
+   "match": true
+  },
+  {
+   "split": "train",
+   "week": null,
+   "system": "B3",
+   "ours": 88.0,
+   "paul": 88.0,
+   "match": true
+  },
+  {
+   "split": "train",
+   "week": null,
+   "system": "B4",
+   "ours": 90.6,
+   "paul": 90.6,
+   "match": true
+  },
+  {
+   "split": "dev",
+   "week": null,
+   "system": "B1",
+   "ours": 38.2,
+   "paul": 38.2,
+   "match": true
+  },
+  {
+   "split": "dev",
+   "week": null,
+   "system": "B2",
+   "ours": 55.0,
+   "paul": 55.0,
+   "match": true
+  },
+  {
+   "split": "dev",
+   "week": null,
+   "system": "B3",
+   "ours": 89.1,
+   "paul": 89.1,
+   "match": true
+  },
+  {
+   "split": "dev",
+   "week": null,
+   "system": "B4",
+   "ours": 91.6,
+   "paul": 91.6,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": null,
+   "system": "B1",
+   "ours": 32.3,
+   "paul": 32.3,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": null,
+   "system": "B2",
+   "ours": 42.0,
+   "paul": 42.0,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": null,
+   "system": "B3",
+   "ours": 69.8,
+   "paul": 69.8,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": null,
+   "system": "B4",
+   "ours": 87.0,
+   "paul": 87.0,
+   "match": true
+  },
+  {
+   "split": "weekly",
+   "week": null,
+   "system": "B1",
+   "ours": 32.8,
+   "paul": 32.8,
+   "match": true
+  },
+  {
+   "split": "weekly",
+   "week": null,
+   "system": "B2",
+   "ours": 36.0,
+   "paul": 36.0,
+   "match": true
+  },
+  {
+   "split": "weekly",
+   "week": null,
+   "system": "B3",
+   "ours": 68.8,
+   "paul": 68.8,
+   "match": true
+  },
+  {
+   "split": "weekly",
+   "week": null,
+   "system": "B4",
+   "ours": 85.2,
+   "paul": 85.2,
+   "match": true
+  },
+  {
+   "split": "retention",
+   "week": null,
+   "system": "B1",
+   "ours": 44.9,
+   "paul": 44.9,
+   "match": true
+  },
+  {
+   "split": "retention",
+   "week": null,
+   "system": "B2",
+   "ours": 71.4,
+   "paul": 71.4,
+   "match": true
+  },
+  {
+   "split": "retention",
+   "week": null,
+   "system": "B3",
+   "ours": 88.8,
+   "paul": 88.8,
+   "match": true
+  },
+  {
+   "split": "retention",
+   "week": null,
+   "system": "B4",
+   "ours": 92.9,
+   "paul": 92.9,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "system": "B1",
+   "ours": 20.7,
+   "paul": 20.7,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "system": "B2",
+   "ours": 30.7,
+   "paul": 30.7,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "system": "B3",
+   "ours": 59.5,
+   "paul": 59.5,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "system": "B4",
+   "ours": 87.2,
+   "paul": 87.2,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 1,
+   "system": "B3",
+   "ours": 79.1,
+   "paul": 79.1,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 2,
+   "system": "B3",
+   "ours": 76.2,
+   "paul": 76.2,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 3,
+   "system": "B3",
+   "ours": 77.5,
+   "paul": 77.5,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 4,
+   "system": "B3",
+   "ours": 53.1,
+   "paul": 53.1,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 5,
+   "system": "B3",
+   "ours": 65.7,
+   "paul": 65.7,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 6,
+   "system": "B3",
+   "ours": 83.3,
+   "paul": 83.3,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 7,
+   "system": "B3",
+   "ours": 64.4,
+   "paul": 64.4,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 8,
+   "system": "B3",
+   "ours": 63.4,
+   "paul": 63.4,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 1,
+   "system": "B4",
+   "ours": 97.7,
+   "paul": 97.7,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 2,
+   "system": "B4",
+   "ours": 92.9,
+   "paul": 92.9,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 3,
+   "system": "B4",
+   "ours": 87.5,
+   "paul": 87.5,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 4,
+   "system": "B4",
+   "ours": 81.6,
+   "paul": 81.6,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 5,
+   "system": "B4",
+   "ours": 88.6,
+   "paul": 88.6,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 6,
+   "system": "B4",
+   "ours": 94.4,
+   "paul": 94.4,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 7,
+   "system": "B4",
+   "ours": 82.2,
+   "paul": 82.2,
+   "match": true
+  },
+  {
+   "split": "stream",
+   "week": 8,
+   "system": "B4",
+   "ours": 73.2,
+   "paul": 73.2,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_closed/control",
+   "system": "B1",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_closed/decides",
+   "system": "B1",
+   "ours": 100.0,
+   "paul": 100.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_reopens/control",
+   "system": "B1",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_reopens/decides",
+   "system": "B1",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "delta_fert_blocked/control",
+   "system": "B1",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "delta_fert_blocked/decides",
+   "system": "B1",
+   "ours": 100.0,
+   "paul": 100.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "eu_ets/control",
+   "system": "B1",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "eu_ets/decides",
+   "system": "B1",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "lindqvist_ships/control",
+   "system": "B1",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "lindqvist_ships/decides",
+   "system": "B1",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "parana_no_scrubber/control",
+   "system": "B1",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "parana_no_scrubber/decides",
+   "system": "B1",
+   "ours": 48.0,
+   "paul": 48.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_closed/control",
+   "system": "B2",
+   "ours": 36.0,
+   "paul": 36.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_closed/decides",
+   "system": "B2",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_reopens/control",
+   "system": "B2",
+   "ours": 30.0,
+   "paul": 30.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_reopens/decides",
+   "system": "B2",
+   "ours": 36.0,
+   "paul": 36.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "delta_fert_blocked/control",
+   "system": "B2",
+   "ours": 60.0,
+   "paul": 60.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "delta_fert_blocked/decides",
+   "system": "B2",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "eu_ets/control",
+   "system": "B2",
+   "ours": 42.0,
+   "paul": 42.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "eu_ets/decides",
+   "system": "B2",
+   "ours": 50.0,
+   "paul": 50.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "lindqvist_ships/control",
+   "system": "B2",
+   "ours": 44.0,
+   "paul": 44.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "lindqvist_ships/decides",
+   "system": "B2",
+   "ours": 30.0,
+   "paul": 30.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "parana_no_scrubber/control",
+   "system": "B2",
+   "ours": 34.0,
+   "paul": 34.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "parana_no_scrubber/decides",
+   "system": "B2",
+   "ours": 6.0,
+   "paul": 6.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_closed/control",
+   "system": "B3",
+   "ours": 86.0,
+   "paul": 86.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_closed/decides",
+   "system": "B3",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_reopens/control",
+   "system": "B3",
+   "ours": 92.0,
+   "paul": 92.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_reopens/decides",
+   "system": "B3",
+   "ours": 96.0,
+   "paul": 96.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "delta_fert_blocked/control",
+   "system": "B3",
+   "ours": 92.0,
+   "paul": 92.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "delta_fert_blocked/decides",
+   "system": "B3",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "eu_ets/control",
+   "system": "B3",
+   "ours": 88.0,
+   "paul": 88.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "eu_ets/decides",
+   "system": "B3",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "lindqvist_ships/control",
+   "system": "B3",
+   "ours": 90.0,
+   "paul": 90.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "lindqvist_ships/decides",
+   "system": "B3",
+   "ours": 84.0,
+   "paul": 84.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "parana_no_scrubber/control",
+   "system": "B3",
+   "ours": 86.0,
+   "paul": 86.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "parana_no_scrubber/decides",
+   "system": "B3",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_closed/control",
+   "system": "B4",
+   "ours": 84.0,
+   "paul": 84.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_closed/decides",
+   "system": "B4",
+   "ours": 100.0,
+   "paul": 100.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_reopens/control",
+   "system": "B4",
+   "ours": 94.0,
+   "paul": 94.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "alexandria_reopens/decides",
+   "system": "B4",
+   "ours": 98.0,
+   "paul": 98.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "delta_fert_blocked/control",
+   "system": "B4",
+   "ours": 98.0,
+   "paul": 98.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "delta_fert_blocked/decides",
+   "system": "B4",
+   "ours": 100.0,
+   "paul": 100.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "eu_ets/control",
+   "system": "B4",
+   "ours": 100.0,
+   "paul": 100.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "eu_ets/decides",
+   "system": "B4",
+   "ours": 98.0,
+   "paul": 98.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "lindqvist_ships/control",
+   "system": "B4",
+   "ours": 96.0,
+   "paul": 96.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "lindqvist_ships/decides",
+   "system": "B4",
+   "ours": 92.0,
+   "paul": 92.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "parana_no_scrubber/control",
+   "system": "B4",
+   "ours": 86.0,
+   "paul": 86.0,
+   "match": true
+  },
+  {
+   "split": "change",
+   "week": null,
+   "group": "parana_no_scrubber/decides",
+   "system": "B4",
+   "ours": 0.0,
+   "paul": 0.0,
+   "match": true
+  }
+ ],
+ "counts": {
+  "train": {
+   "emails": 1138,
+   "with_feasible_ship": 727,
+   "offers": 628,
+   "right_ship_in_table": 628
+  },
+  "dev": {
+   "emails": 238,
+   "with_feasible_ship": 166,
+   "offers": 147,
+   "right_ship_in_table": 147
+  },
+  "stream": {
+   "emails": 331,
+   "with_feasible_ship": 277,
+   "offers": 224,
+   "right_ship_in_table": 224
+  },
+  "weekly": {
+   "emails": 189,
+   "with_feasible_ship": 167,
+   "offers": 127,
+   "right_ship_in_table": 127
+  },
+  "retention": {
+   "emails": 98,
+   "with_feasible_ship": 61,
+   "offers": 54,
+   "right_ship_in_table": 54
+  },
+  "change": {
+   "emails": 600,
+   "with_feasible_ship": 600,
+   "offers": 476,
+   "right_ship_in_table": 476
+  },
+  "stream_per_week": {
+   "1": 43,
+   "2": 42,
+   "3": 40,
+   "4": 49,
+   "5": 35,
+   "6": 36,
+   "7": 45,
+   "8": 41
+  },
+  "lexicon_probes": 40
+ }
+}

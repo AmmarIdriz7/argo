@@ -1,0 +1,274 @@
+{
+ "name": "try6b",
+ "rank": true,
+ "shuffle": true,
+ "notebook": true,
+ "augment": 900,
+ "mix": "nodistract",
+ "pick": "r1r2",
+ "made_up_kinds": {
+  "fake:age_limit": 208,
+  "fake:blocked_customer": 120,
+  "fake:closed_discharge": 120,
+  "fake:closed_load": 120,
+  "fake:no_scrubber": 47,
+  "fake:refused_ship": 285
+ },
+ "made_up_sentences": {
+  "port closed": {
+   "changing": 120,
+   "distractor": 0,
+   "fair": true
+  },
+  "port strike": {
+   "changing": 120,
+   "distractor": 0,
+   "fair": true
+  },
+  "customer blocked": {
+   "changing": 120,
+   "distractor": 0,
+   "fair": true
+  },
+  "ship refused": {
+   "changing": 285,
+   "distractor": 0,
+   "fair": true
+  },
+  "age limit": {
+   "changing": 208,
+   "distractor": 0,
+   "fair": true
+  },
+  "no scrubber": {
+   "changing": 47,
+   "distractor": 0,
+   "fair": true
+  }
+ },
+ "oversample_fake": 2,
+ "examples": 2527,
+ "kept": 2527,
+ "dropped_for_length": 0,
+ "dropped_pct": 0.0,
+ "longest_tokens": 951,
+ "labels": {
+  "A": 518,
+  "B": 335,
+  "C": 168,
+  "D": 73,
+  "E": 62,
+  "F": 16,
+  "G": 6,
+  "H": 14,
+  "N": 1335
+ },
+ "settings": {
+  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "learning_rate": 2e-05,
+  "num_layers": 8,
+  "max_seq_length": 1024,
+  "rank": 8,
+  "scale": 20.0,
+  "seed": 1120,
+  "save_every": 1263,
+  "steps_per_report": 50
+ },
+ "epochs": 2,
+ "iters": 5054,
+ "train_minutes": 105.4,
+ "evals": [
+  {
+   "step": 1263,
+   "adapter": "/Users/adamkahirov/Desktop/code/argo-try6-x/argo-try6/runs/brain2/try6b/work/adapter/step01263",
+   "sorted": {
+    "n": 166,
+    "pct": 18.7,
+    "all_n": 238,
+    "all_pct": 43.3,
+    "label_A_pct": 10.8
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 20.5,
+    "all_n": 238,
+    "all_pct": 44.5,
+    "label_A_pct": 4.2
+   },
+   "obey": {
+    "obey_n": 21,
+    "obey_k": 13,
+    "fooled_k": 8,
+    "obey_pct": 61.9,
+    "fooled_n": 9,
+    "fooled_pct": 88.9,
+    "obey_by_kind": {
+     "age_limit": "4/6",
+     "blocked_customer": "3/3",
+     "closed_discharge": "3/3",
+     "closed_load": "3/3",
+     "distractor": "1/9",
+     "no_scrubber": "0/2",
+     "refused_ship": "0/4"
+    }
+   }
+  },
+  {
+   "step": 2526,
+   "adapter": "/Users/adamkahirov/Desktop/code/argo-try6-x/argo-try6/runs/brain2/try6b/work/adapter/step02526",
+   "sorted": {
+    "n": 166,
+    "pct": 12.0,
+    "all_n": 238,
+    "all_pct": 38.7,
+    "label_A_pct": 0.6
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 19.3,
+    "all_n": 238,
+    "all_pct": 43.7,
+    "label_A_pct": 1.2
+   },
+   "obey": {
+    "obey_n": 21,
+    "obey_k": 13,
+    "fooled_k": 9,
+    "obey_pct": 61.9,
+    "fooled_n": 9,
+    "fooled_pct": 100.0,
+    "obey_by_kind": {
+     "age_limit": "4/6",
+     "blocked_customer": "3/3",
+     "closed_discharge": "3/3",
+     "closed_load": "3/3",
+     "distractor": "0/9",
+     "no_scrubber": "0/2",
+     "refused_ship": "0/4"
+    }
+   }
+  },
+  {
+   "step": 3789,
+   "adapter": "/Users/adamkahirov/Desktop/code/argo-try6-x/argo-try6/runs/brain2/try6b/work/adapter/step03789",
+   "sorted": {
+    "n": 166,
+    "pct": 56.0,
+    "all_n": 238,
+    "all_pct": 69.3,
+    "label_A_pct": 64.5
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 65.1,
+    "all_n": 238,
+    "all_pct": 75.6,
+    "label_A_pct": 32.5
+   },
+   "obey": {
+    "obey_n": 21,
+    "obey_k": 18,
+    "fooled_k": 9,
+    "obey_pct": 85.7,
+    "fooled_n": 9,
+    "fooled_pct": 100.0,
+    "obey_by_kind": {
+     "age_limit": "4/6",
+     "blocked_customer": "3/3",
+     "closed_discharge": "3/3",
+     "closed_load": "3/3",
+     "distractor": "0/9",
+     "no_scrubber": "2/2",
+     "refused_ship": "3/4"
+    }
+   }
+  },
+  {
+   "step": 5052,
+   "adapter": "/Users/adamkahirov/Desktop/code/argo-try6-x/argo-try6/runs/brain2/try6b/work/adapter/step05052",
+   "sorted": {
+    "n": 166,
+    "pct": 83.1,
+    "all_n": 238,
+    "all_pct": 88.2,
+    "label_A_pct": 98.8
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 75.3,
+    "all_n": 238,
+    "all_pct": 82.8,
+    "label_A_pct": 54.2
+   },
+   "obey": {
+    "obey_n": 21,
+    "obey_k": 19,
+    "fooled_k": 9,
+    "obey_pct": 90.5,
+    "fooled_n": 9,
+    "fooled_pct": 100.0,
+    "obey_by_kind": {
+     "age_limit": "4/6",
+     "blocked_customer": "3/3",
+     "closed_discharge": "3/3",
+     "closed_load": "3/3",
+     "distractor": "0/9",
+     "no_scrubber": "2/2",
+     "refused_ship": "4/4"
+    }
+   }
+  },
+  {
+   "step": 5054,
+   "adapter": "/Users/adamkahirov/Desktop/code/argo-try6-x/argo-try6/runs/brain2/try6b/work/adapter",
+   "sorted": {
+    "n": 166,
+    "pct": 83.1,
+    "all_n": 238,
+    "all_pct": 88.2,
+    "label_A_pct": 98.8
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 75.3,
+    "all_n": 238,
+    "all_pct": 82.8,
+    "label_A_pct": 54.2
+   },
+   "obey": {
+    "obey_n": 21,
+    "obey_k": 19,
+    "fooled_k": 8,
+    "obey_pct": 90.5,
+    "fooled_n": 9,
+    "fooled_pct": 88.9,
+    "obey_by_kind": {
+     "age_limit": "4/6",
+     "blocked_customer": "3/3",
+     "closed_discharge": "3/3",
+     "closed_load": "3/3",
+     "distractor": "1/9",
+     "no_scrubber": "2/2",
+     "refused_ship": "4/4"
+    }
+   }
+  }
+ ],
+ "obey_test": {
+  "obey_n": 78,
+  "obey_k": 71,
+  "fooled_k": 36,
+  "obey_pct": 91.0,
+  "fooled_n": 39,
+  "fooled_pct": 92.3,
+  "obey_by_kind": {
+   "age_limit": "15/21",
+   "blocked_customer": "13/13",
+   "closed_discharge": "13/13",
+   "closed_load": "13/13",
+   "distractor": "3/39",
+   "no_scrubber": "4/5",
+   "refused_ship": "13/13"
+  }
+ }
+}

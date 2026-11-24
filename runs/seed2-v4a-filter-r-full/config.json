@@ -1,0 +1,19 @@
+{
+ "run_id": "seed2-v4a-filter-r-full",
+ "system": "V4a-filter",
+ "tier": "full",
+ "git_commit": "83d2b08",
+ "config_hash": "ca355ff50616",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/brain2/try4/best",
+ "data_version": "argo-ext-1.0-seed20261202",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention",
+  "change"
+ ],
+ "started": "2026-11-22T11:55:30+00:00",
+ "finished": "2026-11-22T12:09:52+00:00",
+ "data_dir": "data/worlds/ext-seed2",
+ "sim_dir": "sim-ext"
+}
