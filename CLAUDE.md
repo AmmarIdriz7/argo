@@ -4,6 +4,7 @@ Course project for INFO 290T (Continual Learning in AI, UC Berkeley, Fall 2026).
 
 ## Read before you write code
 
+0. `docs/plans/delta-plan.md`: **the current plan** (24 Nov), built on the professor's feedback, frozen in `docs/tuesday/professor-feedback.md`. All work aims at the delta (emails where the calculator is wrong). Where it disagrees with older plans, it wins. Never open the sealed exam world (step 0) except for final runs.
 1. `docs/STATUS.md`: what ran and what is open (after the night run of 20 to 21 Nov)
 2. `docs/NIGHT_RUN.md`: the design that was built (Part B), and the memory rules (B1a)
 3. `docs/DECISIONS.md`: what was decided, with dates
