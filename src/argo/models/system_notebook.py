@@ -27,9 +27,9 @@ from __future__ import annotations
 import re
 import sys
 from collections import Counter
-from functools import lru_cache
 from collections.abc import Callable
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 
 from argo.context.librarian import Item, KeywordLibrarian, Librarian, file_item, from_document, from_news
