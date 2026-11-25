@@ -1,0 +1,7 @@
+# configs/ext_v2_t2.yaml: the brain of try t2 as the plain brain (V2), no notebook. T2 delta-only: the 136 delta emails, starting from try 5.
+# Built on ext_r.yaml. docs/plans/night-25nov.md; docs/plans/delta-plan.md, step 4.
+extends: ext_r.yaml
+brain:
+  v2_adapter: runs/brain2/t2/best    # trained with the rank column, shuffled rows and the age column, no notebook block
+  prompt_layout: {age: true}         # as t2 was trained
+  work_subdir: ext-1-v2-t2

@@ -1,0 +1,8 @@
+# configs/ext_hand_a_t1.yaml: V3-hand (fixed notebook of hand notes, shape (a)) with the brain of try t1 (T1 delta-heavy: the 136 delta emails + 136 line-A emails, from nothing).
+# Both together: training on the delta plus hand notes. docs/plans/night-25nov.md, step 5.
+extends: ext_r.yaml
+brain:
+  notebook_adapter: runs/brain2/t1/best
+  prompt_layout: {age: true}                     # as t1 was trained (no notebook block in its training)
+  hand_notes: configs/notes/look_claude_a.yaml
+  work_subdir: ext-1-hand-a-t1

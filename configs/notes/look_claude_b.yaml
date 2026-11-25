@@ -1,0 +1,71 @@
+# Written by Claude (lead session) on 25 Nov 2026 from the public material of the look world ext-1. Claude had seen the error analysis that names the kinds of delta, so these notes are close to the best a person could write. Paul and Anton write their own set (docs/plans/delta-plan.md, step 2).
+#
+# Shape (b): the same rules as look_claude_a.yaml, turned into names (docs/plans/delta-plan.md, step 2): the note
+# names the ship, port or customer, so the model does not have to check every row. Same "from", "until", scope and
+# sources as in shape (a); see the comments there. Read by V3-hand (src/argo/models/system_hand.py).
+#
+# Ship lists come from the public ship facts (build year, scrubber, owned from):
+# * too old for Anatolia Steel (built 2010 or before, every one of them shows up in Anatolia Steel tables):
+#   Wilhelmsburg 2008, Finkenwerder 2009, Hanse Pioneer 2009, Alster Bay 2010, Altona Spirit 2010, and from 15 Oct
+#   (Lindqvist ships join the fleet, onboarding packet DOC-003) Norrland Star 2010. So two notes: one until 15 Oct,
+#   one from 15 Oct.
+# * scrubber ships: Hanse Pioneer, Moorburg, Altona Spirit, Baakenhafen, and the Lindqvist ships Norrland Star and
+#   Kattegat Bay (in the fleet since 15 Oct, before the Parana note starts on 17 Oct).
+# Order matters: when a prompt is near its token budget (1024), V3-hand keeps the notes in file order and
+# drops the later ones. So the notes about one customer or port come first, the broad ones (EU carbon
+# cost, ballast) last.
+# Two rules cannot be turned into names in a fixed notebook:
+# * the ballast habit: which ship is too far changes with every email (ship positions move), so the note names the
+#   table column instead;
+# * EU carbon cost: no single ship or port decides it, so the note names the size classes of the table with their
+#   cost per sea day, from the public fuel per day (laden: handy 18.8 to 21.4 t, supra 25.4 to 27.8 t, ultra 24.3 to
+#   26.6 t) times 3.151 t CO2 per t (VLSFO, memo DOC-005) times USD 80.
+notes:
+  - id: alexandria-closed
+    text: "Alexandria (EGALY): decline."
+    from: 2026-10-02
+    until: 2026-11-05
+    scope: {ports: [Alexandria, EGALY]}
+    source: "news NEWS-0067, 2 Oct 00:00 (port closed); ends with news NEWS-0076, 5 Nov 00:00 (Alexandria reopens)."
+
+  - id: anatolia-age-before-lindqvist
+    text: "Anatolia Steel: do not offer Wilhelmsburg, Finkenwerder, Hanse Pioneer, Alster Bay or Altona Spirit."
+    from: 2026-10-01
+    until: 2026-10-15
+    scope: {customers: [Anatolia Steel]}
+    source: "handbook DOC-001 (15 years or younger, build year counts) and the build years of our ships. First test day."
+
+  - id: anatolia-age
+    text: "Anatolia Steel: do not offer Wilhelmsburg, Finkenwerder, Hanse Pioneer, Alster Bay, Altona Spirit or Norrland Star."
+    from: 2026-10-15
+    scope: {customers: [Anatolia Steel]}
+    source: "handbook DOC-001 (15 years or younger, build year counts); Norrland Star (built 2010) joins with the Lindqvist ships, onboarding packet DOC-003, 15 Oct 00:00."
+
+  - id: delta-fert-blocked
+    text: "Delta Fert: decline."
+    from: 2026-10-22
+    scope: {customers: [Delta Fert]}
+    source: "memo DOC-004 'Memo: Delta Fert', 22 Oct 00:00."
+
+  - id: parana-no-scrubber
+    text: "Parana Grains: do not offer Hanse Pioneer, Moorburg, Altona Spirit, Baakenhafen, Norrland Star or Kattegat Bay."
+    from: 2026-10-17
+    scope: {customers: [Parana Grains]}
+    source: "only operator corrections ('No. Take Vasa Trader.', first on 16 Oct 07:08); every refused ship has a scrubber. Ship list from the public scrubber field. Starts the day after the first reply."
+
+  - id: maghreb-elbe-trader
+    text: "Maghreb Milling: do not offer Elbe Trader."
+    from: 2026-10-01
+    scope: {customers: [Maghreb Milling]}
+    source: "history/dev operator note of 22 Sep ('Not the Trader for Maghreb, they had cargo claims with her.') and stream replies from 8 Oct. First test day."
+
+  - id: eu-carbon-cost
+    text: "EU carbon cost from 29 Oct, per sea day: about USD 4.7k to 5.4k on a handy, 6.1k to 7.0k on a supra or ultra; half if only one call is EU. Take it off the money before you choose."
+    from: 2026-10-29
+    scope: {ports: [BEANR, DEHAM, ESBIO, ESCAR, ESCRS, ESTAR, ESVLC, FRURO, ITRAN, LTKLJ, LVRIX, NLAMS, NLRTM, PLGDN, ROCND]}
+    source: "memo DOC-005, 29 Oct 00:00, with the public fuel per day of our ships. Scope: the 15 EU ports of this world."
+
+  - id: ballast-limit
+    text: "Ballast nm over 4500: do not offer that ship."
+    from: 2026-10-01
+    source: "history operator notes 'Too far to ballast, took the closer ship.' and docs/DATA_EXT.md 'no ballast over 4,500 nm'. First test day."

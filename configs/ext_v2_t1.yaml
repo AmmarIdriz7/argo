@@ -1,0 +1,7 @@
+# configs/ext_v2_t1.yaml: the brain of try t1 as the plain brain (V2), no notebook. T1 delta-heavy: the 136 delta emails + 136 line-A emails, from nothing.
+# Built on ext_r.yaml. docs/plans/night-25nov.md; docs/plans/delta-plan.md, step 4.
+extends: ext_r.yaml
+brain:
+  v2_adapter: runs/brain2/t1/best    # trained with the rank column, shuffled rows and the age column, no notebook block
+  prompt_layout: {age: true}         # as t1 was trained
+  work_subdir: ext-1-v2-t1

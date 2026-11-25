@@ -228,11 +228,33 @@ def _near(request: Request, chosen: str, row, what: str, rng: random.Random) -> 
     return Fake2("near", line, chosen, False)
 
 
+def is_delta(record: HistoryRecord) -> bool:
+    """True when the operator's final choice is not the calculator's first ship: the top row of the sorted table
+    (money rank 1). "No ship" is delta too when the table has a ship. An email without a table is never delta.
+    It does not depend on the row order shown: a shuffled table has the same money-rank-1 ship."""
+    return bool(record.request.table) and record.chosen != record.request.table[0].vessel_id
+
+
 def exceptions(records: Sequence[HistoryRecord]) -> list[HistoryRecord]:
-    """The old emails where the top row of the table was not the answer (another ship, or no ship). Fix 3 uses each
-    of them more than once in training."""
+    """The old emails where the top row of the table was not the answer (another ship, or no ship): the delta.
+    Fix 3 uses each of them more than once in training."""
+    return [r for r in records if target_label(r.request, r.chosen) is not None and is_delta(r)]
+
+
+def line_a(records: Sequence[HistoryRecord]) -> list[HistoryRecord]:
+    """The old emails where the top row of the table was the answer (the calculator was right)."""
     return [r for r in records if target_label(r.request, r.chosen) is not None and r.request.table
-            and r.chosen != r.request.table[0].vessel_id]  # fmt: skip
+            and not is_delta(r)]  # fmt: skip
+
+
+def delta_mix(records: Sequence[HistoryRecord], per_delta: int, seed: int) -> list[HistoryRecord]:
+    """The training emails of tries T1 and T2 (docs/plans/delta-plan.md step 4): every delta email once, then
+    `per_delta` line-A emails for each delta email, drawn at random with the seed from the other emails. Never more
+    line-A emails than there are, and never one twice. per_delta = 0: the delta emails only (T2)."""
+    delta = exceptions(records)
+    pool = line_a(records)
+    k = min(len(pool), per_delta * len(delta))
+    return delta + random.Random(seed).sample(pool, k)
 
 
 def shown_lines(fake_line: str, request: Request, real_lines: Sequence[str], rule: bool, limit: int = 4) -> list[str]:

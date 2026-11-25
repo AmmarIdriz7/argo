@@ -1,0 +1,61 @@
+# Written by Claude (lead session) on 25 Nov 2026 from the public material of the look world ext-1. Claude had seen the error analysis that names the kinds of delta, so these notes are close to the best a person could write. Paul and Anton write their own set (docs/plans/delta-plan.md, step 2).
+#
+# Shape (a): each rule in plain words, as an operator would write it. One note per rule, the seven kinds of the
+# "delta today" table in docs/plans/delta-plan.md. Read by V3-hand (src/argo/models/system_hand.py, which explains
+# every field). The same rules as names: look_claude_b.yaml.
+#
+# Public material only: the handbook, news and memo texts, the ship tables of the emails, the public ship facts
+# (build year, scrubber, fuel per day), the history operator notes, docs/DATA_EXT.md, and the operator replies
+# (feedback "message") with the decision lines in runs/ext1-b3-full/log.jsonl.
+# "from" = the day the rule became public: the day of the news item or memo (all at 00:00); for a rule already in
+# the handbook or the history, the first test day (1 Oct). The Parana rule is seen only in corrections: its first
+# reply came on 16 Oct at 07:08, so the note starts on 17 Oct (from 16 Oct it would show on that same email before
+# its reply). "until": Alexandria reopens with news NEWS-0076 on 5 Nov at 00:00.
+# EU ports in this world (all 37 load and discharge ports, by country code): Antwerp, Hamburg, Bilbao, Cartagena,
+# Carboneras, Tarragona, Valencia, Rouen, Ravenna, Klaipeda, Riga, Amsterdam, Rotterdam, Gdansk, Constanta.
+# Immingham (GB) is not in the EU.
+# Order matters: when a prompt is near its token budget (1024), V3-hand keeps the notes in file order and
+# drops the later ones. So the notes about one customer or port come first, the broad ones (EU carbon
+# cost, ballast) last.
+notes:
+  - id: alexandria-closed
+    text: "Alexandria (EGALY) is closed from 2 Oct because of civil unrest. Do not offer voyages that load or discharge at Alexandria: decline them."
+    from: 2026-10-02
+    until: 2026-11-05
+    scope: {ports: [Alexandria, EGALY]}
+    source: "news NEWS-0067, 2 Oct 00:00: 'Alexandria: port closed to commercial traffic amid civil unrest. Owners advised to avoid calls.' Ends with news NEWS-0076, 5 Nov 00:00: 'Alexandria reopens to commercial traffic'."
+
+  - id: anatolia-age
+    text: "Anatolia Steel only accepts ships of 15 years or younger (build year counts), so in 2026 no ship built in 2010 or before. Offer the best younger ship, or decline if there is none."
+    from: 2026-10-01
+    scope: {customers: [Anatolia Steel]}
+    source: "handbook DOC-001: 'Customer rule: Anatolia Steel only accepts ships of 15 years or younger (build year counts).' Also history operator notes ('Anatolia age limit, younger ship.') and stream replies ('Norrland Star is from 2010', Ottensen of 2011 taken instead). First test day."
+
+  - id: delta-fert-blocked
+    text: "From 22 Oct we do not quote Delta Fert cargoes (two invoices are more than 90 days overdue). Decline every Delta Fert email."
+    from: 2026-10-22
+    scope: {customers: [Delta Fert]}
+    source: "memo DOC-004 'Memo: Delta Fert', 22 Oct 00:00: 'With immediate effect we do not quote Delta Fert cargoes. Two invoices are more than 90 days overdue.'"
+
+  - id: parana-no-scrubber
+    text: "Parana Grains does not take scrubber ships. Never offer Parana Grains a ship with scrubber yes; offer the best ship without a scrubber, or decline if there is none."
+    from: 2026-10-17
+    scope: {customers: [Parana Grains]}
+    source: "only operator corrections, no reason given: 'No. Take Vasa Trader.' on 16 Oct 07:08 (Norrland Star refused) and on 16, 19, 22, 23 Oct; every refused ship has a scrubber (Norrland Star, Altona Spirit, later Hanse Pioneer). Starts the day after the first reply."
+
+  - id: maghreb-elbe-trader
+    text: "Maghreb Milling had cargo claims with Elbe Trader. Do not offer Elbe Trader to Maghreb Milling; offer the next best ship."
+    from: 2026-10-01
+    scope: {customers: [Maghreb Milling]}
+    source: "history/dev operator note of 22 Sep: 'Not the Trader for Maghreb, they had cargo claims with her.' Stream replies from 8 Oct ('Not the Trader for Maghreb Milling, they had cargo claims with her.'); docs/DATA_EXT.md 'Maghreb refuses Elbe Trader'. First test day."
+
+  - id: eu-carbon-cost
+    text: "From 29 Oct count EU carbon cost (EU ETS) in the voyage result: USD 80 per t CO2 from the fuel burnt, for the whole voyage if all calls are EU ports, half if one is. The money column does not include it."
+    from: 2026-10-29
+    scope: {ports: [BEANR, DEHAM, ESBIO, ESCAR, ESCRS, ESTAR, ESVLC, FRURO, ITRAN, LTKLJ, LVRIX, NLAMS, NLRTM, PLGDN, ROCND]}
+    source: "memo DOC-005 'Memo: count EU ETS in voyage results', 29 Oct 00:00. Stream replies on 4 Nov and 24 Nov: '... better on the voyage result once you count ETS'. Scope: the 15 EU ports of this world."
+
+  - id: ballast-limit
+    text: "We do not ballast a ship more than 4,500 nm to the load port. If a ship's ballast nm is over 4500, do not offer it; offer the next best ship, or decline if none is left."
+    from: 2026-10-01
+    source: "history operator notes 'Too far to ballast, took the closer ship.' (62 emails in history train and dev; no chosen ship ballasts more than 4,486 nm, refused ships above the chosen one 4,520 nm or more); docs/DATA_EXT.md 'no ballast over 4,500 nm'; stream replies 'too far away, we do not ballast that long' (27 Oct, 4 Nov). First test day."

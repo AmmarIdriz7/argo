@@ -107,7 +107,8 @@ class B5Truth(Baseline):
 
 
 BASELINES = {cls.name: cls for cls in (B0Random, B1NoShip, B2Cheapest, B3FirstLine, B4WrittenRules, B5Truth)}
-SYSTEMS = (*BASELINES, "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move", "V1-shuffled", "V2-shuffled", "V3-filter", "V4a-filter")
+SYSTEMS = (*BASELINES, "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move", "V1-shuffled", "V2-shuffled", "V3-filter", "V4a-filter",
+           "V3-hand")  # fmt: skip
 
 
 def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=None):
@@ -139,6 +140,8 @@ def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=N
         cls = V3FilterSystem if name == "V3-filter" else V4aFilterSystem
         return cls(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note,
                    rank_column=rank)  # fmt: skip
+    if name == "V3-hand":  # delta-plan step 2: a fixed notebook of hand notes (system_hand)
+        return make_hand_system(cfg, model=model, ranker=ranker)
     if name in ("V4c", "V4c-move"):
         return make_v4c_system(name, cfg, model=model, ranker=ranker)
     if name in ("V1-shuffled", "V2-shuffled"):  # B6 job 9: rows in a seeded random order (system_v2_shuffled)
@@ -184,6 +187,33 @@ def work_subdir(cfg: dict) -> str:
     """configs `brain.work_subdir` (default ""): a sub folder for the retrain work dirs of V4b and V4c, so runs on
     different worlds do not share (and overwrite) week adapters and moves.jsonl. Empty keeps the old folders."""
     return str(((cfg or {}).get("brain") or {}).get("work_subdir", "") or "")
+
+
+def hand_notes_path(cfg: dict):
+    """configs `brain.hand_notes`: the notes file of V3-hand, relative to the repo (or absolute). Raises when unset."""
+    from pathlib import Path
+
+    from argo.config import REPO
+
+    raw = ((cfg or {}).get("brain") or {}).get("hand_notes")
+    if not raw:
+        raise ValueError("V3-hand needs brain.hand_notes in the config (a notes file, e.g. configs/notes/...)")
+    return Path(raw) if Path(raw).is_absolute() else REPO / raw
+
+
+def make_hand_system(cfg: dict, model: str | None = None, ranker=None):
+    """V3-hand: the notes of brain.hand_notes, model brain.model, adapter brain.notebook_adapter (as V3 and V4a),
+    at most brain.notebook_lines notes per prompt."""
+    from argo.config import REPO
+    from argo.models.system_hand import HandSystem, load_notes
+    from argo.models.system_notebook import NOTEBOOK_MODEL, PROMPT_LINES, notebook_adapter
+
+    brain = (cfg or {}).get("brain") or {}
+    notes = load_notes(hand_notes_path(cfg))
+    adapter, note = notebook_adapter(cfg, REPO)
+    return HandSystem(notes, ranker=ranker, model=model or brain.get("model", NOTEBOOK_MODEL), adapter_path=adapter,
+                      adapter_note=note, lines=int(brain.get("notebook_lines", PROMPT_LINES)),
+                      rank_column=prompt_rank(cfg))  # fmt: skip
 
 
 def make_brain_system(name: str, cfg: dict, model: str | None = None, ranker=None):

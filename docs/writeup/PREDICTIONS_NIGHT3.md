@@ -17,3 +17,36 @@ Calculator on ext-1: 69.8 on all test emails (n = 331), 59.5 just after a change
 |---|---|---|---|---|
 | `ext1-v2-n6b-full`: try 6b, no notes | 66 to 70 | 56 to 60 | 2 to 10% | Without notes it has nothing to follow, so it copies line A like try 5. It reads the table a bit worse (dev 88.2 against 89.5). |
 | `ext1-v2-t8-full`: try 8, no notes | 66 to 71 | 57 to 61 | 4 to 15% | Same, but it saw the 136 exceptions 3 times and has an age column, so it may catch some of the 20 age-limit emails. |
+
+## Part 2. Hand notes, training on the delta, both together (written 2026-11-25 00:53:41 PST)
+
+What I knew when I wrote this: the delta and safe scores of every run before tonight (`results/delta_scores_ext1.md`,
+for example: trained model 1 of 100 stream delta emails, limit B4 57 of 100, the "filter" extra 59 of 100 with safe
+90.9), the hand-notes check without a model (`results/hand_notes_check_*.json`), the dry runs of T1 and T2. I had
+not looked at the numbers of part 1 (they finished at 00:53).
+
+Columns: all test emails (stream, n = 331; delta n = 100) and just after a change (n = 600; delta n = 243).
+Calculator: 69.8 and 59.5; delta 0, safe 100.
+
+| Run | Stream all | Stream delta | Stream safe | After a change, all | After a change, delta | Why |
+|---|---|---|---|---|---|---|
+| `ext1-hand-a-r-full`: hand notes (a) + try 5 | 70 to 74 | 5 to 20 | 96 to 99 | 60 to 66 | 5 to 20 | Try 5 follows a note only 21 of 78 times on old emails. |
+| `ext1-hand-b-r-full`: hand notes (b) + try 5 | 71 to 77 | 10 to 30 | 95 to 99 | 62 to 70 | 10 to 30 | Notes that name the ship are followed more often (32 of 39 against 8 of 26, try 4). |
+| `ext1-hand-a-n6b-full`: (a) + try 6b | 72 to 82 | 35 to 60 | 80 to 95 | 65 to 78 | 40 to 65 | Try 6b follows every note. The notes are only shown where they belong, but "no ships over 15 years" sits on every Anatolia email, so it may decline good ones. |
+| `ext1-hand-b-n6b-full`: (b) + try 6b | 73 to 83 | 40 to 65 | 85 to 95 | 66 to 79 | 40 to 65 | Same, with names it has less to get wrong. |
+| `ext1-hand-a-t8-full`: (a) + try 8 | 70 to 80 | 25 to 50 | 88 to 96 | 62 to 74 | 25 to 50 | Try 8 follows 56 of 78 notes and is fooled less. |
+| `ext1-hand-b-t8-full`: (b) + try 8 | 71 to 81 | 25 to 55 | 88 to 96 | 63 to 75 | 25 to 55 | |
+| `ext1-v2-t1-full`: T1 delta-heavy, no notes | 66 to 72 | 5 to 20 | 92 to 99 | 56 to 63 | 5 to 20 | Without notes it cannot know about the closed port, the memo or the new Parana rule. It can learn the age limit (age column) and the ballast habit. |
+| `ext1-v2-t2-full`: T2 delta-only, no notes | 55 to 72 | 10 to 40 | 70 to 97 | 48 to 62 | 10 to 40 | 99 of its 136 examples say "no ship". It may learn to decline. |
+| Both: the better of T1/T2 + the better note shape | 70 to 78 | 20 to 50 | 85 to 97 | 62 to 72 | 20 to 50 | T1/T2 never saw a notebook block in training, so notes may help less than with try 6b. |
+
+Training on old emails (history/dev, sorted table, 166 emails: 26 delta, 140 safe; try 5 on the same layout as reference):
+
+| Try | Dev all (bar 87.1) | Dev delta (of 26) | Dev safe (of 140) |
+|---|---|---|---|
+| T1 | 84 to 89; passes the bar about 1 in 2 | 3 to 9 right | 130 to 139 |
+| T2 | 70 to 88; passes about 1 in 4 | 6 to 16 right | 105 to 136 |
+
+How the two choices of the night are made (written before, `scripts/night3_pick.py`): the delta brain for "both"
+is chosen on dev (overall dev top-1, then more delta right); the note shape is chosen on the look world (the
+higher top-1 just after a change of the two try 5 runs).

@@ -84,6 +84,32 @@ stream() {
 # ---- step 1: the fair "before" numbers for the hand-notes test: try 6b and try 8 as plain brains, no notebook
 stream ext1-v2-n6b-full V2 configs/ext_v2_n6b.yaml
 stream ext1-v2-t8-full V2 configs/ext_v2_t8.yaml
+# ---- step 2: hand notes in a fixed notebook (delta plan step 2), with the trained model (try 5), both shapes
+stream ext1-hand-a-r-full V3-hand configs/ext_hand_a_r.yaml
+stream ext1-hand-b-r-full V3-hand configs/ext_hand_b_r.yaml
+# ---- step 3: training on the delta (delta plan step 4), history only, checked on history/dev
+job b2-t1 runs/brain2/t1/gates.json 60 $PY scripts/train_brain2.py --name t1 --shuffle --rank --age \
+  --delta-mix 1 --epochs 3 --pick all --save-every 136 --reference runs/brain2/try5/best
+job b2-t2 runs/brain2/t2/gates.json 60 $PY scripts/train_brain2.py --name t2 --shuffle --rank --age \
+  --delta-only --start-from runs/brain2/try5/best --epochs 3 --pick all --save-every 68 --reference runs/brain2/try5/best
+# ---- step 4: hand notes with the two brains that follow notes (try 6b, try 8), both shapes
+stream ext1-hand-a-n6b-full V3-hand configs/ext_hand_a_n6b.yaml
+stream ext1-hand-b-n6b-full V3-hand configs/ext_hand_b_n6b.yaml
+stream ext1-hand-a-t8-full V3-hand configs/ext_hand_a_t8.yaml
+stream ext1-hand-b-t8-full V3-hand configs/ext_hand_b_t8.yaml
+# ---- step 5: the two brains trained on the delta, on the test weeks, no notes
+if [ -f runs/brain2/t1/gates.json ]; then stream ext1-v2-t1-full V2 configs/ext_v2_t1.yaml; else log "skip ext1-v2-t1-full: t1 did not finish"; fi
+if [ -f runs/brain2/t2/gates.json ]; then stream ext1-v2-t2-full V2 configs/ext_v2_t2.yaml; else log "skip ext1-v2-t2-full: t2 did not finish"; fi
+# ---- step 6: both together: the better delta brain (chosen on dev) with the better note shape (chosen in step 2)
+$PY scripts/night3_pick.py > "$D/pick.out" 2>&1; log "pick: $(tr '\n' ' ' < "$D/pick.out")"
+BRAIN=$($PY scripts/night3_pick.py --field brain 2>/dev/null || echo none)
+SHAPE=$($PY scripts/night3_pick.py --field shape 2>/dev/null || echo a)
+if [ "$BRAIN" != "none" ]; then stream "ext1-hand-${SHAPE}-${BRAIN}-full" V3-hand "configs/ext_hand_${SHAPE}_${BRAIN}.yaml"; else log "skip both together: no delta brain"; fi
+# ---- step 7: weekly retraining on the delta, only if it is built and its guess is committed (configs/ext_v4b_delta.yaml)
+if [ -f configs/ext_v4b_delta.yaml ] && git log --oneline -1 -- configs/ext_v4b_delta.yaml | grep -q .; then
+  stream ext1-v4b-delta-full V4b-replay configs/ext_v4b_delta.yaml
+else log "skip ext1-v4b-delta-full: not built or not committed"; fi
 
-# ---- the rest of the night is added below when it is built (a finished step is skipped on a restart)
+# ---- the morning table (no model)
+$PY scripts/night3_report.py > "$D/report.txt" 2>&1; cat "$D/report.txt" | tee -a "$D/night.log"
 log "=== night end"

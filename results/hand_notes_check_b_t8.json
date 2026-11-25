@@ -1,0 +1,122 @@
+{
+ "config": "configs/ext_hand_b_t8.yaml",
+ "notes_file": "configs/notes/look_claude_b.yaml",
+ "world": "argo-ext-1.0",
+ "tokens": "tokenizer of mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "prompt_layout": {
+  "notebook_last": true,
+  "age": true
+ },
+ "asked": {
+  "change@end": 500,
+  "change@own": 600,
+  "retention": 61,
+  "stream": 277,
+  "weekly": 167
+ },
+ "asked_total": 1605,
+ "automatic_not_asked": 113,
+ "notebook_add_lines_in_log": 8,
+ "per_note": {
+  "alexandria-closed": {
+   "sees": 83,
+   "in_prompt": 83,
+   "sees_by_split": {
+    "change@own": 50,
+    "stream": 20,
+    "weekly": 13
+   }
+  },
+  "anatolia-age-before-lindqvist": {
+   "sees": 11,
+   "in_prompt": 11,
+   "sees_by_split": {
+    "stream": 9,
+    "weekly": 2
+   }
+  },
+  "anatolia-age": {
+   "sees": 99,
+   "in_prompt": 99,
+   "sees_by_split": {
+    "change@end": 28,
+    "change@own": 28,
+    "stream": 26,
+    "weekly": 17
+   }
+  },
+  "delta-fert-blocked": {
+   "sees": 123,
+   "in_prompt": 123,
+   "sees_by_split": {
+    "change@end": 50,
+    "change@own": 50,
+    "stream": 14,
+    "weekly": 9
+   }
+  },
+  "parana-no-scrubber": {
+   "sees": 259,
+   "in_prompt": 259,
+   "sees_by_split": {
+    "change@end": 95,
+    "change@own": 101,
+    "stream": 38,
+    "weekly": 25
+   }
+  },
+  "maghreb-elbe-trader": {
+   "sees": 150,
+   "in_prompt": 150,
+   "sees_by_split": {
+    "change@end": 44,
+    "change@own": 60,
+    "stream": 33,
+    "weekly": 13
+   }
+  },
+  "eu-carbon-cost": {
+   "sees": 634,
+   "in_prompt": 548,
+   "sees_by_split": {
+    "change@end": 248,
+    "change@own": 253,
+    "stream": 87,
+    "weekly": 46
+   }
+  },
+  "ballast-limit": {
+   "sees": 1544,
+   "in_prompt": 1460,
+   "sees_by_split": {
+    "change@end": 500,
+    "change@own": 600,
+    "stream": 277,
+    "weekly": 167
+   }
+  }
+ },
+ "notes_never_shown": [],
+ "notes_per_prompt": {
+  "0": 61,
+  "1": 586,
+  "2": 729,
+  "3": 227,
+  "4": 2
+ },
+ "prompts_with_notes": 1544,
+ "dropped_for_token_budget": {
+  "prompts": 170,
+  "notes": 170
+ },
+ "dropped_for_line_limit": {
+  "prompts": 0,
+  "notes": 0,
+  "line_limit": 5
+ },
+ "longest_prompt_tokens": 1024,
+ "mean_prompt_tokens": 884.9,
+ "prompts_over_budget": 0,
+ "token_budget": 1024,
+ "ok": true
+}
