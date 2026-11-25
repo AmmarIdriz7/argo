@@ -1,0 +1,7 @@
+# configs/ext_v2_t8.yaml: try 8 as the plain brain (V2), no notebook. The fair "before" number for the hand-notes test.
+# Built on ext_r.yaml. docs/plans/night-25nov.md, step 1; docs/plans/delta-plan.md, step 2.
+extends: ext_r.yaml
+brain:
+  v2_adapter: runs/brain2/try8/best    # trained with the notebook block last and an age column
+  prompt_layout: {notebook_last: true, age: true}   # as try 8 was trained
+  work_subdir: ext-1-v2-t8
