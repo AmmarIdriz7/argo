@@ -1,0 +1,6 @@
+# configs/ext_v4b_delta.yaml: V4b-replay trains each week only on the delta: the week's overrules, 1 accepted email of the same customer per overrule, replay from the history delta (docs/plans/delta-plan.md step 4; src/argo/models/system_v4b_delta.py).
+extends: ext_r.yaml
+brain:
+  retrain_delta: true          # off by default (argo.eval.systems.retrain_delta); same start adapter (try 5) and prompt as ext_r.yaml
+  delta_contrast: 1            # at most 1 accepted email of the same customer and week per overrule
+  work_subdir: ext-1-v4b-delta

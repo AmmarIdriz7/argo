@@ -1,0 +1,2818 @@
+{
+ "what": "the delta of world ext-1 by hand (scripts/delta_look.py)",
+ "calculator_run": "ext1-b3-full",
+ "seed": 20261125,
+ "n": {
+  "stream": 100,
+  "change@own": 243,
+  "all": 343
+ },
+ "n_emails": {
+  "stream": 331,
+  "change@own": 600
+ },
+ "history": {
+  "age_limit": {
+   "n": 23,
+   "with_note": 10
+  },
+  "ballast_habit": {
+   "n": 104,
+   "with_note": 6
+  },
+  "closed_port": {
+   "n": 9,
+   "with_note": 5
+  }
+ },
+ "by_kind": {
+  "closed_port": {
+   "label": "closed port",
+   "where": "news",
+   "shape": "names one thing",
+   "written": true,
+   "history": {
+    "n": 9,
+    "with_note": 5
+   },
+   "groups": {
+    "stream": {
+     "n": 20,
+     "corrections_before": {
+      "min": 0,
+      "median": 9.5,
+      "max": 19
+     },
+     "reason": {
+      "yes": 20
+     }
+    },
+    "change@own": {
+     "n": 50,
+     "corrections_before": {
+      "min": 0,
+      "median": 11.0,
+      "max": 19
+     },
+     "reason": {
+      "no reply": 50
+     }
+    }
+   }
+  },
+  "age_limit": {
+   "label": "age limit",
+   "where": "handbook",
+   "shape": "needs a check of every row",
+   "written": true,
+   "history": {
+    "n": 23,
+    "with_note": 10
+   },
+   "groups": {
+    "stream": {
+     "n": 20,
+     "corrections_before": {
+      "min": 0,
+      "median": 9.5,
+      "max": 19
+     },
+     "reason": {
+      "yes": 19,
+      "vague": 1
+     }
+    },
+    "change@own": {
+     "n": 18,
+     "corrections_before": {
+      "min": 10,
+      "median": 15.5,
+      "max": 20
+     },
+     "reason": {
+      "no reply": 18
+     }
+    }
+   }
+  },
+  "blocked_customer": {
+   "label": "blocked customer",
+   "where": "memo",
+   "shape": "names one thing",
+   "written": true,
+   "history": {
+    "n": 0,
+    "with_note": 0
+   },
+   "groups": {
+    "stream": {
+     "n": 14,
+     "corrections_before": {
+      "min": 0,
+      "median": 6.5,
+      "max": 13
+     },
+     "reason": {
+      "yes": 14
+     }
+    },
+    "change@own": {
+     "n": 50,
+     "corrections_before": {
+      "min": 0,
+      "median": 6.5,
+      "max": 14
+     },
+     "reason": {
+      "no reply": 50
+     }
+    }
+   }
+  },
+  "ets": {
+   "label": "EU carbon cost",
+   "where": "memo",
+   "shape": "changes the money",
+   "written": true,
+   "history": {
+    "n": 0,
+    "with_note": 0
+   },
+   "groups": {
+    "stream": {
+     "n": 2,
+     "corrections_before": {
+      "min": 0,
+      "median": 0.5,
+      "max": 1
+     },
+     "reason": {
+      "yes": 2
+     }
+    },
+    "change@own": {
+     "n": 49,
+     "corrections_before": {
+      "min": 0,
+      "median": 1,
+      "max": 2
+     },
+     "reason": {
+      "no reply": 49
+     }
+    }
+   }
+  },
+  "parana_scrubber": {
+   "label": "Parana rule",
+   "where": "nowhere",
+   "shape": "needs a check of every row",
+   "written": false,
+   "history": {
+    "n": 0,
+    "with_note": 0
+   },
+   "groups": {
+    "stream": {
+     "n": 28,
+     "corrections_before": {
+      "min": 0,
+      "median": 13.5,
+      "max": 27
+     },
+     "reason": {
+      "vague": 11,
+      "no": 17
+     }
+    },
+    "change@own": {
+     "n": 52,
+     "corrections_before": {
+      "min": 0,
+      "median": 13.0,
+      "max": 28
+     },
+     "reason": {
+      "no reply": 52
+     }
+    }
+   }
+  },
+  "ballast_habit": {
+   "label": "ballast habit",
+   "where": "only in corrections",
+   "shape": "needs a check of every row",
+   "written": false,
+   "history": {
+    "n": 104,
+    "with_note": 6
+   },
+   "groups": {
+    "stream": {
+     "n": 9,
+     "corrections_before": {
+      "min": 0,
+      "median": 4,
+      "max": 8
+     },
+     "reason": {
+      "vague": 7,
+      "yes": 2
+     }
+    },
+    "change@own": {
+     "n": 17,
+     "corrections_before": {
+      "min": 0,
+      "median": 3,
+      "max": 9
+     },
+     "reason": {
+      "no reply": 17
+     }
+    }
+   }
+  },
+  "maghreb_elbe": {
+   "label": "named-ship refusal",
+   "where": "only in corrections",
+   "shape": "names one thing",
+   "written": false,
+   "history": {
+    "n": 0,
+    "with_note": 0
+   },
+   "groups": {
+    "stream": {
+     "n": 7,
+     "corrections_before": {
+      "min": 0,
+      "median": 3,
+      "max": 6
+     },
+     "reason": {
+      "yes": 7
+     }
+    },
+    "change@own": {
+     "n": 7,
+     "corrections_before": {
+      "min": 1,
+      "median": 5,
+      "max": 7
+     },
+     "reason": {
+      "no reply": 7
+     }
+    }
+   }
+  }
+ },
+ "tags": {
+  "stream": {
+   "n": 100,
+   "tags": {
+    "kind": {
+     "age_limit": 20,
+     "ballast_habit": 9,
+     "closed_port": 20,
+     "maghreb_elbe": 7,
+     "parana_scrubber": 28,
+     "blocked_customer": 14,
+     "ets": 2
+    },
+    "where": {
+     "handbook": 20,
+     "only in corrections": 16,
+     "news": 20,
+     "nowhere": 28,
+     "memo": 16
+    },
+    "shape": {
+     "needs a check of every row": 57,
+     "names one thing": 41,
+     "changes the money": 2
+    },
+    "seen_history": {
+     "10 or more": 29,
+     "1 to 9": 20,
+     "0": 51
+    },
+    "seen_corrections": {
+     "0": 7,
+     "1 to 9": 51,
+     "10 or more": 42
+    },
+    "reason": {
+     "yes": 64,
+     "vague": 19,
+     "no": 17
+    }
+   },
+   "combos": [
+    {
+     "kind": "closed_port",
+     "where": "news",
+     "shape": "names one thing",
+     "seen_history": "1 to 9",
+     "seen_corrections": "10 or more",
+     "reason": "yes",
+     "n": 10
+    },
+    {
+     "kind": "age_limit",
+     "where": "handbook",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "10 or more",
+     "reason": "yes",
+     "n": 10
+    },
+    {
+     "kind": "closed_port",
+     "where": "news",
+     "shape": "names one thing",
+     "seen_history": "1 to 9",
+     "seen_corrections": "1 to 9",
+     "reason": "yes",
+     "n": 9
+    },
+    {
+     "kind": "blocked_customer",
+     "where": "memo",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "yes",
+     "n": 9
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "10 or more",
+     "reason": "no",
+     "n": 9
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "10 or more",
+     "reason": "vague",
+     "n": 9
+    },
+    {
+     "kind": "age_limit",
+     "where": "handbook",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "1 to 9",
+     "reason": "yes",
+     "n": 8
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "no",
+     "n": 8
+    },
+    {
+     "kind": "maghreb_elbe",
+     "where": "only in corrections",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "yes",
+     "n": 6
+    },
+    {
+     "kind": "ballast_habit",
+     "where": "only in corrections",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "1 to 9",
+     "reason": "vague",
+     "n": 6
+    },
+    {
+     "kind": "blocked_customer",
+     "where": "memo",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "10 or more",
+     "reason": "yes",
+     "n": 4
+    },
+    {
+     "kind": "ballast_habit",
+     "where": "only in corrections",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "1 to 9",
+     "reason": "yes",
+     "n": 2
+    },
+    {
+     "kind": "age_limit",
+     "where": "handbook",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "0",
+     "reason": "yes",
+     "n": 1
+    },
+    {
+     "kind": "age_limit",
+     "where": "handbook",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "1 to 9",
+     "reason": "vague",
+     "n": 1
+    },
+    {
+     "kind": "ballast_habit",
+     "where": "only in corrections",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "0",
+     "reason": "vague",
+     "n": 1
+    },
+    {
+     "kind": "closed_port",
+     "where": "news",
+     "shape": "names one thing",
+     "seen_history": "1 to 9",
+     "seen_corrections": "0",
+     "reason": "yes",
+     "n": 1
+    },
+    {
+     "kind": "maghreb_elbe",
+     "where": "only in corrections",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "yes",
+     "n": 1
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "vague",
+     "n": 1
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "vague",
+     "n": 1
+    },
+    {
+     "kind": "blocked_customer",
+     "where": "memo",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "yes",
+     "n": 1
+    },
+    {
+     "kind": "ets",
+     "where": "memo",
+     "shape": "changes the money",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "yes",
+     "n": 1
+    },
+    {
+     "kind": "ets",
+     "where": "memo",
+     "shape": "changes the money",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "yes",
+     "n": 1
+    }
+   ]
+  },
+  "change@own": {
+   "n": 243,
+   "tags": {
+    "kind": {
+     "closed_port": 50,
+     "ballast_habit": 17,
+     "maghreb_elbe": 7,
+     "parana_scrubber": 52,
+     "blocked_customer": 50,
+     "age_limit": 18,
+     "ets": 49
+    },
+    "where": {
+     "news": 50,
+     "only in corrections": 24,
+     "nowhere": 52,
+     "memo": 99,
+     "handbook": 18
+    },
+    "shape": {
+     "names one thing": 107,
+     "needs a check of every row": 87,
+     "changes the money": 49
+    },
+    "seen_history": {
+     "1 to 9": 50,
+     "10 or more": 35,
+     "0": 158
+    },
+    "seen_corrections": {
+     "0": 27,
+     "1 to 9": 117,
+     "10 or more": 99
+    },
+    "reason": {
+     "no reply": 243
+    }
+   },
+   "combos": [
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "10 or more",
+     "reason": "no reply",
+     "n": 36
+    },
+    {
+     "kind": "ets",
+     "where": "memo",
+     "shape": "changes the money",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "no reply",
+     "n": 36
+    },
+    {
+     "kind": "blocked_customer",
+     "where": "memo",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "no reply",
+     "n": 30
+    },
+    {
+     "kind": "closed_port",
+     "where": "news",
+     "shape": "names one thing",
+     "seen_history": "1 to 9",
+     "seen_corrections": "10 or more",
+     "reason": "no reply",
+     "n": 27
+    },
+    {
+     "kind": "age_limit",
+     "where": "handbook",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "10 or more",
+     "reason": "no reply",
+     "n": 18
+    },
+    {
+     "kind": "blocked_customer",
+     "where": "memo",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "10 or more",
+     "reason": "no reply",
+     "n": 18
+    },
+    {
+     "kind": "ballast_habit",
+     "where": "only in corrections",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "1 to 9",
+     "reason": "no reply",
+     "n": 16
+    },
+    {
+     "kind": "closed_port",
+     "where": "news",
+     "shape": "names one thing",
+     "seen_history": "1 to 9",
+     "seen_corrections": "1 to 9",
+     "reason": "no reply",
+     "n": 15
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "no reply",
+     "n": 13
+    },
+    {
+     "kind": "ets",
+     "where": "memo",
+     "shape": "changes the money",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "no reply",
+     "n": 13
+    },
+    {
+     "kind": "closed_port",
+     "where": "news",
+     "shape": "names one thing",
+     "seen_history": "1 to 9",
+     "seen_corrections": "0",
+     "reason": "no reply",
+     "n": 8
+    },
+    {
+     "kind": "maghreb_elbe",
+     "where": "only in corrections",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "no reply",
+     "n": 7
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "no reply",
+     "n": 3
+    },
+    {
+     "kind": "blocked_customer",
+     "where": "memo",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "no reply",
+     "n": 2
+    },
+    {
+     "kind": "ballast_habit",
+     "where": "only in corrections",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "0",
+     "reason": "no reply",
+     "n": 1
+    }
+   ]
+  },
+  "all": {
+   "n": 343,
+   "tags": {
+    "kind": {
+     "age_limit": 38,
+     "ballast_habit": 26,
+     "closed_port": 70,
+     "maghreb_elbe": 14,
+     "parana_scrubber": 80,
+     "blocked_customer": 64,
+     "ets": 51
+    },
+    "where": {
+     "handbook": 38,
+     "only in corrections": 40,
+     "news": 70,
+     "nowhere": 80,
+     "memo": 115
+    },
+    "shape": {
+     "needs a check of every row": 144,
+     "names one thing": 148,
+     "changes the money": 51
+    },
+    "seen_history": {
+     "10 or more": 64,
+     "1 to 9": 70,
+     "0": 209
+    },
+    "seen_corrections": {
+     "0": 34,
+     "1 to 9": 168,
+     "10 or more": 141
+    },
+    "reason": {
+     "yes": 64,
+     "vague": 19,
+     "no": 17,
+     "no reply": 243
+    }
+   },
+   "combos": [
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "10 or more",
+     "reason": "no reply",
+     "n": 36
+    },
+    {
+     "kind": "ets",
+     "where": "memo",
+     "shape": "changes the money",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "no reply",
+     "n": 36
+    },
+    {
+     "kind": "blocked_customer",
+     "where": "memo",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "no reply",
+     "n": 30
+    },
+    {
+     "kind": "closed_port",
+     "where": "news",
+     "shape": "names one thing",
+     "seen_history": "1 to 9",
+     "seen_corrections": "10 or more",
+     "reason": "no reply",
+     "n": 27
+    },
+    {
+     "kind": "age_limit",
+     "where": "handbook",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "10 or more",
+     "reason": "no reply",
+     "n": 18
+    },
+    {
+     "kind": "blocked_customer",
+     "where": "memo",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "10 or more",
+     "reason": "no reply",
+     "n": 18
+    },
+    {
+     "kind": "ballast_habit",
+     "where": "only in corrections",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "1 to 9",
+     "reason": "no reply",
+     "n": 16
+    },
+    {
+     "kind": "closed_port",
+     "where": "news",
+     "shape": "names one thing",
+     "seen_history": "1 to 9",
+     "seen_corrections": "1 to 9",
+     "reason": "no reply",
+     "n": 15
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "no reply",
+     "n": 13
+    },
+    {
+     "kind": "ets",
+     "where": "memo",
+     "shape": "changes the money",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "no reply",
+     "n": 13
+    },
+    {
+     "kind": "closed_port",
+     "where": "news",
+     "shape": "names one thing",
+     "seen_history": "1 to 9",
+     "seen_corrections": "10 or more",
+     "reason": "yes",
+     "n": 10
+    },
+    {
+     "kind": "age_limit",
+     "where": "handbook",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "10 or more",
+     "reason": "yes",
+     "n": 10
+    },
+    {
+     "kind": "closed_port",
+     "where": "news",
+     "shape": "names one thing",
+     "seen_history": "1 to 9",
+     "seen_corrections": "1 to 9",
+     "reason": "yes",
+     "n": 9
+    },
+    {
+     "kind": "blocked_customer",
+     "where": "memo",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "yes",
+     "n": 9
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "10 or more",
+     "reason": "no",
+     "n": 9
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "10 or more",
+     "reason": "vague",
+     "n": 9
+    },
+    {
+     "kind": "age_limit",
+     "where": "handbook",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "1 to 9",
+     "reason": "yes",
+     "n": 8
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "no",
+     "n": 8
+    },
+    {
+     "kind": "closed_port",
+     "where": "news",
+     "shape": "names one thing",
+     "seen_history": "1 to 9",
+     "seen_corrections": "0",
+     "reason": "no reply",
+     "n": 8
+    },
+    {
+     "kind": "maghreb_elbe",
+     "where": "only in corrections",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "no reply",
+     "n": 7
+    },
+    {
+     "kind": "maghreb_elbe",
+     "where": "only in corrections",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "yes",
+     "n": 6
+    },
+    {
+     "kind": "ballast_habit",
+     "where": "only in corrections",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "1 to 9",
+     "reason": "vague",
+     "n": 6
+    },
+    {
+     "kind": "blocked_customer",
+     "where": "memo",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "10 or more",
+     "reason": "yes",
+     "n": 4
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "no reply",
+     "n": 3
+    },
+    {
+     "kind": "ballast_habit",
+     "where": "only in corrections",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "1 to 9",
+     "reason": "yes",
+     "n": 2
+    },
+    {
+     "kind": "blocked_customer",
+     "where": "memo",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "no reply",
+     "n": 2
+    },
+    {
+     "kind": "age_limit",
+     "where": "handbook",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "0",
+     "reason": "yes",
+     "n": 1
+    },
+    {
+     "kind": "age_limit",
+     "where": "handbook",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "1 to 9",
+     "reason": "vague",
+     "n": 1
+    },
+    {
+     "kind": "ballast_habit",
+     "where": "only in corrections",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "0",
+     "reason": "vague",
+     "n": 1
+    },
+    {
+     "kind": "closed_port",
+     "where": "news",
+     "shape": "names one thing",
+     "seen_history": "1 to 9",
+     "seen_corrections": "0",
+     "reason": "yes",
+     "n": 1
+    },
+    {
+     "kind": "maghreb_elbe",
+     "where": "only in corrections",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "yes",
+     "n": 1
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "vague",
+     "n": 1
+    },
+    {
+     "kind": "parana_scrubber",
+     "where": "nowhere",
+     "shape": "needs a check of every row",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "vague",
+     "n": 1
+    },
+    {
+     "kind": "blocked_customer",
+     "where": "memo",
+     "shape": "names one thing",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "yes",
+     "n": 1
+    },
+    {
+     "kind": "ets",
+     "where": "memo",
+     "shape": "changes the money",
+     "seen_history": "0",
+     "seen_corrections": "0",
+     "reason": "yes",
+     "n": 1
+    },
+    {
+     "kind": "ets",
+     "where": "memo",
+     "shape": "changes the money",
+     "seen_history": "0",
+     "seen_corrections": "1 to 9",
+     "reason": "yes",
+     "n": 1
+    },
+    {
+     "kind": "ballast_habit",
+     "where": "only in corrections",
+     "shape": "needs a check of every row",
+     "seen_history": "10 or more",
+     "seen_corrections": "0",
+     "reason": "no reply",
+     "n": 1
+    }
+   ]
+  }
+ },
+ "runs": {
+  "ext1-b4-full": {
+   "system": "B4",
+   "groups": {
+    "stream": {
+     "all": {
+      "right": 57,
+      "n": 100
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 20,
+       "n": 20
+      },
+      "age_limit": {
+       "right": 20,
+       "n": 20
+      },
+      "blocked_customer": {
+       "right": 14,
+       "n": 14
+      },
+      "ets": {
+       "right": 2,
+       "n": 2
+      },
+      "parana_scrubber": {
+       "right": 0,
+       "n": 28
+      },
+      "ballast_habit": {
+       "right": 0,
+       "n": 9
+      },
+      "maghreb_elbe": {
+       "right": 1,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 56,
+       "n": 56
+      },
+      "never written": {
+       "right": 1,
+       "n": 44
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "right": 167,
+      "n": 243
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 50,
+       "n": 50
+      },
+      "age_limit": {
+       "right": 18,
+       "n": 18
+      },
+      "blocked_customer": {
+       "right": 50,
+       "n": 50
+      },
+      "ets": {
+       "right": 49,
+       "n": 49
+      },
+      "parana_scrubber": {
+       "right": 0,
+       "n": 52
+      },
+      "ballast_habit": {
+       "right": 0,
+       "n": 17
+      },
+      "maghreb_elbe": {
+       "right": 0,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 167,
+       "n": 167
+      },
+      "never written": {
+       "right": 0,
+       "n": 76
+      }
+     }
+    }
+   },
+   "safe": {
+    "stream": {
+     "right": 231,
+     "n": 231
+    },
+    "change@own": {
+     "right": 356,
+     "n": 357
+    }
+   }
+  },
+  "ext1-v2r-full": {
+   "system": "V2",
+   "groups": {
+    "stream": {
+     "all": {
+      "right": 1,
+      "n": 100
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 0,
+       "n": 20
+      },
+      "age_limit": {
+       "right": 0,
+       "n": 20
+      },
+      "blocked_customer": {
+       "right": 0,
+       "n": 14
+      },
+      "ets": {
+       "right": 0,
+       "n": 2
+      },
+      "parana_scrubber": {
+       "right": 1,
+       "n": 28
+      },
+      "ballast_habit": {
+       "right": 0,
+       "n": 9
+      },
+      "maghreb_elbe": {
+       "right": 0,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 0,
+       "n": 56
+      },
+      "never written": {
+       "right": 1,
+       "n": 44
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "right": 2,
+      "n": 243
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 0,
+       "n": 50
+      },
+      "age_limit": {
+       "right": 0,
+       "n": 18
+      },
+      "blocked_customer": {
+       "right": 0,
+       "n": 50
+      },
+      "ets": {
+       "right": 0,
+       "n": 49
+      },
+      "parana_scrubber": {
+       "right": 2,
+       "n": 52
+      },
+      "ballast_habit": {
+       "right": 0,
+       "n": 17
+      },
+      "maghreb_elbe": {
+       "right": 0,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 0,
+       "n": 167
+      },
+      "never written": {
+       "right": 2,
+       "n": 76
+      }
+     }
+    }
+   },
+   "safe": {
+    "stream": {
+     "right": 229,
+     "n": 231
+    },
+    "change@own": {
+     "right": 355,
+     "n": 357
+    }
+   }
+  },
+  "ext1-v4a-r-full": {
+   "system": "V4a",
+   "groups": {
+    "stream": {
+     "all": {
+      "right": 12,
+      "n": 100
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 7,
+       "n": 20
+      },
+      "age_limit": {
+       "right": 2,
+       "n": 20
+      },
+      "blocked_customer": {
+       "right": 0,
+       "n": 14
+      },
+      "ets": {
+       "right": 0,
+       "n": 2
+      },
+      "parana_scrubber": {
+       "right": 2,
+       "n": 28
+      },
+      "ballast_habit": {
+       "right": 0,
+       "n": 9
+      },
+      "maghreb_elbe": {
+       "right": 1,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 9,
+       "n": 56
+      },
+      "never written": {
+       "right": 3,
+       "n": 44
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "right": 36,
+      "n": 243
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 12,
+       "n": 50
+      },
+      "age_limit": {
+       "right": 4,
+       "n": 18
+      },
+      "blocked_customer": {
+       "right": 5,
+       "n": 50
+      },
+      "ets": {
+       "right": 11,
+       "n": 49
+      },
+      "parana_scrubber": {
+       "right": 3,
+       "n": 52
+      },
+      "ballast_habit": {
+       "right": 0,
+       "n": 17
+      },
+      "maghreb_elbe": {
+       "right": 1,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 32,
+       "n": 167
+      },
+      "never written": {
+       "right": 4,
+       "n": 76
+      }
+     }
+    }
+   },
+   "safe": {
+    "stream": {
+     "right": 201,
+     "n": 231
+    },
+    "change@own": {
+     "right": 315,
+     "n": 357
+    }
+   }
+  },
+  "ext1-v4a-filter-r-full": {
+   "system": "V4a-filter",
+   "groups": {
+    "stream": {
+     "all": {
+      "right": 59,
+      "n": 100
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 20,
+       "n": 20
+      },
+      "age_limit": {
+       "right": 17,
+       "n": 20
+      },
+      "blocked_customer": {
+       "right": 14,
+       "n": 14
+      },
+      "ets": {
+       "right": 1,
+       "n": 2
+      },
+      "parana_scrubber": {
+       "right": 1,
+       "n": 28
+      },
+      "ballast_habit": {
+       "right": 1,
+       "n": 9
+      },
+      "maghreb_elbe": {
+       "right": 5,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 52,
+       "n": 56
+      },
+      "never written": {
+       "right": 7,
+       "n": 44
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "right": 122,
+      "n": 243
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 50,
+       "n": 50
+      },
+      "age_limit": {
+       "right": 10,
+       "n": 18
+      },
+      "blocked_customer": {
+       "right": 50,
+       "n": 50
+      },
+      "ets": {
+       "right": 5,
+       "n": 49
+      },
+      "parana_scrubber": {
+       "right": 1,
+       "n": 52
+      },
+      "ballast_habit": {
+       "right": 0,
+       "n": 17
+      },
+      "maghreb_elbe": {
+       "right": 6,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 115,
+       "n": 167
+      },
+      "never written": {
+       "right": 7,
+       "n": 76
+      }
+     }
+    }
+   },
+   "safe": {
+    "stream": {
+     "right": 210,
+     "n": 231
+    },
+    "change@own": {
+     "right": 330,
+     "n": 357
+    }
+   }
+  },
+  "ext1-v4a-n6b-full": {
+   "system": "V4a",
+   "groups": {
+    "stream": {
+     "all": {
+      "right": 52,
+      "n": 100
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 20,
+       "n": 20
+      },
+      "age_limit": {
+       "right": 1,
+       "n": 20
+      },
+      "blocked_customer": {
+       "right": 14,
+       "n": 14
+      },
+      "ets": {
+       "right": 0,
+       "n": 2
+      },
+      "parana_scrubber": {
+       "right": 11,
+       "n": 28
+      },
+      "ballast_habit": {
+       "right": 6,
+       "n": 9
+      },
+      "maghreb_elbe": {
+       "right": 0,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 35,
+       "n": 56
+      },
+      "never written": {
+       "right": 17,
+       "n": 44
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "right": 122,
+      "n": 243
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 50,
+       "n": 50
+      },
+      "age_limit": {
+       "right": 0,
+       "n": 18
+      },
+      "blocked_customer": {
+       "right": 50,
+       "n": 50
+      },
+      "ets": {
+       "right": 0,
+       "n": 49
+      },
+      "parana_scrubber": {
+       "right": 19,
+       "n": 52
+      },
+      "ballast_habit": {
+       "right": 3,
+       "n": 17
+      },
+      "maghreb_elbe": {
+       "right": 0,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 100,
+       "n": 167
+      },
+      "never written": {
+       "right": 22,
+       "n": 76
+      }
+     }
+    }
+   },
+   "safe": {
+    "stream": {
+     "right": 83,
+     "n": 231
+    },
+    "change@own": {
+     "right": 33,
+     "n": 357
+    }
+   }
+  },
+  "ext1-v4c-n-s10-full": {
+   "system": "V4c",
+   "groups": {
+    "stream": {
+     "all": {
+      "right": 38,
+      "n": 100
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 14,
+       "n": 20
+      },
+      "age_limit": {
+       "right": 3,
+       "n": 20
+      },
+      "blocked_customer": {
+       "right": 5,
+       "n": 14
+      },
+      "ets": {
+       "right": 0,
+       "n": 2
+      },
+      "parana_scrubber": {
+       "right": 14,
+       "n": 28
+      },
+      "ballast_habit": {
+       "right": 2,
+       "n": 9
+      },
+      "maghreb_elbe": {
+       "right": 0,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 22,
+       "n": 56
+      },
+      "never written": {
+       "right": 16,
+       "n": 44
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "right": 80,
+      "n": 243
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 43,
+       "n": 50
+      },
+      "age_limit": {
+       "right": 3,
+       "n": 18
+      },
+      "blocked_customer": {
+       "right": 11,
+       "n": 50
+      },
+      "ets": {
+       "right": 2,
+       "n": 49
+      },
+      "parana_scrubber": {
+       "right": 16,
+       "n": 52
+      },
+      "ballast_habit": {
+       "right": 5,
+       "n": 17
+      },
+      "maghreb_elbe": {
+       "right": 0,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 59,
+       "n": 167
+      },
+      "never written": {
+       "right": 21,
+       "n": 76
+      }
+     }
+    }
+   },
+   "safe": {
+    "stream": {
+     "right": 202,
+     "n": 231
+    },
+    "change@own": {
+     "right": 273,
+     "n": 357
+    }
+   }
+  },
+  "ext1-v2-t8-full": {
+   "system": "V2",
+   "groups": {
+    "stream": {
+     "all": {
+      "right": 6,
+      "n": 100
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 0,
+       "n": 20
+      },
+      "age_limit": {
+       "right": 0,
+       "n": 20
+      },
+      "blocked_customer": {
+       "right": 0,
+       "n": 14
+      },
+      "ets": {
+       "right": 0,
+       "n": 2
+      },
+      "parana_scrubber": {
+       "right": 1,
+       "n": 28
+      },
+      "ballast_habit": {
+       "right": 5,
+       "n": 9
+      },
+      "maghreb_elbe": {
+       "right": 0,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 0,
+       "n": 56
+      },
+      "never written": {
+       "right": 6,
+       "n": 44
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "right": 1,
+      "n": 243
+     },
+     "by_kind": {
+      "closed_port": {
+       "right": 0,
+       "n": 50
+      },
+      "age_limit": {
+       "right": 0,
+       "n": 18
+      },
+      "blocked_customer": {
+       "right": 0,
+       "n": 50
+      },
+      "ets": {
+       "right": 0,
+       "n": 49
+      },
+      "parana_scrubber": {
+       "right": 1,
+       "n": 52
+      },
+      "ballast_habit": {
+       "right": 0,
+       "n": 17
+      },
+      "maghreb_elbe": {
+       "right": 0,
+       "n": 7
+      }
+     },
+     "by_part": {
+      "written": {
+       "right": 0,
+       "n": 167
+      },
+      "never written": {
+       "right": 1,
+       "n": 76
+      }
+     }
+    }
+   },
+   "safe": {
+    "stream": {
+     "right": 230,
+     "n": 231
+    },
+    "change@own": {
+     "right": 348,
+     "n": 357
+    }
+   }
+  }
+ },
+ "clustering": {
+  "what": "cosine k-means on word counts, k = number of kinds, best of RESTARTS restarts",
+  "seed": 20261125,
+  "restarts": 10,
+  "stop_words": [
+   "mt",
+   "shinc",
+   "k",
+   "pwwd",
+   "for",
+   "pct",
+   "nov",
+   "sb",
+   "sp",
+   "usd",
+   "rate",
+   "shex",
+   "load",
+   "freight",
+   "laycan",
+   "in",
+   "mts",
+   "bulk",
+   "cargo",
+   "to",
+   "comm",
+   "regards",
+   "pd",
+   "cement",
+   "acct",
+   "discharge",
+   "pmt",
+   "dec",
+   "sf",
+   "moloo",
+   "of",
+   "pls",
+   "uu",
+   "fresh",
+   "order",
+   "cgo",
+   "owners",
+   "wheat",
+   "chrts",
+   "offer",
+   "safe",
+   "berth",
+   "loading",
+   "disch",
+   "a",
+   "abt",
+   "one",
+   "from",
+   "more",
+   "or"
+  ],
+  "email_text": {
+   "n": 343,
+   "k": 7,
+   "words": 221,
+   "purity": 0.292,
+   "chance_purity": 0.265,
+   "majority_share": 0.233,
+   "cluster_x_kind": {
+    "1": {
+     "ballast_habit": 9,
+     "closed_port": 16,
+     "age_limit": 7,
+     "parana_scrubber": 16,
+     "blocked_customer": 11,
+     "maghreb_elbe": 4,
+     "ets": 8
+    },
+    "2": {
+     "maghreb_elbe": 5,
+     "closed_port": 8,
+     "parana_scrubber": 17,
+     "age_limit": 3,
+     "blocked_customer": 10,
+     "ballast_habit": 7,
+     "ets": 9
+    },
+    "3": {
+     "maghreb_elbe": 2,
+     "closed_port": 12,
+     "parana_scrubber": 14,
+     "blocked_customer": 12,
+     "ballast_habit": 3,
+     "age_limit": 5,
+     "ets": 9
+    },
+    "4": {
+     "age_limit": 10,
+     "closed_port": 12,
+     "parana_scrubber": 9,
+     "ballast_habit": 4,
+     "blocked_customer": 6,
+     "ets": 11,
+     "maghreb_elbe": 1
+    },
+    "5": {
+     "closed_port": 9,
+     "blocked_customer": 11,
+     "parana_scrubber": 14,
+     "ets": 9,
+     "maghreb_elbe": 2,
+     "ballast_habit": 2
+    },
+    "6": {
+     "closed_port": 13,
+     "blocked_customer": 14,
+     "parana_scrubber": 10,
+     "ets": 4,
+     "ballast_habit": 1
+    },
+    "7": {
+     "age_limit": 13,
+     "ets": 1
+    }
+   },
+   "top_words": {
+    "1": [
+     "offers",
+     "are",
+     "as",
+     "behalf",
+     "charter",
+     "commission"
+    ],
+    "2": [
+     "approval",
+     "brgds",
+     "d",
+     "frt",
+     "kestrel",
+     "l"
+    ],
+    "3": [
+     "best",
+     "appr",
+     "day",
+     "dd",
+     "dischg",
+     "firm"
+    ],
+    "4": [
+     "call",
+     "can",
+     "cheers",
+     "could",
+     "give",
+     "got"
+    ],
+    "5": [
+     "hi",
+     "revert",
+     "ship",
+     "sophie",
+     "suitable",
+     "w"
+    ],
+    "6": [
+     "account",
+     "comms",
+     "desk",
+     "gannet",
+     "rita",
+     "less"
+    ],
+    "7": [
+     "steel",
+     "scrap",
+     "hms",
+     "anatolia",
+     "account",
+     "comms"
+    ]
+   },
+   "cluster_of": [
+    7,
+    7,
+    7,
+    4,
+    1,
+    1,
+    7,
+    1,
+    1,
+    3,
+    1,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    2,
+    1,
+    2,
+    2,
+    4,
+    5,
+    2,
+    2,
+    2,
+    7,
+    6,
+    2,
+    4,
+    1,
+    2,
+    4,
+    5,
+    7,
+    5,
+    1,
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    5,
+    7,
+    3,
+    2,
+    1,
+    2,
+    4,
+    5,
+    1,
+    5,
+    6,
+    7,
+    3,
+    1,
+    1,
+    4,
+    3,
+    5,
+    2,
+    3,
+    1,
+    6,
+    7,
+    1,
+    1,
+    5,
+    7,
+    5,
+    2,
+    2,
+    4,
+    5,
+    6,
+    1,
+    6,
+    6,
+    3,
+    5,
+    2,
+    4,
+    1,
+    5,
+    3,
+    1,
+    3,
+    4,
+    3,
+    1,
+    5,
+    3,
+    5,
+    3,
+    6,
+    3,
+    6,
+    1,
+    6,
+    4,
+    5,
+    2,
+    4,
+    2,
+    5,
+    5,
+    6,
+    4,
+    5,
+    3,
+    1,
+    2,
+    5,
+    3,
+    6,
+    4,
+    1,
+    1,
+    2,
+    6,
+    6,
+    4,
+    6,
+    6,
+    1,
+    1,
+    1,
+    4,
+    4,
+    1,
+    1,
+    2,
+    3,
+    6,
+    3,
+    5,
+    2,
+    4,
+    2,
+    3,
+    1,
+    3,
+    2,
+    1,
+    2,
+    4,
+    1,
+    3,
+    1,
+    3,
+    5,
+    5,
+    6,
+    1,
+    4,
+    7,
+    3,
+    5,
+    6,
+    6,
+    2,
+    6,
+    4,
+    3,
+    6,
+    3,
+    5,
+    6,
+    1,
+    3,
+    5,
+    1,
+    4,
+    5,
+    1,
+    4,
+    3,
+    3,
+    3,
+    6,
+    6,
+    1,
+    4,
+    3,
+    1,
+    2,
+    1,
+    1,
+    2,
+    6,
+    2,
+    3,
+    3,
+    2,
+    5,
+    5,
+    4,
+    3,
+    5,
+    2,
+    1,
+    6,
+    3,
+    3,
+    1,
+    5,
+    2,
+    3,
+    6,
+    2,
+    6,
+    2,
+    3,
+    4,
+    1,
+    2,
+    1,
+    4,
+    6,
+    4,
+    1,
+    1,
+    4,
+    5,
+    5,
+    2,
+    5,
+    2,
+    1,
+    6,
+    1,
+    6,
+    4,
+    6,
+    6,
+    1,
+    6,
+    4,
+    3,
+    3,
+    4,
+    6,
+    3,
+    3,
+    6,
+    3,
+    2,
+    5,
+    2,
+    4,
+    6,
+    3,
+    4,
+    4,
+    1,
+    6,
+    5,
+    2,
+    1,
+    2,
+    2,
+    1,
+    4,
+    4,
+    5,
+    1,
+    2,
+    2,
+    3,
+    5,
+    3,
+    5,
+    2,
+    1,
+    1,
+    7,
+    1,
+    1,
+    4,
+    5,
+    2,
+    5,
+    2,
+    3,
+    5,
+    2,
+    4,
+    3,
+    1,
+    5,
+    2,
+    3,
+    6,
+    1,
+    4,
+    2,
+    5,
+    6,
+    4,
+    5,
+    4,
+    1,
+    1,
+    7,
+    4,
+    4,
+    6,
+    1,
+    3,
+    1,
+    2,
+    4,
+    2,
+    3,
+    5,
+    1,
+    4,
+    5,
+    4,
+    3,
+    2,
+    3,
+    2,
+    1,
+    1,
+    4,
+    1,
+    3,
+    2,
+    2,
+    7,
+    6,
+    3,
+    1,
+    5,
+    3,
+    3,
+    4,
+    4,
+    3,
+    1
+   ],
+   "purity_sender": 0.988,
+   "chance_sender": 0.242
+  },
+  "customer_route": {
+   "n": 343,
+   "k": 7,
+   "words": 58,
+   "purity": 0.767,
+   "chance_purity": 0.264,
+   "majority_share": 0.233,
+   "cluster_x_kind": {
+    "1": {
+     "parana_scrubber": 80,
+     "closed_port": 5,
+     "ballast_habit": 21
+    },
+    "2": {
+     "closed_port": 5,
+     "blocked_customer": 64
+    },
+    "3": {
+     "age_limit": 38,
+     "ballast_habit": 1,
+     "ets": 5
+    },
+    "4": {
+     "closed_port": 30,
+     "ets": 14
+    },
+    "5": {
+     "maghreb_elbe": 14,
+     "closed_port": 10,
+     "ets": 9
+    },
+    "6": {
+     "closed_port": 20,
+     "ballast_habit": 4,
+     "ets": 6
+    },
+    "7": {
+     "ets": 17
+    }
+   },
+   "top_words": {
+    "1": [
+     "grains",
+     "parana",
+     "paranagua",
+     "santos",
+     "grande",
+     "rio"
+    ],
+    "2": [
+     "delta",
+     "fert",
+     "paranagua",
+     "santos",
+     "jorf",
+     "lasfar"
+    ],
+    "3": [
+     "anatolia",
+     "steel",
+     "iskenderun",
+     "aliaga",
+     "rotterdam",
+     "mersin"
+    ],
+    "4": [
+     "alexandria",
+     "atlas",
+     "flour",
+     "mills",
+     "nile",
+     "onne"
+    ],
+    "5": [
+     "maghreb",
+     "milling",
+     "alexandria",
+     "antwerp",
+     "oran",
+     "algiers"
+    ],
+    "6": [
+     "agro",
+     "cerrado",
+     "alexandria",
+     "grande",
+     "paranagua",
+     "rio"
+    ],
+    "7": [
+     "carboneras",
+     "guinea",
+     "gulf",
+     "tema",
+     "dakar",
+     "apapa"
+    ]
+   },
+   "cluster_of": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    6,
+    3,
+    2,
+    3,
+    5,
+    4,
+    5,
+    5,
+    5,
+    4,
+    4,
+    2,
+    2,
+    4,
+    1,
+    1,
+    1,
+    1,
+    6,
+    1,
+    1,
+    3,
+    3,
+    5,
+    1,
+    3,
+    4,
+    2,
+    1,
+    2,
+    3,
+    1,
+    1,
+    6,
+    4,
+    1,
+    2,
+    4,
+    1,
+    2,
+    3,
+    1,
+    6,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    5,
+    1,
+    4,
+    1,
+    2,
+    7,
+    4,
+    2,
+    1,
+    2,
+    3,
+    3,
+    1,
+    2,
+    3,
+    2,
+    1,
+    1,
+    3,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    5,
+    1,
+    5,
+    1,
+    1,
+    1,
+    3,
+    3,
+    1,
+    5,
+    1,
+    1,
+    1,
+    6,
+    1,
+    1,
+    1,
+    3,
+    4,
+    4,
+    4,
+    6,
+    4,
+    1,
+    6,
+    4,
+    6,
+    4,
+    5,
+    5,
+    4,
+    1,
+    4,
+    5,
+    1,
+    1,
+    6,
+    5,
+    5,
+    6,
+    4,
+    2,
+    6,
+    1,
+    6,
+    6,
+    4,
+    2,
+    1,
+    1,
+    6,
+    1,
+    6,
+    4,
+    4,
+    4,
+    4,
+    6,
+    1,
+    1,
+    1,
+    6,
+    1,
+    1,
+    6,
+    6,
+    1,
+    2,
+    4,
+    2,
+    2,
+    5,
+    4,
+    2,
+    2,
+    3,
+    1,
+    1,
+    2,
+    5,
+    5,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    4,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    5,
+    1,
+    1,
+    3,
+    7,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    4,
+    1,
+    3,
+    1,
+    1,
+    1,
+    6,
+    5,
+    2,
+    4,
+    2,
+    5,
+    6,
+    1,
+    4,
+    1,
+    4,
+    2,
+    3,
+    7,
+    6,
+    7,
+    5,
+    4,
+    3,
+    2,
+    1,
+    5,
+    7,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    7,
+    1,
+    2,
+    1,
+    6,
+    1,
+    6,
+    4,
+    2,
+    4,
+    2,
+    4,
+    7,
+    2,
+    6,
+    4,
+    1,
+    1,
+    4,
+    6,
+    7,
+    4,
+    5,
+    3,
+    7,
+    6,
+    2,
+    4,
+    7,
+    3,
+    2,
+    3,
+    7,
+    6,
+    1,
+    2,
+    7,
+    1,
+    3,
+    6,
+    3,
+    2,
+    7,
+    3,
+    6,
+    1,
+    4,
+    5,
+    1,
+    2,
+    5,
+    2,
+    2,
+    3,
+    3,
+    3,
+    1,
+    1,
+    4,
+    5,
+    2,
+    4,
+    5,
+    1,
+    7,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    3,
+    5,
+    1,
+    2,
+    1,
+    1,
+    4,
+    2,
+    2,
+    3,
+    3,
+    5,
+    1,
+    1,
+    1,
+    5,
+    7,
+    5,
+    1,
+    2,
+    2,
+    2,
+    1,
+    5,
+    3,
+    2,
+    3,
+    1,
+    2,
+    1,
+    4,
+    3,
+    7,
+    2,
+    2,
+    1,
+    3,
+    2,
+    2,
+    5,
+    1,
+    4,
+    7,
+    3,
+    1,
+    2,
+    3
+   ],
+   "purity_sender": 0.242,
+   "chance_sender": 0.241
+  }
+ },
+ "reading": {
+  "Paul": [
+   "REQ-01579",
+   "REQ-01904",
+   "REQ-01873",
+   "REQ-01960",
+   "REQ-01854",
+   "REQ-90520",
+   "REQ-01696",
+   "REQ-01595",
+   "REQ-01798",
+   "REQ-01695"
+  ],
+  "Anton": [
+   "REQ-01508",
+   "REQ-90345",
+   "REQ-01933",
+   "REQ-01536",
+   "REQ-01775",
+   "REQ-01973",
+   "REQ-01572",
+   "REQ-01718",
+   "REQ-90430",
+   "REQ-01820"
+  ]
+ },
+ "figure": "figures/delta_kinds.png"
+}

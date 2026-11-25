@@ -183,6 +183,19 @@ def surprise_copies(cfg: dict) -> int:
     return int(((cfg or {}).get("brain") or {}).get("surprise_copies", 1) or 1)
 
 
+def retrain_delta(cfg: dict) -> bool:
+    """configs `brain.retrain_delta` (default false): V4b trains each week only on the delta: the week's overrules,
+    a few accepted emails of the same customer, and replay from the history delta (argo.models.system_v4b_delta)."""
+    return bool(((cfg or {}).get("brain") or {}).get("retrain_delta", False))
+
+
+def delta_contrast(cfg: dict) -> int:
+    """configs `brain.delta_contrast` (default 1): with retrain_delta, at most this many accepted emails of the same
+    customer and week per overrule. 0 means no contrast."""
+    value = ((cfg or {}).get("brain") or {}).get("delta_contrast", 1)
+    return max(0, int(1 if value is None else value))
+
+
 def work_subdir(cfg: dict) -> str:
     """configs `brain.work_subdir` (default ""): a sub folder for the retrain work dirs of V4b and V4c, so runs on
     different worlds do not share (and overwrite) week adapters and moves.jsonl. Empty keeps the old folders."""
@@ -231,12 +244,17 @@ def make_brain_system(name: str, cfg: dict, model: str | None = None, ranker=Non
     if name == "V2":
         return V2System(ranker=ranker, model=model, adapter=adapter, rank_column=rank)
     replay = name == "V4b-replay"
-    return V4bSystem(ranker=ranker, model=model, adapter=adapter, replay=replay, rank_column=rank,
-                     work_dir=REPO / "runs" / "brain" / work_subdir(cfg) / name.lower(), retrain_every=brain.get("retrain_every_weeks", 1),
-                     replay_per_new=brain.get("replay_per_new", 2), seed=cfg["seeds"]["replay"],
-                     settings=LoraSettings.from_config(brain, model=model,
-                                                     learning_rate=brain.get("retrain_learning_rate", 2e-5)),
-                     epochs=brain.get("retrain_epochs", 1.0), surprise_copies=surprise_copies(cfg))  # fmt: skip
+    cls, extra = V4bSystem, {}
+    if retrain_delta(cfg):  # docs/plans/delta-plan.md step 4: weekly retraining on the delta only, same system name
+        from argo.models.system_v4b_delta import V4bDeltaSystem
+
+        cls, extra = V4bDeltaSystem, {"delta_contrast": delta_contrast(cfg)}
+    return cls(ranker=ranker, model=model, adapter=adapter, replay=replay, rank_column=rank,
+               work_dir=REPO / "runs" / "brain" / work_subdir(cfg) / name.lower(), retrain_every=brain.get("retrain_every_weeks", 1),
+               replay_per_new=brain.get("replay_per_new", 2), seed=cfg["seeds"]["replay"],
+               settings=LoraSettings.from_config(brain, model=model,
+                                                 learning_rate=brain.get("retrain_learning_rate", 2e-5)),
+               epochs=brain.get("retrain_epochs", 1.0), surprise_copies=surprise_copies(cfg), **extra)  # fmt: skip
 
 
 def make_v4c_system(name: str, cfg: dict, model: str | None = None, ranker=None, **kw):

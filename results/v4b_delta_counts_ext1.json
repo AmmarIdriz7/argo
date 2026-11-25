@@ -1,0 +1,99 @@
+{
+ "config": "/Users/ammaridriz/argo-brain2/configs/ext_v4b_delta.yaml",
+ "log": "/Users/ammaridriz/argo-brain2/runs/ext1-b3-full/log.jsonl",
+ "system": "V4b-replay",
+ "class": "V4bDeltaSystem",
+ "weeks": [
+  {
+   "week": 1,
+   "examples": 36,
+   "overrules": 9,
+   "surprise_copies": 0,
+   "contrast": 3,
+   "new": 12,
+   "replay": 24,
+   "replay_pool": 136
+  },
+  {
+   "week": 2,
+   "examples": 48,
+   "overrules": 10,
+   "surprise_copies": 0,
+   "contrast": 6,
+   "new": 16,
+   "replay": 32,
+   "replay_pool": 136
+  },
+  {
+   "week": 3,
+   "examples": 36,
+   "overrules": 9,
+   "surprise_copies": 0,
+   "contrast": 3,
+   "new": 12,
+   "replay": 24,
+   "replay_pool": 136
+  },
+  {
+   "week": 4,
+   "examples": 81,
+   "overrules": 23,
+   "surprise_copies": 0,
+   "contrast": 4,
+   "new": 27,
+   "replay": 54,
+   "replay_pool": 136
+  },
+  {
+   "week": 5,
+   "examples": 54,
+   "overrules": 12,
+   "surprise_copies": 0,
+   "contrast": 6,
+   "new": 18,
+   "replay": 36,
+   "replay_pool": 136
+  },
+  {
+   "week": 6,
+   "examples": 18,
+   "overrules": 6,
+   "surprise_copies": 0,
+   "contrast": 0,
+   "new": 6,
+   "replay": 12,
+   "replay_pool": 136
+  },
+  {
+   "week": 7,
+   "examples": 63,
+   "overrules": 16,
+   "surprise_copies": 0,
+   "contrast": 5,
+   "new": 21,
+   "replay": 42,
+   "replay_pool": 136
+  },
+  {
+   "week": 8,
+   "examples": 60,
+   "overrules": 15,
+   "surprise_copies": 0,
+   "contrast": 5,
+   "new": 20,
+   "replay": 40,
+   "replay_pool": 136
+  }
+ ],
+ "total_examples": 396,
+ "time": {
+  "reference_run": "runs/ext1-v4b-replay-s10-full",
+  "reference_minutes": 54.2,
+  "reference_training_minutes": 40.9,
+  "reference_answering_minutes": 13.4,
+  "seconds_per_example": 0.71,
+  "reload_seconds_per_week": 0.6,
+  "training_minutes": 4.8,
+  "estimated_minutes": 18.1
+ }
+}
