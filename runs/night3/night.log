@@ -1,0 +1,12 @@
+25 Nov 00:19:08 === night start. free memory 5.5 GB, need 5.0.  -InternalBattery-0 (id=22610019)	7%; charging; 4:08 remaining present
+25 Nov 00:19:08 start ext1-v2-n6b-full
+25 Nov 00:36:26 end ext1-v2-n6b-full: exit 0, 17 min
+25 Nov 00:36:26 start ext1-v2-t8-full
+25 Nov 00:52:57 end ext1-v2-t8-full: exit 0, 16 min
+25 Nov 00:52:57 === night end
+25 Nov 00:55:19 === night start. free memory 6.2 GB, need 5.0.  -InternalBattery-0 (id=22610019)	8%; charging; 6:58 remaining present
+25 Nov 00:55:19 skip ext1-v2-n6b-full: done (runs/ext1-v2-n6b-full/done.json)
+25 Nov 00:55:19 skip ext1-v2-t8-full: done (runs/ext1-v2-t8-full/done.json)
+25 Nov 00:55:19 start ext1-hand-a-r-full
+25 Nov 01:12:13 night stopped by Claude at Ammar's request (he needs the laptop); the running ext1-hand-a-r-full is left to finish, nothing new starts
+25 Nov 01:13:29 end ext1-hand-a-r-full: exit 0 (finished after the stop). === night end (stopped early)

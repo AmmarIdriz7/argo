@@ -4,6 +4,34 @@ Branch `d/overnight-3b`. Written 25 Nov, 01:00. It acts on `docs/plans/delta-pla
 professor's feedback (`docs/tuesday/professor-feedback.md`). Ammar said go and asked Claude to start the night
 itself (decision Q1 in `docs/DECISIONS.md`). Claude started part 1 at 00:19 and part 2 at about 01:05.
 
+## What happened (stopped early, 01:13)
+
+Ammar needed the laptop, so Claude stopped the night at 01:12, after step 1 and the first run of step 2. The run
+that was going finished at 01:13; nothing else started. Morning table: `runs/night3/report.txt`. Delta and safe
+score of every run: `results/delta_scores_ext1.md`.
+
+| Run | Stream all | Stream delta (n = 100) | Stream safe (n = 231) | After a change, all | After a change, delta (n = 243) |
+|---|---:|---:|---:|---:|---:|
+| Calculator | 69.8 | 0 | 100 | 59.5 | 0 |
+| Trained model (try 5) | 69.5 | 1 | 99.1 | 59.5 | 0.8 |
+| Try 6b, no notes | 66.2 | 3 | 93.5 | 56.3 | 4.9 |
+| Try 8, no notes | 71.3 | 6 | 99.6 | 58.2 | 0.4 |
+| **Hand notes (a) + try 5** | **76.1** | **24** | **98.7** | **63.3** | **12.8** |
+
+- **The hand notes help.** Against the trained model on the same emails: delta +23 points on the stream (range +15
+  to +32) and +11.9 just after a change (+7.8 to +16.0). The safe emails stay almost the same: −0.4 (−1.3 to 0)
+  and −1.7 (−3.1 to −0.6). On all test emails it is 76.1, the calculator 69.8.
+- **Which rules it uses** (stream, right / n): Parana 13/28, the named-ship refusal 4/7, ballast 3/9. But the closed
+  port 2/20, the blocked customer 0/14 and the age limit 2/20. Most of those need the answer "no ship", so the model
+  follows a note that says "take another ship" much more often than a note that says "decline".
+- Guesses (`docs/writeup/PREDICTIONS_NIGHT3.md`): the hand-notes run did better than my range on the stream (76.1
+  against 70 to 74; delta 24 against 5 to 20) and inside it just after a change. Part 1 landed inside the ranges,
+  except try 8 on the stream (71.3, just above 66 to 71).
+- **Not run:** steps 2b to 7 (shape (b), T1 and T2, try 6b and try 8 with notes, both together, weekly retraining
+  on the delta). Start them again with `bash scripts/night3.sh`: finished steps are skipped.
+- The helpers that were building the delta list (step 1), the weekly retraining on the delta and the exam world
+  (step 0) were stopped. What they wrote is on branch `wip/night-25nov-unreviewed`, not reviewed.
+
 ## The goal
 
 Get a first answer to her two main questions, on the look world ext-1, by the morning:

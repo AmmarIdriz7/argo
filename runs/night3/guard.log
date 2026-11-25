@@ -1,0 +1,6 @@
+{"time": "2026-11-25T00:19:08", "event": "start", "name": "ext1-v2-n6b-full", "cmd": ["env", "PYTHONPATH=src", "HF_HUB_OFFLINE=1", ".venv/bin/python", "scripts/run.py", "--system", "V2", "--tier", "full", "--run-id", "ext1-v2-n6b-full", "--config", "configs/ext_v2_n6b.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-25T00:36:26", "event": "end", "name": "ext1-v2-n6b-full", "reason": null, "exit": 0, "peak_gb": 3.99}
+{"time": "2026-11-25T00:36:26", "event": "start", "name": "ext1-v2-t8-full", "cmd": ["env", "PYTHONPATH=src", "HF_HUB_OFFLINE=1", ".venv/bin/python", "scripts/run.py", "--system", "V2", "--tier", "full", "--run-id", "ext1-v2-t8-full", "--config", "configs/ext_v2_t8.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-25T00:52:57", "event": "end", "name": "ext1-v2-t8-full", "reason": null, "exit": 0, "peak_gb": 4.01}
+{"time": "2026-11-25T00:55:19", "event": "start", "name": "ext1-hand-a-r-full", "cmd": ["env", "PYTHONPATH=src", "HF_HUB_OFFLINE=1", ".venv/bin/python", "scripts/run.py", "--system", "V3-hand", "--tier", "full", "--run-id", "ext1-hand-a-r-full", "--config", "configs/ext_hand_a_r.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-25T01:13:16", "event": "end", "name": "ext1-hand-a-r-full", "reason": null, "exit": 0, "peak_gb": 4.03}
