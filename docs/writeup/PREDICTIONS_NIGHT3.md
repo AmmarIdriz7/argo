@@ -118,3 +118,22 @@ there and I have not looked at its emails. One run, no model, no changes to the 
 | Run | Stream all | Stream delta (per 100) | Stream safe | After a change, all | After a change, delta (per 100) | Why |
 |---|---|---|---|---|---|---|
 | `seed2-v4a-rules-calc-full`: learned rules, no model | 95 to 99 | 85 to 96 | 98 to 100 | 85 to 91 | 68 to 78 | The same rules, so the same learner should find them: Parana after 2 corrections, the named ship after 1, ballast from history. EU carbon stays 0. A wrong rule in a new world could cost a few safe emails. |
+
+## Part 7. The model on top of the learned rules (written 2026-11-27 11:44:53 PST)
+
+What I knew when I wrote this: everything of parts 1 to 6. Without a model, `V4a-rules` got 98.5 / 95 / 100 on the
+stream and 90.0 just after a change (183 of 243 delta emails), and the hand notes in code got the same. Now a model
+ranks the cleaned table and reads the notes code cannot check (news, the EU carbon memo, corrections). Try 5 alone
+takes line A on 99 of 100 safe emails; with hand notes in its prompt it kept safe at 98.7. Try 8 says "no ship"
+often when it reads a note: with the old notebook it broke 70 of 231 safe emails, with 5 hand notes 25. The same
+brain as the old filter run (try 4) kept every delta email code had fixed and broke 21 safe emails. The guesses of
+part 4 for the two `ext1-handfilter-a-*` runs stay as they are (they were written before I knew code alone gets
+98.5). I have not run any of the four.
+
+| Run | Stream all | Stream delta | Stream safe | After a change, all | After a change, delta | Why |
+|---|---|---|---|---|---|---|
+| `ext1-v4a-rules-r-full`: learned rules + try 5 | 94 to 98.5 | 88 to 95 | 96 to 100 | 86 to 90.5 | 66 to 77 | Try 5 takes line A of the cleaned table almost always, so it keeps what code fixed. It may break 0 to 9 safe emails when a note it reads pulls it away. It does not do the EU carbon cost. |
+| `ext1-v4a-rules-t8-full`: learned rules + try 8 | 80 to 95 | 80 to 94 | 78 to 97 | 72 to 88 | 60 to 76 | Try 8 follows notes too far. Fewer notes reach it now (code hides the ones it checked), so it should break fewer safe emails than before, but the EU carbon memo is still shown. |
+
+If try 5 lands near the run without a model, the model costs nothing and can stay as the ranker. If it is clearly
+lower, the paper says the model is the part that breaks answers.
