@@ -1,0 +1,2 @@
+[V3-hand] notebook adapter runs/brain2/try6b/best
+{"run_id": "ext1-hand-c-n6b-full", "finished": "2026-11-27T11:32:10+00:00", "seconds": 756.2, "quick_top1": {"change@end": {"n": 500, "right": 309, "pct": 61.8}, "change@own": {"n": 600, "right": 354, "pct": 59.0}, "retention@0": {"n": 98, "right": 83, "pct": 84.7}, "stream": {"n": 331, "right": 238, "pct": 71.9}, "weekly": {"n": 189, "right": 132, "pct": 69.8}}, "scores": "metrics.score_run ok"}

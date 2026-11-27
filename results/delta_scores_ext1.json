@@ -1861,6 +1861,292 @@
     }
    }
   },
+  "ext1-hand-c-n6b-full": {
+   "system": "V3-hand",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 331,
+      "right": 238,
+      "pct": 71.9,
+      "range": [
+       67.1,
+       76.4
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 100,
+      "right": 46,
+      "pct": 46.0,
+      "range": [
+       36.0,
+       56.0
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 231,
+      "right": 192,
+      "pct": 83.1,
+      "range": [
+       77.9,
+       87.4
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 100,
+       "diff": 45.0,
+       "range": [
+        34.0,
+        55.0
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 231,
+       "diff": -16.0,
+       "range": [
+        -21.2,
+        -11.3
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 354,
+      "pct": 59.0,
+      "range": [
+       55.2,
+       63.0
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 243,
+      "right": 76,
+      "pct": 31.3,
+      "range": [
+       25.5,
+       37.0
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 357,
+      "right": 278,
+      "pct": 77.9,
+      "range": [
+       73.7,
+       82.1
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 243,
+       "diff": 30.5,
+       "range": [
+        24.7,
+        36.2
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 357,
+       "diff": -21.6,
+       "range": [
+        -26.1,
+        -17.4
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 14,
+     "n": 28
+    },
+    "age limit": {
+     "right": 9,
+     "n": 20
+    },
+    "closed port": {
+     "right": 3,
+     "n": 20
+    },
+    "blocked customer": {
+     "right": 9,
+     "n": 14
+    },
+    "ballast habit": {
+     "right": 4,
+     "n": 9
+    },
+    "named-ship refusal": {
+     "right": 7,
+     "n": 7
+    },
+    "EU carbon cost": {
+     "right": 0,
+     "n": 2
+    }
+   }
+  },
+  "ext1-hand-c-t8-full": {
+   "system": "V3-hand",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 331,
+      "right": 254,
+      "pct": 76.7,
+      "range": [
+       71.9,
+       81.0
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 100,
+      "right": 48,
+      "pct": 48.0,
+      "range": [
+       38.0,
+       58.0
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 231,
+      "right": 206,
+      "pct": 89.2,
+      "range": [
+       84.8,
+       92.6
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 100,
+       "diff": 47.0,
+       "range": [
+        37.0,
+        57.0
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 231,
+       "diff": -10.0,
+       "range": [
+        -14.3,
+        -6.1
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 406,
+      "pct": 67.7,
+      "range": [
+       64.0,
+       71.5
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 243,
+      "right": 118,
+      "pct": 48.6,
+      "range": [
+       42.4,
+       54.7
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 357,
+      "right": 288,
+      "pct": 80.7,
+      "range": [
+       76.8,
+       84.6
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 243,
+       "diff": 47.7,
+       "range": [
+        42.0,
+        53.9
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 357,
+       "diff": -18.8,
+       "range": [
+        -22.7,
+        -14.8
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 8,
+     "n": 28
+    },
+    "age limit": {
+     "right": 0,
+     "n": 20
+    },
+    "closed port": {
+     "right": 20,
+     "n": 20
+    },
+    "blocked customer": {
+     "right": 14,
+     "n": 14
+    },
+    "ballast habit": {
+     "right": 6,
+     "n": 9
+    },
+    "named-ship refusal": {
+     "right": 0,
+     "n": 7
+    },
+    "EU carbon cost": {
+     "right": 0,
+     "n": 2
+    }
+   }
+  },
   "ext1-v1-full": {
    "system": "V1",
    "groups": {

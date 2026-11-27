@@ -1,0 +1,33 @@
+{
+ "run_id": "ext1-hand-c-t8-full",
+ "finished": "2026-11-27T11:45:10+00:00",
+ "seconds": 779.6,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 320,
+   "pct": 64.0
+  },
+  "change@own": {
+   "n": 600,
+   "right": 406,
+   "pct": 67.7
+  },
+  "retention@0": {
+   "n": 98,
+   "right": 93,
+   "pct": 94.9
+  },
+  "stream": {
+   "n": 331,
+   "right": 254,
+   "pct": 76.7
+  },
+  "weekly": {
+   "n": 189,
+   "right": 153,
+   "pct": 81.0
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

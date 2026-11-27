@@ -1,14 +1,16 @@
-# Tonight (24 to 25 Nov): first night on the delta
+# The first night on the delta (24 to 25 Nov, finished 26 to 27 Nov)
 
 Branch `d/overnight-3b`. Written 25 Nov, 01:00. It acts on `docs/plans/delta-plan.md`, which acts on the
 professor's feedback (`docs/tuesday/professor-feedback.md`). Ammar said go and asked Claude to start the night
 itself (decision Q1 in `docs/DECISIONS.md`). Claude started part 1 at 00:19 and part 2 at about 01:05.
 
-## What happened (stopped early, 01:13)
+## What happened
 
-Ammar needed the laptop, so Claude stopped the night at 01:12, after step 1 and the first run of step 2. The run
-that was going finished at 01:13; nothing else started. Morning table: `runs/night3/report.txt`. Delta and safe
-score of every run: `results/delta_scores_ext1.md`.
+The night ran in two parts. On 25 Nov Ammar needed the laptop at 01:12, so only step 1 and the first run of step 2
+ran. On 27 Nov from 00:54 to 03:15 steps 2b to 6 ran. Step 7 was skipped: the weekly retraining on the delta is not
+built on this branch. Then Claude added step 8 (03:19 to 03:45), a test chosen after looking at the night's numbers,
+with its guesses committed first. Morning table: `runs/night3/report.txt`. Delta and safe score of every run, also
+by rule: `results/delta_scores_ext1.md`.
 
 | Run | Stream all | Stream delta (n = 100) | Stream safe (n = 231) | After a change, all | After a change, delta (n = 243) |
 |---|---:|---:|---:|---:|---:|
@@ -16,21 +18,58 @@ score of every run: `results/delta_scores_ext1.md`.
 | Trained model (try 5) | 69.5 | 1 | 99.1 | 59.5 | 0.8 |
 | Try 6b, no notes | 66.2 | 3 | 93.5 | 56.3 | 4.9 |
 | Try 8, no notes | 71.3 | 6 | 99.6 | 58.2 | 0.4 |
-| **Hand notes (a) + try 5** | **76.1** | **24** | **98.7** | **63.3** | **12.8** |
+| Hand notes (a) + try 5 | 76.1 | 24 | 98.7 | 63.3 | 12.8 |
+| Hand notes (b) + try 5 | 74.3 | 20 | 97.8 | 61.3 | 8.6 |
+| Hand notes (a) + try 6b | 36.9 | 61 | 26.4 | 27.7 | 58.0 |
+| Hand notes (b) + try 6b | 52.3 | 47 | 54.5 | 39.8 | 39.9 |
+| Hand notes (a) + try 8 | 51.4 | 44 | 54.5 | 35.8 | 44.4 |
+| Hand notes (b) + try 8 | 63.4 | 20 | 82.3 | 49.7 | 17.7 |
+| Hand notes (c) + try 6b (step 8) | 71.9 | 46 | 83.1 | 59.0 | 31.3 |
+| **Hand notes (c) + try 8 (step 8)** | **76.7** | **48** | **89.2** | **67.7** | **48.6** |
+| T1 (1 delta to 1 normal), no notes | 50.8 | 5 | 70.6 | 41.3 | 11.1 |
+| T2 (delta only), no notes | 33.2 | 56 | 23.4 | 24.3 | 60.1 |
+| Hand notes (a) + T1 (step 6) | 53.2 | 13 | 70.6 | 44.8 | 14.0 |
+| Limit: every written rule known (B4) | 87.0 | 57 | 100 | 87.2 | 68.7 |
 
-- **The hand notes help.** Against the trained model on the same emails: delta +23 points on the stream (range +15
-  to +32) and +11.9 just after a change (+7.8 to +16.0). The safe emails stay almost the same: −0.4 (−1.3 to 0)
-  and −1.7 (−3.1 to −0.6). On all test emails it is 76.1, the calculator 69.8.
-- **Which rules it uses** (stream, right / n): Parana 13/28, the named-ship refusal 4/7, ballast 3/9. But the closed
-  port 2/20, the blocked customer 0/14 and the age limit 2/20. Most of those need the answer "no ship", so the model
-  follows a note that says "take another ship" much more often than a note that says "decline".
-- Guesses (`docs/writeup/PREDICTIONS_NIGHT3.md`): the hand-notes run did better than my range on the stream (76.1
-  against 70 to 74; delta 24 against 5 to 20) and inside it just after a change. Part 1 landed inside the ranges,
-  except try 8 on the stream (71.3, just above 66 to 71).
-- **Not run:** steps 2b to 7 (shape (b), T1 and T2, try 6b and try 8 with notes, both together, weekly retraining
-  on the delta). Start them again with `bash scripts/night3.sh`: finished steps are skipped.
-- The helpers that were building the delta list (step 1), the weekly retraining on the delta and the exam world
-  (step 0) were stopped. What they wrote is on branch `wip/night-25nov-unreviewed`, not reviewed.
+Shape (c) is shape (a) without its two wide notes (`configs/notes/look_claude_c.yaml`, see point 2).
+
+### What we learned
+
+1. **The model can use rules if the notebook holds good ones, but only partly.** Hand notes (a) + try 5 lift the
+   delta from 1 to 24 of 100 and keep the safe emails (98.7). Hand notes (c) + try 8 get 48 of 100, but lose 10
+   points on the safe emails (89.2). On all test emails the two are the same: +0.6 points (range −4.8 to +5.7).
+   Just after a change (c) + try 8 is 4.3 points higher (range −0.2 to +8.8): probably better, not sure yet.
+2. **A brain that follows notes cannot check the condition inside a note.** The ballast note ("no ship with more
+   than 4,500 nm ballast") has no scope, so it is on 250 of the 331 stream emails. Try 6b and try 8 then decline
+   good ships: hand notes (a) + try 6b answered "no ship" on 161 of its 170 wrong safe emails, each time with the
+   ballast note in the prompt. Without the two wide notes (ballast, EU carbon cost: shape (c)) the safe score went
+   from 26.4 to 83.1 (try 6b) and from 54.5 to 89.2 (try 8). So a rule that needs a number from the table belongs in
+   code (a filter, like the V4a-filter extra), and the notes stay narrow.
+3. **Try 8 hears "decline" in every note.** 22 of its 25 wrong safe emails with notes (c) are Maghreb Milling
+   emails: the note says "not Elbe Trader, take the next ship", and try 8 says "no ship". Try 5 is the opposite: it
+   follows "take another ship" (Parana 13 of 28) but almost never "decline" (blocked customer 0 of 14, closed port 2
+   of 20). Try 8 gets blocked customer 14 of 14 and closed port 20 of 20.
+4. **Training on more delta emails did not help.** T1 gets 79.8 on old emails (bar 87.1, try 5 89.1) and 50.8 on the
+   test weeks. T2 learned to decline: 0 of 140 safe on old emails, 23.4 safe on the test weeks. Both learned "line A
+   is often wrong", but not when. Without the reason in the prompt (the news, the memo, a note), a delta email looks
+   like any other email, so more copies of the same 136 delta emails cannot fix it. The next training needs the
+   reason in the prompt: T3 of the delta plan (training with notes that do and do not apply), with more such
+   examples from the generator (step 5). T1 and T2 stay on this laptop (`runs/brain2/t1/best`, `t2/best`), not in git.
+5. **Guesses** (`docs/writeup/PREDICTIONS_NIGHT3.md`): part 2 was too hopeful about the safe emails. Every run with
+   try 6b, try 8, T1 or T2 came in below my range on all and safe emails; I did not expect one note with no scope to
+   make them decline almost everywhere. T1 and T2 were also below on old emails (79.8 and 37.4 against 84 to 89 and
+   70 to 88). Hand notes (b) + try 5 landed inside on all test emails and just below just after a change. Part 3 (step 8): 8 of the 10 numbers
+   inside the ranges; try 6b just after a change was below (59.0 against 60 to 72; delta 31.3 against 45 to 60).
+
+### What next
+
+- Build the exam world (step 0 of the delta plan). Every point above was found on the look world, so it counts only
+  once it holds there.
+- Ballast and EU carbon cost as code (a filter), together with notes (c) and try 8.
+- Teach "not this ship, take the next" apart from "decline": T3.
+- Paul and Anton's own hand notes, in `configs/notes/`, with the same runs.
+- The helpers' work of 25 Nov (the delta list, the weekly retraining on the delta) is still on branch
+  `wip/night-25nov-unreviewed`, not reviewed.
 
 ## The goal
 
@@ -89,10 +128,11 @@ touched. A step that is done is skipped when the night is started again.
 | 4 | Hand notes (a) and (b) with try 6b and with try 8 | 70 min | `ext1-hand-{a,b}-{n6b,t8}-full` |
 | 5 | T1 and T2 on the test weeks, no notes | 35 min | `ext1-v2-t1-full`, `ext1-v2-t2-full` |
 | 6 | Both together: the better of T1 and T2 with the better note shape | 17 min | `ext1-hand-<a or b>-<t1 or t2>-full` |
-| 7 | Weekly retraining on the delta, only if it is built and committed in time | 55 min | `ext1-v4b-delta-full` |
+| 7 | Weekly retraining on the delta, only if it is built and committed in time (skipped: not built here) | 55 min | `ext1-v4b-delta-full` |
+| 8 | Added 27 Nov after the night: hand notes (c) with try 6b and with try 8 | 26 min | `ext1-hand-c-{n6b,t8}-full` |
 | | The morning table (no model) | 1 min | `runs/night3/report.txt` |
 
-About 5 hours. Watch it: `tail -f runs/night3/night.log`.
+It took about 3.5 hours. Watch it: `tail -f runs/night3/night.log`.
 
 ## Rules we keep
 
