@@ -18,7 +18,10 @@ What is taken out again: when the operator takes a ship that a note speaks again
 said "no ship"), that note is retired. So a wrong rule costs one email, and a rule that ended is dropped.
 
 Before the model is asked, code applies every note it can check (argo.models.system_filter with the ballast limit
-and whole ship names), and those notes are not shown to the model. The model ranks what is left.
+and whole ship names), and those notes are not shown to the model. The model ranks what is left. What code has
+dealt with stays out of the prompt on every email: a rule about another customer, news about a port that is not on
+this voyage, and the example and the correction of the emails a learned rule came from (27 Nov: before, the rule
+"Maghreb Milling: do not offer Elbe Trader" stood in the prompt of 596 emails of other customers).
 
 Behind the wall: public types only.
 """
@@ -102,3 +105,13 @@ class RulesSystem(FilterMixin, V4aSystem):
                 e = self.notebook.add("rule", text, f"learned-{key.replace('|', '-').replace(' ', '_')}", at)
                 self.keeper.record("add", e, at)
                 self._learned[key] = (r.text, e.id)
+            self.replace_notes(r, at)
+
+    def replace_notes(self, r: Rule, at: datetime) -> None:
+        """The notes V4a filed from the emails behind a learned rule (the example, the correction) say what the
+        rule says, and code applies the rule. They are retired, so the model does not read them on other emails.
+        They stay retired if the rule is taken back later."""
+        behind = set(r.support)
+        for e in self.notebook.active(at):
+            if e.source in behind and e.type in ("example", "rule"):
+                self.keeper.record("retire", self.notebook.retire(e.id), at)

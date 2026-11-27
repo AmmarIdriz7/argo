@@ -137,3 +137,13 @@ part 4 for the two `ext1-handfilter-a-*` runs stay as they are (they were writte
 
 If try 5 lands near the run without a model, the model costs nothing and can stay as the ranker. If it is clearly
 lower, the paper says the model is the part that breaks answers.
+
+**Change to the code after this guess and before any of the four runs** (written 2026-11-27 11:56:17 PST). I
+looked at which notes reach the model in the run without a model. The learned rule "Maghreb Milling: do not offer
+Elbe Trader" was in the prompt of 596 emails of other customers, the Delta Fert memo in 801, the Parana rule in 399.
+Code had dealt with all three. Now a note code can read stays out of the prompt on every email: a rule about another
+customer, news about a port that is not on this voyage, and the example and the correction of the emails behind a
+learned rule. Checked without a model: all 1,718 answers are the same as before, and 3,089 notebook lines reach the
+prompt where 5,546 did. The model still reads the EU carbon memo, the two notes about the new ships, and port news
+of its own voyage. The ranges above stay. With fewer notes that say "do not", I expect try 8 in the upper half of
+its ranges.

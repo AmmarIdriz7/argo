@@ -136,23 +136,30 @@ def named(text: str, name: str) -> bool:
                                     re.I) is not None  # fmt: skip
 
 
-def find_filters(entries: list[Entry], request: Request, ballast: bool = False,
-                 full_ship_names: bool = False) -> Filters:  # fmt: skip
+def find_filters(entries: list[Entry], request: Request, ballast: bool = False, full_ship_names: bool = False,
+                 known_customers=(), known_ports=()) -> Filters:  # fmt: skip
     """Filters for one request from the active notebook entries (generic keyword rules, public text only).
-    ballast, full_ship_names: the two rules that are off by default (module docstring)."""
+    ballast, full_ship_names: the two rules that are off by default (module docstring).
+    known_customers, known_ports: names the system has seen in its emails. With them, a rule code can read that is
+    about another customer, and news that a port closed or reopened when the port is not on this voyage, count as
+    checked too: code has decided that the note does not apply to this email, so the model does not have to read
+    it (FilterMixin.hide_checked). They never change which ships are removed."""
     f = Filters()
     c = request.cargo
     ports = [c.load_port, *c.discharge_ports]
     year = request.received_at.year
+    others = [name for name in known_customers if name and name != request.customer]
     for e in entries:
         if e.type == "example":
             continue
         text, full = body(e), " ".join(e.text.split())
         for_customer = word_in(request.customer, full)
         # A port is closed (and the same entry does not say it reopened).
-        if has(text, CLOSE_WORDS) and not has(text, OPEN_WORDS):
-            if any(word_in(p, text) or word_in(request.port_names.get(p, ""), text) for p in ports):
-                f.decline("port_closed", e)
+        here = any(word_in(p, text) or word_in(request.port_names.get(p, ""), text) for p in ports)
+        if has(text, CLOSE_WORDS) and not has(text, OPEN_WORDS) and here:
+            f.decline("port_closed", e)
+        elif (has(text, CLOSE_WORDS) or has(text, OPEN_WORDS)) and not here and any(word_in(p, text) for p in known_ports):
+            f.check(e)  # news that a port we know closed or reopened, and the port is not on this voyage
         # The customer is blocked.
         if for_customer and has(full, BLOCK_WORDS):
             f.decline("customer_blocked", e)
@@ -169,6 +176,11 @@ def find_filters(entries: list[Entry], request: Request, ballast: bool = False,
                 if q.ballast_nm > limit_nm:
                     f.remove(q, "ballast_limit", e)
         if not for_customer:
+            if any(word_in(name, full) for name in others) and (
+                has(full, BLOCK_WORDS) or SCRUBBER_NO.search(text) or max_age(text) is not None
+                or (full_ship_names and NOT_NAME.search(text))
+            ):  # fmt: skip
+                f.check(e)  # a rule about another customer: it does not apply to this email
             continue
         # The customer refuses a kind of ship.
         if SCRUBBER_NO.search(text):
@@ -209,6 +221,8 @@ class FilterMixin:
     def _filter_init(self) -> None:
         self.filter_counts: Counter = Counter()
         self._filter_notes: list[dict] = []
+        self.seen_customers: set[str] = set()  # names from the emails so far (hide_checked: find_filters)
+        self.seen_ports: set[str] = set()
 
     def filter_entries(self, request: Request) -> list[Entry]:
         """The entries that can become filters for this request: every active one."""
@@ -219,7 +233,12 @@ class FilterMixin:
         return self.keeper.fit(small, self.handbook, self.count_tokens())
 
     def filters_for(self, request: Request) -> Filters:
-        return find_filters(self.filter_entries(request), request, **self.filter_options)
+        if not self.hide_checked:
+            return find_filters(self.filter_entries(request), request, **self.filter_options)
+        self.seen_customers.add(request.customer)
+        self.seen_ports.update(name for name in request.port_names.values() if name)
+        return find_filters(self.filter_entries(request), request, **self.filter_options,
+                            known_customers=self.seen_customers, known_ports=self.seen_ports)  # fmt: skip
 
     def decide(self, request: Request) -> Decision:
         f = self.filters_for(request)

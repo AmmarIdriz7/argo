@@ -192,13 +192,21 @@ def test_it_learns_a_rule_from_two_corrections_writes_it_as_a_note_and_code_appl
     s = started()
     assert answer(s, req(1), "AB-22", "No. Take Vasa Trader.") == "AB-21"
     assert answer(s, req(2), "AB-22", "No. Take Vasa Trader.") == "AB-21"
-    ev = [e for e in s.notebook_events() if e["entry"]["source"].startswith("learned")]
+    events = s.notebook_events()
+    ev = [e for e in events if e["entry"]["source"].startswith("learned")]
     assert [(e["op"], e["entry"]["type"]) for e in ev] == [("add", "rule")]
     assert ev[0]["entry"]["text"].startswith("Parana Grains takes no scrubber ships")
     assert "REQ-00001, REQ-00002" in ev[0]["entry"]["text"]
+    # the examples of the two emails behind the rule are retired: the rule says it, and code applies it
+    assert [(e["entry"]["type"], e["entry"]["source"]) for e in events if e["op"] == "retire"] == [
+        ("example", "REQ-00001"), ("example", "REQ-00002")]  # fmt: skip
     assert answer(s, req(3), "AB-22") == "AB-22"  # right now, and no new correction is needed
     assert "scrubber ships" not in s.ranker.prompts[-1]  # a note code has applied is not shown to the model
     assert answer(s, req(4, "Nile Flour"), "AB-21") == "AB-21"  # another customer keeps the scrubber ship
+    # ... and the model does not read Parana's rule on Nile Flour's email: code has checked that it does not apply
+    assert "scrubber ships" not in s.ranker.prompts[-1] and "Parana Grains takes" not in s.ranker.prompts[-1]
+    # the examples of the two emails behind the rule are retired: the rule says it, and code applies it
+    assert "we proposed Norrland Star" not in s.ranker.prompts[-1]
 
 
 def test_the_operator_taking_a_removed_ship_retires_the_learned_note():

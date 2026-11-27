@@ -172,3 +172,31 @@ def test_make_system_builds_v3_hand_filter_from_the_configs(path):
     assert isinstance(s, HandFilterSystem) and s.name == "V3-hand-filter"
     assert s.filter_options == {"ballast": True, "full_ship_names": True}
     assert (REPO / s.adapter_path).exists() and len(s.notes) == 7
+
+
+def test_rules_about_other_customers_and_other_ports_count_as_checked_when_the_names_are_known():
+    """A note code can read is not for the model, also when it does not apply to this email (27 Nov: the learned
+    rule "Maghreb Milling: do not offer Elbe Trader" was in the prompt of 596 emails of other customers)."""
+    r = req(customer="Nile Flour")
+    notes = [rule("Maghreb Milling: do not offer Elbe Trader.", "ship"),
+             rule("Parana Grains takes no scrubber ships: never offer Parana Grains a ship with a scrubber.", "scr"),
+             rule("Memo: Delta Fert: With immediate effect we do not quote Delta Fert cargoes.", "block"),
+             rule("Customer rule: Anatolia Steel only accepts ships of 15 years or younger.", "age"),
+             rule("Alexandria: port closed after a strike.", "closed"),
+             rule("Iskenderun resumes cargo operations at all bulk berths.", "open"),
+             rule("We take no ships older than 25 years.", "general"),
+             rule("Memo: count EU ETS in voyage results.", "carbon")]  # fmt: skip
+    options = {"ballast": True, "full_ship_names": True}
+    assert find_filters(notes, r, **options).checked == []  # no names known: as before, nothing is hidden
+    known = {"known_customers": {"Maghreb Milling", "Parana Grains", "Delta Fert", "Anatolia Steel", "Nile Flour"},
+             "known_ports": {"Alexandria", "Iskenderun", "Rades"}}  # fmt: skip
+    f = find_filters(notes, r, **options, **known)
+    assert f.checked == ["ship", "scr", "block", "age", "closed", "open"]  # not the general rule, not the memo
+    assert not f.fired and not f.removed and not f.no_ship  # checked only: nothing is removed
+    mine = find_filters(notes, req(customer="Maghreb Milling"), **options, **known)
+    assert mine.removed == {"AB-01": ["named_ship"]} and "ship" in mine.checked  # its own customer: applied
+    there = find_filters([rule("Rades: port closed after a strike.", "rades")], r, **options, **known)
+    assert there.no_ship == ["port_closed"]  # a closed port on this voyage still means no ship
+    back = find_filters([rule("Rades reopens to commercial traffic.", "rades")], r, **options, **known)
+    assert back.checked == []  # news about a port of this voyage stays in the prompt
+
