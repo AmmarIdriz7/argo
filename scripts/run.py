@@ -3,6 +3,9 @@
     PYTHONPATH=src .venv/bin/python scripts/run.py --system B3 --tier full --run-id b3-full
     PYTHONPATH=src .venv/bin/python scripts/run.py --system B3 --tier full --run-id ext1-b3-full --config configs/ext.yaml
 
+A sealed world (the exam world ext-seed3, configs/exam.yaml) needs --final: only for a final run, once per system,
+after its guess is committed. Every opening is written to runs/exam_opens.log (argo.sim.course.check_seal).
+
 The config's data section picks the world (Paul's argo-sim/data by default, or data/worlds/<name> of sim-ext); the
 operator is that world's own (argo.sim.operator.OperatorDoor.for_course).
 
@@ -30,7 +33,7 @@ import time  # noqa: E402
 from argo.config import DEFAULT_CONFIG, REPO, load_config  # noqa: E402
 from argo.eval.harness import TIERS, now_iso, play, quick_scores  # noqa: E402
 from argo.eval.systems import SYSTEMS, make_system  # noqa: E402
-from argo.sim.course import Course  # noqa: E402
+from argo.sim.course import FINAL_ENV, Course  # noqa: E402
 from argo.sim.operator import OperatorDoor  # noqa: E402
 
 
@@ -58,7 +61,11 @@ def main() -> int:
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--model", default=None, help="model id for V systems (default: the system's own)")
     ap.add_argument("--config", default=str(DEFAULT_CONFIG))
+    ap.add_argument("--final", action="store_true",
+                    help="open a sealed world (the exam world): only for a final run, after its guess is committed")  # fmt: skip
     a = ap.parse_args()
+    if a.final:
+        os.environ[FINAL_ENV] = "1"
 
     t0 = time.time()  # wall clock (perf_counter stops while macOS suspends the process)
     cfg = load_config(a.config)

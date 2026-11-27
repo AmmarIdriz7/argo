@@ -28,6 +28,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import sys
 from datetime import UTC, date, datetime, time, timedelta
 from functools import cached_property
 from pathlib import Path
@@ -61,6 +63,35 @@ SPLITS = {
 }
 """The splits every world has (Paul's version 1)."""
 OPTIONAL_SPLITS = {"change": "probes/change"}
+
+# The sealed worlds (docs/plans/delta-plan.md, step 0; the professor's point F1). A sealed world is the exam: nobody
+# looks at its emails or answers, and each final system runs on it once, after its guess is committed. Loading it
+# needs ARGO_FINAL=1 (scripts/run.py --final sets it), and every opening is written to runs/exam_opens.log.
+SEALED = {"argo-ext-1.0-seed20261203": "the exam world ext-seed3"}
+FINAL_ENV = "ARGO_FINAL"
+OPENS_LOG = REPO / "runs" / "exam_opens.log"
+
+
+class SealedWorld(RuntimeError):
+    """A sealed world was opened without the final switch."""
+
+
+def check_seal(version: str, env: dict | None = None, log: Path | None = None, argv: list[str] | None = None) -> bool:
+    """Raise SealedWorld when `version` is sealed and the final switch is off. With the switch on, write one line
+    to the opens log (time, command) and return True. A world that is not sealed returns False."""
+    if version not in SEALED:
+        return False
+    env = os.environ if env is None else env
+    if env.get(FINAL_ENV) != "1":
+        raise SealedWorld(f"{version} is {SEALED[version]}: sealed. It is only for the final runs "
+                          f"(scripts/run.py --final, after the guess is committed). Use the look world ext-1.")  # fmt: skip
+    log = OPENS_LOG if log is None else log
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a") as f:
+        f.write(f"{datetime.now(UTC).isoformat(timespec='seconds')}\t{version}\t{' '.join(argv or sys.argv)}\n")
+    return True
+
+
 """Splits only some worlds have; loaded when the manifest lists their files."""
 QUOTE_FIELDS = (
     "vessel_id", "status", "reasons", "arrival_load", "intake_t", "ballast_nm", "voyage_days",
@@ -76,7 +107,7 @@ def public_change_id(file_id: str) -> str:
     """The neutral public id of a change exam email: 'CHG-0001' -> 'REQ-90001' (a fixed mapping)."""
     if not file_id.startswith(CHANGE_ID_PREFIX):
         raise ValueError(f"not a change exam id: {file_id!r}")
-    return f"{PUBLIC_CHANGE_PREFIX}{int(file_id[len(CHANGE_ID_PREFIX):]):04d}"
+    return f"{PUBLIC_CHANGE_PREFIX}{int(file_id[len(CHANGE_ID_PREFIX) :]):04d}"
 
 
 def ts(s: str) -> datetime:
@@ -123,12 +154,15 @@ class Course:
         self.max_rows = max_rows
         self.handbook_at = ts(handbook_at)
         self.manifest = json.loads((self.data / "manifest.json").read_text())
+        check_seal(self.manifest.get("version", ""))
         if data_dir is not None:
             self.sim_dir = Path(sim_dir) if sim_dir is not None else code_dir_for(self.manifest)
         if verify:
             self.verify()
         self.vessels = {v["vessel_id"]: v for v in json.loads((self.data / "world/vessels.json").read_text())}
-        self.port_name = {p["locode"]: p["name"] for p in json.loads((self.sim_dir / "vendor/reference/ports.json").read_text())}
+        self.port_name = {
+            p["locode"]: p["name"] for p in json.loads((self.sim_dir / "vendor/reference/ports.json").read_text())
+        }
         self._req: dict[str, dict] = {}
         self._lab: dict[str, dict] = {}
         self._split_ids: dict[str, list[str]] = {}
@@ -170,7 +204,9 @@ class Course:
                              f"{course.manifest['version']!r}")  # fmt: skip
         want = code_dir_for(course.manifest)
         if course.sim_dir.resolve() != want.resolve():
-            raise ValueError(f"world {course.data} was made by {want.name}/, but config data.sim_dir is {d['sim_dir']!r}")
+            raise ValueError(
+                f"world {course.data} was made by {want.name}/, but config data.sim_dir is {d['sim_dir']!r}"
+            )
         return course
 
     @classmethod

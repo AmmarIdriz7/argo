@@ -159,6 +159,11 @@ The validator rebuilds each world from its manifest options and compares every f
 .venv/bin/python sim-ext/validate_course.py data/worlds/ext-1   # writes validation-report.json next to the data
 ```
 
+The **exam world** `ext-seed3` (same company and rules, new emails; built 27 Nov, validator passed with 181,310
+checks) is made the same way with `--out data/worlds/ext-seed3 --seed 20261203`. It is **sealed**: nobody looks at
+its emails or answers, and loading it fails unless `scripts/run.py --final` is used (`argo.sim.course.SEALED`,
+config `configs/exam.yaml`, test `tests/test_sealed.py`). Every opening is written to `runs/exam_opens.log`.
+
 The output is the same every time (deterministic).
 
 ## Message to Paul

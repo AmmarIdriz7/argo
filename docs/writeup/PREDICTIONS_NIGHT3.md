@@ -89,3 +89,21 @@ the stream and 87.2 / 68.7 just after a change, but it has no Parana rule and no
 
 If the run without a model is near the top of its range, the notebook is the open problem, not the model: the
 rules work once they are in it. The learned notebook with the filter (V4a-filter) got 81.3 / 59 / 90.9.
+
+## Part 5. A notebook that learns rules code can check (V4a-rules) (written 2026-11-27 08:38:00 PST)
+
+What I knew when I wrote this: everything of parts 1 to 4. Hand rules in code without a model got 98.5 / 95 / 100 on
+the stream and 89.8 just after a change. The learned notebook with the old filter and try 5 (`ext1-v4a-filter-r-full`)
+got 81.3 / 59 / 90.9 and 75.3; by rule it misses Parana (1 of 28) and the ballast habit (1 of 9). New system
+`V4a-rules`: Argo's own notebook (news, memos, corrections), plus the handbook sentences and the history as
+evidence, plus a learner that compares the ships the operator refused with the ship he took and writes a rule into
+the notebook after 2 corrections that agree. No hand notes. No model in these runs: the first line of the cleaned
+table (`scripts/no_model_run.py`). I had not run any of it when I wrote this.
+
+| Run | Stream all | Stream delta | Stream safe | After a change, all | After a change, delta | Why |
+|---|---|---|---|---|---|---|
+| `ext1-v4a-filter-calc-full`: old learned notebook + old filter, no model | 80 to 88 | 50 to 65 | 90 to 99 | 72 to 80 | 45 to 58 | As with try 5, without the safe emails the model broke. The old filter takes "not the Trader" as every ship with "Trader" in its name. |
+| `ext1-v4a-rules-calc-full`: learned rules, no model | 88 to 96 | 75 to 92 | 93 to 100 | 78 to 88 | 55 to 75 | Age limit from the handbook, ballast limit and the Maghreb refusal from history, Parana after 2 corrections (so 2 to 6 of 28 missed). A wrong learned rule costs one safe email before a correction removes it. EU carbon stays 0. |
+
+The learner is built and tuned on the look world, so its fair check is a world it never saw. I will run the frozen
+version once on ext-seed2 (not sealed, never used for tuning this system) with its own guess, before the exam world.

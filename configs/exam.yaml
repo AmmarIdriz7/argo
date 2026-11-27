@@ -1,0 +1,8 @@
+# configs/exam.yaml: the SEALED exam world ext-seed3 (docs/plans/delta-plan.md, step 0; professor's point F1).
+# configs/ext_r.yaml with another data section. Nobody looks at this world's emails or answers. A run needs
+# scripts/run.py --final: once per final system, after its guess is committed (argo.sim.course.check_seal).
+# A final system's config says `extends: exam.yaml` and adds its brain settings.
+extends: ext_r.yaml
+data:
+  dir: data/worlds/ext-seed3    # the world folder (git-ignored; rebuild with the command in docs/DATA_EXT.md)
+  version: argo-ext-1.0-seed20261203    # must match data/worlds/ext-seed3/manifest.json "version"
