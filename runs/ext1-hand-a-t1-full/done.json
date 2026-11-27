@@ -1,0 +1,33 @@
+{
+ "run_id": "ext1-hand-a-t1-full",
+ "finished": "2026-11-27T11:15:28+00:00",
+ "seconds": 835.8,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 238,
+   "pct": 47.6
+  },
+  "change@own": {
+   "n": 600,
+   "right": 269,
+   "pct": 44.8
+  },
+  "retention@0": {
+   "n": 98,
+   "right": 78,
+   "pct": 79.6
+  },
+  "stream": {
+   "n": 331,
+   "right": 176,
+   "pct": 53.2
+  },
+  "weekly": {
+   "n": 189,
+   "right": 103,
+   "pct": 54.5
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

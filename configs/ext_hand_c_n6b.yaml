@@ -1,0 +1,6 @@
+# configs/ext_hand_c_n6b.yaml: V3-hand (fixed notebook of hand notes, shape (c), shape (a) without its two wide notes) with try 6b, the brain that follows notes. docs/plans/delta-plan.md, step 2.
+extends: ext_r.yaml
+brain:
+  notebook_adapter: runs/brain2/try6b/best          # try 6b
+  hand_notes: configs/notes/look_claude_c.yaml   # the notes V3-hand shows (src/argo/models/system_hand.py)
+  work_subdir: ext-1-hand-c-n6b

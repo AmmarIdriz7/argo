@@ -110,6 +110,11 @@ if [ -f configs/ext_v4b_delta.yaml ] && git log --oneline -1 -- configs/ext_v4b_
   stream ext1-v4b-delta-full V4b-replay configs/ext_v4b_delta.yaml
 else log "skip ext1-v4b-delta-full: not built or not committed"; fi
 
+# ---- step 8 (added 27 Nov 03:30, after the night): hand notes (c) = shape (a) without its two wide notes (ballast
+# limit: no scope, on 250 of the 331 stream emails; EU carbon cost: 82), with the two brains that follow notes
+stream ext1-hand-c-n6b-full V3-hand configs/ext_hand_c_n6b.yaml
+stream ext1-hand-c-t8-full V3-hand configs/ext_hand_c_t8.yaml
+
 # ---- the morning table (no model)
 $PY scripts/night3_report.py > "$D/report.txt" 2>&1; cat "$D/report.txt" | tee -a "$D/night.log"
 log "=== night end"

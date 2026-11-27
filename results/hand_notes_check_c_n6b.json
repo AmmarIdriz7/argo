@@ -1,0 +1,89 @@
+{
+ "config": "configs/ext_hand_c_n6b.yaml",
+ "notes_file": "configs/notes/look_claude_c.yaml",
+ "world": "argo-ext-1.0",
+ "tokens": "tokenizer of mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "prompt_layout": {},
+ "asked": {
+  "change@end": 500,
+  "change@own": 600,
+  "retention": 61,
+  "stream": 277,
+  "weekly": 167
+ },
+ "asked_total": 1605,
+ "automatic_not_asked": 113,
+ "notebook_add_lines_in_log": 5,
+ "per_note": {
+  "alexandria-closed": {
+   "sees": 83,
+   "in_prompt": 83,
+   "sees_by_split": {
+    "change@own": 50,
+    "stream": 20,
+    "weekly": 13
+   }
+  },
+  "anatolia-age": {
+   "sees": 110,
+   "in_prompt": 110,
+   "sees_by_split": {
+    "change@end": 28,
+    "change@own": 28,
+    "stream": 35,
+    "weekly": 19
+   }
+  },
+  "delta-fert-blocked": {
+   "sees": 123,
+   "in_prompt": 123,
+   "sees_by_split": {
+    "change@end": 50,
+    "change@own": 50,
+    "stream": 14,
+    "weekly": 9
+   }
+  },
+  "parana-no-scrubber": {
+   "sees": 259,
+   "in_prompt": 259,
+   "sees_by_split": {
+    "change@end": 95,
+    "change@own": 101,
+    "stream": 38,
+    "weekly": 25
+   }
+  },
+  "maghreb-elbe-trader": {
+   "sees": 150,
+   "in_prompt": 150,
+   "sees_by_split": {
+    "change@end": 44,
+    "change@own": 60,
+    "stream": 33,
+    "weekly": 13
+   }
+  }
+ },
+ "notes_never_shown": [],
+ "notes_per_prompt": {
+  "0": 900,
+  "1": 685,
+  "2": 20
+ },
+ "prompts_with_notes": 705,
+ "dropped_for_token_budget": {
+  "prompts": 0,
+  "notes": 0
+ },
+ "dropped_for_line_limit": {
+  "prompts": 0,
+  "notes": 0,
+  "line_limit": 5
+ },
+ "longest_prompt_tokens": 987,
+ "mean_prompt_tokens": 824.3,
+ "prompts_over_budget": 0,
+ "token_budget": 1024,
+ "ok": true
+}

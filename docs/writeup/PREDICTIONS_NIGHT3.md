@@ -50,3 +50,23 @@ Training on old emails (history/dev, sorted table, 166 emails: 26 delta, 140 saf
 How the two choices of the night are made (written before, `scripts/night3_pick.py`): the delta brain for "both"
 is chosen on dev (overall dev top-1, then more delta right); the note shape is chosen on the look world (the
 higher top-1 just after a change of the two try 5 runs).
+
+## Part 3. Hand notes (c): shape (a) without its two wide notes (written 2026-11-27 03:18:23 PST)
+
+What I knew when I wrote this: every number of the night of 26 to 27 Nov (`runs/night3/report.txt`). The brains
+that follow notes broke the safe emails: hand notes (a) + try 6b got 61 of 100 stream delta emails but only 26.4 of
+the safe ones. Of its 170 wrong safe emails, 161 answered "no ship" with the ballast note in the prompt. The ballast
+note has no scope, so it is on 250 of the 331 stream emails; the EU carbon note is on 82; every other note is on 38
+or fewer. Shape (c) (`configs/notes/look_claude_c.yaml`) keeps the other 5 notes word for word. I also made a
+rough estimate without a model: where a prompt held only the two wide notes, take the answer of the same brain
+without notes (`ext1-v2-n6b-full`, `ext1-v2-t8-full`). It gives try 6b 72.8 / delta 59 / safe 78.8 on the stream
+and 67.3 just after a change; try 8 75.5 / 44 / 89.2 and 68.2. The ranges below are wider: without the wide notes
+the other prompts change too. This test was chosen after looking at ext-1; only the exam world counts.
+
+| Run | Stream all | Stream delta | Stream safe | After a change, all | After a change, delta | Why |
+|---|---|---|---|---|---|---|
+| `ext1-hand-c-n6b-full`: (c) + try 6b | 66 to 78 | 45 to 62 | 72 to 90 | 60 to 72 | 45 to 60 | Most of the "no ship" answers came with the ballast note. It still follows the Anatolia age note and may decline good ships there. Loses the ballast emails (7 of its 61). |
+| `ext1-hand-c-t8-full`: (c) + try 8 | 70 to 79 | 35 to 50 | 82 to 95 | 62 to 71 | 35 to 50 | Same, and try 8 was fooled less often by notes that did not apply. |
+
+If one of the two beats hand notes (a) + try 5 on all test emails (76.1) and just after a change (63.3), the next
+step is clear: wide rules that need a number from the table go to code (a filter), and the notes stay narrow.

@@ -1,0 +1,309 @@
+{
+ "name": "t2",
+ "rank": true,
+ "shuffle": true,
+ "notebook": false,
+ "augment": 0,
+ "mix": "new",
+ "pick": "all",
+ "note_rule": false,
+ "notebook_last": false,
+ "age": true,
+ "exceptions": 1,
+ "exception_emails": 0,
+ "exception_copies": 0,
+ "made_up_kinds": {},
+ "made_up_sentences": {},
+ "oversample_fake": 1,
+ "examples": 136,
+ "kept": 136,
+ "dropped_for_length": 0,
+ "dropped_pct": 0.0,
+ "longest_tokens": 931,
+ "labels": {
+  "A": 10,
+  "B": 15,
+  "C": 8,
+  "D": 1,
+  "E": 2,
+  "G": 1,
+  "N": 99
+ },
+ "delta_mix": null,
+ "delta_only": true,
+ "start_from": "runs/brain2/try5/best",
+ "reference_adapters": [
+  "runs/brain2/try5/best"
+ ],
+ "delta_examples": 136,
+ "line_a_examples": 0,
+ "settings": {
+  "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "learning_rate": 2e-05,
+  "num_layers": 8,
+  "max_seq_length": 1024,
+  "rank": 8,
+  "scale": 20.0,
+  "seed": 1120,
+  "save_every": 68,
+  "steps_per_report": 50
+ },
+ "epochs": 3.0,
+ "iters": 408,
+ "train_minutes": 4.4,
+ "evals": [
+  {
+   "step": 68,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/t2/work/adapter/step00068",
+   "sorted": {
+    "n": 166,
+    "pct": 10.2,
+    "all_n": 238,
+    "all_pct": 37.4,
+    "label_A_pct": 0.0,
+    "delta": {
+     "n": 26,
+     "right": 17,
+     "pct": 65.4,
+     "range95": [
+      46.2,
+      80.6
+     ]
+    },
+    "safe": {
+     "n": 140,
+     "right": 0,
+     "pct": 0.0,
+     "range95": [
+      0.0,
+      2.7
+     ]
+    }
+   },
+   "shuffled": {
+    "n": 166,
+    "pct": 30.1,
+    "all_n": 238,
+    "all_pct": 51.3,
+    "label_A_pct": 0.0,
+    "delta": {
+     "n": 26,
+     "right": 15,
+     "pct": 57.7,
+     "range95": [
+      38.9,
+      74.5
+     ]
+    },
+    "safe": {
+     "n": 140,
+     "right": 35,
+     "pct": 25.0,
+     "range95": [
+      18.6,
+      32.8
+     ]
+    }
+   }
+  },
+  {
+   "step": 136,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/t2/work/adapter/step00136",
+   "sorted": {
+    "n": 166,
+    "pct": 7.8,
+    "all_n": 238,
+    "all_pct": 35.7,
+    "label_A_pct": 0.0,
+    "delta": {
+     "n": 26,
+     "right": 13,
+     "pct": 50.0,
+     "range95": [
+      32.1,
+      67.9
+     ]
+    },
+    "safe": {
+     "n": 140,
+     "right": 0,
+     "pct": 0.0,
+     "range95": [
+      0.0,
+      2.7
+     ]
+    }
+   }
+  },
+  {
+   "step": 204,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/t2/work/adapter/step00204",
+   "sorted": {
+    "n": 166,
+    "pct": 8.4,
+    "all_n": 238,
+    "all_pct": 36.1,
+    "label_A_pct": 0.0,
+    "delta": {
+     "n": 26,
+     "right": 14,
+     "pct": 53.8,
+     "range95": [
+      35.5,
+      71.2
+     ]
+    },
+    "safe": {
+     "n": 140,
+     "right": 0,
+     "pct": 0.0,
+     "range95": [
+      0.0,
+      2.7
+     ]
+    }
+   }
+  },
+  {
+   "step": 272,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/t2/work/adapter/step00272",
+   "sorted": {
+    "n": 166,
+    "pct": 9.0,
+    "all_n": 238,
+    "all_pct": 36.6,
+    "label_A_pct": 1.8,
+    "delta": {
+     "n": 26,
+     "right": 14,
+     "pct": 53.8,
+     "range95": [
+      35.5,
+      71.2
+     ]
+    },
+    "safe": {
+     "n": 140,
+     "right": 1,
+     "pct": 0.7,
+     "range95": [
+      0.1,
+      3.9
+     ]
+    }
+   }
+  },
+  {
+   "step": 340,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/t2/work/adapter/step00340",
+   "sorted": {
+    "n": 166,
+    "pct": 9.6,
+    "all_n": 238,
+    "all_pct": 37.0,
+    "label_A_pct": 0.0,
+    "delta": {
+     "n": 26,
+     "right": 16,
+     "pct": 61.5,
+     "range95": [
+      42.5,
+      77.6
+     ]
+    },
+    "safe": {
+     "n": 140,
+     "right": 0,
+     "pct": 0.0,
+     "range95": [
+      0.0,
+      2.7
+     ]
+    }
+   }
+  },
+  {
+   "step": 408,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/brain2/t2/work/adapter/step00408",
+   "sorted": {
+    "n": 166,
+    "pct": 8.4,
+    "all_n": 238,
+    "all_pct": 36.1,
+    "label_A_pct": 0.0,
+    "delta": {
+     "n": 26,
+     "right": 14,
+     "pct": 53.8,
+     "range95": [
+      35.5,
+      71.2
+     ]
+    },
+    "safe": {
+     "n": 140,
+     "right": 0,
+     "pct": 0.0,
+     "range95": [
+      0.0,
+      2.7
+     ]
+    }
+   }
+  }
+ ],
+ "obey_test": {
+  "obey_n": 42,
+  "obey_k": 26,
+  "fooled_k": 16,
+  "obey_pct": 61.9,
+  "fooled_n": 18,
+  "fooled_pct": 88.9,
+  "obey_by_kind": {
+   "age_limit": "10/12",
+   "blocked_customer": "3/7",
+   "closed_discharge": "5/7",
+   "closed_load": "5/7",
+   "distractor": "2/18",
+   "no_scrubber": "1/2",
+   "refused_ship": "2/7"
+  }
+ },
+ "chosen_step": 68,
+ "references": [
+  {
+   "adapter": "runs/brain2/try5/best",
+   "layout": {
+    "rank_column": true,
+    "age_column": true,
+    "notebook_block": false,
+    "notebook_last": false
+   },
+   "sorted": {
+    "n": 166,
+    "pct": 84.3,
+    "all_n": 238,
+    "all_pct": 89.1,
+    "label_A_pct": 100.0,
+    "delta": {
+     "n": 26,
+     "right": 0,
+     "pct": 0.0,
+     "range95": [
+      0.0,
+      12.9
+     ]
+    },
+    "safe": {
+     "n": 140,
+     "right": 140,
+     "pct": 100.0,
+     "range95": [
+      97.3,
+      100.0
+     ]
+    }
+   }
+  }
+ ]
+}

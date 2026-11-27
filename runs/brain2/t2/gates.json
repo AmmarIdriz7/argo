@@ -1,0 +1,146 @@
+{
+ "step": 68,
+ "adapter": "runs/brain2/t2/best",
+ "R1_dev_sorted": 37.4,
+ "R2_dev_shuffled": 51.3,
+ "R3_obey": 61.9,
+ "R3_n": 42,
+ "R3_range95": [
+  46.8,
+  75.0
+ ],
+ "R4_fooled": 88.9,
+ "R4_n": 18,
+ "R4_range95": [
+  67.2,
+  96.9
+ ],
+ "obey_test_emails": 60,
+ "obey_n_asked": 60,
+ "pick_emails": 30,
+ "obey_by_kind": {
+  "age_limit": "10/12",
+  "blocked_customer": "3/7",
+  "closed_discharge": "5/7",
+  "closed_load": "5/7",
+  "distractor": "2/18",
+  "no_scrubber": "1/2",
+  "refused_ship": "2/7"
+ },
+ "obey_by_kind_range95": {
+  "age_limit": [
+   55.2,
+   95.3
+  ],
+  "blocked_customer": [
+   15.8,
+   75.0
+  ],
+  "closed_discharge": [
+   35.9,
+   91.8
+  ],
+  "closed_load": [
+   35.9,
+   91.8
+  ],
+  "distractor": [
+   3.1,
+   32.8
+  ],
+  "no_scrubber": [
+   9.5,
+   90.5
+  ],
+  "refused_ship": [
+   8.2,
+   64.1
+  ]
+ },
+ "dev_n": 238,
+ "train_minutes": 4.4,
+ "iters": 408,
+ "pick_rule": "all",
+ "pick_passing_steps": [],
+ "pick_note": "pick all: the highest dev sorted all_pct, then more delta emails right (sorted), then the earlier step",
+ "label_A_pct_sorted": 0.0,
+ "label_A_pct_shuffled": 0.0,
+ "pass": {
+  "R1": false,
+  "R2": false,
+  "R3": false,
+  "R4": false
+ },
+ "note_rule": false,
+ "notebook_last": false,
+ "age": true,
+ "delta_sorted": {
+  "n": 26,
+  "right": 17,
+  "pct": 65.4,
+  "range95": [
+   46.2,
+   80.6
+  ]
+ },
+ "safe_sorted": {
+  "n": 140,
+  "right": 0,
+  "pct": 0.0,
+  "range95": [
+   0.0,
+   2.7
+  ]
+ },
+ "delta_shuffled": {
+  "n": 26,
+  "right": 15,
+  "pct": 57.7,
+  "range95": [
+   38.9,
+   74.5
+  ]
+ },
+ "safe_shuffled": {
+  "n": 140,
+  "right": 35,
+  "pct": 25.0,
+  "range95": [
+   18.6,
+   32.8
+  ]
+ },
+ "references": [
+  {
+   "adapter": "runs/brain2/try5/best",
+   "layout": {
+    "rank_column": true,
+    "age_column": true,
+    "notebook_block": false,
+    "notebook_last": false
+   },
+   "R1_dev_sorted": 89.1,
+   "delta_sorted": {
+    "n": 26,
+    "right": 0,
+    "pct": 0.0,
+    "range95": [
+     0.0,
+     12.9
+    ]
+   },
+   "safe_sorted": {
+    "n": 140,
+    "right": 140,
+    "pct": 100.0,
+    "range95": [
+     97.3,
+     100.0
+    ]
+   }
+  }
+ ],
+ "delta_mix": null,
+ "delta_only": true,
+ "start_from": "runs/brain2/try5/best"
+}

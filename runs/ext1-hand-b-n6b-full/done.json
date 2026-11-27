@@ -1,0 +1,33 @@
+{
+ "run_id": "ext1-hand-b-n6b-full",
+ "finished": "2026-11-27T10:08:41+00:00",
+ "seconds": 793.6,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 206,
+   "pct": 41.2
+  },
+  "change@own": {
+   "n": 600,
+   "right": 239,
+   "pct": 39.8
+  },
+  "retention@0": {
+   "n": 98,
+   "right": 83,
+   "pct": 84.7
+  },
+  "stream": {
+   "n": 331,
+   "right": 173,
+   "pct": 52.3
+  },
+  "weekly": {
+   "n": 189,
+   "right": 91,
+   "pct": 48.1
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

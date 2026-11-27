@@ -10,3 +10,79 @@
 25 Nov 00:55:19 start ext1-hand-a-r-full
 25 Nov 01:12:13 night stopped by Claude at Ammar's request (he needs the laptop); the running ext1-hand-a-r-full is left to finish, nothing new starts
 25 Nov 01:13:29 end ext1-hand-a-r-full: exit 0 (finished after the stop). === night end (stopped early)
+27 Nov 00:54:44 night started again by Claude at Ammar's request (27 Nov). The laptop is needed at 07:00, so NIGHT3_HOURS=5: no new step starts after about 05:55. Step 7 is skipped (not built on this branch).
+27 Nov 00:54:44 === night start. free memory 4.2 GB, need 5.0.  -InternalBattery-0 (id=22610019)	100%; charged; 0:00 remaining presen
+27 Nov 00:54:44 skip ext1-v2-n6b-full: done (runs/ext1-v2-n6b-full/done.json)
+27 Nov 00:54:44 skip ext1-v2-t8-full: done (runs/ext1-v2-t8-full/done.json)
+27 Nov 00:54:44 skip ext1-hand-a-r-full: done (runs/ext1-hand-a-r-full/done.json)
+27 Nov 00:54:44 waiting for memory: 4.2 GB free, need 5.0 (60 min left). Close Chrome and other apps.
+27 Nov 00:56:44 start ext1-hand-b-r-full
+27 Nov 01:10:03 end ext1-hand-b-r-full: exit 0, 13 min
+27 Nov 01:10:03 start b2-t1
+27 Nov 01:28:15 end b2-t1: exit 0, 18 min
+27 Nov 01:28:15 start b2-t2
+27 Nov 01:41:43 end b2-t2: exit 0, 13 min
+27 Nov 01:41:43 start ext1-hand-a-n6b-full
+27 Nov 01:55:27 end ext1-hand-a-n6b-full: exit 0, 13 min
+27 Nov 01:55:27 start ext1-hand-b-n6b-full
+27 Nov 02:08:41 end ext1-hand-b-n6b-full: exit 0, 13 min
+27 Nov 02:08:41 start ext1-hand-a-t8-full
+27 Nov 02:22:39 end ext1-hand-a-t8-full: exit 0, 13 min
+27 Nov 02:22:39 start ext1-hand-b-t8-full
+27 Nov 02:36:09 end ext1-hand-b-t8-full: exit 0, 13 min
+27 Nov 02:36:09 start ext1-v2-t1-full
+27 Nov 02:48:50 end ext1-v2-t1-full: exit 0, 12 min
+27 Nov 02:48:50 start ext1-v2-t2-full
+27 Nov 03:01:32 end ext1-v2-t2-full: exit 0, 12 min
+27 Nov 03:01:32 pick: delta brain: t1 (t1: dev 79.8, delta 3/26, safe 115/140; t2: dev 37.4, delta 17/26, safe 0/140) note shape: a (shape (a): just after a change 63.3, all 76.1; shape (b): just after a change 61.3, all 74.3) 
+27 Nov 03:01:32 start ext1-hand-a-t1-full
+27 Nov 03:15:30 end ext1-hand-a-t1-full: exit 0, 13 min
+27 Nov 03:15:30 skip ext1-v4b-delta-full: not built or not committed
+World ext-1 (the look world). Right answers per 100. delta = emails where the calculator is wrong (stream n = 100, just after a change n = 243), safe = the others. In brackets: points against the trained model (ext1-v2r-full) on the same emails, with a 95% range.
+
+All test emails (stream)
+                                    run                        all  delta   safe   delta vs trained        safe vs trained
+  Calculator                        ext1-b3-full              69.8    0.0  100.0   -1.0 (-3.0 to +0.0)     +0.9 (+0.0 to +2.2)
+  Limit: every written rule known   ext1-b4-full              87.0   57.0  100.0   +56.0 (+45.0 to +66.0)  +0.9 (+0.0 to +2.2)
+  Trained model (try 5)             ext1-v2r-full             69.5    1.0   99.1   -                       -
+  Try 6b, no notes                  ext1-v2-n6b-full          66.2    3.0   93.5   +2.0 (-2.0 to +6.0)     -5.6 (-9.1 to -2.6)
+  Try 8, no notes                   ext1-v2-t8-full           71.3    6.0   99.6   +5.0 (+0.0 to +10.0)    +0.4 (-0.9 to +2.2)
+  Hand notes (a) + try 5            ext1-hand-a-r-full        76.1   24.0   98.7   +23.0 (+15.0 to +32.0)  -0.4 (-1.3 to +0.0)
+  Hand notes (b) + try 5            ext1-hand-b-r-full        74.3   20.0   97.8   +19.0 (+11.0 to +27.0)  -1.3 (-3.0 to +0.0)
+  Hand notes (a) + try 6b           ext1-hand-a-n6b-full      36.9   61.0   26.4   +60.0 (+50.0 to +70.0)  -72.7 (-78.8 to -67.1)
+  Hand notes (b) + try 6b           ext1-hand-b-n6b-full      52.3   47.0   54.5   +46.0 (+36.0 to +56.0)  -44.6 (-51.1 to -38.1)
+  Hand notes (a) + try 8            ext1-hand-a-t8-full       51.4   44.0   54.5   +43.0 (+33.0 to +53.0)  -44.6 (-51.1 to -38.1)
+  Hand notes (b) + try 8            ext1-hand-b-t8-full       63.4   20.0   82.3   +19.0 (+11.0 to +27.0)  -16.9 (-22.1 to -12.1)
+  T1 delta-heavy, no notes          ext1-v2-t1-full           50.8    5.0   70.6   +4.0 (-1.0 to +9.0)     -28.6 (-34.6 to -22.9)
+  T2 delta-only, no notes           ext1-v2-t2-full           33.2   56.0   23.4   +55.0 (+45.0 to +64.0)  -75.8 (-81.4 to -70.6)
+  Hand notes (a) + T1               ext1-hand-a-t1-full       53.2   13.0   70.6   +12.0 (+5.0 to +19.0)   -28.6 (-34.6 to -22.9)
+  Weekly retraining on the delta    ext1-v4b-delta-full       not run
+
+Just after a change (change exams)
+                                    run                        all  delta   safe   delta vs trained        safe vs trained
+  Calculator                        ext1-b3-full              59.5    0.0  100.0   -0.8 (-2.1 to +0.0)     +0.6 (+0.0 to +1.4)
+  Limit: every written rule known   ext1-b4-full              87.2   68.7   99.7   +67.9 (+62.1 to +73.7)  +0.3 (-0.6 to +1.1)
+  Trained model (try 5)             ext1-v2r-full             59.5    0.8   99.4   -                       -
+  Try 6b, no notes                  ext1-v2-n6b-full          56.3    4.9   91.3   +4.1 (+1.2 to +7.0)     -8.1 (-11.5 to -5.0)
+  Try 8, no notes                   ext1-v2-t8-full           58.2    0.4   97.5   -0.4 (-1.2 to +0.0)     -2.0 (-3.6 to -0.3)
+  Hand notes (a) + try 5            ext1-hand-a-r-full        63.3   12.8   97.8   +11.9 (+7.8 to +16.0)   -1.7 (-3.1 to -0.6)
+  Hand notes (b) + try 5            ext1-hand-b-r-full        61.3    8.6   97.2   +7.8 (+4.5 to +11.5)    -2.2 (-3.9 to -0.8)
+  Hand notes (a) + try 6b           ext1-hand-a-n6b-full      27.7   58.0    7.0   +57.2 (+51.0 to +63.4)  -92.4 (-95.0 to -89.6)
+  Hand notes (b) + try 6b           ext1-hand-b-n6b-full      39.8   39.9   39.8   +39.1 (+32.5 to +45.3)  -59.7 (-65.0 to -54.3)
+  Hand notes (a) + try 8            ext1-hand-a-t8-full       35.8   44.4   30.0   +43.6 (+37.4 to +50.2)  -69.5 (-74.2 to -64.4)
+  Hand notes (b) + try 8            ext1-hand-b-t8-full       49.7   17.7   71.4   +16.9 (+12.3 to +21.8)  -28.0 (-33.1 to -23.2)
+  T1 delta-heavy, no notes          ext1-v2-t1-full           41.3   11.1   61.9   +10.3 (+6.2 to +14.4)   -37.5 (-42.9 to -32.5)
+  T2 delta-only, no notes           ext1-v2-t2-full           24.3   60.1    0.0   +59.3 (+53.1 to +65.0)  -99.4 (-100.0 to -98.6)
+  Hand notes (a) + T1               ext1-hand-a-t1-full       44.8   14.0   65.8   +13.2 (+8.6 to +17.7)   -33.6 (-38.7 to -28.9)
+  Weekly retraining on the delta    ext1-v4b-delta-full       not run
+
+Stream delta by the rule that decides it (right / n): results/delta_scores_ext1.md
+
+Training on the delta, checked on old emails (history/dev, sorted table; delta n is small, see the ranges)
+  t1: step 816, dev all 79.8 (bar 87.1), delta 3/26 (11.5%, 4.0 to 29.0), safe 115/140 (82.1%, 75.0 to 87.6), shuffled all 85.7
+      before (runs/brain2/try5/best, same layout): dev all 89.1, delta 0/26 (0.0%, 0.0 to 12.9), safe 140/140 (100.0%, 97.3 to 100.0)
+  t2: step 68, dev all 37.4 (bar 87.1), delta 17/26 (65.4%, 46.2 to 80.6), safe 0/140 (0.0%, 0.0 to 2.7), shuffled all 51.3
+      before (runs/brain2/try5/best, same layout): dev all 89.1, delta 0/26 (0.0%, 0.0 to 12.9), safe 140/140 (100.0%, 97.3 to 100.0)
+
+Picks of the night: delta brain t1 (t1: dev 79.8, delta 3/26, safe 115/140; t2: dev 37.4, delta 17/26, safe 0/140); note shape (a) (shape (a): just after a change 63.3, all 76.1; shape (b): just after a change 61.3, all 74.3)
+27 Nov 03:15:31 === night end

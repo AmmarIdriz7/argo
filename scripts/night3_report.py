@@ -33,6 +33,8 @@ ROWS = [  # (label, run id); reference runs first, then tonight's runs in the or
     ("Hand notes (b) + try 6b", "ext1-hand-b-n6b-full"),
     ("Hand notes (a) + try 8", "ext1-hand-a-t8-full"),
     ("Hand notes (b) + try 8", "ext1-hand-b-t8-full"),
+    ("Hand notes (c) + try 6b", "ext1-hand-c-n6b-full"),
+    ("Hand notes (c) + try 8", "ext1-hand-c-t8-full"),
     ("T1 delta-heavy, no notes", "ext1-v2-t1-full"),
     ("T2 delta-only, no notes", "ext1-v2-t2-full"),
     *[(f"Hand notes ({s}) + {t.upper()}", f"ext1-hand-{s}-{t}-full") for t in ("t1", "t2") for s in ("a", "b")],

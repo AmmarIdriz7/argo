@@ -1,0 +1,2 @@
+[V3-hand] notebook adapter runs/brain2/try8/best
+{"run_id": "ext1-hand-b-t8-full", "finished": "2026-11-27T10:36:08+00:00", "seconds": 809.3, "quick_top1": {"change@end": {"n": 500, "right": 248, "pct": 49.6}, "change@own": {"n": 600, "right": 298, "pct": 49.7}, "retention@0": {"n": 98, "right": 93, "pct": 94.9}, "stream": {"n": 331, "right": 210, "pct": 63.4}, "weekly": {"n": 189, "right": 128, "pct": 67.7}}, "scores": "metrics.score_run ok"}
