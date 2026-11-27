@@ -1,0 +1,19 @@
+{
+ "run_id": "seed2-v4a-rules-calc-full",
+ "system": "V4a-rules",
+ "tier": "full",
+ "git_commit": "80283dd",
+ "config_hash": "602695a8611d",
+ "model": "first-line ranker, no model",
+ "data_version": "argo-ext-1.0-seed20261202",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention",
+  "change"
+ ],
+ "started": "2026-11-27T16:44:38+00:00",
+ "finished": "2026-11-27T16:44:39+00:00",
+ "data_dir": "data/worlds/ext-seed2",
+ "sim_dir": "sim-ext"
+}

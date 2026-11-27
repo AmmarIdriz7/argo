@@ -1,0 +1,34 @@
+{
+ "run_id": "seed2-v4a-rules-calc-full",
+ "finished": "2026-11-27T16:44:39+00:00",
+ "seconds": 1.2,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 442,
+   "pct": 88.4
+  },
+  "change@own": {
+   "n": 600,
+   "right": 542,
+   "pct": 90.3
+  },
+  "retention@0": {
+   "n": 89,
+   "right": 82,
+   "pct": 92.1
+  },
+  "stream": {
+   "n": 308,
+   "right": 306,
+   "pct": 99.4
+  },
+  "weekly": {
+   "n": 214,
+   "right": 214,
+   "pct": 100.0
+  }
+ },
+ "scores": "metrics.score_run ok",
+ "ranker": "first-line ranker, no model"
+}

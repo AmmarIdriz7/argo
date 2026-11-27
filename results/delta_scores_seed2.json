@@ -1,0 +1,1491 @@
+{
+ "world": "argo-ext-1.0-seed20261202",
+ "reference": "seed2-v2r-full",
+ "runs": {
+  "seed2-b3-full": {
+   "system": "B3",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 308,
+      "right": 236,
+      "pct": 76.6,
+      "range": [
+       71.8,
+       81.2
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 72,
+      "right": 0,
+      "pct": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 236,
+      "right": 236,
+      "pct": 100.0,
+      "range": [
+       100.0,
+       100.0
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 72,
+       "diff": 0.0,
+       "range": [
+        0.0,
+        0.0
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 236,
+       "diff": 2.1,
+       "range": [
+        0.4,
+        4.2
+       ],
+       "p_a_not_better": 0.0075,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 359,
+      "pct": 59.8,
+      "range": [
+       56.0,
+       63.7
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 241,
+      "right": 0,
+      "pct": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 359,
+      "right": 359,
+      "pct": 100.0,
+      "range": [
+       100.0,
+       100.0
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 241,
+       "diff": -0.4,
+       "range": [
+        -1.2,
+        0.0
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 359,
+       "diff": 2.2,
+       "range": [
+        0.8,
+        3.9
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 0,
+     "n": 29
+    },
+    "closed port": {
+     "right": 0,
+     "n": 17
+    },
+    "ballast habit": {
+     "right": 0,
+     "n": 10
+    },
+    "blocked customer": {
+     "right": 0,
+     "n": 9
+    },
+    "age limit": {
+     "right": 0,
+     "n": 5
+    },
+    "named-ship refusal": {
+     "right": 0,
+     "n": 2
+    }
+   }
+  },
+  "seed2-b4-full": {
+   "system": "B4",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 308,
+      "right": 267,
+      "pct": 86.7,
+      "range": [
+       82.8,
+       90.3
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 72,
+      "right": 31,
+      "pct": 43.1,
+      "range": [
+       31.9,
+       54.2
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 236,
+      "right": 236,
+      "pct": 100.0,
+      "range": [
+       100.0,
+       100.0
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 72,
+       "diff": 43.1,
+       "range": [
+        31.9,
+        54.2
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 236,
+       "diff": 2.1,
+       "range": [
+        0.4,
+        4.2
+       ],
+       "p_a_not_better": 0.0075,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 515,
+      "pct": 85.8,
+      "range": [
+       83.0,
+       88.5
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 241,
+      "right": 157,
+      "pct": 65.1,
+      "range": [
+       58.9,
+       71.0
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 359,
+      "right": 358,
+      "pct": 99.7,
+      "range": [
+       99.2,
+       100.0
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 241,
+       "diff": 64.7,
+       "range": [
+        58.5,
+        71.0
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 359,
+       "diff": 1.9,
+       "range": [
+        0.6,
+        3.6
+       ],
+       "p_a_not_better": 0.0075,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 0,
+     "n": 29
+    },
+    "closed port": {
+     "right": 17,
+     "n": 17
+    },
+    "ballast habit": {
+     "right": 0,
+     "n": 10
+    },
+    "blocked customer": {
+     "right": 9,
+     "n": 9
+    },
+    "age limit": {
+     "right": 5,
+     "n": 5
+    },
+    "named-ship refusal": {
+     "right": 0,
+     "n": 2
+    }
+   }
+  },
+  "seed2-v2r-full": {
+   "system": "V2",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 308,
+      "right": 231,
+      "pct": 75.0,
+      "range": [
+       70.1,
+       79.9
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 72,
+      "right": 0,
+      "pct": 0.0,
+      "range": [
+       0.0,
+       0.0
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 236,
+      "right": 231,
+      "pct": 97.9,
+      "range": [
+       95.8,
+       99.6
+      ],
+      "too_few": false
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 352,
+      "pct": 58.7,
+      "range": [
+       54.8,
+       62.5
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 241,
+      "right": 1,
+      "pct": 0.4,
+      "range": [
+       0.0,
+       1.2
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 359,
+      "right": 351,
+      "pct": 97.8,
+      "range": [
+       96.1,
+       99.2
+      ],
+      "too_few": false
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 0,
+     "n": 29
+    },
+    "closed port": {
+     "right": 0,
+     "n": 17
+    },
+    "ballast habit": {
+     "right": 0,
+     "n": 10
+    },
+    "blocked customer": {
+     "right": 0,
+     "n": 9
+    },
+    "age limit": {
+     "right": 0,
+     "n": 5
+    },
+    "named-ship refusal": {
+     "right": 0,
+     "n": 2
+    }
+   }
+  },
+  "seed2-v4a-filter-r-full": {
+   "system": "V4a-filter",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 308,
+      "right": 248,
+      "pct": 80.5,
+      "range": [
+       76.3,
+       84.7
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 72,
+      "right": 33,
+      "pct": 45.8,
+      "range": [
+       34.7,
+       56.9
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 236,
+      "right": 215,
+      "pct": 91.1,
+      "range": [
+       87.3,
+       94.5
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 72,
+       "diff": 45.8,
+       "range": [
+        34.7,
+        56.9
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 236,
+       "diff": -6.8,
+       "range": [
+        -11.0,
+        -3.0
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 436,
+      "pct": 72.7,
+      "range": [
+       69.0,
+       76.2
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 241,
+      "right": 116,
+      "pct": 48.1,
+      "range": [
+       41.9,
+       54.4
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 359,
+      "right": 320,
+      "pct": 89.1,
+      "range": [
+       86.1,
+       92.5
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 241,
+       "diff": 47.7,
+       "range": [
+        41.5,
+        54.4
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 359,
+       "diff": -8.6,
+       "range": [
+        -12.3,
+        -5.0
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 3,
+     "n": 29
+    },
+    "closed port": {
+     "right": 17,
+     "n": 17
+    },
+    "ballast habit": {
+     "right": 1,
+     "n": 10
+    },
+    "blocked customer": {
+     "right": 9,
+     "n": 9
+    },
+    "age limit": {
+     "right": 2,
+     "n": 5
+    },
+    "named-ship refusal": {
+     "right": 1,
+     "n": 2
+    }
+   }
+  },
+  "seed2-v4a-n6b-full": {
+   "system": "V4a",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 308,
+      "right": 128,
+      "pct": 41.6,
+      "range": [
+       36.0,
+       46.8
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 72,
+      "right": 40,
+      "pct": 55.6,
+      "range": [
+       44.4,
+       66.7
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 236,
+      "right": 88,
+      "pct": 37.3,
+      "range": [
+       30.9,
+       43.2
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 72,
+       "diff": 55.6,
+       "range": [
+        44.4,
+        66.7
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 236,
+       "diff": -60.6,
+       "range": [
+        -67.4,
+        -54.2
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 141,
+      "pct": 23.5,
+      "range": [
+       20.2,
+       26.8
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 241,
+      "right": 114,
+      "pct": 47.3,
+      "range": [
+       41.1,
+       53.5
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 359,
+      "right": 27,
+      "pct": 7.5,
+      "range": [
+       5.0,
+       10.6
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 241,
+       "diff": 46.9,
+       "range": [
+        40.7,
+        53.5
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 359,
+       "diff": -90.3,
+       "range": [
+        -93.3,
+        -86.9
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 7,
+     "n": 29
+    },
+    "closed port": {
+     "right": 17,
+     "n": 17
+    },
+    "ballast habit": {
+     "right": 4,
+     "n": 10
+    },
+    "blocked customer": {
+     "right": 9,
+     "n": 9
+    },
+    "age limit": {
+     "right": 1,
+     "n": 5
+    },
+    "named-ship refusal": {
+     "right": 2,
+     "n": 2
+    }
+   }
+  },
+  "seed2-v4a-r-full": {
+   "system": "V4a",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 308,
+      "right": 223,
+      "pct": 72.4,
+      "range": [
+       67.2,
+       77.3
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 72,
+      "right": 15,
+      "pct": 20.8,
+      "range": [
+       12.5,
+       31.9
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 236,
+      "right": 208,
+      "pct": 88.1,
+      "range": [
+       83.9,
+       91.9
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 72,
+       "diff": 20.8,
+       "range": [
+        12.5,
+        31.9
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 236,
+       "diff": -9.7,
+       "range": [
+        -14.4,
+        -5.5
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 340,
+      "pct": 56.7,
+      "range": [
+       52.8,
+       60.7
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 241,
+      "right": 28,
+      "pct": 11.6,
+      "range": [
+       7.5,
+       15.8
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 359,
+      "right": 312,
+      "pct": 86.9,
+      "range": [
+       83.6,
+       90.3
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 241,
+       "diff": 11.2,
+       "range": [
+        7.1,
+        15.4
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 359,
+       "diff": -10.9,
+       "range": [
+        -14.5,
+        -7.2
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 4,
+     "n": 29
+    },
+    "closed port": {
+     "right": 8,
+     "n": 17
+    },
+    "ballast habit": {
+     "right": 1,
+     "n": 10
+    },
+    "blocked customer": {
+     "right": 1,
+     "n": 9
+    },
+    "age limit": {
+     "right": 0,
+     "n": 5
+    },
+    "named-ship refusal": {
+     "right": 1,
+     "n": 2
+    }
+   }
+  },
+  "seed2-v4a-rules-calc-full": {
+   "system": "V4a-rules",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 308,
+      "right": 306,
+      "pct": 99.4,
+      "range": [
+       98.4,
+       100.0
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 72,
+      "right": 70,
+      "pct": 97.2,
+      "range": [
+       93.1,
+       100.0
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 236,
+      "right": 236,
+      "pct": 100.0,
+      "range": [
+       100.0,
+       100.0
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 72,
+       "diff": 97.2,
+       "range": [
+        93.1,
+        100.0
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 236,
+       "diff": 2.1,
+       "range": [
+        0.4,
+        4.2
+       ],
+       "p_a_not_better": 0.0075,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 542,
+      "pct": 90.3,
+      "range": [
+       87.8,
+       92.5
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 241,
+      "right": 183,
+      "pct": 75.9,
+      "range": [
+       70.5,
+       81.3
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 359,
+      "right": 359,
+      "pct": 100.0,
+      "range": [
+       100.0,
+       100.0
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 241,
+       "diff": 75.5,
+       "range": [
+        70.1,
+        80.9
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 359,
+       "diff": 2.2,
+       "range": [
+        0.8,
+        3.9
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 27,
+     "n": 29
+    },
+    "closed port": {
+     "right": 17,
+     "n": 17
+    },
+    "ballast habit": {
+     "right": 10,
+     "n": 10
+    },
+    "blocked customer": {
+     "right": 9,
+     "n": 9
+    },
+    "age limit": {
+     "right": 5,
+     "n": 5
+    },
+    "named-ship refusal": {
+     "right": 2,
+     "n": 2
+    }
+   }
+  },
+  "seed2-v4b-noreplay-r-full": {
+   "system": "V4b-no-replay",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 308,
+      "right": 234,
+      "pct": 76.0,
+      "range": [
+       71.1,
+       80.8
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 72,
+      "right": 3,
+      "pct": 4.2,
+      "range": [
+       0.0,
+       9.7
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 236,
+      "right": 231,
+      "pct": 97.9,
+      "range": [
+       95.8,
+       99.6
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 72,
+       "diff": 4.2,
+       "range": [
+        0.0,
+        9.7
+       ],
+       "p_a_not_better": 0.0465,
+       "too_few": false
+      },
+      "safe": {
+       "n": 236,
+       "diff": 0.0,
+       "range": [
+        -2.5,
+        2.1
+       ],
+       "p_a_not_better": 0.5685,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 361,
+      "pct": 60.2,
+      "range": [
+       56.3,
+       64.2
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 241,
+      "right": 6,
+      "pct": 2.5,
+      "range": [
+       0.8,
+       4.6
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 359,
+      "right": 355,
+      "pct": 98.9,
+      "range": [
+       97.8,
+       99.7
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 241,
+       "diff": 2.1,
+       "range": [
+        0.0,
+        4.6
+       ],
+       "p_a_not_better": 0.0375,
+       "too_few": false
+      },
+      "safe": {
+       "n": 359,
+       "diff": 1.1,
+       "range": [
+        -0.8,
+        3.1
+       ],
+       "p_a_not_better": 0.154,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 1,
+     "n": 29
+    },
+    "closed port": {
+     "right": 2,
+     "n": 17
+    },
+    "ballast habit": {
+     "right": 0,
+     "n": 10
+    },
+    "blocked customer": {
+     "right": 0,
+     "n": 9
+    },
+    "age limit": {
+     "right": 0,
+     "n": 5
+    },
+    "named-ship refusal": {
+     "right": 0,
+     "n": 2
+    }
+   }
+  },
+  "seed2-v4b-replay-r-full": {
+   "system": "V4b-replay",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 308,
+      "right": 236,
+      "pct": 76.6,
+      "range": [
+       72.1,
+       81.2
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 72,
+      "right": 1,
+      "pct": 1.4,
+      "range": [
+       0.0,
+       4.2
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 236,
+      "right": 235,
+      "pct": 99.6,
+      "range": [
+       98.7,
+       100.0
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 72,
+       "diff": 1.4,
+       "range": [
+        0.0,
+        4.2
+       ],
+       "p_a_not_better": 0.35,
+       "too_few": false
+      },
+      "safe": {
+       "n": 236,
+       "diff": 1.7,
+       "range": [
+        0.4,
+        3.4
+       ],
+       "p_a_not_better": 0.0185,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 354,
+      "pct": 59.0,
+      "range": [
+       55.2,
+       62.8
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 241,
+      "right": 1,
+      "pct": 0.4,
+      "range": [
+       0.0,
+       1.2
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 359,
+      "right": 353,
+      "pct": 98.3,
+      "range": [
+       96.9,
+       99.4
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 241,
+       "diff": 0.0,
+       "range": [
+        -1.2,
+        1.2
+       ],
+       "p_a_not_better": 0.6335,
+       "too_few": false
+      },
+      "safe": {
+       "n": 359,
+       "diff": 0.6,
+       "range": [
+        -1.4,
+        2.5
+       ],
+       "p_a_not_better": 0.3425,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 0,
+     "n": 29
+    },
+    "closed port": {
+     "right": 1,
+     "n": 17
+    },
+    "ballast habit": {
+     "right": 0,
+     "n": 10
+    },
+    "blocked customer": {
+     "right": 0,
+     "n": 9
+    },
+    "age limit": {
+     "right": 0,
+     "n": 5
+    },
+    "named-ship refusal": {
+     "right": 0,
+     "n": 2
+    }
+   }
+  },
+  "seed2-v4b-replay-s10-full": {
+   "system": "V4b-replay",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 308,
+      "right": 234,
+      "pct": 76.0,
+      "range": [
+       71.1,
+       80.8
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 72,
+      "right": 13,
+      "pct": 18.1,
+      "range": [
+       9.7,
+       27.8
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 236,
+      "right": 221,
+      "pct": 93.6,
+      "range": [
+       90.3,
+       96.6
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 72,
+       "diff": 18.1,
+       "range": [
+        9.7,
+        27.8
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 236,
+       "diff": -4.2,
+       "range": [
+        -7.6,
+        -0.8
+       ],
+       "p_a_not_better": 0.994,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 358,
+      "pct": 59.7,
+      "range": [
+       55.8,
+       63.3
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 241,
+      "right": 26,
+      "pct": 10.8,
+      "range": [
+       7.1,
+       14.5
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 359,
+      "right": 332,
+      "pct": 92.5,
+      "range": [
+       90.0,
+       95.0
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 241,
+       "diff": 10.4,
+       "range": [
+        6.2,
+        14.5
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 359,
+       "diff": -5.3,
+       "range": [
+        -8.4,
+        -2.2
+       ],
+       "p_a_not_better": 1.0,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 5,
+     "n": 29
+    },
+    "closed port": {
+     "right": 4,
+     "n": 17
+    },
+    "ballast habit": {
+     "right": 4,
+     "n": 10
+    },
+    "blocked customer": {
+     "right": 0,
+     "n": 9
+    },
+    "age limit": {
+     "right": 0,
+     "n": 5
+    },
+    "named-ship refusal": {
+     "right": 0,
+     "n": 2
+    }
+   }
+  },
+  "seed2-v4c-r-full": {
+   "system": "V4c",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 308,
+      "right": 234,
+      "pct": 76.0,
+      "range": [
+       71.1,
+       80.5
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 72,
+      "right": 8,
+      "pct": 11.1,
+      "range": [
+       4.2,
+       19.4
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 236,
+      "right": 226,
+      "pct": 95.8,
+      "range": [
+       93.2,
+       98.3
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 72,
+       "diff": 11.1,
+       "range": [
+        4.2,
+        19.4
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 236,
+       "diff": -2.1,
+       "range": [
+        -5.1,
+        0.8
+       ],
+       "p_a_not_better": 0.932,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 363,
+      "pct": 60.5,
+      "range": [
+       56.8,
+       64.2
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 241,
+      "right": 14,
+      "pct": 5.8,
+      "range": [
+       2.9,
+       8.7
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 359,
+      "right": 349,
+      "pct": 97.2,
+      "range": [
+       95.3,
+       98.6
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 241,
+       "diff": 5.4,
+       "range": [
+        2.5,
+        8.3
+       ],
+       "p_a_not_better": 0.0005,
+       "too_few": false
+      },
+      "safe": {
+       "n": 359,
+       "diff": -0.6,
+       "range": [
+        -2.8,
+        1.9
+       ],
+       "p_a_not_better": 0.74,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 0,
+     "n": 29
+    },
+    "closed port": {
+     "right": 6,
+     "n": 17
+    },
+    "ballast habit": {
+     "right": 1,
+     "n": 10
+    },
+    "blocked customer": {
+     "right": 0,
+     "n": 9
+    },
+    "age limit": {
+     "right": 0,
+     "n": 5
+    },
+    "named-ship refusal": {
+     "right": 1,
+     "n": 2
+    }
+   }
+  }
+ }
+}

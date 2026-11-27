@@ -140,10 +140,10 @@ def test_a_reply_with_words_about_one_ship_makes_the_rule_at_once_with_the_full_
 
 def test_the_ballast_limit_lies_between_the_ships_taken_and_the_ships_refused():
     learner = RuleLearner()
-    far = lambda nm: [
-        ship("A", "AB-30", "Far One", ballast=nm),
-        ship("B", "AB-31", "Near One", ballast=4486.0, money=1.0),
-    ]  # noqa: E731
+
+    def far(nm):
+        return [ship("A", "AB-30", "Far One", ballast=nm), ship("B", "AB-31", "Near One", ballast=4486.0, money=1.0)]
+
     learner.observe(req(1, "Anyone", far(5025.0)), "AB-31", text="Too far to ballast, took the closer ship.")
     assert learner.rules() == []
     learner.observe(req(2, "Other", far(4520.0)), "AB-31", text="Too far to ballast, took the closer ship.")
