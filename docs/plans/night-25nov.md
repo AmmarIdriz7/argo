@@ -76,15 +76,11 @@ Shape (c) is shape (a) without its two wide notes (`configs/notes/look_claude_c.
 
 ### What next
 
-- **Build the exam world** (step 0 of the delta plan). There Paul and Anton write the hand notes from its public
-  material, without seeing the error analysis, and `V3-hand-filter` runs on them. That is the fair test of point 6.
-- **The notebook writer** (step 3 of the plan): turn news, memos and corrections into notes that code can check.
-  Score it by how many of the 7 hand rules it finds, and how soon after they become visible.
-- The EU carbon cost can go to code too (it needs the fuel per day, which is public). Then the model only ranks.
-- T3 (training with notes) only for rules code cannot check.
-- Step 9 (rules in code + try 5, + try 8) is ready with its guesses: `bash scripts/night3.sh`, 26 minutes.
-- The helpers' work of 25 Nov (the delta list, the weekly retraining on the delta) is still on branch
-  `wip/night-25nov-unreviewed`, not reviewed.
+Done on 27 Nov, see `docs/plans/harness-27nov.md`: the exam world is built and sealed; the notebook writer exists
+(`V4a-rules`, a notebook that learns rules code can check: 98.5 on all test emails without a model, 99.4 on
+ext-seed2); a report says where each delta email is lost (`scripts/funnel.py`). Open: the model runs on top (step 9
+and `V4a-rules` with a model), the EU carbon cost, a world with new kinds of rules, Paul and Anton's own hand notes,
+and the review of branch `wip/night-25nov-unreviewed`.
 
 ## The goal
 
