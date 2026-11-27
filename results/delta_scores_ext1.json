@@ -2147,6 +2147,149 @@
     }
    }
   },
+  "ext1-handfilter-a-calc-full": {
+   "system": "V3-hand-filter",
+   "groups": {
+    "stream": {
+     "all": {
+      "n": 331,
+      "right": 326,
+      "pct": 98.5,
+      "range": [
+       97.0,
+       99.7
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 100,
+      "right": 95,
+      "pct": 95.0,
+      "range": [
+       90.0,
+       99.0
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 231,
+      "right": 231,
+      "pct": 100.0,
+      "range": [
+       100.0,
+       100.0
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 100,
+       "diff": 94.0,
+       "range": [
+        89.0,
+        98.0
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 231,
+       "diff": 0.9,
+       "range": [
+        0.0,
+        2.2
+       ],
+       "p_a_not_better": 0.133,
+       "too_few": false
+      }
+     }
+    },
+    "change@own": {
+     "all": {
+      "n": 600,
+      "right": 539,
+      "pct": 89.8,
+      "range": [
+       87.5,
+       92.2
+      ],
+      "too_few": false
+     },
+     "delta": {
+      "n": 243,
+      "right": 182,
+      "pct": 74.9,
+      "range": [
+       69.5,
+       79.8
+      ],
+      "too_few": false
+     },
+     "safe": {
+      "n": 357,
+      "right": 357,
+      "pct": 100.0,
+      "range": [
+       100.0,
+       100.0
+      ],
+      "too_few": false
+     },
+     "vs_reference": {
+      "delta": {
+       "n": 243,
+       "diff": 74.1,
+       "range": [
+        68.7,
+        79.4
+       ],
+       "p_a_not_better": 0.0,
+       "too_few": false
+      },
+      "safe": {
+       "n": 357,
+       "diff": 0.6,
+       "range": [
+        0.0,
+        1.4
+       ],
+       "p_a_not_better": 0.1415,
+       "too_few": false
+      }
+     }
+    }
+   },
+   "stream_delta_by_kind": {
+    "Parana rule": {
+     "right": 25,
+     "n": 28
+    },
+    "age limit": {
+     "right": 20,
+     "n": 20
+    },
+    "closed port": {
+     "right": 20,
+     "n": 20
+    },
+    "blocked customer": {
+     "right": 14,
+     "n": 14
+    },
+    "ballast habit": {
+     "right": 9,
+     "n": 9
+    },
+    "named-ship refusal": {
+     "right": 7,
+     "n": 7
+    },
+    "EU carbon cost": {
+     "right": 0,
+     "n": 2
+    }
+   }
+  },
   "ext1-v1-full": {
    "system": "V1",
    "groups": {

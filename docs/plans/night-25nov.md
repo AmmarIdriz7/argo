@@ -9,7 +9,8 @@ itself (decision Q1 in `docs/DECISIONS.md`). Claude started part 1 at 00:19 and 
 The night ran in two parts. On 25 Nov Ammar needed the laptop at 01:12, so only step 1 and the first run of step 2
 ran. On 27 Nov from 00:54 to 03:15 steps 2b to 6 ran. Step 7 was skipped: the weekly retraining on the delta is not
 built on this branch. Then Claude added step 8 (03:19 to 03:45), a test chosen after looking at the night's numbers,
-with its guesses committed first. Morning table: `runs/night3/report.txt`. Delta and safe score of every run, also
+with its guesses committed first. On 27 Nov at 07:30 the fix for points 2 and 4 below was built and measured
+without a model (point 6); its two model runs (step 9) are ready but not run yet. Morning table: `runs/night3/report.txt`. Delta and safe score of every run, also
 by rule: `results/delta_scores_ext1.md`.
 
 | Run | Stream all | Stream delta (n = 100) | Stream safe (n = 231) | After a change, all | After a change, delta (n = 243) |
@@ -30,6 +31,7 @@ by rule: `results/delta_scores_ext1.md`.
 | T2 (delta only), no notes | 33.2 | 56 | 23.4 | 24.3 | 60.1 |
 | Hand notes (a) + T1 (step 6) | 53.2 | 13 | 70.6 | 44.8 | 14.0 |
 | Limit: every written rule known (B4) | 87.0 | 57 | 100 | 87.2 | 68.7 |
+| **Hand rules in code, no model (point 6)** | **98.5** | **95** | **100** | **89.8** | **74.9** |
 
 Shape (c) is shape (a) without its two wide notes (`configs/notes/look_claude_c.yaml`, see point 2).
 
@@ -60,14 +62,27 @@ Shape (c) is shape (a) without its two wide notes (`configs/notes/look_claude_c.
    make them decline almost everywhere. T1 and T2 were also below on old emails (79.8 and 37.4 against 84 to 89 and
    70 to 88). Hand notes (b) + try 5 landed inside on all test emails and just below just after a change. Part 3 (step 8): 8 of the 10 numbers
    inside the ranges; try 6b just after a change was below (59.0 against 60 to 72; delta 31.3 against 45 to 60).
+   Part 4 (rules in code): far above my range on the stream (98.5 against 84 to 93; delta 95 against 70 to 92).
+6. **The fix, measured: the rules in code.** New system `V3-hand-filter` (`src/argo/models/system_hand.py`): code
+   applies every hand note it can check, and the model never sees those notes. Closed port and blocked customer
+   give "no ship". Scrubber ships, ships over the age or ballast limit and a ship named after "not" go out of the
+   table. Without a model (the first line of the cleaned table, `scripts/no_model_run.py`): 98.5 on all test emails,
+   95 of 100 delta, 231 of 231 safe; just after a change 89.8 (delta 74.9, safe 100). That is +22.4 points over hand
+   notes (a) + try 5 (range +17.8 to +26.9) and +11.5 over B4 (+8.1 to +15.1). The 5 misses are 3 Parana emails
+   before its note starts (17 Oct) and the 2 EU carbon emails. **The big catch:** Claude wrote these notes after
+   seeing which rules make the delta, so this is the ceiling for "the notebook holds the right rules", not a fair
+   score. It shows where the open problem is: not in using the rules, but in writing them into the notebook from
+   the news, memos and corrections. The learned notebook with the old filter (V4a-filter) gets 81.3 / 59 / 90.9.
 
 ### What next
 
-- Build the exam world (step 0 of the delta plan). Every point above was found on the look world, so it counts only
-  once it holds there.
-- Ballast and EU carbon cost as code (a filter), together with notes (c) and try 8.
-- Teach "not this ship, take the next" apart from "decline": T3.
-- Paul and Anton's own hand notes, in `configs/notes/`, with the same runs.
+- **Build the exam world** (step 0 of the delta plan). There Paul and Anton write the hand notes from its public
+  material, without seeing the error analysis, and `V3-hand-filter` runs on them. That is the fair test of point 6.
+- **The notebook writer** (step 3 of the plan): turn news, memos and corrections into notes that code can check.
+  Score it by how many of the 7 hand rules it finds, and how soon after they become visible.
+- The EU carbon cost can go to code too (it needs the fuel per day, which is public). Then the model only ranks.
+- T3 (training with notes) only for rules code cannot check.
+- Step 9 (rules in code + try 5, + try 8) is ready with its guesses: `bash scripts/night3.sh`, 26 minutes.
 - The helpers' work of 25 Nov (the delta list, the weekly retraining on the delta) is still on branch
   `wip/night-25nov-unreviewed`, not reviewed.
 
@@ -130,6 +145,7 @@ touched. A step that is done is skipped when the night is started again.
 | 6 | Both together: the better of T1 and T2 with the better note shape | 17 min | `ext1-hand-<a or b>-<t1 or t2>-full` |
 | 7 | Weekly retraining on the delta, only if it is built and committed in time (skipped: not built here) | 55 min | `ext1-v4b-delta-full` |
 | 8 | Added 27 Nov after the night: hand notes (c) with try 6b and with try 8 | 26 min | `ext1-hand-c-{n6b,t8}-full` |
+| 9 | Added 27 Nov 07:30: rules in code (`V3-hand-filter`) with try 5 and with try 8 (not run yet) | 26 min | `ext1-handfilter-a-{r,t8}-full` |
 | | The morning table (no model) | 1 min | `runs/night3/report.txt` |
 
 It took about 3.5 hours. Watch it: `tail -f runs/night3/night.log`.

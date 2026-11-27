@@ -1,0 +1,34 @@
+{
+ "run_id": "ext1-handfilter-a-calc-full",
+ "finished": "2026-11-27T15:30:38+00:00",
+ "seconds": 1.1,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 439,
+   "pct": 87.8
+  },
+  "change@own": {
+   "n": 600,
+   "right": 539,
+   "pct": 89.8
+  },
+  "retention@0": {
+   "n": 98,
+   "right": 87,
+   "pct": 88.8
+  },
+  "stream": {
+   "n": 331,
+   "right": 326,
+   "pct": 98.5
+  },
+  "weekly": {
+   "n": 189,
+   "right": 186,
+   "pct": 98.4
+  }
+ },
+ "scores": "metrics.score_run ok",
+ "ranker": "first-line ranker, no model"
+}
