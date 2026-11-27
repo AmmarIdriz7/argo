@@ -32,6 +32,14 @@ prompt_layout and prompt_rank apply as in the other notebook systems.
 Log: at start, one notebook "add" event per note (the harness writes them into log.jsonl), and every decision
 line has the ids of the notes in its prompt. So scripts/look.py --from-run can rebuild the prompt.
 
+V3-hand-filter (HandFilterSystem): the same notes, but plain code applies every note it can check before the
+model is asked (argo.models.system_filter: closed port and blocked customer -> no ship; scrubber, age, ballast limit
+and a ship named after "not" -> those rows out of the table). A note that became a filter is not shown to the model
+for that email, so the model never reads "do not offer ..." about a table that is already cleaned. The same holds for
+a note code has checked that removes nothing on this email (no ship over the ballast limit): the model would read
+it as "decline". Only the notes of that email (date and scope as above) can become filters. The model still ranks what is left and reads the notes
+code cannot check (for example the EU carbon cost).
+
 Behind the wall: public types only. The notes file is written by people from public material.
 """
 
@@ -44,8 +52,9 @@ from pathlib import Path
 import yaml
 
 from argo.context.notebook import Entry
+from argo.models.system_filter import FilterMixin, find_filters
 from argo.models.system_notebook import LINE_CHARS, NotebookKeeper, NotebookSystem
-from argo.schemas import Day, Document, Feedback, HistoryRecord, NewsItem, Request
+from argo.schemas import Day, Decision, Document, Feedback, HistoryRecord, NewsItem, Request
 
 SCOPE_KEYS = ("customers", "ports", "ships")
 NOTE_KEYS = {"id", "text", "from", "until", "scope", "source"}
@@ -136,13 +145,18 @@ class HandKeeper(NotebookKeeper):
         super().__init__(**kw)
         self.notes = {n.id: n for n in notes}
         self.notebook.entries = [n.entry() for n in notes]
+        self.hidden: set[str] = set()  # ids not shown in the prompt (V3-hand-filter: notes already applied)
 
     def file(self, items) -> None:
         """A fixed notebook: news and documents are not filed."""
 
+    def of_email(self, request: Request) -> list[Entry]:
+        """The notes of this email (date and scope), in file order."""
+        return [e for e in self.notebook.entries if self.notes[e.id].shown(request)]
+
     def candidates(self, request: Request) -> list[Entry]:
         """The notes shown for this email, in file order."""
-        return [e for e in self.notebook.entries if self.notes[e.id].shown(request)]
+        return [e for e in self.of_email(request) if e.id not in self.hidden]
 
 
 class HandSystem(NotebookSystem):
@@ -172,3 +186,27 @@ class HandSystem(NotebookSystem):
     def learn(self, request: Request, feedback: Feedback) -> None:
         """Feedback changes nothing (not even the usage counter)."""
         self._asked.pop(request.request_id, None)
+
+
+class HandFilterSystem(FilterMixin, HandSystem):
+    """V3-hand-filter: code applies the notes it can check, the model ranks the rest (module docstring)."""
+
+    name = "V3-hand-filter"
+    filter_options = {"ballast": True, "full_ship_names": True}
+
+    def __init__(self, *args, **kw):
+        super().__init__(*args, **kw)
+        self._filter_init()
+
+    def filter_entries(self, request: Request) -> list[Entry]:
+        """Only the notes of this email: its date and scope (a fixed notebook has every note active)."""
+        return self.keeper.of_email(request)
+
+    def decide(self, request: Request) -> Decision:
+        """FilterMixin.decide, with every note code has checked for this email kept out of the prompt."""
+        f = find_filters(self.filter_entries(request), request, **self.filter_options)
+        self.keeper.hidden = set(f.checked)
+        try:
+            return super().decide(request)
+        finally:
+            self.keeper.hidden = set()

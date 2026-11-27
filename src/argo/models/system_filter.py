@@ -16,6 +16,13 @@ filters with generic keyword rules:
     named_ship       a rule names the customer and says "not (the) <Name>" -> rows whose name has that word out
     ship_sold        a fact/rule says sold / leaves our fleet and names a ship -> that row out
 
+Two more rules, only when asked for (V3-hand-filter, src/argo/models/system_hand.py; off for V3-filter and
+V4a-filter, so their runs stay as they were):
+
+    ballast_limit    a rule says "do not / never ... ballast ... more than / over N nm" -> rows with ballast_nm > N out
+    full ship names  named_ship takes the whole ship name after "not", so "not offer Elbe Trader" keeps Elbe Breeze
+                     (the default takes the first word "Elbe" and removes both)
+
 The remaining rows are relabelled A, B, ... and ranked by the same ranker; none left -> NO_SHIP. Removed rows go
 to the end of the ranking. Example entries (corrections without a reason) are not used as filters.
 Ship facts (scrubber, build year, name) come only from the public table row. Nothing is hard-coded about any real
@@ -50,6 +57,10 @@ SCRUBBER_NO = re.compile(r"\bno scrubber|\b(?:not|never|n't|no longer)\s+(?:\w+\
 AGE = re.compile(r"(\d{1,2})\s*years? or younger|up to (\d{1,2})\s*years|not older than (\d{1,2})\s*years"
                  r"|no (?:ships? )?older than (\d{1,2})\s*years|max(?:imum)? age (?:of )?(\d{1,2})"
                  r"|under (\d{1,2})\s*years", re.I)  # fmt: skip
+BALLAST = re.compile(r"ballast\w*\b[^.;]*?\b(?:more than|over|above|beyond|longer than)\s+(\d[\d,]*)\s*(?:nm|nautical)",
+                     re.I)  # fmt: skip
+NEGATION = ("do not", "don't", "never", "not ", "no ship")
+NOT_NAME = re.compile(r"\bnot (?:(?:offer|take|use|the) )?[A-Z]")  # a "not <Ship name>" rule, whole names
 NOT_SHIP = re.compile(r"\b(?i:not) (?:(?i:the|take|use|offer) )?([A-Z][\w'-]{2,})")
 PREFIX = re.compile(r"^[^:()]*\([^)]*\):\s*")  # "Customer (A -> B): " of a correction entry
 
@@ -59,10 +70,16 @@ class Filters:
     no_ship: list[str] = field(default_factory=list)  # filter names that ask for NO_SHIP
     removed: dict[str, list[str]] = field(default_factory=dict)  # vessel id -> filter names
     fired: list[tuple[str, str]] = field(default_factory=list)  # (filter name, entry id)
+    checked: list[str] = field(default_factory=list)  # entry ids code has checked for this request, fired or not
 
     def fire(self, name: str, entry: Entry) -> None:
         if (name, entry.id) not in self.fired:
             self.fired.append((name, entry.id))
+        self.check(entry)
+
+    def check(self, entry: Entry) -> None:
+        if entry.id not in self.checked:
+            self.checked.append(entry.id)
 
 
 def body(e: Entry) -> str:
@@ -85,8 +102,22 @@ def max_age(text: str) -> int | None:
     return int(next(g for g in m.groups() if g)) if m else None
 
 
-def find_filters(entries: list[Entry], request: Request) -> Filters:
-    """Filters for one request from the active notebook entries (generic keyword rules, public text only)."""
+def ballast_limit(text: str) -> float | None:
+    """N of "do not ballast more than N nm" (a negation in the same text), else None."""
+    m = BALLAST.search(text)
+    return float(m.group(1).replace(",", "")) if m and has(text, NEGATION) else None
+
+
+def named(text: str, name: str) -> bool:
+    """Does the text say "not (offer/take/use/the) <the whole name>"?"""
+    return bool(name) and re.search(r"\bnot (?:(?:offer|take|use|the) )?" + re.escape(name) + r"(?!\w)", text,
+                                    re.I) is not None  # fmt: skip
+
+
+def find_filters(entries: list[Entry], request: Request, ballast: bool = False,
+                 full_ship_names: bool = False) -> Filters:  # fmt: skip
+    """Filters for one request from the active notebook entries (generic keyword rules, public text only).
+    ballast, full_ship_names: the two rules that are off by default (module docstring)."""
     f = Filters()
     c = request.cargo
     ports = [c.load_port, *c.discharge_ports]
@@ -107,24 +138,42 @@ def find_filters(entries: list[Entry], request: Request) -> Filters:
             f.fire("customer_blocked", e)
         # Ships leave the fleet.
         if has(text, SOLD_WORDS):
+            f.check(e)
             for q in request.table:
                 if word_in(q.name, text):
                     f.removed.setdefault(q.vessel_id, []).append("ship_sold")
                     f.fire("ship_sold", e)
+        limit_nm = ballast_limit(text) if ballast else None
+        if limit_nm is not None:
+            f.check(e)
+            for q in request.table:
+                if q.ballast_nm > limit_nm:
+                    f.removed.setdefault(q.vessel_id, []).append("ballast_limit")
+                    f.fire("ballast_limit", e)
         if not for_customer:
             continue
         # The customer refuses a kind of ship.
         if SCRUBBER_NO.search(text):
+            f.check(e)
             for q in request.table:
                 if q.scrubber:
                     f.removed.setdefault(q.vessel_id, []).append("no_scrubber")
                     f.fire("no_scrubber", e)
         limit = max_age(text)
         if limit is not None:
+            f.check(e)
             for q in request.table:
                 if year - q.build_year > limit:
                     f.removed.setdefault(q.vessel_id, []).append("max_age")
                     f.fire("max_age", e)
+        if full_ship_names:
+            if NOT_NAME.search(text):
+                f.check(e)
+            for q in request.table:
+                if named(text, q.name):
+                    f.removed.setdefault(q.vessel_id, []).append("named_ship")
+                    f.fire("named_ship", e)
+            continue
         for word in NOT_SHIP.findall(text):
             for q in request.table:
                 if len(word) >= 4 and any(w.lower() == word.lower() for w in q.name.split()):
@@ -140,12 +189,22 @@ def relabel(rows: list[ShipQuote]) -> list[ShipQuote]:
 class FilterMixin:
     """decide() with the notebook filters in front of the wrapped system's ranker."""
 
+    filter_options: dict = {}  # keyword arguments of find_filters
+
     def _filter_init(self) -> None:
         self.filter_counts: Counter = Counter()
         self._filter_notes: list[dict] = []
 
+    def filter_entries(self, request: Request) -> list[Entry]:
+        """The entries that can become filters for this request: every active one."""
+        return self.notebook.active(request.received_at)
+
+    def fit_filtered(self, small: Request, f: Filters):
+        """(entries, prompt) for the table that is left after the filters."""
+        return self.keeper.fit(small, self.handbook, self.count_tokens())
+
     def decide(self, request: Request) -> Decision:
-        f = find_filters(self.notebook.active(request.received_at), request)
+        f = find_filters(self.filter_entries(request), request, **self.filter_options)
         if not f.fired:
             return super().decide(request)
         for name, _ in f.fired:
@@ -158,7 +217,7 @@ class FilterMixin:
             self._asked[request.request_id] = (NO_SHIP, [])
         else:
             small = request.model_copy(update={"table": relabel(kept)})
-            entries, prompt = self.keeper.fit(small, self.handbook, self.count_tokens())
+            entries, prompt = self.fit_filtered(small, f)
             ranking = ranking_from_labels(self.ranker.rank(prompt), prompt) + removed
             ids = [e.id for e in entries]
             self.last_notebook_ids = ids

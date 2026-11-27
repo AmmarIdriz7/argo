@@ -1,0 +1,6 @@
+# configs/ext_handfilter_a_r.yaml: V3-hand-filter (hand notes shape (a); code applies the notes it can check, the model ranks the rest) with try 5, the V2-r brain. docs/plans/delta-plan.md, step 2.
+extends: ext_r.yaml
+brain:
+  notebook_adapter: runs/brain2/try5/best           # try 5 = the plain brain of V2-r
+  hand_notes: configs/notes/look_claude_a.yaml   # the notes V3-hand shows (src/argo/models/system_hand.py)
+  work_subdir: ext-1-handfilter-a-r

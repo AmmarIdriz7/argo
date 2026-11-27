@@ -70,3 +70,22 @@ the other prompts change too. This test was chosen after looking at ext-1; only 
 
 If one of the two beats hand notes (a) + try 5 on all test emails (76.1) and just after a change (63.3), the next
 step is clear: wide rules that need a number from the table go to code (a filter), and the notes stay narrow.
+
+## Part 4. Hand rules in code (V3-hand-filter) (written 2026-11-27 07:29:39 PST)
+
+What I knew when I wrote this: everything of parts 1 to 3 (`runs/night3/report.txt`). New system `V3-hand-filter`
+(`src/argo/models/system_hand.py`): with the 7 notes of shape (a), plain code applies every note it can check
+before the model is asked. Closed port and blocked customer give "no ship". Scrubber ships, ships over the age limit,
+ships over the ballast limit and a ship named after "not" are taken out of the table. A note code has checked is not
+shown to the model. Only the EU carbon note is left for the model. The run "no model" takes the first line of the
+cleaned table (`scripts/no_model_run.py`). For comparison, B4 (every written rule in code) gets 87.0 / 57 / 100 on
+the stream and 87.2 / 68.7 just after a change, but it has no Parana rule and no ballast limit (0 of 28 and 0 of 9).
+
+| Run | Stream all | Stream delta | Stream safe | After a change, all | After a change, delta | Why |
+|---|---|---|---|---|---|---|
+| `ext1-handfilter-a-calc-full`: rules in code, no model | 84 to 93 | 70 to 92 | 97 to 100 | 78 to 90 | 60 to 85 | Code gets the closed port (20), blocked customer (14), age limit (20), up to 7 named ship, up to 9 ballast and the Parana emails from 17 Oct (up to 28). It cannot do the EU carbon cost (2). |
+| `ext1-handfilter-a-r-full`: rules in code + try 5 | 82 to 92 | 65 to 90 | 95 to 100 | 76 to 89 | 58 to 84 | Try 5 takes line A of the cleaned table almost always, like the run without a model. |
+| `ext1-handfilter-a-t8-full`: rules in code + try 8 | 78 to 91 | 65 to 90 | 88 to 99 | 72 to 88 | 58 to 84 | Try 8 may still say "no ship" when it reads the EU carbon note (82 stream emails). |
+
+If the run without a model is near the top of its range, the notebook is the open problem, not the model: the
+rules work once they are in it. The learned notebook with the filter (V4a-filter) got 81.3 / 59 / 90.9.
