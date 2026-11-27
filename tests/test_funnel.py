@@ -81,11 +81,19 @@ def test_the_report_on_the_look_world_goes_down_stage_by_stage():
         for run in res["runs"].values():
             d = run["funnel"][g]
             assert d["delta_n"] == n
-            assert d["delta_n"] >= d["delta_could_know"] >= d.get("delta_in_notebook", 0) >= d.get("delta_reached", 0)
+            assert d["delta_n"] >= d["delta_could_know"] >= d["delta_has_numbers"] >= d.get("delta_in_notebook", 0)
+            assert d.get("delta_in_notebook", 0) >= d.get("delta_reached", 0)
     calc = res["runs"]["ext1-b3-full"]["funnel"]["stream"]
     assert calc.get("delta_in_notebook", 0) == 0 and calc.get("delta_right", 0) == 0 and calc.get("safe_wrong", 0) == 0
     learned = res["runs"]["ext1-v4a-rules-calc-full"]["funnel"]["stream"]
     assert learned["delta_right"] == 95 and learned["delta_in_notebook"] == 95 and learned.get("safe_wrong", 0) == 0
     assert res["splits"]["history train (training)"] == {"n": 727, "delta": 136, "by_kind": {
         "ballast_habit": 104, "age_limit": 23, "closed_port": 9}}  # fmt: skip
-    assert "| `ext1-v4a-rules-calc-full` | 100 | 98 | 95 | 95 | 95 |" in script.markdown(res)
+    assert "| `ext1-v4a-rules-calc-full` | 100 | 98 | 96 | 95 | 95 | 95 |" in script.markdown(res)
+    # the EU carbon cost decides, and its number is not in the public table: 2 stream emails, 56 just after a
+    # change (49 counted as EU carbon, 6 under the age limit, 1 under the named ship)
+    assert {k: v["needs_number"] for k, v in res["knowable"]["stream"].items() if v["needs_number"]} == {"ets": 2}
+    assert {k: v["needs_number"] for k, v in res["knowable"]["change@own"].items() if v["needs_number"]} == {
+        "ets": 49, "age_limit": 6, "maghreb_elbe": 1}  # fmt: skip
+    after = res["runs"]["ext1-v4a-rules-calc-full"]["funnel"]["change@own"]
+    assert (after["delta_has_numbers"], after["delta_right"]) == (184, 183)

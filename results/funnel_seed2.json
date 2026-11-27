@@ -10,6 +10,7 @@
     "n": 10,
     "before_2plus": 10,
     "could_not_know": 0,
+    "needs_number": 0,
     "replies": 10,
     "reply_no_reason": 6,
     "written": "only the operator's choices"
@@ -18,6 +19,7 @@
     "n": 17,
     "before_2plus": 17,
     "could_not_know": 0,
+    "needs_number": 0,
     "replies": 17,
     "reply_no_reason": 0,
     "written": "news"
@@ -26,6 +28,7 @@
     "n": 2,
     "before_2plus": 2,
     "could_not_know": 0,
+    "needs_number": 0,
     "replies": 2,
     "reply_no_reason": 2,
     "written": "only the operator's choices"
@@ -34,6 +37,7 @@
     "n": 29,
     "before_0": 1,
     "could_not_know": 1,
+    "needs_number": 0,
     "replies": 29,
     "reply_no_reason": 29,
     "before_1": 1,
@@ -44,6 +48,7 @@
     "n": 5,
     "before_2plus": 5,
     "could_not_know": 0,
+    "needs_number": 0,
     "replies": 5,
     "reply_no_reason": 1,
     "written": "handbook"
@@ -52,6 +57,7 @@
     "n": 9,
     "before_0": 1,
     "could_not_know": 0,
+    "needs_number": 0,
     "replies": 9,
     "reply_no_reason": 0,
     "before_1": 1,
@@ -64,18 +70,21 @@
     "n": 50,
     "before_2plus": 50,
     "could_not_know": 0,
+    "needs_number": 0,
     "written": "news"
    },
    "ballast_habit": {
     "n": 2,
     "before_2plus": 2,
     "could_not_know": 0,
+    "needs_number": 0,
     "written": "only the operator's choices"
    },
    "parana_scrubber": {
     "n": 66,
     "before_0": 2,
     "could_not_know": 2,
+    "needs_number": 0,
     "before_1": 2,
     "before_2plus": 62,
     "written": "only the operator's choices"
@@ -84,12 +93,14 @@
     "n": 10,
     "before_2plus": 10,
     "could_not_know": 0,
+    "needs_number": 4,
     "written": "handbook"
    },
    "blocked_customer": {
     "n": 50,
     "before_0": 4,
     "could_not_know": 0,
+    "needs_number": 0,
     "before_1": 3,
     "before_2plus": 43,
     "written": "memo"
@@ -98,12 +109,14 @@
     "n": 47,
     "before_0": 47,
     "could_not_know": 0,
+    "needs_number": 47,
     "written": "memo"
    },
    "maghreb_elbe": {
     "n": 16,
     "before_2plus": 16,
     "could_not_know": 0,
+    "needs_number": 3,
     "written": "only the operator's choices"
    }
   }
@@ -155,6 +168,7 @@
      "safe_wrong": 0,
      "delta_n": 72,
      "delta_could_know": 71,
+     "delta_has_numbers": 71,
      "delta_in_notebook": 0,
      "delta_reached": 0,
      "delta_right": 0,
@@ -164,6 +178,7 @@
       "ballast_habit": {
        "n": 10,
        "could_know": 10,
+       "has_numbers": 10,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -173,6 +188,7 @@
       "closed_port": {
        "n": 17,
        "could_know": 17,
+       "has_numbers": 17,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -182,6 +198,7 @@
       "maghreb_elbe": {
        "n": 2,
        "could_know": 2,
+       "has_numbers": 2,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -191,6 +208,7 @@
       "parana_scrubber": {
        "n": 29,
        "could_know": 28,
+       "has_numbers": 28,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -200,6 +218,7 @@
       "age_limit": {
        "n": 5,
        "could_know": 5,
+       "has_numbers": 5,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -209,6 +228,7 @@
       "blocked_customer": {
        "n": 9,
        "could_know": 9,
+       "has_numbers": 9,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -222,6 +242,7 @@
      "lines_cut": 0,
      "delta_n": 241,
      "delta_could_know": 239,
+     "delta_has_numbers": 185,
      "delta_in_notebook": 0,
      "delta_reached": 0,
      "delta_right": 0,
@@ -235,6 +256,7 @@
       "closed_port": {
        "n": 50,
        "could_know": 50,
+       "has_numbers": 50,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -244,6 +266,7 @@
       "ballast_habit": {
        "n": 2,
        "could_know": 2,
+       "has_numbers": 2,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -253,6 +276,7 @@
       "parana_scrubber": {
        "n": 66,
        "could_know": 64,
+       "has_numbers": 64,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -262,6 +286,7 @@
       "age_limit": {
        "n": 10,
        "could_know": 10,
+       "has_numbers": 6,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -271,6 +296,7 @@
       "blocked_customer": {
        "n": 50,
        "could_know": 50,
+       "has_numbers": 50,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -280,6 +306,7 @@
       "ets": {
        "n": 47,
        "could_know": 47,
+       "has_numbers": 0,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -289,6 +316,7 @@
       "maghreb_elbe": {
        "n": 16,
        "could_know": 16,
+       "has_numbers": 13,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -312,6 +340,7 @@
      "safe_wrong": 5,
      "delta_n": 72,
      "delta_could_know": 71,
+     "delta_has_numbers": 71,
      "delta_in_notebook": 0,
      "delta_reached": 0,
      "delta_right": 0,
@@ -321,6 +350,7 @@
       "ballast_habit": {
        "n": 10,
        "could_know": 10,
+       "has_numbers": 10,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -330,6 +360,7 @@
       "closed_port": {
        "n": 17,
        "could_know": 17,
+       "has_numbers": 17,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -339,6 +370,7 @@
       "maghreb_elbe": {
        "n": 2,
        "could_know": 2,
+       "has_numbers": 2,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -348,6 +380,7 @@
       "parana_scrubber": {
        "n": 29,
        "could_know": 28,
+       "has_numbers": 28,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -357,6 +390,7 @@
       "age_limit": {
        "n": 5,
        "could_know": 5,
+       "has_numbers": 5,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -366,6 +400,7 @@
       "blocked_customer": {
        "n": 9,
        "could_know": 9,
+       "has_numbers": 9,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -379,6 +414,7 @@
      "lines_cut": 0,
      "delta_n": 241,
      "delta_could_know": 239,
+     "delta_has_numbers": 185,
      "delta_in_notebook": 0,
      "delta_reached": 0,
      "delta_right": 1,
@@ -392,6 +428,7 @@
       "closed_port": {
        "n": 50,
        "could_know": 50,
+       "has_numbers": 50,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -401,6 +438,7 @@
       "ballast_habit": {
        "n": 2,
        "could_know": 2,
+       "has_numbers": 2,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -410,6 +448,7 @@
       "parana_scrubber": {
        "n": 66,
        "could_know": 64,
+       "has_numbers": 64,
        "in_notebook": 0,
        "reached": 0,
        "right": 1,
@@ -419,6 +458,7 @@
       "age_limit": {
        "n": 10,
        "could_know": 10,
+       "has_numbers": 6,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -428,6 +468,7 @@
       "blocked_customer": {
        "n": 50,
        "could_know": 50,
+       "has_numbers": 50,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -437,6 +478,7 @@
       "ets": {
        "n": 47,
        "could_know": 47,
+       "has_numbers": 0,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -446,6 +488,7 @@
       "maghreb_elbe": {
        "n": 16,
        "could_know": 16,
+       "has_numbers": 13,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -469,6 +512,7 @@
      "safe_wrong": 28,
      "delta_n": 72,
      "delta_could_know": 71,
+     "delta_has_numbers": 71,
      "delta_in_notebook": 29,
      "delta_reached": 28,
      "delta_right": 15,
@@ -478,6 +522,7 @@
       "ballast_habit": {
        "n": 10,
        "could_know": 10,
+       "has_numbers": 10,
        "in_notebook": 0,
        "reached": 0,
        "right": 1,
@@ -487,6 +532,7 @@
       "closed_port": {
        "n": 17,
        "could_know": 17,
+       "has_numbers": 17,
        "in_notebook": 17,
        "reached": 17,
        "right": 8,
@@ -496,6 +542,7 @@
       "maghreb_elbe": {
        "n": 2,
        "could_know": 2,
+       "has_numbers": 2,
        "in_notebook": 0,
        "reached": 0,
        "right": 1,
@@ -505,6 +552,7 @@
       "parana_scrubber": {
        "n": 29,
        "could_know": 28,
+       "has_numbers": 28,
        "in_notebook": 0,
        "reached": 0,
        "right": 4,
@@ -514,6 +562,7 @@
       "age_limit": {
        "n": 5,
        "could_know": 5,
+       "has_numbers": 5,
        "in_notebook": 3,
        "reached": 2,
        "right": 0,
@@ -523,6 +572,7 @@
       "blocked_customer": {
        "n": 9,
        "could_know": 9,
+       "has_numbers": 9,
        "in_notebook": 9,
        "reached": 9,
        "right": 1,
@@ -536,6 +586,7 @@
      "lines_cut": 192,
      "delta_n": 241,
      "delta_could_know": 239,
+     "delta_has_numbers": 185,
      "delta_in_notebook": 105,
      "delta_reached": 104,
      "delta_right": 28,
@@ -549,6 +600,7 @@
       "closed_port": {
        "n": 50,
        "could_know": 50,
+       "has_numbers": 50,
        "in_notebook": 50,
        "reached": 50,
        "right": 15,
@@ -558,6 +610,7 @@
       "ballast_habit": {
        "n": 2,
        "could_know": 2,
+       "has_numbers": 2,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -567,6 +620,7 @@
       "parana_scrubber": {
        "n": 66,
        "could_know": 64,
+       "has_numbers": 64,
        "in_notebook": 0,
        "reached": 0,
        "right": 11,
@@ -576,6 +630,7 @@
       "age_limit": {
        "n": 10,
        "could_know": 10,
+       "has_numbers": 6,
        "in_notebook": 5,
        "reached": 4,
        "right": 0,
@@ -585,6 +640,7 @@
       "blocked_customer": {
        "n": 50,
        "could_know": 50,
+       "has_numbers": 50,
        "in_notebook": 50,
        "reached": 50,
        "right": 1,
@@ -594,6 +650,7 @@
       "ets": {
        "n": 47,
        "could_know": 47,
+       "has_numbers": 0,
        "in_notebook": 0,
        "reached": 0,
        "right": 1,
@@ -603,6 +660,7 @@
       "maghreb_elbe": {
        "n": 16,
        "could_know": 16,
+       "has_numbers": 13,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -626,6 +684,7 @@
      "safe_wrong": 148,
      "delta_n": 72,
      "delta_could_know": 71,
+     "delta_has_numbers": 71,
      "delta_in_notebook": 27,
      "delta_reached": 26,
      "delta_right": 40,
@@ -635,6 +694,7 @@
       "ballast_habit": {
        "n": 10,
        "could_know": 10,
+       "has_numbers": 10,
        "in_notebook": 0,
        "reached": 0,
        "right": 4,
@@ -644,6 +704,7 @@
       "closed_port": {
        "n": 17,
        "could_know": 17,
+       "has_numbers": 17,
        "in_notebook": 17,
        "reached": 17,
        "right": 17,
@@ -653,6 +714,7 @@
       "maghreb_elbe": {
        "n": 2,
        "could_know": 2,
+       "has_numbers": 2,
        "in_notebook": 0,
        "reached": 0,
        "right": 2,
@@ -662,6 +724,7 @@
       "parana_scrubber": {
        "n": 29,
        "could_know": 28,
+       "has_numbers": 28,
        "in_notebook": 0,
        "reached": 0,
        "right": 7,
@@ -671,6 +734,7 @@
       "age_limit": {
        "n": 5,
        "could_know": 5,
+       "has_numbers": 5,
        "in_notebook": 1,
        "reached": 0,
        "right": 1,
@@ -680,6 +744,7 @@
       "blocked_customer": {
        "n": 9,
        "could_know": 9,
+       "has_numbers": 9,
        "in_notebook": 9,
        "reached": 9,
        "right": 9,
@@ -693,6 +758,7 @@
      "lines_cut": 237,
      "delta_n": 241,
      "delta_could_know": 239,
+     "delta_has_numbers": 185,
      "delta_in_notebook": 105,
      "delta_reached": 102,
      "delta_right": 114,
@@ -706,6 +772,7 @@
       "closed_port": {
        "n": 50,
        "could_know": 50,
+       "has_numbers": 50,
        "in_notebook": 50,
        "reached": 50,
        "right": 50,
@@ -715,6 +782,7 @@
       "ballast_habit": {
        "n": 2,
        "could_know": 2,
+       "has_numbers": 2,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -724,6 +792,7 @@
       "parana_scrubber": {
        "n": 66,
        "could_know": 64,
+       "has_numbers": 64,
        "in_notebook": 0,
        "reached": 0,
        "right": 14,
@@ -733,6 +802,7 @@
       "age_limit": {
        "n": 10,
        "could_know": 10,
+       "has_numbers": 6,
        "in_notebook": 5,
        "reached": 2,
        "right": 0,
@@ -742,6 +812,7 @@
       "blocked_customer": {
        "n": 50,
        "could_know": 50,
+       "has_numbers": 50,
        "in_notebook": 50,
        "reached": 50,
        "right": 50,
@@ -751,6 +822,7 @@
       "ets": {
        "n": 47,
        "could_know": 47,
+       "has_numbers": 0,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -760,6 +832,7 @@
       "maghreb_elbe": {
        "n": 16,
        "could_know": 16,
+       "has_numbers": 13,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -783,6 +856,7 @@
      "safe_wrong": 21,
      "delta_n": 72,
      "delta_could_know": 71,
+     "delta_has_numbers": 71,
      "delta_in_notebook": 29,
      "delta_reached": 29,
      "delta_right": 33,
@@ -792,6 +866,7 @@
       "ballast_habit": {
        "n": 10,
        "could_know": 10,
+       "has_numbers": 10,
        "in_notebook": 0,
        "reached": 0,
        "right": 1,
@@ -801,6 +876,7 @@
       "closed_port": {
        "n": 17,
        "could_know": 17,
+       "has_numbers": 17,
        "in_notebook": 17,
        "reached": 17,
        "right": 17,
@@ -810,6 +886,7 @@
       "maghreb_elbe": {
        "n": 2,
        "could_know": 2,
+       "has_numbers": 2,
        "in_notebook": 0,
        "reached": 0,
        "right": 1,
@@ -819,6 +896,7 @@
       "parana_scrubber": {
        "n": 29,
        "could_know": 28,
+       "has_numbers": 28,
        "in_notebook": 0,
        "reached": 0,
        "right": 3,
@@ -828,6 +906,7 @@
       "age_limit": {
        "n": 5,
        "could_know": 5,
+       "has_numbers": 5,
        "in_notebook": 3,
        "reached": 3,
        "right": 2,
@@ -837,6 +916,7 @@
       "blocked_customer": {
        "n": 9,
        "could_know": 9,
+       "has_numbers": 9,
        "in_notebook": 9,
        "reached": 9,
        "right": 9,
@@ -850,6 +930,7 @@
      "lines_cut": 238,
      "delta_n": 241,
      "delta_could_know": 239,
+     "delta_has_numbers": 185,
      "delta_in_notebook": 105,
      "delta_reached": 105,
      "delta_right": 116,
@@ -863,6 +944,7 @@
       "closed_port": {
        "n": 50,
        "could_know": 50,
+       "has_numbers": 50,
        "in_notebook": 50,
        "reached": 50,
        "right": 50,
@@ -872,6 +954,7 @@
       "ballast_habit": {
        "n": 2,
        "could_know": 2,
+       "has_numbers": 2,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -881,6 +964,7 @@
       "parana_scrubber": {
        "n": 66,
        "could_know": 64,
+       "has_numbers": 64,
        "in_notebook": 0,
        "reached": 0,
        "right": 9,
@@ -890,6 +974,7 @@
       "age_limit": {
        "n": 10,
        "could_know": 10,
+       "has_numbers": 6,
        "in_notebook": 5,
        "reached": 5,
        "right": 5,
@@ -899,6 +984,7 @@
       "blocked_customer": {
        "n": 50,
        "could_know": 50,
+       "has_numbers": 50,
        "in_notebook": 50,
        "reached": 50,
        "right": 50,
@@ -908,6 +994,7 @@
       "ets": {
        "n": 47,
        "could_know": 47,
+       "has_numbers": 0,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -917,6 +1004,7 @@
       "maghreb_elbe": {
        "n": 16,
        "could_know": 16,
+       "has_numbers": 13,
        "in_notebook": 0,
        "reached": 0,
        "right": 2,
@@ -940,6 +1028,7 @@
      "safe_wrong": 0,
      "delta_n": 72,
      "delta_could_know": 71,
+     "delta_has_numbers": 71,
      "delta_in_notebook": 70,
      "delta_reached": 70,
      "delta_right": 70,
@@ -949,6 +1038,7 @@
       "ballast_habit": {
        "n": 10,
        "could_know": 10,
+       "has_numbers": 10,
        "in_notebook": 10,
        "reached": 10,
        "right": 10,
@@ -958,6 +1048,7 @@
       "closed_port": {
        "n": 17,
        "could_know": 17,
+       "has_numbers": 17,
        "in_notebook": 17,
        "reached": 17,
        "right": 17,
@@ -967,6 +1058,7 @@
       "maghreb_elbe": {
        "n": 2,
        "could_know": 2,
+       "has_numbers": 2,
        "in_notebook": 2,
        "reached": 2,
        "right": 2,
@@ -976,6 +1068,7 @@
       "parana_scrubber": {
        "n": 29,
        "could_know": 28,
+       "has_numbers": 28,
        "in_notebook": 27,
        "reached": 27,
        "right": 27,
@@ -985,6 +1078,7 @@
       "age_limit": {
        "n": 5,
        "could_know": 5,
+       "has_numbers": 5,
        "in_notebook": 5,
        "reached": 5,
        "right": 5,
@@ -994,6 +1088,7 @@
       "blocked_customer": {
        "n": 9,
        "could_know": 9,
+       "has_numbers": 9,
        "in_notebook": 9,
        "reached": 9,
        "right": 9,
@@ -1007,6 +1102,7 @@
      "lines_cut": 529,
      "delta_n": 241,
      "delta_could_know": 239,
+     "delta_has_numbers": 185,
      "delta_in_notebook": 183,
      "delta_reached": 183,
      "delta_right": 183,
@@ -1020,6 +1116,7 @@
       "closed_port": {
        "n": 50,
        "could_know": 50,
+       "has_numbers": 50,
        "in_notebook": 50,
        "reached": 50,
        "right": 50,
@@ -1029,6 +1126,7 @@
       "ballast_habit": {
        "n": 2,
        "could_know": 2,
+       "has_numbers": 2,
        "in_notebook": 2,
        "reached": 2,
        "right": 2,
@@ -1038,6 +1136,7 @@
       "parana_scrubber": {
        "n": 66,
        "could_know": 64,
+       "has_numbers": 64,
        "in_notebook": 62,
        "reached": 62,
        "right": 62,
@@ -1047,6 +1146,7 @@
       "age_limit": {
        "n": 10,
        "could_know": 10,
+       "has_numbers": 6,
        "in_notebook": 6,
        "reached": 6,
        "right": 6,
@@ -1056,6 +1156,7 @@
       "blocked_customer": {
        "n": 50,
        "could_know": 50,
+       "has_numbers": 50,
        "in_notebook": 50,
        "reached": 50,
        "right": 50,
@@ -1065,6 +1166,7 @@
       "ets": {
        "n": 47,
        "could_know": 47,
+       "has_numbers": 0,
        "in_notebook": 0,
        "reached": 0,
        "right": 0,
@@ -1074,6 +1176,7 @@
       "maghreb_elbe": {
        "n": 16,
        "could_know": 16,
+       "has_numbers": 13,
        "in_notebook": 13,
        "reached": 13,
        "right": 13,

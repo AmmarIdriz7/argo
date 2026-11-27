@@ -5,15 +5,19 @@ It answers three questions of the team with numbers (27 Nov), and the professor'
     Could Argo know?      The rule was written down (news, memo, handbook), or the operator had shown it on an
                           earlier email of the same kind (history or stream). "Earlier" counts every email whose
                           right answer the rule decided: the operator's choice is public, with or without a reason.
+    Does the table have the numbers?  Of those: the ship table holds what the rule needs. The one rule where it
+                          does not is the EU carbon cost: the memo gives the formula, but the fuel a ship burns is
+                          not in the table, so nobody can work out the cost per ship from public data
+                          (`needs_number`, given by the caller from the answer key).
     Is it in the notebook? The notebook, as it was at that moment, holds notes with which plain code gets the
                           right answer (argo.models.system_filter.find_filters, with the ballast limit, read with
                           whole ship names or the old one-word names).
     Did it reach the decision?  The same, with only the notes that were in the prompt or applied by code.
     Was the answer right?
 
-A stage counts an email only if the stage before did, so the four numbers go down and the gaps say where the loss
-is: could know -> in the notebook is the notebook writer; in the notebook -> reached is retrieval; reached -> right
-is the model. For the safe emails (the calculator is right) the same code says how many notes would break the
+A stage counts an email only if the stage before did, so the numbers go down and the gaps say where the loss
+is: could know -> has the numbers is the public data; has the numbers -> in the notebook is the notebook writer;
+in the notebook -> reached is retrieval; reached -> right is the model. For the safe emails (the calculator is right) the same code says how many notes would break the
 answer: a harmful note in the notebook, a harmful note that reached the decision, a wrong answer.
 
 The notebook is rebuilt from the run log (the "notebook" lines before each decision). A run with hand notes logs
@@ -101,8 +105,10 @@ def seen_before(course, kind_of, groups: dict[str, list[dict]]) -> dict[str, dic
     return out
 
 
-def funnel(rows: list[dict], course, key, group_rows: dict[str, list[dict]], kind_of, before: dict, notes=None) -> dict:
-    """The funnel of one run. group_rows: group name -> its decision rows (argo.eval.metrics.rows_of)."""
+def funnel(rows: list[dict], course, key, group_rows: dict[str, list[dict]], kind_of, before: dict, notes=None,
+           needs_number=None) -> dict:  # fmt: skip
+    """The funnel of one run. group_rows: group name -> its decision rows (argo.eval.metrics.rows_of).
+    needs_number(file id) -> True when the answer needs a number the public table does not hold (EU carbon cost)."""
     states = {id(r): (active, applied) for r, active, applied in replay(rows)}
     out = {}
     for g, drows in group_rows.items():
@@ -124,9 +130,11 @@ def funnel(rows: list[dict], course, key, group_rows: dict[str, list[dict]], kin
             if in_delta(r, key):
                 kind = kind_of(course.hidden_id(rid)) or "other"
                 know = kind in WRITTEN or before[g].get(rid, 0) >= 1
-                written = know and code_right(active, request, correct)
+                numbers = know and not (needs_number and needs_number(course.hidden_id(rid)))
+                written = numbers and code_right(active, request, correct)
                 got = written and code_right(reached, request, correct)
-                for name, yes in (("n", True), ("could_know", know), ("in_notebook", written), ("reached", got),
+                for name, yes in (("n", True), ("could_know", know), ("has_numbers", numbers),
+                                  ("in_notebook", written), ("reached", got),
                                   ("right", right), ("right_through_funnel", got and right),
                                   ("cut_line", cut > 0)):  # fmt: skip
                     d[f"delta_{name}"] += yes
@@ -139,9 +147,11 @@ def funnel(rows: list[dict], course, key, group_rows: dict[str, list[dict]], kin
     return out
 
 
-def knowable(course, key, group_rows: dict[str, list[dict]], kind_of, before: dict, replies: dict[str, str]) -> dict:
-    """Run-independent: per group and kind, how many delta emails had 0, 1 or 2+ earlier emails of their kind, and
-    how many of the operator's replies (calculator run, stream) give no reason."""
+def knowable(course, key, group_rows: dict[str, list[dict]], kind_of, before: dict, replies: dict[str, str],
+             needs_number=None) -> dict:  # fmt: skip
+    """Run-independent: per group and kind, how many delta emails had 0, 1 or 2+ earlier emails of their kind, how
+    many need a number the public table does not hold, and how many of the operator's replies (calculator run,
+    stream) give no reason."""
     out = {}
     for g, drows in group_rows.items():
         kinds: dict[str, Counter] = defaultdict(Counter)
@@ -155,6 +165,7 @@ def knowable(course, key, group_rows: dict[str, list[dict]], kind_of, before: di
             c["n"] += 1
             c["before_0" if n == 0 else "before_1" if n == 1 else "before_2plus"] += 1
             c["could_not_know"] += kind not in WRITTEN and n == 0
+            c["needs_number"] += bool(needs_number and needs_number(course.hidden_id(rid)))
             if rid in replies:
                 c["replies"] += 1
                 c["reply_no_reason"] += families_for(replies[rid]) == FAMILIES

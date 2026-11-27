@@ -47,6 +47,16 @@ def build(run_ids: list[str], prefix: str) -> dict:
         k = cause(lab, correct, new)
         return k if k in RULE_KINDS or k == "other" else None
 
+    def carbon_decides(fid: str) -> bool:
+        """The EU carbon cost picks the winner: the right ship is not the best-money ship among the ships no rule
+        removes. The cost per ship is not in the public table (argo.sim.course leaves the column out), so no system
+        can work this answer out from public data."""
+        lab = course._lab[fid]
+        ok = [e for e in lab["ship_evals"] if e["status"] == "feasible" and not e.get("hidden_exclusion")]
+        if lab["correct_action"] != "offer" or not ok:
+            return False
+        return max(ok, key=lambda e: e["econ_score"])["vessel_id"] != lab["correct_ship"]
+
     first_rows = metrics.decisions(next(iter(loaded.values()))[1])
     groups = {g: metrics.rows_of(first_rows, g) for g in GROUPS}
     key = metrics.answer_key(course, [r["request_id"] for rows in groups.values() for r in rows])
@@ -58,7 +68,7 @@ def build(run_ids: list[str], prefix: str) -> dict:
             if r.get("kind") == "feedback" and not r["accepted"]:
                 replies[r["request_id"]] = r["message"]
     out = {"world": course.manifest.get("version"), "groups": GROUPS,
-           "knowable": F.knowable(course, key, groups, kind_of, before, replies),
+           "knowable": F.knowable(course, key, groups, kind_of, before, replies, needs_number=carbon_decides),
            "splits": F.splits(course, kind_of), "runs": {}}  # fmt: skip
     for rid, (cfg, rows) in loaded.items():
         if cfg.get("data_version") != out["world"]:
@@ -66,7 +76,8 @@ def build(run_ids: list[str], prefix: str) -> dict:
         dec = metrics.decisions(rows)
         out["runs"][rid] = {"system": cfg.get("system"), "model": cfg.get("model"),
                             "funnel": F.funnel(rows, course, key, {g: metrics.rows_of(dec, g) for g in GROUPS},
-                                               kind_of, before, notes=F.notes_for(rid, REPO))}  # fmt: skip
+                                               kind_of, before, notes=F.notes_for(rid, REPO),
+                                               needs_number=carbon_decides)}  # fmt: skip
     return out
 
 
@@ -77,22 +88,30 @@ def markdown(res: dict) -> str:
          "## Could Argo know? (the same for every system)", "",
          "An *earlier email* is an email of history or of the stream before this one where the same rule decided "
          "the answer. The operator's choice on it is public, so it is evidence, with or without a reason. "
-         "*Could not know* = the rule is written nowhere and there is no earlier email.", ""]  # fmt: skip
+         "*Could not know* = the rule is written nowhere and there is no earlier email. *The number is not in the "
+         "table* = the EU carbon cost decides between ships that no rule removes. The memo gives the formula, but "
+         "the fuel a ship burns is not in the ship table, so no system can work out the cost per ship. An email "
+         "counts under the rule that changed line A, so some of these stand in another row than EU carbon cost.",
+         ""]  # fmt: skip
     for g, name in res["groups"].items():
         L += [f"**{name[0].upper() + name[1:]}**", "",
               "| Kind of rule | Written in | Delta emails | No earlier email | 1 earlier | 2 or more | Could not know "
-              "| Replies with no reason |", "|---|---|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
+              "| The number is not in the table | Replies with no reason |",
+              "|---|---|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
         kn = res["knowable"][g]
-        tot = {k: 0 for k in ("n", "before_0", "before_1", "before_2plus", "could_not_know")}
+        tot = {k: 0 for k in ("n", "before_0", "before_1", "before_2plus", "could_not_know", "needs_number")}
         for kind in sorted(kn, key=lambda k: -kn[k]["n"]):
             c = kn[kind]
             for k in tot:
                 tot[k] += c.get(k, 0)
             reply = f"{c.get('reply_no_reason', 0)} of {c['replies']}" if c.get("replies") else "-"
             L.append(f"| {SHORT.get(kind, kind)} | {c['written']} | {c['n']} | {c.get('before_0', 0)} | "
-                     f"{c.get('before_1', 0)} | {c.get('before_2plus', 0)} | {c.get('could_not_know', 0)} | {reply} |")  # fmt: skip
+                     f"{c.get('before_1', 0)} | {c.get('before_2plus', 0)} | {c.get('could_not_know', 0)} | "
+                     f"{c.get('needs_number', 0)} | {reply} |")  # fmt: skip
         L += [f"| **All** | | **{tot['n']}** | {tot['before_0']} | {tot['before_1']} | {tot['before_2plus']} | "
-              f"**{tot['could_not_know']}** | |", ""]  # fmt: skip
+              f"**{tot['could_not_know']}** | **{tot['needs_number']}** | |", "",
+              f"So public data is enough for **{tot['n'] - tot['could_not_know'] - tot['needs_number']} of "
+              f"{tot['n']}** delta emails. The others cannot be worked out, only guessed.", ""]  # fmt: skip
     sp = res["splits"]
     kinds = sorted(
         {k for v in sp.values() for k in v["by_kind"]}, key=lambda k: -sum(v["by_kind"].get(k, 0) for v in sp.values())
@@ -107,6 +126,7 @@ def markdown(res: dict) -> str:
                  + " | ".join(str(v["by_kind"].get(k, 0)) for k in kinds) + " |")  # fmt: skip
     L += ["", "## Per system", "",
           "- **Could know:** the rule is written, or there is an earlier email.",
+          "- **Has the numbers:** of those, the ship table holds what the rule needs (not so for the EU carbon cost).",
           "- **In the notebook:** of those, the notebook at that moment held notes with which plain code gets the "
           "right answer.",
           "- **Reached the decision:** of those, the notes were in the prompt or applied by code.",
@@ -115,16 +135,17 @@ def markdown(res: dict) -> str:
           "- **Lines cut:** notebook lines in the prompt longer than 240 characters (they are cut with \"...\").", ""]  # fmt: skip
     for g, name in res["groups"].items():
         L += [f"**{name[0].upper() + name[1:]}**", "",
-              "| Run | Delta | Could know | In the notebook | Reached the decision | Right | Safe | Harmful note in "
-              "notebook | Harmful note reached | Wrong | Lines cut / shown |",
-              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
+              "| Run | Delta | Could know | Has the numbers | In the notebook | Reached the decision | Right | Safe | "
+              "Harmful note in notebook | Harmful note reached | Wrong | Lines cut / shown |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]  # fmt: skip
         for rid, r in res["runs"].items():
             d = r["funnel"][g]
 
             def v(k, d=d):
                 return d.get(k, 0)
 
-            L.append(f"| `{rid}` | {v('delta_n')} | {v('delta_could_know')} | {v('delta_in_notebook')} | "
+            L.append(f"| `{rid}` | {v('delta_n')} | {v('delta_could_know')} | {v('delta_has_numbers')} | "
+                     f"{v('delta_in_notebook')} | "
                      f"{v('delta_reached')} | {v('delta_right')} | {v('safe_n')} | {v('safe_harm_in_notebook')} | "
                      f"{v('safe_harm_reached')} | {v('safe_wrong')} | {v('lines_cut')} / {v('lines_shown')} |")  # fmt: skip
         L.append("")
