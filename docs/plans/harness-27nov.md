@@ -102,8 +102,9 @@ model gets the cleaned table and the notes code cannot check. Guesses: `docs/wri
 (and part 4 for the hand notes). Queued 27 Nov 11:56 with `bash scripts/night3.sh`; each needs 5 GB of free memory
 and about 13 minutes.
 
-Not run yet. At 11:57 the laptop had 4.0 GB of free memory (the team session was running); the runner waits until
-5 GB are free and starts no new run after 12:56. The numbers go here when the runs are done.
+Not run yet. From 11:56 to 12:56 on 27 Nov the laptop never had more than 4.2 GB of free memory, so the runner
+started none of the four (no run was stopped by the guard, so all four may still be started). They belong in the
+night run of 27 to 28 Nov. The numbers go here when the runs are done.
 
 ## What we must say honestly
 
