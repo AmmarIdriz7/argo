@@ -1,0 +1,34 @@
+{
+ "run_id": "ext1-v4a-rules-calc-full",
+ "finished": "2026-11-27T16:42:53+00:00",
+ "seconds": 1.1,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 440,
+   "pct": 88.0
+  },
+  "change@own": {
+   "n": 600,
+   "right": 540,
+   "pct": 90.0
+  },
+  "retention@0": {
+   "n": 98,
+   "right": 95,
+   "pct": 96.9
+  },
+  "stream": {
+   "n": 331,
+   "right": 326,
+   "pct": 98.5
+  },
+  "weekly": {
+   "n": 189,
+   "right": 186,
+   "pct": 98.4
+  }
+ },
+ "scores": "metrics.score_run ok",
+ "ranker": "first-line ranker, no model"
+}

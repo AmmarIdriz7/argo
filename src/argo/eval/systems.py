@@ -108,7 +108,7 @@ class B5Truth(Baseline):
 
 BASELINES = {cls.name: cls for cls in (B0Random, B1NoShip, B2Cheapest, B3FirstLine, B4WrittenRules, B5Truth)}
 SYSTEMS = (*BASELINES, "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move", "V1-shuffled", "V2-shuffled", "V3-filter", "V4a-filter",
-           "V3-hand", "V3-hand-filter")  # fmt: skip
+           "V3-hand", "V3-hand-filter", "V4a-rules")  # fmt: skip
 
 
 def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=None):
@@ -140,6 +140,14 @@ def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=N
         cls = V3FilterSystem if name == "V3-filter" else V4aFilterSystem
         return cls(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note,
                    rank_column=rank)  # fmt: skip
+    if name == "V4a-rules":  # delta-plan step 3: the notebook learns rules code can check (system_rules)
+        from argo.config import REPO
+        from argo.models.system_notebook import NOTEBOOK_MODEL, notebook_adapter
+        from argo.models.system_rules import RulesSystem
+
+        adapter, note = notebook_adapter(cfg, REPO)
+        return RulesSystem(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note,
+                           rank_column=rank)  # fmt: skip
     if name in ("V3-hand", "V3-hand-filter"):  # delta-plan step 2: a fixed notebook of hand notes (system_hand)
         return make_hand_system(cfg, model=model, ranker=ranker, filtered=name == "V3-hand-filter")
     if name in ("V4c", "V4c-move"):

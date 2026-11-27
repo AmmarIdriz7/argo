@@ -52,9 +52,9 @@ from pathlib import Path
 import yaml
 
 from argo.context.notebook import Entry
-from argo.models.system_filter import FilterMixin, find_filters
+from argo.models.system_filter import FilterMixin
 from argo.models.system_notebook import LINE_CHARS, NotebookKeeper, NotebookSystem
-from argo.schemas import Day, Decision, Document, Feedback, HistoryRecord, NewsItem, Request
+from argo.schemas import Day, Document, Feedback, HistoryRecord, NewsItem, Request
 
 SCOPE_KEYS = ("customers", "ports", "ships")
 NOTE_KEYS = {"id", "text", "from", "until", "scope", "source"}
@@ -145,7 +145,6 @@ class HandKeeper(NotebookKeeper):
         super().__init__(**kw)
         self.notes = {n.id: n for n in notes}
         self.notebook.entries = [n.entry() for n in notes]
-        self.hidden: set[str] = set()  # ids not shown in the prompt (V3-hand-filter: notes already applied)
 
     def file(self, items) -> None:
         """A fixed notebook: news and documents are not filed."""
@@ -193,6 +192,7 @@ class HandFilterSystem(FilterMixin, HandSystem):
 
     name = "V3-hand-filter"
     filter_options = {"ballast": True, "full_ship_names": True}
+    hide_checked = True
 
     def __init__(self, *args, **kw):
         super().__init__(*args, **kw)
@@ -201,12 +201,3 @@ class HandFilterSystem(FilterMixin, HandSystem):
     def filter_entries(self, request: Request) -> list[Entry]:
         """Only the notes of this email: its date and scope (a fixed notebook has every note active)."""
         return self.keeper.of_email(request)
-
-    def decide(self, request: Request) -> Decision:
-        """FilterMixin.decide, with every note code has checked for this email kept out of the prompt."""
-        f = find_filters(self.filter_entries(request), request, **self.filter_options)
-        self.keeper.hidden = set(f.checked)
-        try:
-            return super().decide(request)
-        finally:
-            self.keeper.hidden = set()

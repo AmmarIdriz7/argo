@@ -71,11 +71,33 @@ class Filters:
     removed: dict[str, list[str]] = field(default_factory=dict)  # vessel id -> filter names
     fired: list[tuple[str, str]] = field(default_factory=list)  # (filter name, entry id)
     checked: list[str] = field(default_factory=list)  # entry ids code has checked for this request, fired or not
+    removed_by: dict[str, list[str]] = field(default_factory=dict)  # vessel id -> entry ids that removed it
+    no_ship_by: list[str] = field(default_factory=list)  # entry ids that ask for NO_SHIP
 
     def fire(self, name: str, entry: Entry) -> None:
         if (name, entry.id) not in self.fired:
             self.fired.append((name, entry.id))
         self.check(entry)
+
+    def remove(self, q: ShipQuote, name: str, entry: Entry) -> None:
+        """This entry takes this ship out of the table."""
+        self.removed.setdefault(q.vessel_id, []).append(name)
+        self.removed_by.setdefault(q.vessel_id, []).append(entry.id)
+        self.fire(name, entry)
+
+    def decline(self, name: str, entry: Entry) -> None:
+        """This entry asks for no ship."""
+        self.no_ship.append(name)
+        self.no_ship_by.append(entry.id)
+        self.fire(name, entry)
+
+    def explained(self, request: Request) -> set[str]:
+        """The vessel ids of this request that some entry removes (all of them when an entry asks for no ship)."""
+        return {q.vessel_id for q in request.table} if self.no_ship else set(self.removed)
+
+    def against(self, chosen: str) -> list[str]:
+        """The entry ids that speak against the ship the operator took (it was removed, or no ship was asked)."""
+        return list(dict.fromkeys([*self.no_ship_by, *self.removed_by.get(chosen, [])])) if chosen != NO_SHIP else []
 
     def check(self, entry: Entry) -> None:
         if entry.id not in self.checked:
@@ -130,26 +152,22 @@ def find_filters(entries: list[Entry], request: Request, ballast: bool = False,
         # A port is closed (and the same entry does not say it reopened).
         if has(text, CLOSE_WORDS) and not has(text, OPEN_WORDS):
             if any(word_in(p, text) or word_in(request.port_names.get(p, ""), text) for p in ports):
-                f.no_ship.append("port_closed")
-                f.fire("port_closed", e)
+                f.decline("port_closed", e)
         # The customer is blocked.
         if for_customer and has(full, BLOCK_WORDS):
-            f.no_ship.append("customer_blocked")
-            f.fire("customer_blocked", e)
+            f.decline("customer_blocked", e)
         # Ships leave the fleet.
         if has(text, SOLD_WORDS):
             f.check(e)
             for q in request.table:
                 if word_in(q.name, text):
-                    f.removed.setdefault(q.vessel_id, []).append("ship_sold")
-                    f.fire("ship_sold", e)
+                    f.remove(q, "ship_sold", e)
         limit_nm = ballast_limit(text) if ballast else None
         if limit_nm is not None:
             f.check(e)
             for q in request.table:
                 if q.ballast_nm > limit_nm:
-                    f.removed.setdefault(q.vessel_id, []).append("ballast_limit")
-                    f.fire("ballast_limit", e)
+                    f.remove(q, "ballast_limit", e)
         if not for_customer:
             continue
         # The customer refuses a kind of ship.
@@ -157,28 +175,24 @@ def find_filters(entries: list[Entry], request: Request, ballast: bool = False,
             f.check(e)
             for q in request.table:
                 if q.scrubber:
-                    f.removed.setdefault(q.vessel_id, []).append("no_scrubber")
-                    f.fire("no_scrubber", e)
+                    f.remove(q, "no_scrubber", e)
         limit = max_age(text)
         if limit is not None:
             f.check(e)
             for q in request.table:
                 if year - q.build_year > limit:
-                    f.removed.setdefault(q.vessel_id, []).append("max_age")
-                    f.fire("max_age", e)
+                    f.remove(q, "max_age", e)
         if full_ship_names:
             if NOT_NAME.search(text):
                 f.check(e)
             for q in request.table:
                 if named(text, q.name):
-                    f.removed.setdefault(q.vessel_id, []).append("named_ship")
-                    f.fire("named_ship", e)
+                    f.remove(q, "named_ship", e)
             continue
         for word in NOT_SHIP.findall(text):
             for q in request.table:
                 if len(word) >= 4 and any(w.lower() == word.lower() for w in q.name.split()):
-                    f.removed.setdefault(q.vessel_id, []).append("named_ship")
-                    f.fire("named_ship", e)
+                    f.remove(q, "named_ship", e)
     return f
 
 
@@ -190,6 +204,7 @@ class FilterMixin:
     """decide() with the notebook filters in front of the wrapped system's ranker."""
 
     filter_options: dict = {}  # keyword arguments of find_filters
+    hide_checked = False  # True: a note code has checked for this email is not shown to the model (V3-hand-filter)
 
     def _filter_init(self) -> None:
         self.filter_counts: Counter = Counter()
@@ -203,8 +218,18 @@ class FilterMixin:
         """(entries, prompt) for the table that is left after the filters."""
         return self.keeper.fit(small, self.handbook, self.count_tokens())
 
+    def filters_for(self, request: Request) -> Filters:
+        return find_filters(self.filter_entries(request), request, **self.filter_options)
+
     def decide(self, request: Request) -> Decision:
-        f = find_filters(self.filter_entries(request), request, **self.filter_options)
+        f = self.filters_for(request)
+        self.keeper.hidden = set(f.checked) if self.hide_checked else set()
+        try:
+            return self._decide(request, f)
+        finally:
+            self.keeper.hidden = set()
+
+    def _decide(self, request: Request, f: Filters) -> Decision:
         if not f.fired:
             return super().decide(request)
         for name, _ in f.fired:

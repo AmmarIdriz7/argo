@@ -107,3 +107,14 @@ table (`scripts/no_model_run.py`). I had not run any of it when I wrote this.
 
 The learner is built and tuned on the look world, so its fair check is a world it never saw. I will run the frozen
 version once on ext-seed2 (not sealed, never used for tuning this system) with its own guess, before the exam world.
+
+## Part 6. V4a-rules on a world it has never seen: ext-seed2 (written 2026-11-27 08:44:38 PST)
+
+What I knew when I wrote this: the look-world runs of part 5 (`ext1-v4a-rules-calc-full`: 98.5 / 95 / 100 on the
+stream, 90.0 just after a change; it learned three rules itself and needed 5 corrections). The learner was built
+looking only at ext-1. ext-seed2 has the same company and rules but other emails; no run of this system exists
+there and I have not looked at its emails. One run, no model, no changes to the code after this line.
+
+| Run | Stream all | Stream delta (per 100) | Stream safe | After a change, all | After a change, delta (per 100) | Why |
+|---|---|---|---|---|---|---|
+| `seed2-v4a-rules-calc-full`: learned rules, no model | 95 to 99 | 85 to 96 | 98 to 100 | 85 to 91 | 68 to 78 | The same rules, so the same learner should find them: Parana after 2 corrections, the named ship after 1, ballast from history. EU carbon stays 0. A wrong rule in a new world could cost a few safe emails. |

@@ -107,6 +107,7 @@ class NotebookKeeper:
         self.lines = lines
         self.line_chars = line_chars
         self._events: list[dict] = []
+        self.hidden: set[str] = set()  # entry ids kept out of the prompt for the email being decided
 
     # ------------------------------------------------------------ writing
     def file(self, items: list[Item]) -> None:
@@ -139,7 +140,7 @@ class NotebookKeeper:
         Order: news/document entries that mention the request (customer, port code or name, ship name), then
         corrections that mention its customer or ports (at most MAX_CORRECTIONS_IN_PROMPT), then the newest other
         news/document entries. Newest first inside each group."""
-        pool = self.notebook.active(request.received_at)
+        pool = [e for e in self.notebook.active(request.received_at) if e.id not in self.hidden]
         c = request.cargo
         ports = [c.load_port, *c.discharge_ports]
         voyage = [request.customer, *ports, *(request.port_names.get(p, "") for p in ports)]
