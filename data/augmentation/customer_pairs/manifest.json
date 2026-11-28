@@ -1,0 +1,473 @@
+{
+  "purpose": "matched training augmentation; keep both arms together in train",
+  "source": "argo-sim/data",
+  "seed": "argo-training-pair",
+  "pair_counts": {
+    "age_limit": 30,
+    "named_ship_refusal": 1,
+    "past_port_closure": 4
+  },
+  "rows": 70,
+  "uses_stream_dev_or_exam": false,
+  "hashes": {
+    "train_requests.jsonl": "c8ce723d83a3a706076f38f3ff77637b406e4a8bf131d1ad634d64a3fdcf66f8",
+    "train_labels.jsonl": "fe3be95db8aff100c8624929961763955b4a51fa96a2ba4074a155228e44ffa5"
+  },
+  "pairs": [
+    {
+      "pair_id": "age_limit-001",
+      "source_train_request_id": "REQ-00013",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-001-0",
+        "AUG-AGE-001-1"
+      ],
+      "answers": [
+        "AB-09",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-002",
+      "source_train_request_id": "REQ-00016",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-002-0",
+        "AUG-AGE-002-1"
+      ],
+      "answers": [
+        "AB-14",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "age_limit-003",
+      "source_train_request_id": "REQ-00039",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-003-0",
+        "AUG-AGE-003-1"
+      ],
+      "answers": [
+        "AB-09",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-004",
+      "source_train_request_id": "REQ-00044",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-004-0",
+        "AUG-AGE-004-1"
+      ],
+      "answers": [
+        "AB-11",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-005",
+      "source_train_request_id": "REQ-00049",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-005-0",
+        "AUG-AGE-005-1"
+      ],
+      "answers": [
+        "AB-11",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-006",
+      "source_train_request_id": "REQ-00051",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-006-0",
+        "AUG-AGE-006-1"
+      ],
+      "answers": [
+        "AB-09",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-007",
+      "source_train_request_id": "REQ-00416",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-007-0",
+        "AUG-AGE-007-1"
+      ],
+      "answers": [
+        "AB-04",
+        "AB-03"
+      ]
+    },
+    {
+      "pair_id": "age_limit-008",
+      "source_train_request_id": "REQ-00443",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-008-0",
+        "AUG-AGE-008-1"
+      ],
+      "answers": [
+        "decline",
+        "AB-03"
+      ]
+    },
+    {
+      "pair_id": "age_limit-009",
+      "source_train_request_id": "REQ-00452",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-009-0",
+        "AUG-AGE-009-1"
+      ],
+      "answers": [
+        "decline",
+        "AB-03"
+      ]
+    },
+    {
+      "pair_id": "age_limit-010",
+      "source_train_request_id": "REQ-00541",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-010-0",
+        "AUG-AGE-010-1"
+      ],
+      "answers": [
+        "AB-09",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-011",
+      "source_train_request_id": "REQ-00575",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-011-0",
+        "AUG-AGE-011-1"
+      ],
+      "answers": [
+        "AB-06",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-012",
+      "source_train_request_id": "REQ-00600",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-012-0",
+        "AUG-AGE-012-1"
+      ],
+      "answers": [
+        "AB-06",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-013",
+      "source_train_request_id": "REQ-00605",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-013-0",
+        "AUG-AGE-013-1"
+      ],
+      "answers": [
+        "AB-09",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-014",
+      "source_train_request_id": "REQ-00608",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-014-0",
+        "AUG-AGE-014-1"
+      ],
+      "answers": [
+        "AB-06",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-015",
+      "source_train_request_id": "REQ-00615",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-015-0",
+        "AUG-AGE-015-1"
+      ],
+      "answers": [
+        "AB-06",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-016",
+      "source_train_request_id": "REQ-00637",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-016-0",
+        "AUG-AGE-016-1"
+      ],
+      "answers": [
+        "AB-09",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-017",
+      "source_train_request_id": "REQ-00649",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-017-0",
+        "AUG-AGE-017-1"
+      ],
+      "answers": [
+        "AB-09",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-018",
+      "source_train_request_id": "REQ-00676",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-018-0",
+        "AUG-AGE-018-1"
+      ],
+      "answers": [
+        "decline",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "age_limit-019",
+      "source_train_request_id": "REQ-00739",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-019-0",
+        "AUG-AGE-019-1"
+      ],
+      "answers": [
+        "AB-02",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "age_limit-020",
+      "source_train_request_id": "REQ-00752",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-020-0",
+        "AUG-AGE-020-1"
+      ],
+      "answers": [
+        "AB-14",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "age_limit-021",
+      "source_train_request_id": "REQ-00755",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-021-0",
+        "AUG-AGE-021-1"
+      ],
+      "answers": [
+        "AB-14",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "age_limit-022",
+      "source_train_request_id": "REQ-00763",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-022-0",
+        "AUG-AGE-022-1"
+      ],
+      "answers": [
+        "AB-02",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "age_limit-023",
+      "source_train_request_id": "REQ-00773",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-023-0",
+        "AUG-AGE-023-1"
+      ],
+      "answers": [
+        "AB-11",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "age_limit-024",
+      "source_train_request_id": "REQ-00780",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-024-0",
+        "AUG-AGE-024-1"
+      ],
+      "answers": [
+        "AB-11",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "age_limit-025",
+      "source_train_request_id": "REQ-00789",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-025-0",
+        "AUG-AGE-025-1"
+      ],
+      "answers": [
+        "AB-02",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "age_limit-026",
+      "source_train_request_id": "REQ-00810",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-026-0",
+        "AUG-AGE-026-1"
+      ],
+      "answers": [
+        "AB-11",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "age_limit-027",
+      "source_train_request_id": "REQ-00812",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-027-0",
+        "AUG-AGE-027-1"
+      ],
+      "answers": [
+        "AB-11",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "age_limit-028",
+      "source_train_request_id": "REQ-00822",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-028-0",
+        "AUG-AGE-028-1"
+      ],
+      "answers": [
+        "AB-11",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "age_limit-029",
+      "source_train_request_id": "REQ-01155",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-029-0",
+        "AUG-AGE-029-1"
+      ],
+      "answers": [
+        "AB-14",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "age_limit-030",
+      "source_train_request_id": "REQ-01166",
+      "rule_family": "age_limit",
+      "request_ids": [
+        "AUG-AGE-030-0",
+        "AUG-AGE-030-1"
+      ],
+      "answers": [
+        "AB-14",
+        "AB-05"
+      ]
+    },
+    {
+      "pair_id": "named_ship_refusal-001",
+      "source_train_request_id": "REQ-01022",
+      "rule_family": "named_ship_refusal",
+      "request_ids": [
+        "AUG-NAM-001-0",
+        "AUG-NAM-001-1"
+      ],
+      "answers": [
+        "AB-04",
+        "AB-01"
+      ]
+    },
+    {
+      "pair_id": "past_port_closure-001",
+      "source_train_request_id": "REQ-00657",
+      "rule_family": "past_port_closure",
+      "request_ids": [
+        "AUG-PORT-001-0",
+        "AUG-PORT-001-1"
+      ],
+      "answers": [
+        "decline",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "past_port_closure-002",
+      "source_train_request_id": "REQ-00679",
+      "rule_family": "past_port_closure",
+      "request_ids": [
+        "AUG-PORT-002-0",
+        "AUG-PORT-002-1"
+      ],
+      "answers": [
+        "decline",
+        "AB-07"
+      ]
+    },
+    {
+      "pair_id": "past_port_closure-003",
+      "source_train_request_id": "REQ-00697",
+      "rule_family": "past_port_closure",
+      "request_ids": [
+        "AUG-PORT-003-0",
+        "AUG-PORT-003-1"
+      ],
+      "answers": [
+        "decline",
+        "AB-08"
+      ]
+    },
+    {
+      "pair_id": "past_port_closure-004",
+      "source_train_request_id": "REQ-00704",
+      "rule_family": "past_port_closure",
+      "request_ids": [
+        "AUG-PORT-004-0",
+        "AUG-PORT-004-1"
+      ],
+      "answers": [
+        "decline",
+        "AB-07"
+      ]
+    }
+  ]
+}
