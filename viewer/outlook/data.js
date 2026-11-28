@@ -391,6 +391,10 @@ window.ARGO_OUTLOOK = {
    "run_id": "ext1-v4b-replay-r-full"
   }
  },
+ "too_old": [
+  "AB-10",
+  "AB-12"
+ ],
  "vessels": {
   "AB-01": {
    "built": 2013,

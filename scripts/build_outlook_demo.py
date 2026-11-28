@@ -28,6 +28,7 @@ PICK = {
     "scores": ["base", "once", "reads", "replay", "both", "calc"],  # the score lines of the last card
     "rule_group": "old_age_15",  # the emails where the rule of the note decides the right answer
     "rule_words": "15 years",  # the words every note with this rule has
+    "rule_max_age": 15,  # the rule as a number: the page crosses out the ships that are older
     "paired": ["once_vs_calc", "reads_vs_calc"],
     "list_before": 5,  # how many earlier emails the message list shows under each of the two
 }
@@ -133,6 +134,12 @@ def build(demo):
     days = [req["t"][:10] for req in demo["requests"].values() if req["week"] == week]
 
     ships = sorted({row[1] for s in (first, later) for row in s["request"]["table"]})
+    # the ships the rule of the note does not allow: older than 15 years in the year of the email
+    need(f"{PICK['rule_max_age']} years" in note["text"], "the note does not say the age of the rule")
+    year = int(later["request"]["t"][:4])
+    too_old = [v for v in ships if year - demo["vessels"][v]["built"] > PICK["rule_max_age"]]
+    need(first["answer"] in too_old, "the ship of the first draft is not too old")
+    need(first["reply"]["final"] not in too_old and later["answer"] not in too_old, "a right ship is too old")
     ports = sorted({row[2] for s in (first, later) for row in s["request"]["table"]})
 
     out = {
@@ -144,6 +151,7 @@ def build(demo):
             date.fromisoformat(later["request"]["t"][:10]) - date.fromisoformat(first["request"]["t"][:10])
         ).days,
         "note": note,
+        "too_old": too_old,
         "same_rule": [{k: e[k] for k in ("id", "created", "text")} for e in same_rule],
         "week": {
             "week": week,

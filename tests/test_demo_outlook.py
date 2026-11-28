@@ -54,6 +54,7 @@ def test_the_story_by_hand(page_data):
     assert page_data["note"]["id"] == "rule-REQ-01479"
     assert page_data["note"]["text"].endswith("Wilhelmsburg is from 2008. KW instead.")
     assert page_data["days_later"] == 20  # 1 Oct to 21 Oct
+    assert page_data["too_old"] == ["AB-10", "AB-12"]  # built 2008 and 2010: older than 15 years in 2026
     assert [e["id"] for e in page_data["same_rule"]][0] == "rule-REQ-01479"
     assert (page_data["scores"]["base"]["right"], page_data["scores"]["once"]["right"]) == (108, 230)
     assert (page_data["scores"]["reads"]["right"], page_data["scores"]["calc"]["right"]) == (213, 231)

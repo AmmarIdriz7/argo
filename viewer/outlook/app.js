@@ -20,29 +20,29 @@
 
   // ---------------------------------------------------------------- 1. all texts
   var T = {
-    mock: 'Preview: how Argo could look in your mail program',
+    mock: 'Preview: Argo in your mail program',
     desk: '{company} cargo desk',
     start: {
-      title: 'Argo in your mail program',
-      what: 'Argo is an AI assistant for a shipping company. A customer asks by email for a ship. Argo drafts the reply and offers one of our ships. A person checks every draft, and Argo learns from the corrections.',
-      how: 'This is a mock-up of a mail program, not a real product. The company, its emails and the person at the desk are simulated. Argo\'s answers, the replies and all numbers come from finished test runs. No model runs on this page.',
-      hint: 'Click the thing that pulses to go on.',
+      title: 'Argo answers your cargo emails',
+      flow: [['mail', 'A customer asks for a ship'], ['argo', 'Argo drafts the reply'], ['check', 'You correct it'], ['book', 'Argo learns']],
+      how: 'A mock-up. The company and its emails are simulated. Argo\'s answers and all numbers come from finished test runs.',
+      hint: 'Click what pulses.',
       button: 'Start'
     },
     coach: {
-      inbox: 'A new email came in. A customer wants cargo moved. Click the email to open it.',
-      open: 'Which of our ships should take this cargo? Click here and Argo drafts the reply.',
-      draft: 'Argo offers {argoShip}. You are the person at the desk, and you know something Argo does not know. Click "Change the ship".',
-      pick: 'Choose the ship you want to offer. Click {rightShip}.',
-      reason: 'You also tell Argo why. These are the exact words from the test run. KW is short for {rightShip}. Click "Send".',
-      sent: 'Argo wrote your reason into its notebook. This is learning in the context: the text Argo reads with every email. Click the note to go on.',
-      later: '{days} days later. The same customer, {customer}, asks for a ship again. Click the new email.',
-      open2: 'Will Argo offer the old ship again? Click here and Argo drafts the reply.',
-      draft2: '{oldShip} has the best money again, but it is too old for this customer. Argo offers {laterShip}, built {laterBuilt}. Your note was in its notebook. Click "Send".',
-      sent2: 'Some things nobody says as a rule. Argo can only learn them from many replies. The week is over: click "Retrain".',
-      retrained: 'This is learning in the weights. Did all of this help? Click to see the results.'
+      inbox: 'A customer needs a ship. Open the email.',
+      open: 'Let Argo write the reply.',
+      draft: 'Argo picks {argoShip}. But you know something Argo does not. Change the ship.',
+      pick: 'Pick {rightShip}.',
+      reason: 'You tell Argo why. Send it.',
+      sent: 'Argo saved your reason as a note. It reads its notes with every email.',
+      later: '{days} days later. The same customer writes again.',
+      open2: 'Will Argo make the same mistake?',
+      draft2: 'No. {oldShip} is too old, so Argo picks {laterShip}. Send it.',
+      sent2: 'Notes are one way to learn. The other way is training. Click Retrain.',
+      retrained: 'Now the model itself has changed. Did it all help?'
     },
-    step: 'step {i} of {n}',
+    step: '{i} of {n}',
     back: 'Back',
     restart: 'Restart',
     folders: ['Inbox', 'Drafts', 'Sent', 'Archive', 'Deleted Items', 'Junk Email'],
@@ -56,10 +56,10 @@
     to: 'To:',
     strip: {
       name: 'Argo',
-      ask: 'I can draft the reply for you.',
-      done: 'Here is my draft. Send it, or change the ship.',
-      pick: 'Choose a ship in the table.',
-      sent: 'The reply is sent.',
+      ask: '{customer} asks: which of your ships can take my cargo?',
+      done: 'Here is my draft.',
+      pick: 'Which ship?',
+      sent: 'Sent.',
       button: 'Draft a reply with Argo'
     },
     compose: {
@@ -68,72 +68,63 @@
       sent: 'SENT',
       letter: 'Dear {first}, we can offer our ship {ship} for this cargo.',
       shipWords: '{name} (built {built})',
-      template: 'The ship is Argo\'s real answer from the test run. The letter around it is a fixed text of ours.',
-      tableTitle: 'The ships Argo saw for this cargo',
-      tableHint: 'best money first',
-      cols: ['ship', 'built', 'free at', 'empty trip', 'money'],
-      legend: 'free at: where and when the ship has no cargo. empty trip: sea miles to the loading port, without cargo. money: what this trip earns after the cost of the ship, in USD. Higher is better.',
-      now: 'now',
-      argoPick: 'Argo\'s draft',
-      yourPick: 'your choice',
+      template: 'The ship is Argo\'s real answer. The letter text is ours.',
+      tableTitle: 'Our ships for this cargo',
+      tableHint: 'the ship that earns most is on top',
+      more: 'more ships: {n}',
+      built: 'built {built}',
+      earns: 'earns ${money}',
+      loses: 'loses ${money}',
+      argoPick: 'Argo',
+      yourPick: 'you',
+      tooOld: 'too old',
       send: 'Send',
       change: 'Change the ship',
-      reasonLabel: 'Your note for Argo: why this ship?',
-      inNotebook: 'In Argo\'s notebook when it drafted:',
+      reasonLabel: 'Why? (the exact words from the test run, KW = {rightShip})',
       quote: '{first} wrote:'
     },
-    verdict: {
-      wrong: 'Sent with {rightShip}. Argo\'s draft, {argoShip}, was not the right ship.',
-      right: 'Sent as it is. Argo\'s draft, {laterShip}, was the right ship.',
-      personSaid: 'The person replied:',
-      without: 'Two other versions had no notebook: a trained model, and a calculator that always takes the ship with the best money. Both offered {oldShip} again.',
-      rare: 'The notebook does not always work: on the emails where this rule decides, this version was right on {ruleScore}.'
-    },
+    stamp: { wrong: 'Argo was wrong', right: 'Argo was right' },
     notebook: {
       title: 'Argo\'s notebook',
       count: '{n} notes',
-      hint: 'Argo reads these notes with every email.',
       fresh: 'NEW',
-      from: 'from your correction on {day}',
-      older: '{n} older note is not shown here.',
-      more: '{n} more notes say the same rule. They come from later corrections for this customer ({days}).',
-      honest: 'The run log does not say which note the model used. It only says the notes were there.'
+      from: 'your correction, {day}',
+      older: 'older notes: {n}',
+      more: 'more notes with this rule: {n}'
     },
     retrain: {
       kicker: 'End of week {week}',
-      title: 'Retraining',
-      text: 'Every week the small model is trained again on the person\'s replies. Training changes its weights: the numbers inside the model.',
-      week: 'This is another test run: a model without a notebook. Its week {week}: {replies} replies from the person, {corrected} of them corrections.',
+      title: 'Training',
+      text: '{replies} replies this week. {corrected} were corrections.',
+      model: 'model',
       button: 'Retrain',
-      running: 'Training on the replies of the week ...',
-      done: 'Done. Trained again.',
-      replay: 'A replay. Nothing trains in your browser.',
+      running: 'Training ...',
+      done: 'Trained.',
+      replay: 'A replay of a finished training, from a version without a notebook.',
       results: 'See the results'
     },
     end: {
-      title: 'What the test runs showed',
-      intro: 'Right answers on the {n} test emails of {weeks} weeks. Right means: the ship Argo offered was the ship the person wanted.',
+      title: 'Did it help?',
+      intro: 'How often Argo offered the right ship, on {n} test emails.',
       rows: [
-        ['base', 'The small model, not trained'],
-        ['once', 'The model, trained once on old emails'],
-        ['reads', 'The trained model that reads its notebook'],
-        ['replay', 'The model, trained again every week'],
-        ['both', 'Notebook and weekly training together'],
-        ['calc', 'Calculator: always the ship with the best money']
+        ['base', 'Not trained'],
+        ['once', 'Trained'],
+        ['reads', 'Trained + notebook'],
+        ['replay', 'Retrained every week'],
+        ['calc', 'Simple calculator']
       ],
-      bar: 'the bar to beat',
+      bar: 'bar to beat',
       score: '{right} of {n} emails ({pct}%)',
       few: 'too few to trust',
       notes: [
-        'Training helps a lot: from {baseRight} to {onceRight} right answers of {n}. The difference is far bigger than chance.',
-        'The versions on this page do not beat the calculator yet.',
-        'The notebook is not reliable yet. Some emails needed the age rule of this customer. There the model with the notebook was right on {ruleScore}.',
-        'One made-up company. A small model ({model}) on a laptop.'
+        'Training helps a lot.',
+        'The notebook is not reliable yet. With this age rule it was right on {ruleScore}.',
+        'Nothing here beats the simple calculator yet.'
       ],
       again: 'Play again',
       full: 'The full demo (map)',
       fullUrl: 'https://argo-harbor.vercel.app',
-      foot: 'A course project at UC Berkeley. Every answer you saw comes from a test run on a simulated company.'
+      foot: 'Course project, UC Berkeley. One simulated company, a small model ({model}) on a laptop.'
     }
   };
 
@@ -236,6 +227,7 @@
     panel: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M15 5v14"/>',
     chevron: '<path d="M8 10l4 4 4-4"/>',
     check: '<path d="M5 12l5 5 9-10"/>',
+    cross: '<path d="M6 6l12 12M18 6L6 18"/>',
     plus: '<path d="M12 5v14M5 12h14"/>'
   };
   var FOLDER_ICONS = ['inbox', 'doc', 'send', 'archive', 'trash', 'junk'];
@@ -300,36 +292,39 @@
     return '<div class="list"><div class="listhead"><b>' + esc(T.folders[0]) + '</b><span>' + esc(day(r.t)) + '</span></div>' + html + '</div>';
   }
 
-  // the ship table of the email, as Argo saw it. Marks: Argo's draft, and (after the person chose) the person's ship.
+  /* The ships of the email as simple rows: name, year, what the trip earns. Only the first SHOWN rows are drawn.
+     Marks: Argo's ship, the person's ship, and (in the later email, when the note exists) the ships the rule does not allow.
+     A ship that is out gets the class "struck": two red strokes scratch its name out. */
+  var SHOWN = 4;
   function shipTable(s, sc) {
     var r = sc.request, final = sc.reply.final, changed = final !== sc.answer, html = '';
     var showFinal = changed && (s.phase === 'reason' || s.phase === 'sent');
-    r.table.forEach(function (x) {
-      var id = x[1], v = ship(id), cls = 'ship', tag = '';
+    r.table.slice(0, SHOWN).forEach(function (x) {
+      var id = x[1], v = ship(id), cls = 'ship', tag = '', old = s.scene === 'later' && D.too_old.indexOf(id) >= 0;
       if (id === sc.answer) { cls += ' argo'; tag = '<em class="tag">' + esc(T.compose.argoPick) + '</em>'; }
       if (id === final && changed && s.phase === 'pick') cls += ' want';
       if (id === final && showFinal) { cls += ' yours'; tag = '<em class="tag you">' + esc(T.compose.yourPick) + '</em>'; }
-      if (id === sc.answer && showFinal) cls += ' struck';
-      var free = D.ports[x[2]] + ' ' + (new Date(x[3]) <= new Date(r.t) ? T.compose.now : day(x[3]));
-      html += '<div class="' + cls + '" data-ship="' + esc(id) + '"><span class="c0"><b>' + esc(v.name) + '</b>' + tag + '</span><span>' + v.built +
-        '</span><span>' + esc(free) + '</span><span class="r">' + num(x[4]) + ' nm</span><span class="r">' + num(x[7]) + '</span></div>';
+      if (old) tag = '<em class="tag old">' + esc(T.compose.tooOld) + '</em>';
+      if (old || (id === sc.answer && showFinal)) cls += ' struck';
+      var money = fill(x[7] < 0 ? T.compose.loses : T.compose.earns, { money: num(Math.abs(x[7])) });
+      html += '<div class="' + cls + '" data-ship="' + esc(id) + '"><span class="boat">' + ico('argo') + '</span>' +
+        '<span class="c0"><b>' + esc(v.name) + '</b>' + tag + '</span><span class="built">' + esc(fill(T.compose.built, v)) + '</span>' +
+        '<span class="money' + (x[7] < 0 ? ' minus' : '') + '">' + esc(money) + '</span></div>';
     });
-    var head = '';
-    T.compose.cols.forEach(function (c, i) { head += '<span class="' + (i === 0 ? 'c0' : i > 2 ? 'r' : '') + '">' + esc(c) + '</span>'; });
+    var rest = r.table.length - SHOWN;
     return '<div class="ships' + (s.phase === 'pick' ? ' choose' : '') + '"><div class="shiptitle"><b>' + esc(T.compose.tableTitle) + '</b><span>' +
-      esc(T.compose.tableHint) + '</span></div><div class="ship head">' + head + '</div>' + html + (s.phase === 'sent' ? '' : '<p class="legend">' + esc(T.compose.legend) + '</p>') + '</div>';
+      esc(T.compose.tableHint) + '</span></div>' + html + (rest > 0 ? '<p class="legend">' + esc(fill(T.compose.more, { n: rest })) + '</p>' : '') + '</div>';
   }
 
   function compose(s, sc) {
     var r = sc.request, final = sc.reply.final, changed = final !== sc.answer, sent = s.phase === 'sent';
     var showFinal = changed && (s.phase === 'reason' || sent);
-    var words = showFinal ? '<s>' + esc(shipWords(sc.answer)) + '</s> <b>' + esc(shipWords(final)) + '</b>' : '<b>' + esc(shipWords(sc.answer)) + '</b>';
+    var words = showFinal ? '<span class="struck"><b>' + esc(shipWords(sc.answer)) + '</b></span> <b>' + esc(shipWords(final)) + '</b>' : '<b>' + esc(shipWords(sc.answer)) + '</b>';
     var letter = esc(fill(T.compose.letter, { first: firstName(r.sender), ship: '{ship}' })).replace('{ship}', words);
     var html = '<div class="compose' + (sent ? ' issent' : '') + '">' +
       '<div class="chead"><span>' + esc(fill(T.compose.head, { address: r.sender })) + '</span><em class="state">' + esc(sent ? T.compose.sent : T.compose.draft) + '</em></div>' +
       '<p class="letter">' + letter + '</p>' + (s.id === 'draft' ? '<p class="template">' + esc(T.compose.template) + '</p>' : '');
-    if (showFinal) html += '<div class="reason"><label>' + esc(T.compose.reasonLabel) + '</label><div class="field" id="reason">' + esc(sc.reply.msg) + '</div></div>';
-    if (s.scene === 'later' && !sent) html += '<p class="innote">' + ico('book') + '<span><b>' + esc(T.compose.inNotebook) + '</b> ' + esc(D.note.text) + '</span></p>';
+    if (showFinal) html += '<div class="reason"><label>' + esc(fill(T.compose.reasonLabel, V)) + '</label><div class="field" id="reason">' + esc(sc.reply.msg) + '</div></div>';
     html += shipTable(s, sc);
     if (!sent) {
       // only the button that is the step's target is alive. "Change the ship" shows only while the first draft is open.
@@ -340,29 +335,25 @@
     return html + '</div>';
   }
 
-  // shown only after the person's reply (phase "sent")
-  function verdict(s, sc) {
-    var ok = sc.reply.ok, html = '<div class="verdict ' + (ok ? 'ok' : 'no') + '"><b>' + esc(fill(ok ? T.verdict.right : T.verdict.wrong, V)) + '</b>';
-    if (ok) html += '<span>' + esc(T.verdict.personSaid) + ' "' + esc(sc.reply.msg) + '"</span>';
-    if (s.scene === 'later') html += '<span class="quiet">' + esc(fill(T.verdict.without, V)) + '</span><span>' + esc(fill(T.verdict.rare, V)) + '</span>';
-    return html + '</div>';
+  // right or wrong: a stamp, shown only after the person's reply (phase "sent")
+  function verdict(sc) {
+    var ok = sc.reply.ok;
+    return '<div class="verdict stamp ' + (ok ? 'ok' : 'no') + '">' + ico(ok ? 'check' : 'cross') + esc(ok ? T.stamp.right : T.stamp.wrong) + '</div>';
   }
 
   function reading(s) {
     var sc = D[s.scene], r = sc.request;
     if (!s.open) return '<div class="pane"><div class="nomail">' + ico('mail') + '<p>' + esc(T.empty) + '</p></div></div>';
     var line = s.phase === 'none' ? T.strip.ask : s.phase === 'pick' ? T.strip.pick : s.phase === 'sent' ? T.strip.sent : T.strip.done;
-    var html = '<div class="strip"><span class="argoicon">' + ico('argo') + '</span><b>' + esc(T.strip.name) + '</b><span class="says">' + esc(line) + '</span>' +
+    var html = '<div class="strip"><span class="argoicon">' + ico('argo') + '</span><b>' + esc(T.strip.name) + '</b><span class="says">' + esc(fill(line, V)) + '</span>' +
       (s.phase === 'none' ? '<button class="btn link" id="argo-go">' + esc(T.strip.button) + '</button>' : '') + '</div>';
     html += '<div class="message"><div class="subject"><b>' + esc(r.subject) + '</b><span class="acts">' + ico('reply') + ico('forward') + '</span></div>' +
       '<div class="from">' + avatar(r.sender, 'big') + '<div><div class="name">' + esc(firstName(r.sender)) + ' <span>&lt;' + esc(r.sender) + '&gt;</span></div>' +
       '<div class="toline"><b>' + esc(T.to) + '</b> ' + esc(fill(T.desk, V)) + '</div></div><span class="date">' + esc(longDay(r.t) + ' at ' + clock(r.t)) + '</span></div>';
     if (s.phase === 'none') html += '<pre class="body">' + esc(r.body) + '</pre>';
     else {
-      if (s.phase === 'sent') html += verdict(s, sc);
       html += compose(s, sc);
-      if (r.table.length <= 4)   // a long ship table leaves no room for the email under the draft
-        html += '<div class="quote"><b>' + esc(fill(T.compose.quote, { first: firstName(r.sender) })) + '</b><pre class="body">' + esc(r.body) + '</pre></div>';
+      html += '<div class="quote">' + (s.phase === 'sent' ? verdict(sc) : '') + '<b>' + esc(fill(T.compose.quote, { first: firstName(r.sender) })) + '</b><pre class="body">' + esc(r.body) + '</pre></div>';
     }
     return '<div class="pane">' + html + '</div></div>';
   }
@@ -371,21 +362,18 @@
     if (!s.side) return '';
     var fresh = s.side.note === 'new', n = s.side.rule ? D.later.notes : D.first.notes, html;
     html = '<div class="card notebook"><div class="cardhead">' + ico('book') + '<b>' + esc(T.notebook.title) + '</b><span>' + esc(fill(T.notebook.count, { n: n })) + '</span></div>' +
-      '<p class="hint">' + esc(T.notebook.hint) + (!s.side.rule && n > 1 ? ' ' + esc(fill(T.notebook.older, { n: n - 1 })) : '') + '</p>' +
       '<div class="note' + (fresh ? ' fresh' : '') + '" id="' + (fresh ? 'note-new' : 'note') + '">' +
       '<div class="notemeta">' + esc(fill(T.notebook.from, { day: day(D.note.created) })) + (fresh ? '<em>' + esc(T.notebook.fresh) + '</em>' : '') + '</div>' +
-      '<p>' + esc(D.note.text) + '</p></div>';
-    if (s.side.rule) {
-      var days = [];
-      D.same_rule.slice(1).forEach(function (e) { if (days.indexOf(day(e.created)) < 0) days.push(day(e.created)); });
-      html += '<p class="hint">' + esc(fill(T.notebook.more, { n: D.same_rule.length - 1, days: days.join(', ') })) + '</p>' +
-        (s.side.retrain ? '' : '<p class="hint">' + esc(T.notebook.honest) + '</p>');
-    }
-    html += '</div>';
+      '<p>' + esc(D.note.text) + '</p></div>' +
+      '<p class="hint">' + esc(s.side.rule ? fill(T.notebook.more, { n: D.same_rule.length - 1 }) : fill(T.notebook.older, { n: n - 1 })) + '</p></div>';
     if (s.side.retrain) {
-      var done = s.side.retrain === 'done';
+      // one dot per reply of the week, the corrections in colour. While it trains, the dots fly into the model.
+      var done = s.side.retrain === 'done', dots = '', i, c = D.week.corrected, all = D.week.replies;
+      for (i = 0; i < all; i++) dots += '<i' + (Math.floor((i + 1) * c / all) > Math.floor(i * c / all) ? ' class="c"' : '') + ' style="--i:' + i + '"></i>';
       html += '<div class="card retrain' + (done ? ' done' : '') + '"><div class="kicker">' + esc(fill(T.retrain.kicker, V)) + '</div>' +
-        '<div class="cardhead"><b>' + esc(T.retrain.title) + '</b></div><p>' + esc(T.retrain.text) + '</p><p class="hint">' + esc(fill(T.retrain.week, V)) + '</p>';
+        '<div class="cardhead"><b>' + esc(T.retrain.title) + '</b></div>' +
+        '<div class="feed"><span class="dots">' + dots + '</span><span class="modelchip">' + ico(done ? 'check' : 'argo') + esc(T.retrain.model) + '</span></div>' +
+        '<p>' + esc(fill(T.retrain.text, V)) + '</p>';
       if (done) html += '<div class="progress"><i></i></div><p class="running">' + esc(T.retrain.running) + '</p>' +
         '<p class="donetext">' + ico('check') + esc(T.retrain.done) + '</p><button class="btn main" id="results">' + esc(T.retrain.results) + '</button>';
       else html += '<button class="btn main" id="retrain">' + esc(T.retrain.button) + '</button>';
@@ -395,23 +383,25 @@
   }
 
   function startCard() {
-    return '<div class="veil"><div class="bigcard start"><span class="argoicon big">' + ico('argo') + '</span><h1>' + esc(T.start.title) + '</h1>' +
-      '<p>' + esc(T.start.what) + '</p><p class="soft">' + esc(T.start.how) + '</p>' +
+    var flow = '';
+    T.start.flow.forEach(function (x, i) { flow += (i ? '<span class="then">' + ico('chevron') + '</span>' : '') + '<span class="flowstep" style="--i:' + i + '"><span class="argoicon big">' + ico(x[0]) + '</span>' + esc(x[1]) + '</span>'; });
+    return '<div class="veil"><div class="bigcard start"><h1>' + esc(T.start.title) + '</h1><div class="flow">' + flow + '</div>' +
+      '<p class="soft">' + esc(T.start.how) + '</p>' +
       '<button class="btn main large" id="start">' + esc(T.start.button) + '</button><p class="hint">' + esc(T.start.hint) + '</p></div></div>';
   }
 
   function endCard() {
     var rows = '', notes = '';
-    T.end.rows.forEach(function (x) {
+    T.end.rows.forEach(function (x, i) {
       var sc = D.scores[x[0]], bar = x[0] === 'calc';
-      rows += '<div class="score' + (bar ? ' bar' : '') + '"><span class="label">' + esc(x[1]) + (bar ? ' <em>' + esc(T.end.bar) + '</em>' : '') + '</span>' +
-        '<span class="track"><i style="width:' + (100 * sc.right / sc.n).toFixed(1) + '%"></i></span><span class="value">' + esc(rightOf(sc)) + '</span></div>';
+      rows += '<div class="score' + (bar ? ' bar' : '') + '" style="--i:' + i + '"><span class="label">' + esc(x[1]) + (bar ? ' <em>' + esc(T.end.bar) + '</em>' : '') + '</span>' +
+        '<span class="track"><i style="width:' + (100 * sc.right / sc.n).toFixed(1) + '%;--i:' + i + '"></i></span><span class="value">' + esc(rightOf(sc)) + '</span></div>';
     });
     T.end.notes.forEach(function (x) { notes += '<li>' + esc(fill(x, V)) + '</li>'; });
     return '<div class="veil"><div class="bigcard end"><h1>' + esc(T.end.title) + '</h1><p class="soft">' + esc(fill(T.end.intro, V)) + '</p>' +
       '<div class="scores">' + rows + '</div><ul>' + notes + '</ul>' +
       '<div class="endbuttons"><button class="btn main large" id="again">' + esc(T.end.again) + '</button>' +
-      '<a class="btn large" href="' + esc(T.end.fullUrl) + '">' + esc(T.end.full) + '</a></div><p class="hint">' + esc(T.end.foot) + '</p></div></div>';
+      '<a class="btn large" href="' + esc(T.end.fullUrl) + '">' + esc(T.end.full) + '</a></div><p class="hint">' + esc(fill(T.end.foot, V)) + '</p></div></div>';
   }
 
   function html(s) {
@@ -477,6 +467,22 @@
     })();
   }
 
+  // the person's reason flies from the reply into the notebook and lands as the new note
+  function flyNote() {
+    var from = stage.querySelector('#reason'), to = stage.querySelector('#note-new'), a = box(from), ghost = document.createElement('div');
+    ghost.className = 'ghost';
+    ghost.textContent = from.textContent;
+    ghost.style.cssText = 'left:' + a.x + 'px;top:' + a.y + 'px;width:' + a.w + 'px';
+    stage.appendChild(ghost);
+    to.classList.add('waiting');
+    later(function () {   // the notebook column has slid in by now
+      var b = box(to);
+      ghost.style.transform = 'translate(' + (b.x - a.x) + 'px,' + (b.y - a.y) + 'px) scale(' + (b.w / a.w) + ')';
+      ghost.style.opacity = 0.3;
+    }, 500);
+    later(function () { ghost.remove(); to.classList.remove('waiting'); to.classList.add('landed'); }, 1250);
+  }
+
   function render(s, animate) {
     stopTimers();
     animate = animate && !calm;
@@ -490,6 +496,7 @@
     placeCoach(step, target);   // measured before the entry motion starts, so the bubble sits where the target comes to rest
     if (animate) stage.classList.add('animate');
     if (animate && s.id === 'reason') typeReason();
+    if (animate && s.id === 'sent') flyNote();
     if (animate && s.id === 'retrained') {   // the progress bar runs first, then the way forward shows
       var card = stage.querySelector('.retrain'), coach = document.getElementById('coach');
       card.classList.add('running');
