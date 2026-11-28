@@ -1187,3 +1187,22 @@ Nobody is awake. Single steps may fail; the night goes on and the report is writ
   crash with retry, the deadline, the gate budget. Each ends with a report. Tests assert that.
 - **No questions.** Where the plan says "stop and ask Ammar", take the default closest to the plan, write it into
   section 6 as "decided by default", and go on.
+
+### 7.8 Practice where it is still weak (the professor's point F8)
+
+A **repeat mistake** is a correction whose rule is already on a card: the system was taught the rule and still got
+the email wrong. The system can see this inside the wall (the new sentence says the same as a note on the card the
+filing chose; compare the stored sentences after whitespace and case are normalised, and in key mode after the key).
+
+- `CardBook` counts repeat mistakes per card and week (`repeat_mistakes(since) -> dict[card key, int]`), written to
+  `runs/<id>/repeats.jsonl`.
+- Weekly training: a card with a repeat mistake in that week gets `fresh.weekly.weak_boost: 2.0` times the frames,
+  plus near-miss pairs (the same request once where the rule applies and once where it just does not), also when the
+  card did not change that week. Switch `fresh.weekly.weak_boost: 1.0` turns it off.
+- The report shows repeat mistakes per week and per kind of rule (they should go down), next to the funnel.
+
+### 7.9 Words for the course (use these in tables, the report and the talk)
+
+Weekly training on the corrected cards is "training on the delta" (F7). Filing by the model is "the memory takes
+its own notes" (F4). The funnel is "what makes the delta hard" (F10). Repeat mistakes are "the loop that practices
+the hard cases" (F8). The operator's overrule is the signal (F5).
