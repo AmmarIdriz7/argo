@@ -1,14 +1,40 @@
 {
   "v": 5,
-  "createdOnFiles": {"v": 1, "at": "2026-11-28T23:30:00Z"},
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-28T23:30:00Z"
+  },
   "lists": "css",
-  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
   "title": "Argo: final presentation (light version, Berkeley colors)",
-  "order": ["cover", "about", "demo", "hood", "concepts", "performance", "learned", "thanks", "a-rules", "a-training"],
+  "order": [
+    "cover",
+    "about",
+    "demo",
+    "hood",
+    "concepts",
+    "applied",
+    "performance",
+    "learned",
+    "thanks",
+    "a-rules",
+    "a-training"
+  ],
   "cover": "cover",
   "sections": {
-    "main": {"description": "The talk: cover, what Argo is about, Argo at work, under the hood, the continual learning system, how it performs, what we learned, thank you.", "start": "cover"},
-    "backup": {"description": "Backup slides for questions: the six kinds of rules and how we train.", "start": "a-rules"}
+    "main": {
+      "description": "The talk: cover, what Argo is about, Argo at work, under the hood, the continual learning system, course concepts at work, how it performs, what we learned, thank you.",
+      "start": "cover"
+    },
+    "backup": {
+      "description": "Backup slides for questions: the six kinds of rules and how we train.",
+      "start": "a-rules"
+    }
   },
   "faces": {},
   "designSystems": []

@@ -117,3 +117,12 @@ x-connector { color: #7F7F7F; border-width: 3px; }
 .lbar .claim { font-size: 34px; line-height: 41px; font-weight: 700; color: #00326F; margin: 0; }
 .lbar .why { font-size: 28px; line-height: 34px; color: #000000; margin: 0; }
 .mt { margin-top: auto; }
+
+/* ---- concept rows: concept, how it works, how we check it ---- */
+.cx { display: grid; grid-template-columns: 400px 1fr 420px; gap: 0px 40px; align-items: center; min-height: 104px; padding: 8px 0px; box-sizing: border-box; border-bottom: 2px solid #D0D0D0; flex-shrink: 0; }
+.cx-h { min-height: 52px; padding: 0px 0px 8px; align-items: end; border-bottom: 2px solid #000000; }
+.cx-last { border-bottom: none; }
+.cx-th { font-size: 26px; line-height: 32px; font-weight: 700; color: #00326F; margin: 0; }
+.cx-n { font-size: 34px; line-height: 41px; font-weight: 700; color: #000000; margin: 0; }
+.cx-how { font-size: 28px; line-height: 34px; color: #000000; margin: 0; }
+.cx-chk { font-size: 26px; line-height: 32px; color: #555555; margin: 0; }
