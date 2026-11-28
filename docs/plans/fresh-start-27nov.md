@@ -57,7 +57,7 @@ Three wrong turns, and the fix for each:
 | 4 | The code solution is out of the project: not run, not reported, not shown. On this branch it is removed. |
 | 5 | The operator always gives a reason and says what the rule is about. The silent operator is out. The paper states this as an assumption. |
 | 6 | The notebook is a set of cards. A card is shown only for its own customer, port or ship. No artificial size limit. |
-| 7 | Numbers are handed to the model as words ("older than 15 years"). The model reads, it does not count. |
+| 7 | The calculator does the counting and hands numbers over as words ("more than 15 years"). The model reads, it does not count. |
 | 8 | The model is asked only when a card has a note for this email. If not, the calculator's ship goes through. |
 | 9 | EU carbon emails are not counted. The number needed for that rule is not in the public data. |
 | 10 | The first email of a rule that only the operator can teach stays wrong. It is the "before" in before and after. |
@@ -122,7 +122,7 @@ Customer card, Anatolia Steel:
 - Handbook: Anatolia Steel takes only ships of 15 years or younger.
 
 Request: Anatolia Steel, scrap, Rotterdam to Aliaga
-Ship: Nordic Crest. Age 16 years: older than 5, 10 and 15. No scrubber. 1,200 nm away: not more than 1,500.
+Ship: Nordic Crest. Age 16 years: more than 15 years. No scrubber. 1,200 nm away.
 
 Is this ship allowed for this request?
 ```
@@ -168,13 +168,16 @@ The same rule sentence is stored once. Cards are also written as small text file
 
 ### 6.4 The ship's plain facts
 
-Name, size class, scrubber yes or no, age in years, distance to the load port in nm. Numbers come with a ruler in
-words:
+Name, size class, scrubber yes or no, age in years, distance to the load port in nm. No money, no rank, no row
+label.
 
-- Age marks every 5 years: "Age 16 years: older than 5, 10 and 15."
-- Distance marks every 1,500 nm: "5,200 nm away: more than 1,500, 3,000 and 4,500."
+The calculator also does the counting. For every number with a unit in the notes on the table ("15 years",
+"4,500 nm"), it writes the comparison in words next to the ship's fact:
 
-No money, no rank, no row label.
+- "Age 16 years: more than 15 years."
+- "5,200 nm away: more than 4,500 nm."
+
+So the model reads, it does not count. This works for any limit, not only the two of our world.
 
 ### 6.5 The five memory settings (one system, switches in the config)
 
@@ -334,15 +337,13 @@ split the course teaches, and it is what we told the professor on 24 Nov.
 
 Nobody has ever asked this model the easy question. These are guesses, not promises.
 
-### 10.3 Where we overfit, and what guards against it
+### 10.3 Where we overfit, in plain words
 
-- Everything was designed after looking at the look world: the kinds of card match its six rules, the ruler has
-  marks at 15 years and 4,500 nm, the operator's sentences are written by us, and the practice shapes mirror the
-  test's shapes.
-- The same people made the world and the system.
-- The guards: the check world (new emails), the sealed exam world (once, at the end), Paul's hand-written quiz rules
-  (new rules from a person), a person who decides 30 emails by hand, and every assumption stated in the paper.
-- What no test of ours shows: a new kind of rule, for example one about the cargo. The paper says so.
+- **We built the system after we had seen the six rules of our world.** So it fits these six rules well.
+- **How we check that it is not just luck:** the same system runs on new emails (the check world), and once on the
+  sealed exam world at the end. Paul's hand-written rules test it on rules it has not seen.
+- **What we cannot claim:** all our worlds use the same six rules. A rule of a completely new kind, for example one
+  about the cargo, is never tested. So the paper says: it works for these kinds of rule.
 
 ### 10.4 Do we need more data?
 
@@ -373,7 +374,7 @@ every command (the editable install is broken on this Mac).
 | File | What it does |
 |---|---|
 | `src/argo/fresh/cards.py` | The cards: filing (6.3), what is shown for a question, dates, text files in the run folder |
-| `src/argo/fresh/facts.py` | The ship's plain facts with the ruler (6.4). A test proves no money field can pass |
+| `src/argo/fresh/facts.py` | The ship's plain facts, with the number comparisons in words (6.4). A test proves no money field can pass |
 | `src/argo/fresh/questions.py` | The two prompts, reading yes/no from the scores, the "sure enough" lines |
 | `src/argo/fresh/system.py` | The system with the switches for R1 to R5 (6.5), the skip rule, `learn`, `end_week` |
 | `src/argo/fresh/practice.py` | The practice maker and the wall (7.1) |
@@ -453,7 +454,6 @@ the code disagree.
 
 - **Paul and Anton:** read this file on GitHub and comment.
 - **Paul:** push the patch with the 7 notes and the 35 pairs. Write 5 new rules by hand as a quiz for the model.
-- **Adam or Anton:** decide 30 delta emails by hand with the rules. We compare with our answers.
 - **All three:** say the two questions and the six proofs out loud, without notes.
 
 ## 17. Not in this run
