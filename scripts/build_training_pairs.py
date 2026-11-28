@@ -129,7 +129,7 @@ def build(source: Path, out: Path, max_per_kind: int = 30) -> dict:
         # Protect a customer name containing the port name, then replace the
         # port name and its common abbreviation in the email and subject.
         customer = lab["charterer"]
-        def port_text(text: str) -> str:
+        def port_text(text: str, customer: str = customer) -> str:
             text = re.sub(re.escape(customer), "__CUSTOMER__", text, flags=re.I)
             text = re.sub(r"\bIskenderun\b|\bIsken\b", "Nemrut", text, flags=re.I)
             return text.replace("__CUSTOMER__", customer)
