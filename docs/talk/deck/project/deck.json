@@ -4,15 +4,15 @@
   "lists": "css",
   "format": {"v": 1, "shared": ["project/deck.css"]},
   "title": "Argo: final presentation",
-  "order": ["cover", "demo", "approach", "results", "takeaway", "a-rules", "a-training", "a-concepts"],
-  "cover": "cover",
+  "order": ["about", "demo", "hood", "concepts", "performance", "learned", "a-rules", "a-training"],
+  "cover": "about",
   "sections": {
-    "main": {"description": "The five main slides of the 5-minute talk: Argo and its world, the demo, how it learns, what it learned, what we take away.", "start": "cover"},
-    "appendix": {"description": "Backup slides for questions: the six kinds of rules, how we train, and the course concepts in Argo.", "start": "a-rules"}
+    "main": {"description": "The talk: what Argo is about, Argo at work, under the hood, the continual learning system, how it performs, what we learned.", "start": "about"},
+    "appendix": {"description": "Backup slides for questions: the six kinds of rules and how we train.", "start": "a-rules"}
   },
   "faces": {
-    "space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"},
-    "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"}
+    "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"},
+    "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"}
   },
   "designSystems": []
 }

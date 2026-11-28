@@ -1,0 +1,40 @@
+<section id="performance" class="slide" data-transition="fade">
+<svg class="logo" aria-label="Argo logo" width="40" height="40" viewBox="0 0 40 40"><path d="M7 36 L20 5 L33 36" fill="none" stroke="#1DB57A" stroke-width="4" stroke-linejoin="miter"/></svg>
+<div class="head">
+<p class="eyebrow"><span class="n">05</span>  HOW ARGO PERFORMS</p>
+<h2 class="title">Argo learns the rules the calculator does not know</h2>
+</div>
+<div class="perf">
+<div class="panel chart">
+<p class="label">RIGHT ANSWERS ON THE 98 EMAILS WHERE THE CALCULATOR IS WRONG</p>
+<div class="rows">
+<div class="row"><p class="rname dim">Calculator alone</p><div class="track"><div class="bar zero"></div><p class="val">0</p></div></div>
+<div class="row"><p class="rname">Context, no corrections</p><div class="track"><div class="bar ctx"></div><p class="val">X</p></div></div>
+<div class="row"><p class="rname">Context</p><div class="track"><div class="bar ctx"></div><p class="val">X</p></div></div>
+<div class="row"><p class="rname">Habits</p><div class="track"><div class="bar wts"></div><p class="val">X</p></div></div>
+<div class="row"><p class="rname key">Context + habits</p><div class="track"><div class="bar both"></div><p class="val">X</p></div></div>
+</div>
+<p class="note">Simulated data, 8 test weeks, 329 emails. X = placeholder until the run is in. Bars not to scale.</p>
+</div>
+<div class="stats">
+<div class="panel stat cyan"><p class="label cyan">LEARNING FROM FEEDBACK</p><p class="big cyan">X% → X%</p><p class="say">right on a rule, before and after its first correction</p></div>
+<div class="panel stat green"><p class="label green">REPLAY</p><p class="big green">X vs X</p><p class="say">old rules still right, with replay and without</p></div>
+<div class="panel stat"><p class="label">RELIABLE</p><p class="big">X of 231</p><p class="say">emails the calculator had right stay right</p></div>
+</div>
+</div>
+<aside>ANTON, about 80 seconds. This slide carries 4 of the 10 points. Every X is a placeholder.
+“How does Argo perform? We look at the hard emails: the 98 of our 329 test emails where the calculator picks the wrong ship. The calculator alone gets 0 of them. That is our baseline.
+Then we switch Argo’s memories on one at a time.
+Context with only the documents and the news, no corrections: X.
+Context that also takes the operator’s corrections: X. The gap between these two is learning from feedback.
+Habits alone, where the rules live only in the weights: X.
+Both together, the full system: X.
+On the right, three checks.
+Learning from feedback: for a rule that only the operator knows, Argo is right X percent of the time before the first correction and X percent after.
+Replay: old rules are still right in X percent of cases with replay, and X percent without. That is the forgetting test of the course.
+And reliable: of the 231 emails the calculator already had right, X stay right. Learning new rules does not break what worked.
+This is simulated data, from the world we built on. One run on a sealed exam world comes before the report.”
+
+TO DO after the run: replace every X from results/fresh/REPORT.md and draw the bars to scale.
+Runs behind the rows: calculator = B3, context no corrections = R1, context = R2, habits = R3, context + habits = R4. Replay = R3 against R5.</aside>
+</section>

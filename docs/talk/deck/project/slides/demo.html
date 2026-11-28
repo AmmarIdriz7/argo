@@ -1,25 +1,27 @@
-<section id="demo" data-transition="fade">
-<p class="eyebrow">DEMO</p>
-<h2>One email, one correction, one lesson</h2>
-<div class="row">
-<div class="clip">
-<p class="big">[Demo clip, 30 seconds]</p>
-<p class="txt">Argo Harbor: recording, with screenshots as backup</p>
+<section id="demo" class="slide" data-transition="fade">
+<svg class="logo" aria-label="Argo logo" width="40" height="40" viewBox="0 0 40 40"><path d="M7 36 L20 5 L33 36" fill="none" stroke="#1DB57A" stroke-width="4" stroke-linejoin="miter"/></svg>
+<div class="head">
+<p class="eyebrow"><span class="n">02</span>  ARGO AT WORK</p>
+<h2 class="title">One email, one correction, one lesson</h2>
 </div>
-<div class="steps">
-<div class="step"><p class="n">1</p><div class="body"><h3>An email comes in</h3><p class="txt">Parana Grains asks for a ship for a grain cargo.</p></div></div>
-<div class="step"><p class="n">2</p><div class="body"><h3>Argo answers</h3><p class="txt">The calculator’s best ship is Nordic Crest. No card says no, so Argo sends it.</p></div></div>
-<div class="step"><p class="n">3</p><div class="body"><h3>The boss corrects, with a reason</h3><p class="txt">“Customer rule for Parana Grains: they do not accept ships with a scrubber.”</p></div></div>
-<div class="step"><p class="n">4</p><div class="body"><h3>Argo remembers</h3><p class="txt">The note goes on Parana’s card. On the next Parana email, Argo says no to scrubber ships.</p></div></div>
+<div class="demo">
+<img class="shot" src="/_blob/f45948850b3f40cb6ac36c52bd3c9d0f" alt="Argo Harbor demo: a map with the ships on the left, a mail program on the right. Argo drafted a reply, the operator corrected the ship, and Argo wrote the rule into its memory." style="width:1280px; height:720px; object-fit:contain">
+<div class="side">
+<p class="label green">LIVE DEMO</p>
+<p class="url">argo-harbor.vercel.app</p>
+<p class="stepline"><span class="k">1</span>  An email comes in</p>
+<p class="stepline"><span class="k">2</span>  Argo suggests a ship</p>
+<p class="stepline"><span class="k">3</span>  The operator corrects it</p>
+<p class="stepline"><span class="k">4</span>  Argo remembers</p>
+<p class="soft">Next time, Argo gets it right.</p>
 </div>
 </div>
-<p class="foot">Example with simulated emails. The first email of a rule that only the boss knows is the “before” in before and after.</p>
-<aside>PAUL, about 40 seconds. Play the recording. Do not run it live.
-Here is Argo at work. An email comes in from Parana Grains.
-The calculator’s best ship is Nordic Crest. Argo has no note against it, so it suggests Nordic Crest.
-The boss says no, and says why: Parana does not accept ships with a scrubber. (A scrubber is a filter on the ship’s exhaust.)
-Argo files that sentence on Parana’s card. When the next Parana email comes, the card is on the table, and the model says no to every scrubber ship.
-That is the whole idea: one correction, with its reason, becomes memory.
-The professor asked on 24 Nov: how does the system know it hit a case the calculator misses? Answer: the boss’s correction is the signal.
-TO DO before the talk: record the 30-second clip from Argo Harbor and put it in the frame on the left. Check the ship names in the clip match this slide.</aside>
+<aside>PAUL, about 40 seconds. Jump to the live demo (argo-harbor.vercel.app, the short tour) or play a recording. This slide is the backup if the internet fails.
+“Here is Argo at work. On the left the map with our ships, on the right the operator’s mail.
+An email comes in from Anatolia Steel. Argo suggests a ship: Wilhelmsburg.
+The operator says no, and says why: Anatolia Steel only takes ships of 15 years or younger. Wilhelmsburg is from 2008.
+Argo writes that down. Six days later the next Anatolia email comes in, and Argo picks the right ship by itself.
+One email, one correction, one lesson. Now we go under the hood.”
+
+TO DO: the live demo still shows the system of 24 Nov and calls the memory “notebook”. After the new run, rebuild the demo (make demo in argo-demo) so it shows the new system, and replace this screenshot.</aside>
 </section>

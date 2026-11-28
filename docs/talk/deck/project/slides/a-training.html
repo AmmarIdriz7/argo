@@ -1,31 +1,34 @@
-<section id="a-training" data-transition="fade">
-<p class="eyebrow">APPENDIX · TRAINING</p>
-<h2>How we train: supervised, in three steps</h2>
-<div class="row">
-<div class="card">
-<p class="tag-orange">1 · BEFORE THE FIRST EMAIL</p>
-<h3>Practice: the reading skill</h3>
-<p class="txt">About 6,000 yes or no cases from made-up customers, ports, ships and rules. Half yes, half no. The model learns to read a note and apply it, not our office’s rules.</p>
+<section id="a-training" class="slide" data-transition="fade">
+<svg class="logo" aria-label="Argo logo" width="40" height="40" viewBox="0 0 40 40"><path d="M7 36 L20 5 L33 36" fill="none" stroke="#1DB57A" stroke-width="4" stroke-linejoin="miter"/></svg>
+<div class="head">
+<p class="eyebrow"><span class="n">A2</span>  APPENDIX · TRAINING</p>
+<h2 class="title">How we train: supervised, in three steps</h2>
 </div>
-<div class="card">
-<p class="tag-orange">2 · BEFORE THE TEST WEEKS</p>
-<h3>Three gates</h3>
-<p class="txt">New made-up cases. Then old emails. Then the test weeks with the rules given by hand. The learning runs start only after these.</p>
+<div class="three">
+<div class="panel orange concept">
+<p class="label orange">1 · BEFORE THE FIRST EMAIL</p>
+<p class="big-q">Practice: the reading skill</p>
+<p class="body">Yes or no cases from made-up customers, ports, ships and rules. Half yes, half no. The model learns to read a note and apply it.</p>
 </div>
-<div class="card">
-<p class="tag-orange">3 · EVERY TEST WEEK</p>
-<h3>Open book, closed book</h3>
-<p class="txt">For every card that changed: answer many questions with the card, keep the sure answers, then train to give them without the card. Old cases are mixed in.</p>
+<div class="panel concept">
+<p class="label">2 · BEFORE THE TEST WEEKS</p>
+<p class="big-q">Three checks</p>
+<p class="body">New made-up cases. Then old emails. Then the test weeks with the rules given by hand. Only then the learning runs start.</p>
+</div>
+<div class="panel orange concept">
+<p class="label orange">3 · EVERY TEST WEEK</p>
+<p class="big-q">Open book, closed book</p>
+<p class="body">Answer many questions with the note, keep the sure answers, then train to give them without the note. Old cases are mixed in.</p>
 </div>
 </div>
-<p class="lead mt">Where the labels come from: in practice, the case maker knows the answer because it made the rule up. In the test weeks, the label is the boss’s correction. No test email is ever used for practice.</p>
-<p class="foot">LoRA on Qwen2.5-3B-Instruct (4-bit), on one laptop. Rank 8, 8 layers. The base model stays frozen: take the add-on out and the model is back at day 0.</p>
+<p class="soft">Labels: in practice, the case maker knows the answer because it made the rule up. In the test weeks, the label is the operator’s correction. No test email is used for practice.</p>
+<p class="soft">LoRA on Qwen2.5-3B-Instruct (4-bit), on one laptop. The base model stays frozen.</p>
 <aside>Backup slide. AMMAR answers questions on training.
 The professor asked on 24 Nov: how did you train, did you label data, was it supervised? Clear answer:
-It is supervised fine-tuning with LoRA. LoRA trains a small add-on and leaves the base model frozen. In the course’s words that is isolation.
+It is supervised fine-tuning with LoRA. LoRA trains a small add-on and leaves the base model frozen. In course words that is isolation.
 Step 1, practice. We make up customers, ports, ships and rules, and build small yes or no cases. We know every answer because we made the rule up. Half the answers are yes, so the model cannot learn “a note means no”. This teaches the skill of reading a note. A test proves that no real rule of our office is in the practice data.
-Step 2, gates. Before any learning run, the model must pass three checks.
-Step 3, weekly training. For every card that changed in the week, the model answers many questions with the card on the table. We keep the answers it is very sure about, plus the real cases the boss confirmed or corrected. Then we train it to give the same answers without the card. So one note gives dozens of training cases, and we do not depend on how many corrections there were.
+Step 2, three checks before any learning run.
+Step 3, weekly training. For every note that changed in the week, the model answers many questions with the note in view. We keep the answers it is very sure about, plus the real cases the operator confirmed or corrected. Then we train it to give the same answers without the note. So one note gives dozens of training cases.
 Replay: a sample of the cases of all earlier weeks, plus some practice cases, goes into every training.
-Her advice was to train on the delta. This is how we do it: the weekly training is only about the rules the calculator does not know.</aside>
+Her advice was to train on the emails the calculator gets wrong. This is how we do it: the weekly training is only about the rules the calculator does not know.</aside>
 </section>

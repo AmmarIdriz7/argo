@@ -1,0 +1,47 @@
+<section id="hood" class="slide" data-transition="fade">
+<svg class="logo" aria-label="Argo logo" width="40" height="40" viewBox="0 0 40 40"><path d="M7 36 L20 5 L33 36" fill="none" stroke="#1DB57A" stroke-width="4" stroke-linejoin="miter"/></svg>
+<div class="head">
+<p class="eyebrow"><span class="n">03</span>  UNDER THE HOOD</p>
+<h2 class="title">One decision, and a loop that learns from it</h2>
+</div>
+
+<p class="edge" style="left:900px; top:256px; width:740px">no note: the calculator’s best ship goes to the operator</p>
+
+<div class="node" style="left:128px; top:350px; width:170px; height:180px"><p class="k">EMAIL</p><p class="t">A cargo request</p></div>
+<div class="node" style="left:370px; top:350px; width:270px; height:180px"><p class="k">CALCULATOR</p><p class="t">Ranks the ships by money</p></div>
+<div class="node cyan" style="left:712px; top:350px; width:320px; height:180px"><p class="k">CONTEXT</p><p class="t">A note for this customer, port or ship?</p></div>
+<div class="node orange" style="left:1104px; top:350px; width:320px; height:180px"><p class="k">MODEL</p><p class="t">Is this ship allowed? Yes or no, ship by ship.</p></div>
+<div class="node green" style="left:1508px; top:350px; width:284px; height:180px"><p class="k">OPERATOR</p><p class="t">Accepts, or corrects with a reason</p></div>
+
+<div class="node" style="left:128px; top:620px; width:512px"><p class="k">WHAT THE MODEL SEES</p><p class="t">Note: Anatolia Steel only takes ships of 15 years or younger.</p><p class="t">Ship: Wilhelmsburg, 18 years: more than 15 years.</p><p class="t"><b>Is this ship allowed? No.</b></p></div>
+
+<div class="node cyan" style="left:712px; top:690px; width:320px; height:200px"><p class="k">CONTEXT · AT ONCE</p><p class="t">The correction becomes a note.</p></div>
+<div class="node orange" style="left:1104px; top:690px; width:320px; height:200px"><p class="k">HABITS · WEEKLY</p><p class="t">LoRA training turns notes into habits. With replay.</p></div>
+
+<p class="edge" style="left:1040px; top:398px; width:60px">yes</p>
+<p class="edge" style="left:1436px; top:600px; width:200px; text-align:right">correction, with its reason</p>
+
+<x-connector x1="298" y1="440" x2="370" y2="440" head="end"></x-connector>
+<x-connector x1="640" y1="440" x2="712" y2="440" head="end"></x-connector>
+<x-connector x1="1032" y1="440" x2="1104" y2="440" head="end"></x-connector>
+<x-connector x1="1424" y1="440" x2="1508" y2="440" head="end"></x-connector>
+<x-connector x1="872" y1="350" x2="1650" y2="300" head="none" route="vh"></x-connector>
+<x-connector x1="1650" y1="300" x2="1650" y2="350" head="end"></x-connector>
+<x-connector x1="1650" y1="530" x2="872" y2="920" head="none" route="vh"></x-connector>
+<x-connector x1="872" y1="920" x2="872" y2="890" head="end"></x-connector>
+<x-connector x1="872" y1="690" x2="872" y2="530" head="end"></x-connector>
+<x-connector x1="1264" y1="690" x2="1264" y2="530" head="end"></x-connector>
+<x-connector x1="1032" y1="790" x2="1104" y2="790" head="end"></x-connector>
+<aside>AMMAR, about 60 seconds.
+“Under the hood there is one decision and one loop.
+The decision, left to right. An email comes in. A calculator ranks our ships by money. It is a tool: it does all the numbers, and the model never sees them.
+Then Argo looks into its context: is there a note about this customer, this port or this ship? If there is no note, the calculator’s best ship goes straight to the operator.
+If there is a note, the model reads it and answers one small question per ship: is this ship allowed, yes or no? At the bottom left is what it sees: the note about Anatolia Steel, the ship’s age, the question. The first ship that gets a yes is Argo’s suggestion.
+Now the loop. The operator accepts, or corrects with a reason. That correction becomes a note in the context at once, so the next email already sees it. That is our fast memory.
+And once a week we train the model with LoRA, so that the notes become habits in its weights. Old cases are mixed in, which is replay. That is our slow memory.
+So: context at once, habits weekly, and the loop closes.”
+
+IF ASKED how we trained (the professor’s question on 24 Nov): supervised LoRA fine-tuning of Qwen2.5 3B on yes/no cases, the base model stays frozen. First practice on made-up rules, where we know the answer because we made the rule up. Then weekly: the model answers questions with the note in view, and is trained to give the same answer without it. Details on the appendix slide.
+IF ASKED how it knows a case the calculator misses: the operator’s correction is the signal.
+The model also answers a first question, “May we take this request at all?”, for closed ports and blocked customers. Left out of the picture to keep it simple.</aside>
+</section>
