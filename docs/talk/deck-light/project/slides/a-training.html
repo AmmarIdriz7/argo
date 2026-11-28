@@ -1,0 +1,44 @@
+<section id="a-training" class="s" data-transition="fade">
+<h2 class="t">Backup: the model is trained with supervision, in three steps.</h2>
+<p class="sub">LoRA on Qwen2.5-3B-Instruct (4-bit), on one laptop; the base model stays frozen</p>
+<div class="cols">
+<div class="colbox">
+<div class="bar grey"><p class="bt">1 · Before the first email</p></div>
+<p class="lab">Practice: the reading skill</p>
+<ul class="b">
+<li>Yes or no cases from made-up customers, ports, ships and rules</li>
+<li>Half yes, half no</li>
+<li>The model learns to read a note and apply it</li>
+</ul>
+</div>
+<div class="colbox">
+<div class="bar"><p class="bt">2 · Before the test weeks</p></div>
+<p class="lab">Three checks</p>
+<ul class="b">
+<li>New made-up cases</li>
+<li>Old emails</li>
+<li>The test weeks with the rules given by hand</li>
+</ul>
+</div>
+<div class="colbox">
+<div class="bar"><p class="bt">3 · Every test week</p></div>
+<p class="lab">Open book, closed book</p>
+<ul class="b">
+<li>Answer many questions with the note</li>
+<li>Train to give the same answers without it</li>
+<li>Old cases are mixed in</li>
+</ul>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="take"><div class="rule"></div><p class="tt">Labels: in practice the case maker knows the answer, in the test weeks the label is the operator’s correction. <b>No test email is used for practice.</b></p></div>
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer</p>
+<p class="pg">10</p>
+<aside>Backup slide. AMMAR answers questions on training.
+The professor asked on 24 Nov: how did you train, did you label data, was it supervised?
+It is supervised fine-tuning with LoRA. LoRA trains a small add-on and leaves the base model frozen. In course words that is isolation.
+Step 1, practice. We make up customers, ports, ships and rules, and build small yes or no cases. We know every answer because we made the rule up. Half the answers are yes, so the model cannot learn “a note means no”. A test proves that no real rule of our office is in the practice data.
+Step 2, three checks before any learning run.
+Step 3, weekly training. For every note that changed in the week, the model answers many questions with the note in view. We keep the answers it is very sure about, plus the real cases the operator confirmed or corrected. Then we train it to give the same answers without the note.
+Replay: a sample of the cases of all earlier weeks, plus some practice cases, goes into every training.</aside>
+</section>
