@@ -33,3 +33,26 @@ The slide links only open for you after Ammar has shared the deck with you in Cl
 3. **Everyone:** the rubric asks for 4 to 5 main slides. We have 7 plus cover and thank-you.
 4. Sign up for the talk by Mon 30 Nov, noon. Share the slides (PDF or Google Slides) by 8:00 am on the day.
 5. After the night run: replace every X, draw the bars to scale, rebuild the demo so it says "context".
+
+## Why we start fresh (short)
+
+Full text: section 3 of [`fresh-start-27nov.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/docs/plans/fresh-start-27nov.md).
+
+**The problem in the old runs.** We asked the model the calculator's own question: "which ship is best?". The
+calculator's ship was right in 591 of 727 training emails, so the model learned to copy the calculator. It
+learned nothing about the 98 emails where the calculator is wrong, and those are the only ones that matter.
+
+| What went wrong | What the new plan does |
+|---|---|
+| The weights learned "take the calculator's ship". | The calculator is hidden. The model never sees money. It answers two yes/no questions: "May we take this request?" and "Is this ship allowed?". Copying is impossible. |
+| Notes reached a model that could not read them, and corrections came without a reason. | Before work starts, the model practices reading a note and applying it. Every correction carries its reason. Notes sit on cards (one per customer, port, ship), so a note only shows up for its own email. |
+| Weekly training was watered down: in one week, 9 corrections among 99 examples. | Weekly training is only about the cards. One note gives dozens of training cases. |
+| The model had to count (ship age, distance). | The calculator counts and hands over words ("16 years: more than 15"). The model only reads. |
+| A "code solution" applied the rules without any learning. | Out of the project. The course is about context and weights, so the model must decide. The calculator is the only baseline. |
+
+**Why a clean branch and not a repair.** The question the model is asked changed, so the old adapters, the old
+training data and the old results cannot be reused or compared. The old branch `d/overnight-3b` stays untouched
+as the record.
+
+**State of this.** These fixes are in the plan and the build design. Nothing of it is built or measured yet. The
+build and the first run are planned for the night of 28 Nov.
