@@ -1,0 +1,94 @@
+{
+  "cases": 84,
+  "pairs": 42,
+  "answers": {
+    "no": 42,
+    "yes": 42
+  },
+  "questions": {
+    "q1": 36,
+    "q2": 48
+  },
+  "shapes": {
+    "age_limit": 6,
+    "customer_blocked": 6,
+    "distance_limit": 6,
+    "named_ship": 6,
+    "other_fact": 6,
+    "other_ship": 6,
+    "port_closed": 6,
+    "port_reopened": 6,
+    "rule_ended": 6,
+    "rule_passed": 18,
+    "scrubber": 6,
+    "ship_rule_on_q1": 6
+  },
+  "overall": {
+    "right": 49,
+    "n": 84
+  },
+  "by_answer": {
+    "no": {
+      "right": 42,
+      "n": 42
+    },
+    "yes": {
+      "right": 7,
+      "n": 42
+    }
+  },
+  "by_shape": {
+    "age_limit": {
+      "right": 6,
+      "n": 6
+    },
+    "customer_blocked": {
+      "right": 6,
+      "n": 6
+    },
+    "distance_limit": {
+      "right": 6,
+      "n": 6
+    },
+    "named_ship": {
+      "right": 6,
+      "n": 6
+    },
+    "other_fact": {
+      "right": 0,
+      "n": 6
+    },
+    "other_ship": {
+      "right": 0,
+      "n": 6
+    },
+    "port_closed": {
+      "right": 6,
+      "n": 6
+    },
+    "port_reopened": {
+      "right": 6,
+      "n": 6
+    },
+    "rule_ended": {
+      "right": 0,
+      "n": 6
+    },
+    "rule_passed": {
+      "right": 7,
+      "n": 18
+    },
+    "scrubber": {
+      "right": 6,
+      "n": 6
+    },
+    "ship_rule_on_q1": {
+      "right": 0,
+      "n": 6
+    }
+  },
+  "pairs_both_right": 7,
+  "pairs_n": 42,
+  "scorer": "/private/tmp/argo-qwen-model",
+  "max_prompt_tokens_plus_answer": 162
+}

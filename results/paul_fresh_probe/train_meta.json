@@ -1,0 +1,12 @@
+{
+ "adapter": "runs/paul-fresh-probe/train/adapter",
+ "iters": 336,
+ "seconds": 253.5,
+ "exit": 0,
+ "train": 336,
+ "valid": 0,
+ "labels": {
+  "no": 168,
+  "yes": 168
+ }
+}

@@ -30,12 +30,29 @@ def main() -> None:
     parser.add_argument("--model", default="mlx-community/Qwen2.5-3B-Instruct-4bit")
     parser.add_argument("--train", action="store_true", help="train a LoRA adapter after the base-model score")
     parser.add_argument("--fake", action="store_true", help="dry run with a deterministic non-model scorer")
+    parser.add_argument("--score-only", action="store_true", help="score every case in --cases without splitting or training")
+    parser.add_argument("--adapter", help="adapter directory for --score-only")
     parser.add_argument("--seed", type=int, default=271129)
     args = parser.parse_args()
-    if args.fake and args.train:
-        parser.error("--fake cannot train")
+    if (args.fake and args.train) or (args.score_only and args.train):
+        parser.error("--fake/--score-only cannot train")
     args.run_dir.mkdir(parents=True, exist_ok=True)
     cases = load_fresh_cases(args.cases)
+    if args.score_only:
+        if args.fake:
+            summary, rows = evaluate(cases, fake_p_yes)
+            summary["scorer"] = "deterministic fake; no model"
+        else:
+            scorer = MlxYesNoScorer(args.model, args.adapter)
+            try:
+                summary, rows = evaluate(cases, scorer.p_yes)
+                summary["scorer"] = args.model + ("+" + args.adapter if args.adapter else "")
+            finally:
+                scorer.close()
+                free_model()
+        write_result(args.run_dir, "score", summary, rows)
+        print(json.dumps(summary["by_answer"]))
+        return
     train, test = split_pairs(cases, seed=args.seed)
     split = {
         "seed": args.seed,

@@ -1,0 +1,93 @@
+{
+  "cases": 280,
+  "pairs": 140,
+  "answers": {
+    "no": 140,
+    "yes": 140
+  },
+  "questions": {
+    "q1": 120,
+    "q2": 160
+  },
+  "shapes": {
+    "age_limit": 20,
+    "customer_blocked": 20,
+    "distance_limit": 20,
+    "named_ship": 20,
+    "other_fact": 20,
+    "other_ship": 20,
+    "port_closed": 20,
+    "port_reopened": 20,
+    "rule_ended": 20,
+    "rule_passed": 60,
+    "scrubber": 20,
+    "ship_rule_on_q1": 20
+  },
+  "overall": {
+    "right": 226,
+    "n": 280
+  },
+  "by_answer": {
+    "no": {
+      "right": 113,
+      "n": 140
+    },
+    "yes": {
+      "right": 113,
+      "n": 140
+    }
+  },
+  "by_shape": {
+    "age_limit": {
+      "right": 20,
+      "n": 20
+    },
+    "customer_blocked": {
+      "right": 20,
+      "n": 20
+    },
+    "distance_limit": {
+      "right": 11,
+      "n": 20
+    },
+    "named_ship": {
+      "right": 20,
+      "n": 20
+    },
+    "other_fact": {
+      "right": 20,
+      "n": 20
+    },
+    "other_ship": {
+      "right": 11,
+      "n": 20
+    },
+    "port_closed": {
+      "right": 15,
+      "n": 20
+    },
+    "port_reopened": {
+      "right": 7,
+      "n": 20
+    },
+    "rule_ended": {
+      "right": 20,
+      "n": 20
+    },
+    "rule_passed": {
+      "right": 52,
+      "n": 60
+    },
+    "scrubber": {
+      "right": 20,
+      "n": 20
+    },
+    "ship_rule_on_q1": {
+      "right": 10,
+      "n": 20
+    }
+  },
+  "pairs_both_right": 86,
+  "pairs_n": 140,
+  "scorer": "/private/tmp/argo-qwen-model+runs/paul-fresh-probe/train/adapter"
+}
