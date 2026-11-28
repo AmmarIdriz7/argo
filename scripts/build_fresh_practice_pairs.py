@@ -80,13 +80,13 @@ def make_pair(shape: str, index: int, rng: random.Random) -> list[dict]:
         question, yes_shape = "q1", "rule_ended"
     elif shape == "customer_blocked":
         blocked = card("customer", customer, f"1 Apr, memo: Customer rule for {customer}: do not quote any cargo.")
-        allowed = card(
+        ship_restriction = card(
             "customer",
             customer,
-            f"1 Apr, memo: Customer rule for {customer}: do not quote petroleum cargo.",
+            f"1 Apr, memo: Customer rule for {customer}: do not take ships fitted with a scrubber.",
         )
-        prompts = (q1(request, [blocked]), q1(request, [allowed]))
-        question, yes_shape = "q1", "other_fact"
+        prompts = (q1(request, [blocked]), q1(request, [ship_restriction]))
+        question, yes_shape = "q1", "ship_rule_on_q1"
     elif shape == "age_limit":
         limit = rng.randint(8, 25)
         note = card(
@@ -100,7 +100,8 @@ def make_pair(shape: str, index: int, rng: random.Random) -> list[dict]:
                 f"Ship: {ship_name}. Size Handysize. Age {age} years: {comparison} {limit} years. "
                 "No scrubber. 1,200 nm away."
             )
-        prompts = (q2(request, ship(limit + 1), [note]), q2(request, ship(limit - 1), [note]))
+        allowed_age = limit if index % 2 else limit - 1
+        prompts = (q2(request, ship(limit + 1), [note]), q2(request, ship(allowed_age), [note]))
         question, yes_shape = "q2", "rule_passed"
     elif shape == "scrubber":
         note = card(
@@ -122,9 +123,10 @@ def make_pair(shape: str, index: int, rng: random.Random) -> list[dict]:
                 f"Ship: {ship_name}. Size Handysize. Age 9 years. No scrubber. "
                 f"{distance:,} nm away: {comparison} {limit:,} nm."
             )
+        allowed_distance = limit if index % 2 else limit - 250
         prompts = (
             q2(request, ship(limit + 250), ["House rules:\n- " + note]),
-            q2(request, ship(limit - 250), ["House rules:\n- " + note]),
+            q2(request, ship(allowed_distance), ["House rules:\n- " + note]),
         )
         question, yes_shape = "q2", "rule_passed"
     else:
