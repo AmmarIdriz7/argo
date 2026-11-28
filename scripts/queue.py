@@ -44,7 +44,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-PY = str(ROOT / ".venv" / "bin" / "python")
+_venv_python = ROOT / ".venv" / "bin" / "python"
+PY = str(_venv_python if _venv_python.exists() else sys.executable)
 DEFAULT_JOBS = ROOT / "configs" / "jobs.yaml"
 DEFAULT_LOG = ROOT / "runs" / "night" / "queue.log"
 
