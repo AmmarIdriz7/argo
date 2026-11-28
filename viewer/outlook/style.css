@@ -106,13 +106,16 @@ button { font: inherit; color: inherit; }
 .pane { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .nomail { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--card); border-radius: 10px; color: var(--ink3); }
 .nomail .ico { width: 40px; height: 40px; stroke-width: 1.1; }
-.strip { flex: none; height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 14px; background: var(--card); border-radius: 10px; }
-.strip b { font-size: 14px; }
+.argocard { position: relative; flex: none; padding: 10px 14px; border-radius: 12px; border: 1.5px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #7b5cf0, #3aa0ff) border-box; }
+.argocard.open { padding-bottom: 14px; }
+.cardtop { display: flex; align-items: center; gap: 10px; min-height: 28px; }
+.cardtop b { font-size: 14px; }
 .says { color: var(--ink3); flex: 1; }
 .argoicon { width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: var(--accent); color: #fff; }
 .argoicon.big { width: 44px; height: 44px; border-radius: 12px; }
 .argoicon.big .ico { width: 26px; height: 26px; }
-.message { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--card); border-radius: 10px; padding: 14px 18px 12px; }
+.message { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--card); border-radius: 10px; padding: 14px 18px 12px; }
 .subject { display: flex; justify-content: space-between; font-size: 15px; }
 .acts { display: flex; gap: 16px; color: #8e8e93; }
 .acts .ico { width: 18px; height: 18px; }
@@ -122,11 +125,9 @@ button { font: inherit; color: inherit; }
 .name span { font-weight: 400; color: var(--ink3); }
 .toline { font-size: 12px; color: var(--ink2); }
 .date { font-size: 12px; color: var(--ink3); align-self: flex-start; }
-.body { margin: 6px 0 0 4px; font: 13px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; color: var(--ink); }
-.compose, .verdict { flex: none; }
-.quote { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; margin-top: 10px; padding-top: 8px; border-top: 1px solid #c5c3e0; font-size: 12px; color: var(--ink3); }
-.quote .body { font-size: 12px; color: var(--ink3); margin-top: 4px; }
-.quote::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); }
+.bodywrap { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
+.bodywrap::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); }
+.body { margin: 6px 0 0 4px; font: 13px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; color: var(--ink2); }
 #selfcheck { display: none; }
 
 .btn { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 14px; border: 1px solid #d1d1d6; border-radius: 15px; background: var(--card); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; color: var(--ink); white-space: nowrap; }
@@ -135,46 +136,33 @@ button { font: inherit; color: inherit; }
 .btn.large { height: 38px; padding: 0 22px; border-radius: 19px; font-size: 14px; }
 .btn[disabled] { opacity: .4; cursor: default; }
 
-/* the reply that Argo drafts */
-.compose { border: 1px solid #d1d1d6; border-radius: 9px; padding: 10px 14px 12px; }
-.chead { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink3); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+/* inside Argo's card: the suggested reply */
 .state { font-style: normal; font-size: 10.5px; font-weight: 700; letter-spacing: .06em; padding: 1px 6px; border-radius: 4px; background: #f2f2f7; border: 1px solid #c7c7cc; color: var(--ink2); }
 .issent .state { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.letter { font-size: 14px; margin: 9px 0; }
-.reason { margin-bottom: 9px; }
+.letter { margin: 10px 0 8px; padding: 11px 14px; border-radius: 10px; background: #f5f4fb; font-size: 15.5px; line-height: 1.45; }
+.most { display: flex; align-items: center; gap: 9px; font-size: 12.5px; color: var(--ink2); }
+.reason { margin-top: 10px; }
 .reason label { display: block; font-size: 11.5px; font-weight: 600; color: var(--ink2); margin-bottom: 3px; }
 .field { min-height: 30px; padding: 5px 9px; border: 1px solid #c7c7cc; border-radius: 7px; background: #fafafc; font-size: 13px; }
 .field.typing::after { content: ""; display: inline-block; width: 1px; height: 13px; margin-left: 1px; background: var(--ink); vertical-align: -2px; }
 
-.shiptitle { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; margin: 4px 0 4px; }
-.shiptitle span { font-size: 11px; color: var(--ink3); }
-.ship { display: grid; grid-template-columns: 26px 1fr 84px 124px; column-gap: 10px; align-items: center; height: 32px; margin-top: 3px; padding: 0 10px; border-radius: 8px; background: #f7f7fa; font-size: 13px; font-variant-numeric: tabular-nums; }
-.ship .boat { display: flex; color: var(--ink3); }
-.ship .boat .ico { width: 18px; height: 18px; }
-.ship .c0 { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
-.ship .built { color: var(--ink3); font-size: 12px; }
-.ship .money { text-align: right; font-weight: 600; color: var(--ok); }
-.ship .money.minus { color: var(--no); }
-.ship.argo { background: #efeff4; }
-.ship.yours { background: var(--accent-soft); }
-.ship.yours .boat { color: var(--accent); }
+.others { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12.5px; color: var(--ink2); }
+.ship { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px 0 10px; border: 1px solid #d1d1d6; border-radius: 17px; background: #fff; font-size: 13px; color: var(--ink3); cursor: pointer; }
+.ship b { color: var(--ink); }
+.ship .ico { width: 18px; height: 18px; color: var(--accent); }
 .tag { font-style: normal; font-size: 10.5px; font-weight: 700; padding: 0 6px; border-radius: 4px; background: #fff; border: 1px solid #c7c7cc; color: var(--ink2); }
 .tag.you { border-color: var(--accent); color: var(--accent); }
 .tag.old { border-color: var(--no); color: var(--no); }
 
 /* scratched out: two red strokes through the name of a ship that is out */
 .struck b { position: relative; color: var(--ink3); }
-.struck .money, .struck .built { opacity: .5; }
 .struck b::before, .struck b::after { content: ""; position: absolute; left: -5px; right: -5px; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px; background: var(--no); transform: rotate(-3deg); }
 .struck b::after { transform: rotate(2.5deg); }
-.choose .ship { cursor: pointer; }
-.choose .ship:hover { background: var(--accent-soft); }
-.legend { margin-top: 5px; font-size: 11px; line-height: 1.35; color: var(--ink3); }
-.cbuttons { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
-.template { margin: -4px 0 9px; font-size: 11px; line-height: 1.3; color: var(--ink3); }
+.cbuttons { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.template { margin-left: auto; font-size: 11px; color: var(--ink3); }
 
 /* right or wrong: a stamp over the customer's email, only after the person's reply */
-.stamp { position: absolute; z-index: 2; left: 130px; top: 34px; display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 12px; border: 3px solid; border-radius: 10px; background: rgba(255, 255, 255, .9); font-size: 21px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; transform: rotate(-6deg); }
+.stamp { position: absolute; z-index: 2; right: 44px; top: 96px; display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 12px; border: 3px solid; border-radius: 10px; background: rgba(255, 255, 255, .9); font-size: 21px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; transform: rotate(-6deg); }
 .stamp .ico { width: 24px; height: 24px; stroke-width: 3; }
 .stamp.no { color: var(--no); }
 .stamp.ok { color: var(--ok); }
@@ -268,16 +256,14 @@ button { font: inherit; color: inherit; }
 
 /* ---------- motion when a click moves the path on ---------- */
 .animate .row.new { animation: arrive .55s cubic-bezier(.2, .8, .2, 1) both; }
-.animate .compose, .animate .body, .animate .bigcard { animation: rise .35s ease-out both; }
+.step-draft.animate .argocard, .step-draft2.animate .argocard, .animate .body, .animate .bigcard { animation: rise .35s ease-out both; }
 .step-sent.animate .side, .step-sent2.animate .retrain { animation: slide .45s cubic-bezier(.2, .8, .2, 1) both; }
 .step-later.animate .datechip { animation: chip 1.2s ease-out both; }
-.step-pick.animate .compose, .step-reason.animate .compose, .step-retrained.animate .compose,
-.step-sent.animate .compose, .step-sent2.animate .compose { animation: none; }
+.step-pick.animate .others .ship { animation: pop .35s cubic-bezier(.2, 1.5, .4, 1) both; }
 /* the scratch: the strokes are drawn from left to right, one after the other */
 .step-reason.animate .struck b::before, .step-draft2.animate .struck b::before { animation: scratch .3s ease-out .45s both; }
 .step-reason.animate .struck b::after, .step-draft2.animate .struck b::after { animation: scratch .3s ease-out .7s both; }
 .step-draft2.animate .tag.old { animation: pop .35s cubic-bezier(.2, 1.5, .4, 1) 1s both; }
-.step-reason.animate .ship.yours { animation: pop .35s cubic-bezier(.2, 1.5, .4, 1) both; }
 .step-sent.animate .stamp, .step-sent2.animate .stamp { animation: stamp .4s cubic-bezier(.3, 1.6, .5, 1) .2s both; }
 .step-start.animate .flowstep, .step-end.animate .score { animation: rise .4s ease-out both; animation-delay: calc(var(--i, 0) * 140ms + 150ms); }
 .step-end.animate .track i { animation: bar .9s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 140ms + 300ms); }

@@ -31,8 +31,8 @@
     },
     coach: {
       inbox: 'A customer needs a ship. Open the email.',
-      open: 'Let Argo write the reply.',
-      draft: 'Argo picks {argoShip}. But you know something Argo does not. Change the ship.',
+      open: 'Let Argo suggest the reply.',
+      draft: 'Argo suggests {argoShip}. But you know something Argo does not. Choose another ship.',
       pick: 'Pick {rightShip}.',
       reason: 'You tell Argo why. Send it.',
       sent: 'Argo saved your reason as a note. It reads its notes with every email.',
@@ -57,31 +57,24 @@
     strip: {
       name: 'Argo',
       ask: '{customer} asks: which of your ships can take my cargo?',
-      done: 'Here is my draft.',
-      pick: 'Which ship?',
+      done: 'Suggested reply',
+      pick: 'Which ship instead?',
       sent: 'Sent.',
-      button: 'Draft a reply with Argo'
+      button: 'Suggest a reply'
     },
     compose: {
-      head: 'Reply to {address}',
       draft: 'DRAFT',
       sent: 'SENT',
       letter: 'Dear {first}, we can offer our ship {ship} for this cargo.',
       shipWords: '{name} (built {built})',
       template: 'The ship is Argo\'s real answer. The letter text is ours.',
-      tableTitle: 'Our ships for this cargo',
-      tableHint: 'the ship that earns most is on top',
-      more: 'more ships: {n}',
+      most: 'Earns most on this trip:',
+      other: 'Other ships:',
       built: 'built {built}',
-      earns: 'earns ${money}',
-      loses: 'loses ${money}',
-      argoPick: 'Argo',
-      yourPick: 'you',
       tooOld: 'too old',
       send: 'Send',
-      change: 'Change the ship',
-      reasonLabel: 'Why? (the exact words from the test run, KW = {rightShip})',
-      quote: '{first} wrote:'
+      change: 'Other ship',
+      reasonLabel: 'Tell Argo why (the exact words from the test run, KW = {rightShip})'
     },
     stamp: { wrong: 'Argo was wrong', right: 'Argo was right' },
     notebook: {
@@ -292,45 +285,40 @@
     return '<div class="list"><div class="listhead"><b>' + esc(T.folders[0]) + '</b><span>' + esc(day(r.t)) + '</span></div>' + html + '</div>';
   }
 
-  /* The ships of the email as simple rows: name, year, what the trip earns. Only the first SHOWN rows are drawn.
-     Marks: Argo's ship, the person's ship, and (in the later email, when the note exists) the ships the rule does not allow.
-     A ship that is out gets the class "struck": two red strokes scratch its name out. */
+  // the other ships of the email as chips: here the person chooses another ship. Only the first SHOWN ships.
   var SHOWN = 4;
-  function shipTable(s, sc) {
-    var r = sc.request, final = sc.reply.final, changed = final !== sc.answer, html = '';
-    var showFinal = changed && (s.phase === 'reason' || s.phase === 'sent');
-    r.table.slice(0, SHOWN).forEach(function (x) {
-      var id = x[1], v = ship(id), cls = 'ship', tag = '', old = s.scene === 'later' && D.too_old.indexOf(id) >= 0;
-      if (id === sc.answer) { cls += ' argo'; tag = '<em class="tag">' + esc(T.compose.argoPick) + '</em>'; }
-      if (id === final && changed && s.phase === 'pick') cls += ' want';
-      if (id === final && showFinal) { cls += ' yours'; tag = '<em class="tag you">' + esc(T.compose.yourPick) + '</em>'; }
-      if (old) tag = '<em class="tag old">' + esc(T.compose.tooOld) + '</em>';
-      if (old || (id === sc.answer && showFinal)) cls += ' struck';
-      var money = fill(x[7] < 0 ? T.compose.loses : T.compose.earns, { money: num(Math.abs(x[7])) });
-      html += '<div class="' + cls + '" data-ship="' + esc(id) + '"><span class="boat">' + ico('argo') + '</span>' +
-        '<span class="c0"><b>' + esc(v.name) + '</b>' + tag + '</span><span class="built">' + esc(fill(T.compose.built, v)) + '</span>' +
-        '<span class="money' + (x[7] < 0 ? ' minus' : '') + '">' + esc(money) + '</span></div>';
+  function otherShips(sc) {
+    var html = '';
+    sc.request.table.slice(0, SHOWN).forEach(function (x) {
+      var id = x[1], v = ship(id);
+      if (id === sc.answer) return;
+      html += '<span class="ship' + (id === sc.reply.final ? ' want' : '') + '" data-ship="' + esc(id) + '">' + ico('argo') + '<b>' + esc(v.name) + '</b>' + esc(fill(T.compose.built, v)) + '</span>';
     });
-    var rest = r.table.length - SHOWN;
-    return '<div class="ships' + (s.phase === 'pick' ? ' choose' : '') + '"><div class="shiptitle"><b>' + esc(T.compose.tableTitle) + '</b><span>' +
-      esc(T.compose.tableHint) + '</span></div>' + html + (rest > 0 ? '<p class="legend">' + esc(fill(T.compose.more, { n: rest })) + '</p>' : '') + '</div>';
+    return '<div class="others"><span>' + esc(T.compose.other) + '</span>' + html + '</div>';
   }
 
-  function compose(s, sc) {
+  /* Argo's card on top of the email, like the assistant strip of a mail program.
+     Closed: one line and the button "Suggest a reply". Open: the suggested reply, the ship that earns most
+     (scratched out in the later email, when the rule of the note does not allow it), and Send or Other ship.
+     After the person chose: the old ship is scratched out in the reply and the person's reason stands under it. */
+  function argoCard(s, sc) {
     var r = sc.request, final = sc.reply.final, changed = final !== sc.answer, sent = s.phase === 'sent';
     var showFinal = changed && (s.phase === 'reason' || sent);
+    var top = '<div class="cardtop"><span class="argoicon">' + ico('argo') + '</span><b>' + esc(T.strip.name) + '</b>';
+    if (s.phase === 'none') return '<div class="argocard">' + top + '<span class="says">' + esc(fill(T.strip.ask, V)) + '</span><button class="btn link" id="argo-go">' + esc(T.strip.button) + '</button></div></div>';
     var words = showFinal ? '<span class="struck"><b>' + esc(shipWords(sc.answer)) + '</b></span> <b>' + esc(shipWords(final)) + '</b>' : '<b>' + esc(shipWords(sc.answer)) + '</b>';
     var letter = esc(fill(T.compose.letter, { first: firstName(r.sender), ship: '{ship}' })).replace('{ship}', words);
-    var html = '<div class="compose' + (sent ? ' issent' : '') + '">' +
-      '<div class="chead"><span>' + esc(fill(T.compose.head, { address: r.sender })) + '</span><em class="state">' + esc(sent ? T.compose.sent : T.compose.draft) + '</em></div>' +
-      '<p class="letter">' + letter + '</p>' + (s.id === 'draft' ? '<p class="template">' + esc(T.compose.template) + '</p>' : '');
+    var best = r.table[0][1], old = s.scene === 'later' && D.too_old.indexOf(best) >= 0;
+    var html = '<div class="argocard open' + (sent ? ' issent' : '') + '">' + top + '<span class="says">' + esc(sent ? T.strip.sent : s.phase === 'pick' ? T.strip.pick : T.strip.done) + '</span>' +
+      '<em class="state">' + esc(sent ? T.compose.sent : T.compose.draft) + '</em></div>' +
+      '<p class="letter">' + letter + '</p>' +
+      '<p class="most">' + esc(T.compose.most) + ' <span class="' + (old ? 'struck' : '') + '"><b>' + esc(ship(best).name) + '</b></span>' + (old ? '<em class="tag old">' + esc(T.compose.tooOld) + '</em>' : '') +
+      (s.id === 'draft' ? '<span class="template">' + esc(T.compose.template) + '</span>' : '') + '</p>';
+    if (s.phase === 'pick') html += otherShips(sc);
     if (showFinal) html += '<div class="reason"><label>' + esc(fill(T.compose.reasonLabel, V)) + '</label><div class="field" id="reason">' + esc(sc.reply.msg) + '</div></div>';
-    html += shipTable(s, sc);
-    if (!sent) {
-      // only the button that is the step's target is alive. "Change the ship" shows only while the first draft is open.
-      var canSend = s.id === 'reason' || s.id === 'draft2', canChange = s.id === 'draft';
-      html += '<div class="cbuttons"><button class="btn' + (canSend ? ' main' : '') + '" id="send"' + (canSend ? '' : ' disabled') + '>' + ico('send') + esc(T.compose.send) + '</button>' +
-        (s.scene === 'first' && s.phase !== 'reason' ? '<button class="btn" id="change"' + (canChange ? '' : ' disabled') + '>' + esc(T.compose.change) + '</button>' : '') + '</div>';
+    if (!sent && s.phase !== 'pick') {
+      html += '<div class="cbuttons"><button class="btn main" id="send"' + (s.id === 'draft' ? ' disabled' : '') + '>' + ico('send') + esc(T.compose.send) + '</button>' +
+        (s.id === 'draft' ? '<button class="btn" id="change">' + esc(T.compose.change) + '</button>' : '') + '</div>';
     }
     return html + '</div>';
   }
@@ -344,18 +332,11 @@
   function reading(s) {
     var sc = D[s.scene], r = sc.request;
     if (!s.open) return '<div class="pane"><div class="nomail">' + ico('mail') + '<p>' + esc(T.empty) + '</p></div></div>';
-    var line = s.phase === 'none' ? T.strip.ask : s.phase === 'pick' ? T.strip.pick : s.phase === 'sent' ? T.strip.sent : T.strip.done;
-    var html = '<div class="strip"><span class="argoicon">' + ico('argo') + '</span><b>' + esc(T.strip.name) + '</b><span class="says">' + esc(fill(line, V)) + '</span>' +
-      (s.phase === 'none' ? '<button class="btn link" id="argo-go">' + esc(T.strip.button) + '</button>' : '') + '</div>';
-    html += '<div class="message"><div class="subject"><b>' + esc(r.subject) + '</b><span class="acts">' + ico('reply') + ico('forward') + '</span></div>' +
+    return '<div class="pane">' + argoCard(s, sc) +
+      '<div class="message"><div class="subject"><b>' + esc(r.subject) + '</b><span class="acts">' + ico('reply') + ico('forward') + '</span></div>' +
       '<div class="from">' + avatar(r.sender, 'big') + '<div><div class="name">' + esc(firstName(r.sender)) + ' <span>&lt;' + esc(r.sender) + '&gt;</span></div>' +
-      '<div class="toline"><b>' + esc(T.to) + '</b> ' + esc(fill(T.desk, V)) + '</div></div><span class="date">' + esc(longDay(r.t) + ' at ' + clock(r.t)) + '</span></div>';
-    if (s.phase === 'none') html += '<pre class="body">' + esc(r.body) + '</pre>';
-    else {
-      html += compose(s, sc);
-      html += '<div class="quote">' + (s.phase === 'sent' ? verdict(sc) : '') + '<b>' + esc(fill(T.compose.quote, { first: firstName(r.sender) })) + '</b><pre class="body">' + esc(r.body) + '</pre></div>';
-    }
-    return '<div class="pane">' + html + '</div></div>';
+      '<div class="toline"><b>' + esc(T.to) + '</b> ' + esc(fill(T.desk, V)) + '</div></div><span class="date">' + esc(longDay(r.t) + ' at ' + clock(r.t)) + '</span></div>' +
+      '<div class="bodywrap"><pre class="body">' + esc(r.body) + '</pre></div>' + (s.phase === 'sent' ? verdict(sc) : '') + '</div></div>';
   }
 
   function side(s) {
@@ -548,12 +529,10 @@
       var t = box(targets[0]);
       if (!t.w || !t.h || t.x < 0 || t.y < 0 || t.x + t.w > W || t.y + t.h > H) problems.push('step ' + n + ': the target is not on the screen');
       if (coach.style.display !== 'none' && cut(box(coach), t)) problems.push('step ' + n + ': the coach bubble covers its target');
-      stage.querySelectorAll('.message, .list, .card, .bigcard, .compose, .verdict').forEach(function (el) {
+      stage.querySelectorAll('.message, .list, .card, .bigcard, .argocard, .verdict').forEach(function (el) {
         var b = box(el);
         if (b.y + b.h > win.y + win.h - 7 || b.x + b.w > win.x + win.w) problems.push('step ' + n + ': .' + el.className.split(' ')[0] + ' leaves the window');
       });
-      var msg = stage.querySelector('.message');
-      if (msg && !stage.querySelector('.quote') && msg.scrollHeight > msg.clientHeight + 1) problems.push('step ' + n + ': the email card is too full');
       if (stateAt(n).phase !== 'sent' && stage.querySelector('.verdict')) problems.push('step ' + n + ': right or wrong shows before the reply');
       if (document.documentElement.scrollWidth > window.innerWidth || document.documentElement.scrollHeight > window.innerHeight) problems.push('step ' + n + ': the page scrolls');
     }
