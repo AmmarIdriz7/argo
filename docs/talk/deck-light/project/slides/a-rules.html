@@ -1,23 +1,26 @@
-<section id="a-rules" class="s" data-transition="fade">
-<h2 class="t">Backup: the 98 hard emails come from six kinds of rules.</h2>
-<p class="sub">Look world, 8 test weeks: 329 counted emails, the calculator is right on 231</p>
-<table>
-<tr class="thead"><th style="width:38%">Kind of rule</th><th style="width:46%">Where Argo can get it</th><th style="text-align:right">Emails</th></tr>
-<tr><td>A port is closed</td><td>The news</td><td style="text-align:right">20</td></tr>
-<tr><td>A customer’s age limit for ships</td><td>The handbook</td><td style="text-align:right">20</td></tr>
-<tr><td>A blocked customer</td><td>A memo</td><td style="text-align:right">14</td></tr>
-<tr><td>No scrubber ships for one customer</td><td>Only the operator’s correction</td><td style="text-align:right">28</td></tr>
-<tr><td>The ship is too far away</td><td>Only the operator’s correction</td><td style="text-align:right">9</td></tr>
-<tr><td>One customer refuses one ship</td><td>Only the operator’s correction</td><td style="text-align:right">7</td></tr>
-<tr class="sum"><td>Total</td><td></td><td style="text-align:right">98</td></tr>
-</table>
-<div class="spacer"></div>
-<div class="take"><div class="rule"></div><p class="tt">None of these rules is about money, so the calculator cannot know them. <b>Three exist only in the operator’s head.</b></p></div>
-<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: simulated data, own count</p>
+<section id="a-rules" data-transition="fade">
+<div class="head"><p class="kicker">Backup: the data</p><h2 class="title">The 98 hard emails come from six kinds of rules,<br>and none of them is about money.</h2></div>
+<div class="rows">
+<div class="row wide"><p class="rn">No scrubber ships for one customer</p><div class="track"><div class="hb opr" style="width:700px"></div><p class="rv">28</p></div></div>
+<div class="row wide"><p class="rn">A port is closed</p><div class="track"><div class="hb doc" style="width:500px"></div><p class="rv">20</p><p class="src">the news</p></div></div>
+<div class="row wide"><p class="rn">A customer’s age limit for ships</p><div class="track"><div class="hb doc" style="width:500px"></div><p class="rv">20</p><p class="src">the handbook</p></div></div>
+<div class="row wide"><p class="rn">A blocked customer</p><div class="track"><div class="hb doc" style="width:350px"></div><p class="rv">14</p><p class="src">a memo</p></div></div>
+<div class="row wide"><p class="rn">The ship is too far away</p><div class="track"><div class="hb opr" style="width:225px"></div><p class="rv">9</p></div></div>
+<div class="row wide last"><p class="rn">One customer refuses one ship</p><div class="track"><div class="hb opr" style="width:175px"></div><p class="rv">7</p></div></div>
+</div>
+<div class="legend">
+<div class="lg"><div class="sw doc"></div><p class="lt">Written down: 54 emails</p></div>
+<div class="lg"><div class="sw opr"></div><p class="lt">Only in the operator’s head, learned from a correction: 44 emails</p></div>
+</div>
+<div class="box"><div class="box-s"></div><p class="box-t">The calculator is right on 231 of the 329 test emails. <b>These 98 are where Argo has to learn.</b></p></div>
+<img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: simulated data, 8 test weeks, own count</p>
 <p class="pg">9</p>
 <aside>Backup slide. PAUL answers questions on the data.
 The professor asked us to explain what is in the emails the calculator gets wrong, and why they are hard.
-The 98 emails come from six kinds of rules. None is about money, so a calculator cannot find them. Three kinds are written down: in the news, the handbook, or a memo. Three kinds exist only in the operator’s head; Argo can only learn them from a correction.
+The 98 emails come from six kinds of rules. None is about money, so a calculator cannot find them.
+Blue bars, 54 emails: the rule is written down, in the news, the handbook, or a memo. Argo has to find the right sentence and apply it.
+Gold bars, 44 emails: the rule exists only in the operator’s head. Argo can only learn it from a correction, so the first email of each such rule is the “before” in before and after.
 Two more test emails are not counted, because they depend on a cost number that is not in the public data.
 How the data was made: Paul’s simulator, built from about ten real example emails and calls with people from the industry. All of it is synthetic.</aside>
 </section>
