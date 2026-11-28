@@ -1,0 +1,36 @@
+<section id="approach" data-transition="fade">
+<p class="eyebrow">APPROACH</p>
+<h2>The tool counts, the model reads, the boss corrects</h2>
+<div class="flow">
+<div class="card"><h3>Email</h3><p class="txt">A cargo request</p></div>
+<x-shape kind="arrow-right" style="width:40px; height:22px; background:#0F2A43"></x-shape>
+<div class="card hidden"><h3>Calculator</h3><p class="txt">Ranks the ships by money. Hidden from the model.</p></div>
+<x-shape kind="arrow-right" style="width:40px; height:22px; background:#0F2A43"></x-shape>
+<div class="card blue"><h3>Cards</h3><p class="txt">The notes for this customer, port and ship</p></div>
+<x-shape kind="arrow-right" style="width:40px; height:22px; background:#0F2A43"></x-shape>
+<div class="card"><h3>Small model</h3><p class="txt">Yes or no: May we take this request? Is this ship allowed?</p></div>
+<x-shape kind="arrow-right" style="width:40px; height:22px; background:#0F2A43"></x-shape>
+<div class="card"><h3>Boss</h3><p class="txt">Accepts, or corrects with a reason</p></div>
+</div>
+<div class="row">
+<div class="card blue">
+<p class="tag-blue">AT ONCE · MEMORY IN CONTEXT</p>
+<h3>The notebook: cards</h3>
+<p class="txt">A correction becomes a note on the card of that customer, port or ship. The next email sees it. A person can read a card and remove a wrong note.</p>
+</div>
+<div class="card orange">
+<p class="tag-orange">EVERY WEEK · MEMORY IN THE WEIGHTS</p>
+<h3>Habits: LoRA training</h3>
+<p class="txt">Open book: the model answers with the card. Closed book: it is trained to give the same answer without it. Old cases are mixed in (replay).</p>
+</div>
+</div>
+<p class="foot">Before the first email: practice on made-up rules, so the model learns to read a note. Model: Qwen2.5-3B, the base stays frozen.</p>
+<aside>AMMAR, about 60 seconds.
+We split the job in three. The calculator does the money and the counting. It is a tool, and the model never sees its numbers.
+The model only reads. For each email it gets the cards of this customer, this port and this ship, and answers two small yes or no questions: may we take this request, and is this ship allowed? The first ship in the calculator’s order that gets a yes is the answer.
+The boss accepts or corrects, always with a reason.
+What is remembered? Two things, on two time scales. This is the course idea “remember quickly, integrate slowly”.
+Fast: the correction becomes a note on a card at once. That is memory in context.
+Slow: every week we train a small LoRA add-on. Open book, the model answers questions with the card on the table. Closed book, we train it to give the same answers without the card. So the rule becomes a habit in the weights. We mix in old cases, which is replay, so old rules are not forgotten.
+If she asks how we trained (her question on 24 Nov): supervised LoRA fine-tuning on yes/no cases. Before the test weeks, practice on made-up rules where we know the answer because we made the rule up. During the test weeks, the label comes from the boss’s correction. The base model stays frozen.</aside>
+</section>

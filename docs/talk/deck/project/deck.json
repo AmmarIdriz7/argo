@@ -1,0 +1,18 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-11-28T21:00:00Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "Argo: final presentation",
+  "order": ["cover", "demo", "approach", "results", "takeaway", "a-rules", "a-training", "a-concepts"],
+  "cover": "cover",
+  "sections": {
+    "main": {"description": "The five main slides of the 5-minute talk: Argo and its world, the demo, how it learns, what it learned, what we take away.", "start": "cover"},
+    "appendix": {"description": "Backup slides for questions: the six kinds of rules, how we train, and the course concepts in Argo.", "start": "a-rules"}
+  },
+  "faces": {
+    "space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"},
+    "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"}
+  },
+  "designSystems": []
+}
