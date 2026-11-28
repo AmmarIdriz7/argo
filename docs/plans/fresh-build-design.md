@@ -1035,3 +1035,155 @@ solution-1 adapter.
   earlier cases, instead of training from zero (faster; the plan does not say which).
 - **D19. Practice time.** 6,000 steps at the old measured speed is 65 to 80 min, not 45. The prompts are much shorter
   now, so it is probably faster, but this is not measured. The night script does not depend on it (deadline check).
+
+---
+
+## 7. Changes of 28 Nov, afternoon (binding; they win over sections 1 to 5 where they differ)
+
+Decided by Ammar on 28 Nov after Anton's questions and a course check. Nothing of this is built. Whoever builds
+folds this section into the modules and work packages above. Two parts: memory in three measured steps (7.1 to 7.6)
+and a night that cannot end without results (7.7).
+
+### 7.1 Why
+
+Anton asked: is it tested which notes get into the prompt, and is the retrieval not too simple? He is right on both.
+Today code files a correction by a key we made the operator say ("Customer rule for X:"), and nothing measures
+whether the right note reaches the prompt. So memory becomes three steps, each with its own number:
+
+| Step | What happens | Who does it | Number |
+|---|---|---|---|
+| **File** | A correction comes in. Which card does it belong to? | `filing: key`: code reads the key. `filing: model`: the model decides. | filed right, of all corrections with a rule |
+| **Find** | A new email comes in. Which notes go into the prompt? | Lookup by card name (unchanged) | needed note in the prompt yes/no; unneeded notes per prompt |
+| **Apply** | The two yes/no questions | The model (unchanged) | right answers |
+
+No search with embeddings: in this world every rule hangs on a name, so a smarter search could not show a gain. The
+paper says this as a limit.
+
+### 7.2 The operator in plain speech
+
+`operator.explain` gets a third value: `false` (old), `true` (with the key, 6.2 of the plan), `"plain"` (new). With
+`"plain"` the operator gives the same reason without the key, as a person answering this one email:
+
+| Hidden reason | Sentence with `"plain"` |
+|---|---|
+| Port closed | `{port name} is closed, we do not quote there.` |
+| Customer blocked | `We do not quote their cargoes.` |
+| Age limit | `They only take ships of 15 years or younger. Take {good}.` |
+| Named ship | `They do not take {bad}. Take {good}.` |
+| Scrubber | `They do not accept ships with a scrubber. Take {good}.` |
+| Ballast | `We do not ballast more than 4,500 nm. Take {good}.` |
+| No ship allowed by customer rules | the sentence of every refused ship, each once, then `No ship for this one.` |
+
+Corrections without a rule stay as with `true`. Full ship names, no money (D5, D6). Same emails, same right answers.
+Test: with `true` and with `"plain"` the accept/correct pattern and the good ship are the same for every email.
+
+### 7.3 Filing by the model (`src/argo/fresh/filing.py`, new)
+
+```
+def candidates(request: Request, feedback: Feedback, index: NameIndex) -> list[tuple[str, str, str]]
+    # (card key, kind, display): the customer, the load port, each discharge port, the ship the system answered
+    # (if any), and the house card. Only cards of this email.
+def rule_sentences(message: str) -> list[str]
+    # code, no scope: drop a leading "No.", drop "Take X." and "No ship for this one.", split into sentences
+def filing_prompt(req: RequestView, answered_ship: str | None, sentence: str, kind: str, display: str) -> str
+def file_by_model(model: ScoreModel, request, feedback, index, file_min: float) -> list[tuple[str, str, float]]
+    # per sentence: one yes/no question per candidate, take the candidate with the highest P(yes);
+    # if the highest is below file_min the sentence goes on no card. Returns (sentence, card key or "", P(yes)).
+```
+
+The prompt (made-up details):
+
+```
+The operator corrected an answer.
+Request: Anatolia Steel, scrap, Rotterdam to Aliaga
+Ship we answered: Nordic Crest
+Operator: They only take ships of 15 years or younger.
+
+Is this a rule about the customer Anatolia Steel?
+```
+
+The last line is one of: `the customer {name}`, `the port {name}`, `the ship {name}`, `all requests of our house`.
+The note stored on the card is the sentence as the operator said it. The card title above it says whom "they" means.
+
+`CardBook.file_correction` keeps the key way. `FreshSystem.learn` calls the key way or `file_by_model` by the
+switch. The trained-card mark (D0) is set on the card the filing chose, in both ways. Every filing is written to
+`runs/<id>/filing.jsonl`: request id, sentence, candidates with P(yes), chosen card. The wall holds: the filing
+code sees the request and the operator's message, nothing else.
+
+The right card, known only on the eval side (from the hidden reason): port closed -> that port; blocked, age, named
+ship, scrubber -> the customer; ballast -> house; no rule -> no card. `fresh_eval` scores `filing.jsonl` against it.
+
+### 7.4 Practice and gate A
+
+- Practice gets filing cases from made-up corrections: every shape of rule, both right and wrong candidates, half
+  yes and half no, and corrections without a rule (every candidate is "no"). Hard cases on purpose: a named-ship
+  rule ("They do not take {ship}") belongs to the customer, not to the ship; a distance rule belongs to the house.
+  Share: `fresh.practice.filing_share: 0.2` of the cases of each round. The wall of 7.1 of the plan holds for them.
+- Gate A gets a filing part: 200 made-up corrections, the chosen card right in at least `gates.a.filing_min: 0.9`.
+  It is reported but does not fail gate A. If it is below the bar, the extra run of 7.6 still runs and the report
+  says the bar was missed.
+
+### 7.5 Find, measured, and the funnel (no model time)
+
+`scripts/fresh_funnel.py` reads a finished run (question log, `filing.jsonl`, `cards/`, eval labels) and writes
+`results/fresh/funnel_<run id>.md` and `.json`. It reuses the way `src/argo/eval/funnel.py` knows which note
+carries which rule. For the 98 delta emails, by kind of rule:
+
+| Stage | Meaning |
+|---|---|
+| could know | the rule is in a document or the news, or the operator has already given it |
+| filed right | a note that carries the rule is on the right card |
+| found | that note was in the prompt of this email |
+| asked | the model was asked (the skip rule did not skip it) |
+| right | the final answer is right |
+
+Plus two numbers per run: unneeded notes per prompt (mean and largest) and prompt tokens per question. The
+report step runs it for every finished learning run. The talk's results slide uses this funnel.
+
+### 7.6 Config and runs
+
+```yaml
+fresh:
+  filing: key          # key | model
+  filing_min: 0.5      # lowest P(yes) to file a sentence on a card
+  practice:
+    filing_share: 0.2
+  gates:
+    a: {filing_cases: 200, filing_min: 0.9}
+```
+
+`configs/fresh_filing.yaml`: `extends: fresh_look.yaml`, `operator.explain: plain`, `fresh.filing: model`.
+
+**First night: the main runs use `filing: key`.** They must give numbers for the talk. Model filing runs once, as
+`run.py --system F-R4 --tier full --config configs/fresh_filing.yaml --run-id fresh-r4file-ext1-1`. Order of the
+learning runs: r4, r1, **r4file**, r3, r5, r2. In every table the key runs carry the label "filing by key (given)"
+and r4file "filing by the model". If r4file is close to r4, model filing becomes the main system in the next night.
+
+### 7.7 A night that cannot end without results
+
+Nobody is awake. Single steps may fail; the night goes on and the report is written.
+
+- **H1 Pre-flight.** `scripts/fresh_preflight.py`, run first by the night script and runnable alone. One PASS or FAIL
+  line per check: AC power; free disk at least 20 GB; free memory; model files in the offline cache (file check,
+  never a load); the venv imports mlx and mlx_lm; the shared lock is not held by a live process (a stale lock is
+  cleared and logged); no other model process; look world data present; exam world untouched; result folders
+  writable; pytest green. Exit 0 only if all pass.
+- **H2 Time limit per step.** `job` takes `MAX_MIN`. A watchdog kills the step when it is over, writes
+  `NAME.timeout`, and the night goes on.
+- **H3 Budget for practice and gates.** `FRESH_GATE_HOURS` (default 4). When it is used up, the best round so far
+  goes into the learning runs. The report step is exempt from the deadline; the last 20 minutes belong to it.
+- **H4 The report is always written.** A trap on EXIT and TERM runs the report step. The report scripts accept
+  missing pieces and list what ran, what was skipped and why. `STATUS.md` in the night folder gets one line after
+  every step (step, state, minutes, main number). A heartbeat file is updated every 5 minutes.
+- **H5 Smoke step with the real model**, first step of the real night (not in tests, not in the dry run). At most
+  15 minutes: about 10 emails, 20 training steps, one weekly training, one adapter load, one grid round, one filing
+  by the model. It measures seconds per question and per training step and writes a projected time per step. If the
+  projection does not fit the hours, steps are cut in this order: bonus runs, solution 2, R2, R5, R3. The cut is
+  written to `STATUS.md`. If the smoke step fails, the night stops at once with the error (a person is still awake).
+- **H6 Resume.** Starting the script again continues from the done markers. An interrupted learning run continues
+  from its last finished week if that is cheap to build, else it starts again.
+- **H7 Crash.** A step that ends with an error (not 0, not 137) runs once more, then is skipped.
+- **H8 The dry run covers every branch** through env switches: a gate fails, limited mode, a timeout, a kill 137, a
+  crash with retry, the deadline, the gate budget. Each ends with a report. Tests assert that.
+- **No questions.** Where the plan says "stop and ask Ammar", take the default closest to the plan, write it into
+  section 6 as "decided by default", and go on.
