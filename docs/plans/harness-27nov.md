@@ -9,6 +9,9 @@ The plan they belong to is `docs/plans/delta-plan.md`. The night before is in `d
 - The night showed: the model follows a note only sometimes, and it cannot check a number in a note. So the work
   of today is not on the model. It is on what stands around it: the data split, the notebook, what reaches the
   decision, and the reports that say where an email is lost.
+- **Read this first (27 Nov, afternoon):** Ammar decided that the runs below, where code applies the notes, are
+  not our main system. They are a reference line: what a model that used its notes perfectly would get. The main
+  system must use the model and continual-learning methods (decision H1).
 - **The notebook now learns rules by itself, and plain code applies them.** New system `V4a-rules`. Without a model
   it gets 98.5 of 100 on all test emails of the look world (calculator 69.8) and 99.4 on a world it has never seen
   (calculator 76.6). No hand notes. It needed 5 corrections in 8 weeks; the calculator gets 100.
@@ -125,7 +128,7 @@ night run of 27 to 28 Nov. The numbers go here when the runs are done.
 
 | # | Question | Suggestion |
 |---|---|---|
-| H1 | Is "the notebook learns rules, code applies them" our main system? On 23 Nov we said the talk shows no "simple code" version, because the course is about context and weights. | Yes, with this framing: the learning is in the notebook (context). Code only applies notes, like a calculator. Show the old notebook, the hand notes and the learned rules side by side. Ammar decides. |
+| H1 | Is "the notebook learns rules, code applies them" our main system? On 23 Nov we said the talk shows no "simple code" version, because the course is about context and weights. | **Decided by Ammar, 27 Nov: no.** The main system must use the model and continual-learning methods; that is the point of the course. The runs where code applies the notes stay as a reference line only: what a model that used its notes perfectly would get. The model-first design is the check chain of `docs/plans/overnight-obey-fix.md` (the model checks one ship at a time against the notes), not built yet. |
 | H2 | What is the model's job now? | Measure first: `V4a-rules` and the hand notes in code, each with try 5 and try 8 as the ranker (4 runs, see "The model on top"). If the model breaks nothing, it stays as the ranker and reads the notes code cannot check. If it breaks safe emails, the paper says so. |
 | H3 | A harder test for the learner: a world with rules of a kind it has not seen. | Build it with the generator (step 5 of the delta plan): another customer with a scrubber rule, another port closed, and one rule of a new kind. Claude builds, Paul checks that it looks like real business. |
 | H4 | EU carbon cost: its number is not in the public table, so no system can get these emails (2 on the stream, 56 just after a change). | (b) for now. (a) Add the column "EU carbon cost" to the ship table, as the first plan had it (it was left out because it is 0 before the memo and so shows the date of the change). Code then sorts by money minus this column once the memo is in the notebook: just after a change about 99.3 (596 of 600) where it is 90.0, the stream 99.1. It changes the public data and every prompt, so Paul must agree and the model runs are done again. (b) Leave it out and say the limit: "public data is enough for 184 of 243, we get 183". |
