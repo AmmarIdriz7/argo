@@ -26,7 +26,7 @@ people in the industry; we say so on the slides.
 |---|---|---|---|---|---|
 | 1 | Cover | Argo | Title, all three names, course, date | all | 0:05 |
 | 2 | What is Argo about? | Argo helps ship operators pick the right ship, and keeps learning on the job. | The business case, the simulated company, synthetic data | Paul | 0:45 |
-| 3 | Argo at work | One email, one correction, one lesson: live at argo-harbor.vercel.app. | Screenshot of the demo and three steps | Paul | 0:40 |
+| 3 | Argo at work | One email, one correction, one lesson: live at argo-outlook.vercel.app. | Screenshot of the demo and three steps | Paul | 0:40 |
 | 4 | Under the hood | Every email is one decision, and a loop learns from it. | Email → calculator → context → model → operator, and the loop back: context at once, habits weekly | Ammar | 1:00 |
 | 5 | The continual learning system | Three ideas from the course do the learning in Argo. | Context, habits, replay. Two time scales: remember quickly in context, integrate slowly into the weights | Ammar | 0:50 |
 | 6 | Course concepts at work | Five more ideas from the course, built into Argo. | Five small pictures: distribution shift, learning from feedback, external tool, isolation, inspect and edit | Ammar | 0:25 |

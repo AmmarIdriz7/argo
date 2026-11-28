@@ -12,7 +12,8 @@ Talk: Tue 1 Dec 2026. 5 minutes + 1 minute of questions. Presenters: Ammar, Paul
 | Source files of the slides | [`deck-light/project/`](deck-light/project/) (one HTML file per slide, speaker text at the end of each file) |
 | The plan for the system and the night run | branch `fresh/model-first`: [`docs/plans/fresh-start-27nov.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/docs/plans/fresh-start-27nov.md) and [`docs/plans/fresh-build-design.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/docs/plans/fresh-build-design.md) |
 | Status and questions for the team | https://github.com/AmmarIdriz7/argo/issues/1 |
-| The demo | https://argo-harbor.vercel.app (still shows the system of 24 Nov) |
+| The demo | https://argo-outlook.vercel.app (Argo inside a mail program: click what pulses. Still plays the runs of 24 Nov. Code: branch `e/demo-outlook`, `viewer/outlook/`) |
+| The older map demo | https://argo-harbor.vercel.app (still shows the system of 24 Nov) |
 | What the professor expects | the official assignment text, in issue #1 |
 
 The slide links only open for you after Ammar has shared the deck with you in Claude.
