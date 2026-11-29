@@ -1,9 +1,9 @@
-# The final talk: a storyline for 5:00 (proposal of 29 Nov)
+# The final talk: a storyline for 5:00 (29 Nov, now built in the deck)
 
-Written 29 Nov 2026 by Claude (Opus 5.5) for Ammar, Paul and Anton, after the two night runs. **This is a
-proposal.** The deck files already carry the real numbers (since 29 Nov), but the slide order is still the old one
-(`storyline.md`). Nothing here is decided until the three of you agree. **All data is synthetic** (the Argo
-simulator).
+Written 29 Nov 2026 by Claude (Opus 5.5) for Ammar, Paul and Anton, after the two night runs. **Built:** since
+29 Nov, 10:20, the live deck follows this storyline: 5 main slides, 657 spoken words, 4:23 at 150 words per minute
+(counted from the `<aside>` texts of the deck, commit `d55a7ee`). Paul and Anton have not seen it yet: look at the
+deck and say yes or change it. **All data is synthetic** (the Argo simulator).
 
 Talk: Tue 1 Dec, 5 minutes plus 1 minute of questions. The rubric asks for 4 to 5 main slides in four parts:
 question and motivation (2 points), approach (2), evidence and results (4), takeaway and limits plus keeping to the
@@ -262,11 +262,10 @@ Paul: the data and the simulated company. Ammar: the system and the training. An
 
 ## 7. What still needs a person
 
-1. **Paul and Anton:** read this proposal and say yes or change it. Then the deck is rebuilt in one go (sections 4
-   and 5).
-2. **Ammar:** republish the deck (https://claude.ai/artifact/KdyUh2hf8VuR8VzMMLm2CD). On 29 Nov, before the numbers
-   went in, the local slide files were the same as the live deck (same hashes), so publishing them loses no edit
-   made on the live deck up to then. If someone edits the live deck before you publish, read it first.
+1. **Paul and Anton:** the deck is built after this proposal (29 Nov, 10:20). Look at it and say yes or change it.
+2. Done on 29 Nov: the live deck (https://claude.ai/artifact/KdyUh2hf8VuR8VzMMLm2CD) and the files in
+   `deck-light/project/` are the same (commit `d55a7ee`). If someone edits the live deck, read it before the next
+   publish.
 3. **Mon 30 Nov, 12:00:** sign up for the talk slot in bCourses. **Tue 1 Dec, 8:00:** the slides link (Google Slides
    or PDF) in the sign-up row, open to the class and nsalehi@berkeley.edu.
 4. **The demo** still plays the runs of 24 Nov and says "notebook". Rebuild it with the Parana example, or keep it in

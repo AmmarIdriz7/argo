@@ -8,8 +8,10 @@ Talk: Tue 1 Dec 2026. 5 minutes + 1 minute of questions. Presenters: Ammar, Paul
 |---|---|
 | **The slides (work on these)** | https://claude.ai/artifact/KdyUh2hf8VuR8VzMMLm2CD (light version, Berkeley colors) |
 | Older dark version (same story, one slide less) | https://claude.ai/artifact/EkDipk2FRsGscLCeAhWn4p |
-| The story, slide by slide, with who says what | [`storyline.md`](storyline.md) (the order of 28 Nov) |
-| **New: a proposal for 5 main slides in 5:00** (29 Nov, after the night run) | [`storyline-29nov.md`](storyline-29nov.md) |
+| **The talk as it is now: 5 main slides in 5:00, who says what** (29 Nov; the live deck follows it) | [`storyline-29nov.md`](storyline-29nov.md) |
+| The old order of 28 Nov (replaced) | [`storyline.md`](storyline.md) |
+| The results behind every number | branch `fresh/model-first`: [`results/fresh/`](https://github.com/AmmarIdriz7/argo/tree/fresh/model-first/results/fresh) (main night) and [`results/watch/`](https://github.com/AmmarIdriz7/argo/tree/fresh/model-first/results/watch) (watching night), each with `REPORT.md` and `ANALYSIS.md` |
+| The team status of 29 Nov (start here for the results) | [`STATUS_29NOV_MORNING.md`](https://github.com/AmmarIdriz7/argo/blob/d/colab-check/STATUS_29NOV_MORNING.md) on branch `d/colab-check` |
 | Source files of the slides | [`deck-light/project/`](deck-light/project/) (one HTML file per slide, speaker text at the end of each file) |
 | The plan for the system and the night run | branch `fresh/model-first`: [`docs/plans/fresh-start-27nov.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/docs/plans/fresh-start-27nov.md) and [`docs/plans/fresh-build-design.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/docs/plans/fresh-build-design.md) |
 | Status and questions for the team | https://github.com/AmmarIdriz7/argo/issues/1 |
@@ -17,7 +19,7 @@ Talk: Tue 1 Dec 2026. 5 minutes + 1 minute of questions. Presenters: Ammar, Paul
 | The older map demo | https://argo-harbor.vercel.app (still shows the system of 24 Nov) |
 | What the professor expects | the official assignment text, in issue #1 |
 
-The slide links only open for you after Ammar has shared the deck with you in Claude.
+The light deck is shared with anyone who has the link (checked 29 Nov). A change to it shows at once for everyone.
 
 ## How to work on it
 
@@ -33,9 +35,10 @@ The slide links only open for you after Ammar has shared the deck with you in Cl
 
 1. **Paul:** did the industry experts check the generated emails, or did they only explain how the work is done?
    The slides now say "built from calls with people in the industry". We say "validated" only if you confirm it.
-2. **Everyone:** the talk text adds up to 1,013 spoken words, about 6:45 at 150 words per minute (counted on
-   29 Nov). The limit is 5:00. [`storyline-29nov.md`](storyline-29nov.md) proposes 651 words, about 4:45 with pauses.
-3. **Everyone:** the rubric asks for 4 to 5 main slides. We have 7 plus cover and thank-you. The proposal has 5.
+2. Done on 29 Nov, 10:20: the deck follows [`storyline-29nov.md`](storyline-29nov.md). 5 main slides plus cover
+   and thank-you; demo, concepts and applied moved to the appendix. Spoken text: 657 words, 4:23 at 150 words per
+   minute (Paul 127, Ammar 283, Anton 239). **Everyone:** rehearse once with a timer.
+3. **Paul and Anton:** look at the new deck and say yes or change it. You have not seen it yet.
 4. Sign up for the talk by Mon 30 Nov, noon. Share the slides (PDF or Google Slides) by 8:00 am on the day.
 5. Done on 29 Nov: every X replaced with the real numbers, bars to scale, each chart labelled "synthetic data".
    Still open: the demo plays the runs of 24 Nov and says "notebook".
