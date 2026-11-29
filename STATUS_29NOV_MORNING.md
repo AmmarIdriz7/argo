@@ -2,11 +2,48 @@
 
 Written by Claude (Opus 5.5) at the end of the night, for Ammar, Paul and Anton. It follows
 `STATUS_28NOV_EVENING.md`. Every number names its file. **All data is synthetic** (the Argo simulator).
+Updated 29 Nov, 10:30: a start section for Paul and Anton, the rebuilt deck, and links to every file on GitHub.
 
 Words: the **calculator** picks the ship that earns the most. A **delta email** is one where the calculator is wrong,
 because an office rule applies; a **safe email** is one where it is right. A **card** holds the notes about one
 customer, port or ship. **Weights** are the numbers inside the model; we train a small add-on (LoRA). **Replay**
 means mixing old cases into new training.
+
+## Paul and Anton: start here (about 20 minutes)
+
+You have not seen the two nights yet. Read in this order:
+
+1. Sections 1 to 3 of this file (5 minutes): what ran and what came out.
+2. **The slides:** https://claude.ai/artifact/KdyUh2hf8VuR8VzMMLm2CD (open to anyone with the link). Since 29 Nov
+   the deck follows
+   [`storyline-29nov.md`](https://github.com/AmmarIdriz7/argo/blob/talk/final-presentation/docs/talk/storyline-29nov.md):
+   5 main slides, 657 spoken words, 4:23 at 150 words per minute. Your text is in the speaker notes of each slide.
+   That is the version to learn.
+3. **The questions we may get,** with the answer and its file: section 6 of the storyline.
+4. **The details, if you want them:** the main night,
+   [`results/fresh/ANALYSIS.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/results/fresh/ANALYSIS.md),
+   and the watching night,
+   [`results/watch/ANALYSIS.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/results/watch/ANALYSIS.md).
+
+Who says what in the talk (words counted in the deck on 29 Nov, seconds from the storyline):
+
+| Who | Main slides | Spoken words | About | In the questions |
+|---|---|---|---|---|
+| Paul | 1 cover, 2 the question | 127 | 55 s | the data and the simulated company |
+| Ammar | 3 approach, 5 why the weights lag | 283 | 115 s | the system and the training |
+| Anton | 4 notes against weights, 6 takeaway and limits | 239 | 110 s | the numbers |
+
+What each of you does before the talk on Tue 1 Dec:
+
+- **Paul:** look at the deck and say yes or change it. Say whether the industry experts checked the emails: the
+  slides say "built from calls with people in the industry", not "validated". Send
+  [`OPERATOR_CHECK.md`](OPERATOR_CHECK.md) to the operator from the interviews (about 20 minutes for them).
+- **Anton:** look at the deck and say yes or change it. Read the questions about numbers in section 6 of the
+  storyline: you answer those.
+- **Ammar:** sign up for the slot in bCourses by Mon 30 Nov, 12:00. Put the slides link (PDF or Google Slides) in
+  the sign-up row by Tue 1 Dec, 8:00, open to the class and nsalehi@berkeley.edu.
+- **All three:** rehearse once with a timer. Confirm the twelve "to confirm" points in
+  [`REPORT_PARTS.md`](REPORT_PARTS.md).
 
 ## 1. In five lines
 
@@ -108,15 +145,15 @@ memories are compared with results.
 | 4 All on the delta, the delta explained | partly | per rule and the funnel in `REPORT.md`; the watching analysis; the paper text is not written yet (F10) |
 | 5 The test is clean | partly | look world only; the check world (ext-seed2) and the sealed exam world did not run yet |
 | 6 Reliable, controllable, useful | partly | 1 of 231 safe broken; a person outside the team has not looked yet (`OPERATOR_CHECK.md` is ready) |
-| 7 The team can explain it | open | Paul and Anton have not seen the night; this file, the analyses and the storyline are the way in |
-| 8 Deliverables and dates | partly | talk Tue 1 Dec (2 days), report Fri 11 Dec (12 days); slides need the numbers and a cut to 5:00 |
+| 7 The team can explain it | open | Paul and Anton have not seen the night yet; the start section at the top of this file says what to read and who says what |
+| 8 Deliverables and dates | partly | talk Tue 1 Dec (2 days), report Fri 11 Dec (12 days); the deck has the numbers and 5 main slides (4:23 of speech); the sign-up and the shared link are still open |
 
 ## 6. To do, in order
 
 1. **Sign up for the talk slot by Mon 30 Nov, 12:00** (a person, in bCourses).
-2. **Slides:** the numbers are in the slide files on branch `talk/final-presentation`, and
-   `docs/talk/storyline-29nov.md` proposes 4 to 5 main slides for 5:00. Ammar republishes the deck. Share the link
-   with the class and nsalehi@berkeley.edu by Tue 8:00.
+2. **Slides:** done on 29 Nov. The live deck has the numbers and follows `docs/talk/storyline-29nov.md` (5 main
+   slides, 4:23 of speech; branch `talk/final-presentation`, commit `d55a7ee`). Paul and Anton say yes or change
+   it. Share the link with the class and nsalehi@berkeley.edu by Tue 8:00.
 3. **Paul:** send `OPERATOR_CHECK.md` to the operator from the interviews (about 20 minutes for them).
 4. **All:** confirm `REPORT_PARTS.md` (changes from the proposal, contributions, AI use). Twelve points say "to
    confirm".
@@ -126,13 +163,17 @@ memories are compared with results.
 
 ## 7. Files
 
+Each file is on GitHub; the branch is in brackets. Locally, `fresh/model-first` is in `~/argo-brain2` and
+`talk/final-presentation` in `~/argo-talk`.
+
 | File | What |
 |---|---|
-| `PLAN_CENTRAL.md` | the plan that ran |
-| `RELATED_WORK.md` | prior work, every source opened and checked |
-| `OPERATOR_CHECK.md` | 15 emails for a real operator to check |
-| `REPORT_PARTS.md` | drafts: changes from the proposal, contributions, AI use |
-| `~/argo-brain2/results/fresh/REPORT.md`, `ANALYSIS.md` | the main night |
-| `~/argo-brain2/results/watch/REPORT.md`, `ANALYSIS.md` | the watching night |
-| `~/argo-brain2/docs/plans/night-28nov-watching.md` | the watching plan |
-| `~/argo-talk/docs/talk/storyline-29nov.md` | the talk proposal |
+| [`PLAN_CENTRAL.md`](PLAN_CENTRAL.md) (this branch) | the plan that ran |
+| [`RELATED_WORK.md`](RELATED_WORK.md) (this branch) | prior work, every source opened and checked |
+| [`OPERATOR_CHECK.md`](OPERATOR_CHECK.md) (this branch) | 15 emails for a real operator to check |
+| [`REPORT_PARTS.md`](REPORT_PARTS.md) (this branch) | drafts: changes from the proposal, contributions, AI use |
+| [`results/fresh/REPORT.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/results/fresh/REPORT.md), [`ANALYSIS.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/results/fresh/ANALYSIS.md) (`fresh/model-first`) | the main night |
+| [`results/watch/REPORT.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/results/watch/REPORT.md), [`ANALYSIS.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/results/watch/ANALYSIS.md) (`fresh/model-first`) | the watching night |
+| [`docs/plans/night-28nov-watching.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/docs/plans/night-28nov-watching.md) (`fresh/model-first`) | the watching plan |
+| [`docs/talk/storyline-29nov.md`](https://github.com/AmmarIdriz7/argo/blob/talk/final-presentation/docs/talk/storyline-29nov.md) (`talk/final-presentation`) | the talk as built in the deck: who says what, the questions |
+| [`docs/talk/README.md`](https://github.com/AmmarIdriz7/argo/blob/talk/final-presentation/docs/talk/README.md) (`talk/final-presentation`) | the talk's start page: every link, how to change a slide |
