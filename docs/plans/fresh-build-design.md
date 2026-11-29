@@ -1307,6 +1307,23 @@ and `ruff check` is clean on its files.
   `STATUS.md` alone.
 - Done: `PYTHONPATH=src HF_HUB_OFFLINE=1 .venv/bin/python -m pytest -q tests/test_fresh_preflight.py tests/test_fresh_step.py tests/test_fresh_nightlib.py`
   and `.venv/bin/python scripts/fresh_preflight.py --dry` prints its lines.
+- Notes for WP10 and the report owner (after the review of WP6):
+  - `fresh_step.py --max-sec S`: S of 0 or less means "the time is over". The command is not started, the
+    timeout file is written, exit 124. So `job` may pass the seconds left to the deadline as they are. No limit
+    at all is only `--no-limit` (or no `--max-sec`), for calls by hand.
+  - A step that ends with a code other than 0 also gets the processes it left behind stopped (a guard that died
+    while its model job ran).
+  - `fresh_nightlib.py project` is called only after a real smoke step. Without measured speeds (no `smoke.json`,
+    a half one, the dry run) it cuts nothing and says so in `plan.json` (`"measured": false`, `"cut": []`); the
+    deadline in `job` still holds.
+  - **Open point (not solved in WP6): the main number of a learning run.** 5.2 wants delta right and safe broken
+    of the stream in `STATUS.md`. `scripts/run.py` writes only `quick_top1` (right of all emails) into
+    `done.json`, so the status line says only `stream right R/N`, and the fallback report has no thesis number
+    for the runs. Two ways to close it: (a) WP2 / `scripts/run.py` adds `delta_right, delta_n, safe_broken,
+    safe_n` of the stream to `done.json` for fresh systems (`run_number` in the night library reads them as soon
+    as they are there, at the top level or under `counted` or `stream`); or (b) WP10 calls
+    `fresh_nightlib.py status NAME done MIN --note "delta R/N, safe broken B/N"` with numbers from
+    `scripts/fresh_scores.py`.
 
 ### Wave 3
 

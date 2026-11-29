@@ -47,7 +47,7 @@ def test_guard_sees_gpu_memory(tmp_path):
            "--interval", "0.1", "--log", str(log), "--lock", str(tmp_path / "m.lock"), "--", sys.executable, "-c", MLX_GROW]  # fmt: skip
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
     assert proc.returncode == guard.KILLED, proc.stderr
-    assert json.loads(log.read_text().splitlines()[-1])["peak_gb"] > 0.8
+    assert json.loads(log.read_text().splitlines()[-1])["peak_gb"] >= 0.8  # the log rounds to 2 places, so a kill at 0.801 GB reads 0.8
 
 
 def test_guard_passes_small_job(tmp_path):
