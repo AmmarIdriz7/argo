@@ -1,26 +1,24 @@
 <section id="learned" data-transition="fade">
-<div class="head"><p class="kicker">7 What we learned</p><h2 class="title">Keeping a model learning on the job:<br>notes learn at once, weights lag behind.</h2></div>
+<div class="head"><p class="kicker">5 Takeaway and limits</p><h2 class="title">Notes for what is new and what changes.<br>Weights for stable habits, with replay and much data.</h2></div>
 <div class="lessons">
-<div class="lrow"><div class="ltile"><p class="tn">1</p></div><div class="lbar"><p class="claim">Context learns at once.</p><p class="why">A correction helps on the very next email, and a person can read and fix every note.</p></div></div>
-<div class="lrow"><div class="ltile"><p class="tn">2</p></div><div class="lbar"><p class="claim">Habits lag behind, and need replay.</p><p class="why">In the weights alone: 65 of 91, with notes: 88. Old cases in every training kept the old rules: 28 of 29, without them 14.</p></div></div>
-<div class="lrow"><div class="ltile"><p class="tn">3</p></div><div class="lbar"><p class="claim">Let the tool count and the model read.</p><p class="why">The calculator does the money. The model answers small yes or no questions.</p></div></div>
+<div class="lrow"><div class="ltile"><p class="tn">1</p></div><div class="lbar"><p class="claim">Notes learn at once.</p><p class="why">After one correction: 59 of 59 right. A person can read every note.</p></div></div>
+<div class="lrow"><div class="ltile"><p class="tn">2</p></div><div class="lbar"><p class="claim">Weights lag, and forget without replay.</p><p class="why">Weights with replay: 65 of 91 hard emails, notes: 88. Without replay: 43 of 231 safe emails broken.</p></div></div>
+<div class="lrow"><div class="ltile"><p class="tn">3</p></div><div class="lbar"><p class="claim">Without a reason, weights need thousands of cases.</p><p class="why">In our runs, 1,600 to 6,400 cases to learn the old rules, and only the values they saw: a 20-year-old ship, 0 of 20.</p></div></div>
 </div>
 <div class="cols two mt">
-<div class="colbox"><div class="bar grey"><p class="bt">Scope</p></div><p class="line">Synthetic data, five kinds of rules, one small model on a laptop.</p></div>
-<div class="colbox"><div class="bar"><p class="bt">Before the report, 11 December</p></div><p class="line">One run on a sealed exam world, and the same system on new emails.</p></div>
+<div class="colbox"><div class="bar grey"><p class="bt">Scope</p></div><p class="line">Synthetic data from one simulated company, one run each, five kinds of rules, one 3B model, an operator who names the rule when Argo picks a wrong ship.</p></div>
+<div class="colbox"><div class="bar"><p class="bt">Before the report, 11 December</p></div><p class="line">The same runs on a second world, the sealed exam world once, and the report.</p></div>
 </div>
 <img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
-<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer</p>
-<p class="pg">8</p>
-<aside>ANTON or AMMAR, about 45 seconds.
-“Three things we learned about keeping a model learning on the job.
-One: context learns at once. A correction helps on the very next email. And because a note is plain text, a person can read it and fix it. Weights cannot be read like that.
-Two: habits lag behind, and need replay. With the rules only in the weights, Argo got 65 of the 91 hard emails; with notes, 88. And without old cases in the training, it lost the old rules: 14 of 29 right instead of 28.
-Three: let the tool count and the model read. The calculator does the money. The model only answers small yes or no questions about rules.
-The scope: our data is synthetic, the world has five kinds of rules, and we used one small model on a laptop.
-Before the report on 11 December we run the system once on a sealed exam world, and on new emails.”
-CHECKED AFTER THE RUN (29 Nov). Lesson 1: 59 of 59 right after the first correction of a new rule (performance slide). The “read and fix” part is by design: the wrong-note test was cut and did not run. Lesson 2: 65 and 88 of 91; 28 and 14 of 29 (performance slide; ~/argo-brain2/results/fresh/scores.json). Lesson 2 was rewritten after the run: before it said “Habits need the right lesson, and replay”, and the run did not test the lesson. Lesson 3 is a design choice; this night did not compare it with another design.
-Title changed on 29 Nov when the numbers were checked: it said “takes two memories and a tool”. But notes alone got 88 of 91, and notes plus weights also 88 (R2 = R4), so the run does not show that both memories are needed; the tool was not compared with anything either.
-Without replay, the 14 lost age-limit emails were all “no ship”: the model refused every ship, it did not take a too-old one (scores.json, fresh-r5-ext1-1, wrong.delta.age_limit).
-IF ASKED whether the weights can learn a rule without a reason: in a second test (the watching night), they needed 1,600 to 3,200 cases for the three old rules together (run W; a second run needed 3,200 to 6,400; n = 600), and they learned the ages they saw: no run refused a 20-year-old ship for Anatolia (0 of 20 in each of six runs). Source: ~/argo-brain2/results/watch/ANALYSIS.md.</aside>
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: own runs, 28 and 29 Nov 2026. Synthetic data</p>
+<p class="pg">6</p>
+<aside>ANTON, about 45 seconds.
+“What do we take away? One: notes learn at once. After one correction, every later email of that rule was right, and a person can read every note. Two: weights lag and need replay. Without it, the weights learned to say no: from week 3 on, Argo turned down every request it checked, and 43 safe emails broke. Three: without a reason, weights need thousands of cases and learn only the values they saw. The limits: synthetic data, one company, one run each, one small model, and an operator who names the rule when Argo picks a wrong ship. Before the report we run a second world, and the sealed exam world once.”
+Numbers: Lesson 1: 59 of 59 right after the first correction of a new rule, R2 and R4 (19 + 13 + 27; per rule too few to trust alone) (~/argo-brain2/results/fresh/scores.json, before_after). “Read every note” is by design: the notes are plain sentences on cards (runs/fresh-r4-ext1-1/cards/); the wrong-note test did not run.
+Lesson 2: 65 of 91 weights with replay (R3) against 88 with notes (R2, R4); without replay (R5) 43 of 231 safe emails broken, R3 6 (scores.json). From week 3 on R5 said “no” to every first question, 177 of 177 in the stream and weekly exams; all 43 were refused at the first question (2 in week 2) (results/fresh/ANALYSIS.md, points 3 and d).
+Lesson 3: the watching night, run W (no rule, no reason in the prompt): failed the main bars at 1,600 cases, passed at 3,200 (n = 600, balanced 98.0%); a second run with 4 times the data passed between 3,200 and 6,400 (~/argo-brain2/results/watch/ANALYSIS.md, part a). A repeat of W with another seed (W-rep) had not passed when it stopped at 3,200. So the range over the runs is about 1,600 to 6,400 or more (ANALYSIS.md, parts a and h). A 20-year-old ship for Anatolia: refused 0 of 20 times in each of six runs (results/watch/probe.json).
+Scope: one look world (ext-1), one run each, Qwen2.5-3B-Instruct, 4-bit, on a laptop. Synthetic data.
+IF ASKED about the design choice “let the tool count and the model read”: the calculator does the money and the model only answers small yes or no questions about rules. This is a design choice; this night did not test it against another design. A code test checks that no money number reaches a prompt (~/argo-brain2/tests/test_fresh_facts.py, test_the_money_test).
+IF ASKED whether one run is enough: no. One world, one run each. In the watching night a repeat run differed by several points (ANALYSIS.md, part h). That is why the second world and the sealed exam world come before the report.
+IF ASKED whether R5 forgot the age rule: we cannot tell. It refused every Anatolia request at the first question (26 of 26 from week 3), so the age question was never asked (ANALYSIS.md).</aside>
 </section>

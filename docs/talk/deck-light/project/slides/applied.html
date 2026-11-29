@@ -1,5 +1,5 @@
 <section id="applied" data-transition="fade">
-<div class="head"><p class="kicker">5 Course concepts at work</p><h2 class="title">Five more ideas from the course,<br>built into Argo.</h2></div>
+<div class="head"><p class="kicker">Backup: course concepts at work</p><h2 class="title">Each course idea is a concrete part of Argo,<br>and a person can read every note.</h2></div>
 <div class="g5">
 
 <div class="ct rise" style="--i:0">
@@ -16,9 +16,9 @@
 <div class="ct rise" style="--i:1">
 <p class="ct-n">Learning from feedback</p>
 <div class="ct-v">
-<p class="v bub">“No. Only ships of 15 years or younger.”</p>
+<p class="v bub">“They do not accept ships with a scrubber.”</p>
 <x-shape kind="arrow-down" style="width:26px; height:34px; background:#7F7F7F"></x-shape>
-<div class="card"><p class="v vk">NOTE · 1 OCT</p><p class="v">Anatolia Steel: max 15 years</p></div>
+<div class="card"><p class="v vk">NOTE · 15 OCT</p><p class="v">Parana Grains: no scrubber ships</p></div>
 </div>
 <p class="ct-c">A correction becomes a note at once</p>
 </div>
@@ -28,7 +28,7 @@
 <div class="ct-v">
 <div class="calc"><p class="v vb">Calculator</p><p class="v">keeps the money</p></div>
 <x-shape kind="arrow-down" style="width:26px; height:34px; background:#7F7F7F"></x-shape>
-<div class="card"><p class="v vk">THE MODEL READS</p><p class="v">“16 years: more than 15”</p></div>
+<div class="card"><p class="v vk">THE MODEL READS</p><p class="v">“5,414 nm away: more than 4,500 nm”</p></div>
 </div>
 <p class="ct-c">The tool counts, the model reads</p>
 </div>
@@ -39,34 +39,29 @@
 <div class="base"><p class="v vw">Base model</p><p class="v vw2">frozen</p></div>
 <div class="addon"><p class="v vd">LoRA add-on: trained</p></div>
 </div>
-<p class="ct-c">Take the add-on out: back at day 0</p>
+<p class="ct-c">Only the small add-on is trained</p>
 </div>
 
 <div class="ct rise" style="--i:4">
-<p class="ct-n">Inspect and edit</p>
+<p class="ct-n">Inspectable memory</p>
 <div class="ct-v">
-<div class="card"><p class="v vk">ANATOLIA STEEL</p><p class="v">1 Oct · max 15 years</p><p class="v vg">9 Oct · a wrong note</p><p class="v tag">removed</p></div>
+<div class="card"><p class="v vk">ALEXANDRIA</p><p class="v">7 Oct · the port is closed</p><p class="v">5 Nov · the port has reopened</p></div>
 </div>
-<p class="ct-c">A person can read and fix every note</p>
+<p class="ct-c">A person can read every note</p>
 </div>
 
 </div>
 <img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
-<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | The cards are illustrations, not results. Dates: the simulated world</p>
-<p class="pg">6</p>
-<aside>AMMAR, about 25 seconds. One short sentence per picture, left to right. Do not read the slide.
-“Five more ideas from the course are built into Argo.
-The world shifts while Argo works: a port closes, a customer sets a new rule.
-A correction becomes a note at once.
-The calculator keeps the money. The model only reads plain facts.
-We train a small add-on. The base model stays frozen.
-And every note is plain text that a person can read and fix.”
-
-IF ASKED how we checked each one (night of 29 Nov, synthetic data, ~/argo-brain2/results/fresh/REPORT.md):
-Distribution shift: the weekly curve of the full system. Each week has 6 to 23 hard emails; 7 of the 8 weeks have fewer than 20, too few to trust alone. Over all 8 weeks it gets 88 of 91.
-Learning from feedback: the first email of each new rule is wrong, then 59 of 59 are right.
-External tool: a code test checks that no money number reaches a prompt (tests/test_fresh_facts.py). It passed with the whole test suite before the night (1,112 tests, runs/fresh-night/preflight.txt).
-Isolation: the base model stays frozen. With the learning taken out (the frozen run) Argo is back at day 0: 28 of 91.
-Inspect and edit: by design only. The test with a wrong note was cut and did not run.
-The dates are the changes in our simulated world. The card pictures are illustrations (the footer says so): in the night run, the rules learned from corrections are the closed port, the blocked customer and Parana’s (no scrubber ships), not Anatolia’s age limit, which is on a card from the start. The wrong note on the last card is an illustration too: that test did not run.</aside>
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Notes and dates: run R2, 29 Nov 2026. Synthetic data</p>
+<p class="pg">16</p>
+<aside>AMMAR, about 25 seconds, only if asked how each course idea shows up in Argo. One short sentence per picture, left to right.
+"Five more ideas from the course are in Argo. The world shifts while Argo works: a port closes, a customer sets a new rule. A correction becomes a note at once. The calculator keeps the money; the model only reads plain facts. We train a small add-on; the base model stays frozen. And every note is plain text that a person can read."
+The notes on the slide are real, from run R2 (context) of the night of 29 Nov (~/argo-brain2/runs/fresh-r2-ext1-1/cards/week08/: customer/parana-grains.txt and port/EGALY.txt). The operator's full reply on REQ-01609 (15 Oct) was "Customer rule for Parana Grains: they do not accept ships with a scrubber. House rule: we do not ballast more than 4,500 nm. No ship for this one." (log.jsonl). The line "5,414 nm away: more than 4,500 nm" is how the prompt shows a ship's distance (runs/fresh-practice-ext1-1/cases.jsonl, REQ-00192). Ages get the same kind of line when a note on the table gives an age limit: 'Age 16 years: more than 15 years.' (src/argo/fresh/facts.py). The code does the comparing; the model only reads it.
+Dates of the changes: Alexandria closed from 2 Oct (first correction 7 Oct) and reopened 5 Nov; Parana from 8 Oct (first correction 15 Oct); Delta Fert blocked from 22 Oct (results/fresh/ANALYSIS.md part 1.5 and the R2 notes).
+IF ASKED how we checked each one (synthetic data, ~/argo-brain2/results/fresh/):
+Distribution shift: the weekly scores. Each week has 6 to 23 hard emails, so 7 of the 8 weeks have fewer than 20, too few to trust alone (scores.json, calculator weeks). Over all 8 weeks, context + habits gets 88 of 91.
+Learning from feedback: the first email of each new rule is wrong, then 59 of 59 are right (scores.json, before_after of R2 and R4).
+External tool: a code test checks that no money number reaches a prompt (tests/test_fresh_facts.py). It passed with the whole test suite before the night (1,112 tests passed, runs/fresh-night/preflight.txt).
+Isolation: the base model is never changed; only the LoRA add-on (rank 8, last 8 layers) is trained (configs/ext.yaml). We did not run a test that takes the add-on out.
+Inspectable memory: every note is plain text on its card. Reading is shown; fixing a wrong note was not tested (the test "a wrong note in and out" did not run, REPORT.md).</aside>
 </section>

@@ -1,0 +1,37 @@
+<section id="a-watch" data-transition="fade">
+<div class="head"><p class="kicker">Backup: the watching night in detail</p><h2 class="title">Watching alone needed thousands of cases,<br>and 40 new cases did not teach a changed rule.</h2></div>
+<div class="aw-grid">
+<div class="colbox"><div class="bar grey"><p class="bt">The setup</p></div>
+<ul class="aw-set">
+<li>No rule and no reason in the prompt, only the case. The model learns from the operator’s past choices.</li>
+<li>Training answer: “yes”, or “no” plus one reason word.</li>
+<li>40 new simulated histories: 5,886 training cases, half yes, half no.</li>
+<li>Test: 600 cases from 10 other histories. 50% means always the same answer.</li>
+</ul></div>
+<div class="aw-tab">
+<div class="aw-r aw-h"><p class="aw-c aw-p">Run</p><p class="aw-c">What changed</p><p class="aw-c">Key number (n = 600; F: 50 per group)</p></div>
+<div class="aw-r"><p class="aw-n">W</p><p class="aw-c">watching, up to 5,886 cases</p><p class="aw-k">Passes the four bars between <b>1,600 and 3,200</b> cases (76.2% → 98.0%)</p></div>
+<div class="aw-r"><p class="aw-n">W-big</p><p class="aw-c">4 times the data, 22,452 cases</p><p class="aw-k">Passes between <b>3,200 and 6,400</b> cases</p></div>
+<div class="aw-r"><p class="aw-n">W-rep</p><p class="aw-c">W again, seed 1, first 3,200 cases</p><p class="aw-k">Differs from W by <b>4.5 to 7 points</b>: small gaps are noise</p></div>
+<div class="aw-r"><p class="aw-n">T</p><p class="aw-c">the three rules written in every prompt</p><p class="aw-k"><b>85.7%</b> against W’s 69.8% after 800 cases</p></div>
+<div class="aw-r aw-last"><p class="aw-n">F</p><p class="aw-c">W plus 5 to 40 new Parana cases, and as many old ones</p><p class="aw-k">After 40: refused <b>0 of 50</b> scrubber ships. After 20: 43 of 50, but also wrongly 35 of 50 allowed Parana ships</p></div>
+</div>
+</div>
+<div class="box"><div class="box-s"></div><p class="box-t"><b>Our estimate on synthetic data, not a measurement:</b> about 270 to 1,070 cases per kind of refusal, roughly 2 to 8 years of one desk’s mail.</p></div>
+<img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: own runs, watching night of 28 to 29 Nov. Synthetic data</p>
+<p class="pg">12</p>
+<aside>AMMAR, about 45 seconds. Backup slide: show it only if asked how the watching night worked.
+“No rule and no reason in the prompt, only the case. The model learns from the operator’s past choices. We trained on up to 5,886 cases and tested on 600 others. W passed our four bars between 1,600 and 3,200 cases. With four times the data, between 3,200 and 6,400. A repeat with another seed and fewer cases differs by several points: small gaps are noise. Writing the rules into the prompt helps early: 86 against 70 percent after 800 cases. And 40 new Parana cases did not teach the changed rule. Our rough estimate is 2 to 8 years of one desk’s mail per kind of rule, on synthetic data.”
+Numbers: ~/argo-brain2/results/watch/ANALYSIS.md (checked by two adversarial agents), REPORT.md, summary.json, probe.json; raw runs in ~/argo-brain2/runs/watch-night/. All data synthetic (Argo simulator).
+Setup: ANALYSIS.md part 1 (5,886 cases = 2,943 yes and 981 per reason word: distance, age, closed; the reason word comes from the answer key and is used only as training target and for scoring). Model: Qwen2.5-3B-Instruct 4-bit, MLX, LoRA rank 8 on the last 8 layers, learning rate 2e-5, batch 1, one pass. Ship names hidden.
+The four bars (night plan section 7): balanced accuracy at least 85%; each reason caught at least 80%; at most 10% of hard yes refused; reason right at least 80%.
+W: 76.2% at 1,600, 98.0% at 3,200, 99.0% at 5,886 (summary.json; no checkpoint between 1,600 and 3,200). W-big: at 3,200 still refused 21 of 150 hard yes (14%), at 6,400 only 3 of 150 (ANALYSIS.md part a).
+W-rep: seed 1 and only the first 3,200 cases, so not a pure seed repeat (ANALYSIS.md part h). Balanced 68.0 vs W 61.5 at 400, 69.2 vs 76.2 at 1,600, 93.5 vs 98.0 at 3,200 (ANALYSIS.md part h). One repeat only, the true spread may be larger.
+T: 85.7% vs W 69.8% at 800 cases (summary.json). On the full bar T also first passed at 3,200.
+F: recounted from runs/watch-night/F/eval/k*/f_test.answers.jsonl, 50 cases per group, all after 8 Oct. k = 20: 43 of 50 scrubber ships refused (right), 35 of 50 allowed Parana ships and 37 of 50 other customers’ scrubber ships refused (wrong). k = 40: 0 of 50 refused. Each F run trained on k new Parana cases plus k old replay cases (ANALYSIS.md part 1). One run per k, one learning rate, one pass.
+Estimate: ANALYSIS.md section 3. Runs passed after about 270 to 1,070 cases per refusal kind (1,600 to 6,400 cases in all; each reason word is one sixth of the cases). The age rule gives about 53 cases per five-month history, so 5 to 20 histories, roughly 2 to 8 years. Cautions: our mix was half “no”, a desk’s mail is about one quarter “no”; a closure is a single event.
+IF ASKED what the model learned: the values it saw. Training refused only ages 16 and 17. A 20-year-old ship was refused 0 of 20 times in all six probed runs, even in T, which had “15 years or younger” in every prompt (probe.json).
+IF ASKED whether the reason word helps: not shown. W-yesno was one run, within the noise (ANALYSIS.md part d).
+IF ASKED why this is not in the 8-week stream: a new rule comes only 14 to 28 times in 8 weeks (PLAN_CENTRAL.md section 11), and the operator always gives a reason.</aside>
+</section>

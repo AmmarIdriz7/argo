@@ -1,24 +1,22 @@
 <section id="demo" data-transition="fade">
-<div class="head"><p class="kicker">2 Argo at work</p><h2 class="title">One email, one correction, one lesson:<br>live at argo-outlook.vercel.app.</h2></div>
+<div class="head"><p class="kicker">Backup: Argo at work</p><h2 class="title">One email, one correction, one lesson:<br>live at argo-outlook.vercel.app.</h2></div>
 <div class="demorow">
 <img src="/_blob/2f43249cc18eb7b5ead3ccea0a2bae0c" alt="Argo demo: a mail program. On top of the customer's email, Argo's card with the suggested reply. The operator changed the ship and said why, the email is stamped "Argo was wrong", and the reason is a new note in Argo's memory on the right." class="shot">
 <div class="steps">
 <div class="steprow"><div class="tile"><p class="tn">1</p></div><div class="stepbar"><p class="st">An email comes in</p></div></div>
 <div class="steprow"><div class="tile"><p class="tn">2</p></div><div class="stepbar"><p class="st">Argo suggests a ship</p></div></div>
 <div class="steprow"><div class="tile"><p class="tn">3</p></div><div class="stepbar"><p class="st">The operator corrects it</p></div></div>
-<div class="steprow"><div class="tile"><p class="tn">4</p></div><div class="stepbar"><p class="st">Argo remembers</p></div></div>
+<div class="steprow"><div class="tile"><p class="tn">4</p></div><div class="stepbar"><p class="st">Argo keeps a note</p></div></div>
 <p class="line">Next time, Argo gets it right.</p>
 </div>
 </div>
 <img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
-<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: Argo demo (mail preview)</p>
-<p class="pg">3</p>
-<aside>PAUL, about 40 seconds. Jump to the live demo (argo-outlook.vercel.app: click what pulses) or play a recording. This slide is the backup.
-“Here is Argo at work, inside the operator’s mail program.
-An email comes in from Anatolia Steel. Argo suggests a reply with a ship: Wilhelmsburg.
-The operator picks another ship, and says why: Anatolia Steel only takes ships of 15 years or younger. Wilhelmsburg is from 2008.
-Argo writes that down. Twenty days later the next Anatolia email comes in, and Argo picks a ship that is young enough, by itself.
-One email, one correction, one lesson. Now we go under the hood.”
-TO DO: the demo still plays the runs of 24 Nov and calls the memory “notebook”. Rebuild it after the new run and replace this screenshot. The older map demo is still at argo-harbor.vercel.app.
-Note for the rebuild (29 Nov): in the night run, the Anatolia age limit is on a card from the start, so no correction teaches it. One rule taught by a correction is Parana’s: no scrubber ships. Its first email (15 Oct, REQ-01609) is wrong, then 27 of 27 are right (~/argo-brain2/runs/fresh-r4-ext1-1/log.jsonl, results/fresh/REPORT.md).</aside>
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: Argo demo (mail preview), runs of 24 Nov 2026. Synthetic data</p>
+<p class="pg">14</p>
+<aside>PAUL, about 40 seconds, only if there is time or someone asks to see Argo at work. Jump to the live demo (argo-outlook.vercel.app: click what pulses) or play a recording. The link is also on the thank-you slide.
+"Here is Argo at work, inside the operator's mail program. An email comes in from Anatolia Steel. Argo suggests a reply with a ship: Wilhelmsburg. The operator picks another ship, and says why: Anatolia Steel only takes ships of 15 years or younger. Wilhelmsburg is from 2008. Argo writes that down. Twenty days later the next Anatolia email comes in, and Argo picks a ship that is young enough, by itself."
+SAY IF SHOWN: the demo still plays the runs of 24 Nov, from before the night run of 29 Nov. On its screen the memory is called "notebook". In the talk we call the same thing the notes on cards ("context").
+The demo carries no number from the results. All numbers in the talk come from the night run of 29 Nov (~/argo-brain2/results/fresh/).
+IF ASKED whether the demo is the same as the night run: no. In the night run the Anatolia age limit is on a card from the start, so no correction teaches it. A rule taught by a correction is Parana's: no scrubber ships. Its first email (15 Oct, REQ-01609) is wrong, then 27 of 27 are right (~/argo-brain2/runs/fresh-r4-ext1-1/log.jsonl; results/fresh/scores.json, before_after; one run, synthetic data).
+TO DO: rebuild the demo with the Parana example and replace this screenshot. The older map demo is still at argo-harbor.vercel.app.</aside>
 </section>

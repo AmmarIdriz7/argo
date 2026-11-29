@@ -15,24 +15,30 @@
   "order": [
     "cover",
     "about",
-    "demo",
     "hood",
-    "concepts",
-    "applied",
     "performance",
+    "watch",
     "learned",
     "thanks",
     "a-rules",
-    "a-training"
+    "a-training",
+    "a-perrule",
+    "a-forget",
+    "a-watch",
+    "a-limits",
+    "demo",
+    "concepts",
+    "applied",
+    "refs"
   ],
   "cover": "cover",
   "sections": {
     "main": {
-      "description": "The talk: cover, what Argo is about, Argo at work, under the hood, the continual learning system, course concepts at work, how it performs, what we learned, thank you.",
+      "description": "The talk: cover, the question, approach, evidence (notes against weights), why the weights lag, takeaway and limits, thank you.",
       "start": "cover"
     },
     "backup": {
-      "description": "Backup slides for questions: the five kinds of rules and how we train.",
+      "description": "Backup slides for questions: data, training, per rule, forgetting, the weekly watch, limits, demo, course concepts, references.",
       "start": "a-rules"
     }
   },

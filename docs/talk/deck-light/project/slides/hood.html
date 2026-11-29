@@ -1,5 +1,5 @@
 <section id="hood" data-transition="fade">
-<div class="head"><p class="kicker">3 Under the hood</p><h2 class="title">Every email is one decision,<br>and a loop learns from it.</h2></div>
+<div class="head"><p class="kicker">2 Approach</p><h2 class="title">Every email is one decision,<br>and a loop learns from it.</h2></div>
 
 <p class="edge" style="left:900px; top:256px; width:740px">no note: the calculator’s best ship goes to the operator</p>
 
@@ -11,8 +11,8 @@
 
 <div class="node" style="left:128px; top:620px; width:512px"><p class="k">WHAT THE MODEL SEES</p><p class="n">Note: Anatolia Steel only takes ships of 15 years or younger.</p><p class="n">Ship: Wilhelmsburg, 18 years: more than 15 years.</p><p class="n"><b>Is this ship allowed? No.</b></p></div>
 
-<div class="node ctx" style="left:712px; top:690px; width:320px; height:200px"><p class="k">CONTEXT · AT ONCE</p><p class="n">The correction becomes a note.</p></div>
-<div class="node mdl" style="left:1104px; top:690px; width:320px; height:200px"><p class="k">HABITS · WEEKLY</p><p class="n">LoRA training turns notes into habits. With replay.</p></div>
+<div class="node ctx" style="left:712px; top:690px; width:320px; height:200px"><p class="k">CONTEXT · AT ONCE</p><p class="n">Context memory: the correction becomes a note.</p></div>
+<div class="node mdl" style="left:1104px; top:690px; width:320px; height:200px"><p class="k">HABITS · WEEKLY</p><p class="n">Parameter memory: LoRA on the corrections. Old cases mixed in: replay.</p></div>
 
 <p class="edge" style="left:1040px; top:398px; width:60px">yes</p>
 <p class="edge" style="left:1436px; top:600px; width:200px; text-align:right">correction, with its reason</p>
@@ -29,15 +29,15 @@
 <x-connector x1="1264" y1="690" x2="1264" y2="530" head="end"></x-connector>
 <x-connector x1="1032" y1="790" x2="1104" y2="790" head="end"></x-connector>
 <img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
-<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer</p>
-<p class="pg">4</p>
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: own design, run of 29 Nov 2026. The example is synthetic</p>
+<p class="pg">3</p>
 <aside>AMMAR, about 60 seconds.
-“Under the hood there is one decision and one loop.
-The decision, left to right. An email comes in. A calculator ranks our ships by money. It is a tool: it does all the numbers, and the model never sees them.
-Then Argo looks into its context: is there a note about this customer, this port or this ship? If there is no note, the calculator’s best ship goes straight to the operator.
-If there is a note, the model reads it and answers one small question per ship: is this ship allowed, yes or no? At the bottom left is what it sees. The first ship that gets a yes is Argo’s suggestion.
-Now the loop. The operator accepts, or corrects with a reason. That correction becomes a note in the context at once. That is our fast memory.
-And once a week we train the model with LoRA, so that the notes become habits in its weights. Old cases are mixed in, which is replay. That is our slow memory.”
-IF ASKED how we trained: supervised LoRA fine-tuning of Qwen2.5 3B on yes/no cases, the base model stays frozen. Details on the backup slide.
-The model also answers a first question, “May we take this request at all?”, for closed ports and blocked customers. Left out of the picture to keep it simple.</aside>
+“Under the hood there is one decision and one loop. An email comes in. A calculator ranks our ships by money; the model never sees money. Argo looks for notes about this customer, this port or this ship. The model reads them and answers one small question per ship: is this ship allowed, yes or no? Bottom left is what it sees. The first ship with a yes is Argo’s suggestion. Then the loop. The operator accepts, or corrects with a reason. That lesson can go two ways, both from the course. Context memory: the correction becomes a note at once. Parameter memory: every week we train a small LoRA add-on on the corrections, and we mix in old cases. That is replay, against catastrophic forgetting. We play the same 8 weeks five times: frozen, notes only, weights only, weights without replay, and both.”
+The five runs (deck words): R1 frozen, R2 context (notes), R3 habits (weights with replay), R5 habits, no replay, R4 context + habits. Source: ~/argo/PLAN_CENTRAL.md section 3; ~/argo-brain2/results/fresh/REPORT.md.
+Numbers: none on this slide. Training settings: ~/argo/PLAN_CENTRAL.md section 8 and ~/argo-brain2/configs/fresh_look.yaml.
+IF ASKED how we trained: LoRA on Qwen2.5-3B-Instruct, 4-bit, with MLX on a laptop. The base model stays frozen. Each week: one pass, learning rate 2e-5, at most 600 new cases, and per new case 1 old case and 0.5 practice cases (that is the replay). Before the weeks, one practice training on made-up cases and old emails. Details on the backup slide.
+IF ASKED can the model see the money: no. The calculator keeps it. A code test checks that no money number reaches a prompt (tests/test_fresh_facts.py), and it passed before the night (1,112 tests, runs/fresh-night/preflight.txt).
+IF ASKED what if there is no note: then the model is not asked, and the calculator’s best ship goes to the operator (the grey line on top). In the weights-only runs the operator’s new corrections are not kept as notes. The old notes from before the weeks stay. A card with a new rule then carries only a “trained” mark: it is shown with its title, and the model answers from its weights (src/argo/fresh/cards.py, decision D0).
+IF ASKED who decides on which card a note goes: in this run, the note’s key (customer, port or ship). The run where the model picks the card did not run (results/fresh/REPORT.md, part 2).
+Left out of the picture to keep it simple: the model also answers a first question, “May we take this request at all?”, for closed ports and blocked customers.</aside>
 </section>

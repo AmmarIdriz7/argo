@@ -1,5 +1,5 @@
 <section id="about" data-transition="fade">
-<div class="head"><p class="kicker">1 What is Argo about?</p><h2 class="title">Argo helps ship operators pick the right ship,<br>and keeps learning on the job.</h2></div>
+<div class="head"><p class="kicker">1 The question</p><h2 class="title">Where should Argo keep what the operator teaches it:<br>in notes, or in its weights?</h2></div>
 <div class="cols">
 <div class="colbox">
 <div class="bar grey"><p class="bt">The job</p></div>
@@ -18,22 +18,23 @@
 </ul>
 </div>
 <div class="colbox">
-<div class="bar"><p class="bt">What we built</p></div>
+<div class="bar"><p class="bt">Our question</p></div>
 <ul class="b">
-<li>Argo, an AI agent that suggests the ship</li>
-<li>The operator accepts or corrects it</li>
-<li>Argo learns from every correction: a continual learning system</li>
+<li>Argo suggests a ship; the operator corrects it, with a reason</li>
+<li>The lesson goes into a note at once, or into the weights every week</li>
+<li><b>Which one stops the mistake, and keeps the old rules?</b></li>
 </ul>
 </div>
 </div>
-<div class="box"><div class="box-s"></div><p class="box-t">We test in a simulated shipping company, built from calls with people in the industry. <b>All emails are synthetic.</b></p></div>
+<div class="box"><div class="box-s"></div><p class="box-t">The calculator is right on 231 of 322 test emails. The other 91 need office rules. <b>All emails are synthetic.</b></p></div>
 <img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
-<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer</p>
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: own count, 8 test weeks, synthetic data</p>
 <p class="pg">2</p>
-<aside>PAUL, about 45 seconds.
-“Think of a shipping company that rents out its ships cargo by cargo. Requests come in by email all day, and for each one an operator has to decide: which of our ships takes it?
-A calculator can do the money. But a lot of the decision is in nobody’s file: this customer only takes young ships, that port is closed this month. And these things keep changing.
-So we built Argo, an AI agent that suggests the ship. The operator accepts or corrects it, and Argo learns from every correction. That is the course question: how does a system keep learning after it is deployed, and stay reliable?
-To test this we built a simulated shipping company, together with people from the industry. They showed us the email format, how a voyage is calculated, and what kinds of rules really exist. All emails are synthetic: about 1,400 past emails, then 8 test weeks in which the world changes.”
-CHECK (Paul): did an expert look at the generated emails? If yes, say “and they checked our data”. If not, say only “built with”.</aside>
+<aside>PAUL, about 50 seconds.
+“Think of a shipping company that rents out its ships, cargo by cargo. Requests come in by email all day, and an operator decides which ship takes each one. A calculator does the money. In our test weeks it is right on 231 of 322 emails. The other 91 need office rules: this customer takes no scrubber ships, that port is closed this month. And these rules change. So we built Argo, an AI agent that suggests the ship and learns when the operator corrects it. Our question: where should that lesson go? Into a note that Argo reads, or into its weights? All emails are synthetic, from a company we simulated with people from the industry.”
+Course link (say it if there is a second): this is continual learning from user corrections, after deployment. The world changes while Argo works, and it must learn the new rule without losing the old ones.
+Numbers: ~/argo-brain2/results/fresh/scores.json, "calculator", "stream": n 322, delta_n 91 (hard emails), safe_n 231 (calculator right), delta_right 0. Look world ext-1, 8 test weeks (1 Oct to 25 Nov 2026, simulated dates).
+IF ASKED is the data real: no, synthetic. Paul’s simulator, built from about ten real example emails and calls with people in the industry, then extended by us (world ext-1). No practitioner has checked the emails yet (~/argo-brain2/data/worlds/ext-1/manifest.json: practitioner_validated false). Say “built with”, not “validated”.
+IF ASKED what an office rule is: a rule the calculator does not know. Five kinds in the test weeks: a closed port (20 emails), a blocked customer (14), Parana’s “no scrubber ships” (28), an age limit (20), a ballast limit (9). Source: scores.json, calculator, stream.by_kind.
+IF ASKED why not just put the rules in the calculator: nobody wrote them down. They are in the operator’s head and they change. Argo has to pick them up from corrections.</aside>
 </section>

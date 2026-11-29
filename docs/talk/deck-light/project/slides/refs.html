@@ -1,0 +1,39 @@
+<section id="refs" data-transition="fade">
+<div class="head"><p class="kicker">Backup: references</p><h2 class="title">Prior work points the same way:<br>notes learn new rules fast, weights slowly.</h2></div>
+<div class="rf-cols">
+<div class="rf-col">
+<p class="rf-h">Continual learning</p>
+<div class="rf-it"><p class="rf-a"><b>McCloskey &amp; Cohen, 1989</b> · new training can wipe out old rules</p><p class="rf-c">Catastrophic interference in connectionist networks. Psychology of Learning and Motivation 24.</p></div>
+<div class="rf-it"><p class="rf-a"><b>McClelland, McNaughton &amp; O’Reilly, 1995</b> · fast and slow memory</p><p class="rf-c">Why there are complementary learning systems in the hippocampus and neocortex. Psychological Review 102(3).</p></div>
+<div class="rf-it"><p class="rf-a"><b>Rolnick et al., 2019</b> · replay of old cases (course reading)</p><p class="rf-c">Experience replay for continual learning. NeurIPS 2019.</p></div>
+<div class="rf-it"><p class="rf-a"><b>Hu et al., 2022</b> · the small add-on we train every week</p><p class="rf-c">LoRA: Low-rank adaptation of large language models. ICLR 2022.</p></div>
+</div>
+<div class="rf-col">
+<p class="rf-h">Notes or weights</p>
+<div class="rf-it"><p class="rf-a"><b>Ovadia et al., 2024</b> · retrieval beat fine-tuning on new facts</p><p class="rf-c">Fine-tuning or retrieval? Comparing knowledge injection in LLMs. EMNLP 2024.</p></div>
+<div class="rf-it"><p class="rf-a"><b>Gekhman et al., 2024</b> · fine-tuning learns new facts slowly</p><p class="rf-c">Does fine-tuning LLMs on new knowledge encourage hallucinations? EMNLP 2024.</p></div>
+<div class="rf-it"><p class="rf-a"><b>Geirhos et al., 2020</b> · shortcuts, like “Parana means no”</p><p class="rf-c">Shortcut learning in deep neural networks. Nature Machine Intelligence 2(11).</p></div>
+<p class="rf-h">Model, tools and data</p>
+<div class="rf-it tool"><p class="rf-a"><b>Qwen2.5-3B-Instruct, 4-bit</b> · the one model in every run</p></div>
+<div class="rf-it tool"><p class="rf-a"><b>MLX and mlx-lm</b> · run and train it on a 16 GB laptop</p></div>
+<div class="rf-it tool"><p class="rf-a"><b>Argo simulator (Paul Zeller)</b> · all data, synthetic</p></div>
+</div>
+</div>
+<img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Full citations: speaker notes and the report</p>
+<p class="pg">17</p>
+<aside>AMMAR, about 20 seconds, only if asked how this fits prior work.
+"Our result fits what earlier work found. Retrieval beat fine-tuning for new facts in Ovadia and colleagues, 2024. Fine-tuning learns new facts slowly in Gekhman and colleagues, 2024. And we use replay against forgetting, as in Rolnick and colleagues, 2019, a course reading."
+Every source was opened on 29 Nov and checked again by a second agent the same day (~/argo/RELATED_WORK.md, sections 1 to 9 and 12). Only sources from that file are on this slide.
+Full citations:
+McCloskey, M., & Cohen, N. J. (1989). Catastrophic interference in connectionist networks: The sequential learning problem. Psychology of Learning and Motivation, 24, 109-165. doi:10.1016/S0079-7421(08)60536-8
+McClelland, J. L., McNaughton, B. L., & O'Reilly, R. C. (1995). Why there are complementary learning systems in the hippocampus and neocortex. Psychological Review, 102(3), 419-457. doi:10.1037/0033-295X.102.3.419
+Rolnick, D., Ahuja, A., Schwarz, J., Lillicrap, T. P., & Wayne, G. (2019). Experience replay for continual learning. NeurIPS 2019. arXiv:1811.11682
+Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., & Chen, W. (2022). LoRA: Low-rank adaptation of large language models. ICLR 2022. arXiv:2106.09685
+Ovadia, O., Brief, M., Mishaeli, M., & Elisha, O. (2024). Fine-tuning or retrieval? Comparing knowledge injection in LLMs. EMNLP 2024, 237-250. doi:10.18653/v1/2024.emnlp-main.15
+Gekhman, Z., Yona, G., Aharoni, R., Eyal, M., Feder, A., Reichart, R., & Herzig, J. (2024). Does fine-tuning LLMs on new knowledge encourage hallucinations? EMNLP 2024, 7765-7784. doi:10.18653/v1/2024.emnlp-main.444
+Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R., Brendel, W., Bethge, M., & Wichmann, F. A. (2020). Shortcut learning in deep neural networks. Nature Machine Intelligence, 2(11), 665-673. doi:10.1038/s42256-020-00257-z
+Model: mlx-community/Qwen2.5-3B-Instruct-4bit (~/argo-brain2/configs/fresh_look.yaml). Tools: MLX and mlx-lm, LoRA rank 8 on the last 8 layers, batch size 1 (~/argo-brain2/configs/ext.yaml). Data: Paul Zeller's Argo simulator (argo-sim/), look world ext-1.
+IF ASKED what the "Parana means no" shortcut is: in R3 and R5 the weights also refused Parana's safe emails, 0 of 15 right at the end of the weekly exam grid (too few to trust) (~/argo-brain2/results/fresh/scores.json, grid.final). Our first training (28 Nov) took a shortcut too: it picked the calculator's top ship 99.4% of the time (~/argo/RELATED_WORK.md, section 9).
+IF ASKED about other work: our related-work draft also covers Kirkpatrick et al. 2017 (EWC), Biderman et al. 2024 (LoRA learns less and forgets less) and Snell et al. 2022 (context distillation) (~/argo/RELATED_WORK.md).</aside>
+</section>

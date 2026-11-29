@@ -1,0 +1,35 @@
+<section id="a-limits" data-transition="fade">
+<div class="head"><p class="kicker">Backup: limits and what did not run</p><h2 class="title">One simulated company, one run each, one small model:<br>a first result, not yet a general one.</h2></div>
+<div class="al-cols">
+<div class="colbox"><div class="bar grey"><p class="bt">What limits the result</p></div><div class="al-list">
+<div class="al-it"><p class="al-k">Synthetic data from one simulated company</p><p class="al-c">No practitioner has checked it yet. 15 emails are ready for a real operator.</p></div>
+<div class="al-it"><p class="al-k">One world, one run each</p><p class="al-c">No repeat yet. In the watching night, one repeat moved balanced accuracy by 4.5 to 7 points, and hard cases by much more.</p></div>
+<div class="al-it"><p class="al-k">One small model</p><p class="al-c">Qwen2.5-3B-Instruct, 4-bit, with MLX on a laptop.</p></div>
+<div class="al-it"><p class="al-k">The operator always gives a reason</p><p class="al-c">A real operator may only say “not this ship”.</p></div>
+<div class="al-it al-last"><p class="al-k">9 test emails are not counted</p><p class="al-c">2 about the EU carbon cost, 7 about one named ship: both rules are out.</p></div>
+</div></div>
+<div class="colbox"><div class="bar grey"><p class="bt">What did not run yet</p></div><div class="al-list">
+<div class="al-it"><p class="al-k">The check world and the sealed exam world</p><p class="al-c">Check world: the same company, new emails. Exam world: sealed, run once.</p></div>
+<div class="al-it"><p class="al-k">The model picks the card for a note</p><p class="al-c">In this run each note was filed by its key: the customer, the port or the house card.</p></div>
+<div class="al-it"><p class="al-k">Take the note away</p><p class="al-c">So we do not know what R4’s habits (the weights) hold without the notes.</p></div>
+<div class="al-it al-last"><p class="al-k">A wrong note in, then out</p><p class="al-c">So “a person can fix a note” is by design, not tested.</p></div>
+</div></div>
+</div>
+<div class="box"><div class="box-s"></div><p class="box-t"><b>Before 11 December:</b> the check world, the sealed exam world once, a closer look at the 91 hard emails, and the report.</p></div>
+<img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: own runs, 29 Nov 2026 (REPORT.md parts 2, 3, 8). Synthetic data</p>
+<p class="pg">13</p>
+<aside>ANTON, about 35 seconds. Backup slide: show it if asked “is one run enough?” or “what are the limits?”. PAUL answers on the data.
+“Here are our limits, plainly. All data is synthetic, from one simulated company, and no practitioner has checked it yet. Each run ran once, on one world. We used one small 3B model on a laptop, and our operator always gives a reason. Not run yet: the check world, the sealed exam world, the model picking the card, and taking a note away. Before 11 December we run the check world and the sealed exam world once, and write the report.”
+Numbers and sources:
+Synthetic, not checked: ~/argo-brain2/data/worlds/ext-1/manifest.json, “practitioner_validated”: false. Paul’s simulator was built from about ten real example emails and calls with people in the industry (REPORT_PARTS.md, still to confirm with Paul). 15 emails for a real operator: ~/argo/OPERATOR_CHECK.md, part 2 (12 where a rule changes the answer, 3 normal ones).
+One world, one run each: all five runs on look world ext-1, one run each (~/argo-brain2/results/fresh/REPORT.md part 2). No fresh run folder records a seed, so the slide says “one run each”, not “one seed”. The check world run fresh-r4-seed2-1 did not run (REPORT.md part 2).
+Model: mlx-community/Qwen2.5-3B-Instruct-4bit (~/argo-brain2/configs/fresh_look.yaml; runs/fresh-night/preflight.txt).
+Operator always gives a reason: decision 5 of 27 Nov (~/argo/PLAN_CENTRAL.md sections 10 and 11).
+9 uncounted emails: ~/argo-brain2/results/fresh/scores.json, stream.carbon_left_out = 2, stream.named_ship_left_out = 7; both rules out since 28 Nov. They get no feedback, and every run got all 9 wrong (recounted from runs/fresh-r*-ext1-1/config.json no_feedback and log.jsonl).
+Filed by key (house, customer and port cards only; runs/fresh-r4-ext1-1/filing.jsonl), model-picks-the-card (R4file) did not run: REPORT.md part 2. Take the note away (proof 5) and wrong note in and out (proof 6) did not run: REPORT.md part 3. Both were cut from this night (PLAN_CENTRAL.md section 9).
+Before 11 Dec: PLAN_CENTRAL.md section 7, “The check world, the sealed exam world once, the delta analysis (professor’s point F10), the report”. “A closer look at the 91 hard emails” is the delta analysis.
+IF ASKED whether one run is enough: no. In the watching night a repeat with another seed and a smaller pool differed by 4.5 to 7 points of balanced accuracy, and by tens of hard yes cases (33 against 91 of 150 refused at 400) (~/argo-brain2/results/watch/ANALYSIS.md part h). The main gap, 88 against 65 of 91, is larger, but it is one run each.
+IF ASKED why notes and weights together are not better: notes already reach 88 of 91, the most possible. Take the note away did not run, so we cannot say what the weights hold in R4.
+IF ASKED whether the data is real: Paul answers. No, synthetic, and labelled so on every slide.</aside>
+</section>

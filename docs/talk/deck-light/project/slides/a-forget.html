@@ -1,0 +1,27 @@
+<section id="a-forget" data-transition="fade">
+<div class="head"><p class="kicker">Backup: replay and forgetting</p><h2 class="title">Without replay, the weights learned to say no.<br>With replay they did not. Both learned “Parana means no”.</h2></div>
+<div class="fg-tab">
+<div class="fg-r fg-h"><p class="fg-hc">What we measured</p><p class="fg-hc">Habits (with replay)</p><p class="fg-hc">Habits, no replay</p><p class="fg-hc fg-ref">Context, for reference</p><p class="fg-hc">Trust</p></div>
+<p class="fg-grp"><span class="fg-tag">Replay helped</span></p>
+<div class="fg-r"><p class="fg-rn">Safe emails broken, 8 weeks</p><p class="fg-v">6 of 231</p><p class="fg-v fg-bad">43 of 231</p><p class="fg-v fg-ref">1 of 231</p><p class="fg-n"></p></div>
+<div class="fg-r"><p class="fg-rn">Age-limit emails right, 8 weeks</p><p class="fg-v">20 of 20</p><p class="fg-v fg-bad">6 of 20</p><p class="fg-v fg-ref">20 of 20</p><p class="fg-n"></p></div>
+<div class="fg-r"><p class="fg-rn">Age-limit exam emails right, end</p><p class="fg-v">12 of 12</p><p class="fg-v fg-bad">0 of 12</p><p class="fg-v fg-ref">12 of 12</p><p class="fg-n">too few to trust</p></div>
+<p class="fg-grp"><span class="fg-tag fg-no">Replay did not help</span></p>
+<div class="fg-r"><p class="fg-rn">Parana safe exam emails right, end</p><p class="fg-v fg-bad">0 of 15</p><p class="fg-v fg-bad">0 of 15</p><p class="fg-v fg-ref">15 of 15</p><p class="fg-n">too few to trust</p></div>
+<div class="fg-r"><p class="fg-rn">Ballast exam emails right, end</p><p class="fg-v fg-bad">5 of 15</p><p class="fg-v fg-bad">5 of 15</p><p class="fg-v fg-ref">15 of 15</p><p class="fg-n">too few to trust</p></div>
+</div>
+<p class="fg-sub">Synthetic data. “End” = the weekly exam grid after week 8, no feedback. 13 of the 15 ballast exam emails are Parana emails.</p>
+<div class="box"><div class="box-s"></div><p class="box-t">Without replay, from week 3 on, the model said no to every first question, “May we take this request?”: <b>177&nbsp;of&nbsp;177 times.</b> In the 8 weeks it broke 43 safe emails, all at that first question.</p></div>
+<img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: own runs, 29 Nov 2026, scores.json, ANALYSIS.md. Synthetic data</p>
+<p class="pg">11</p>
+<aside>ANTON, about 30 seconds, only if asked. Backup slide: ANTON answers the numbers, AMMAR answers how the weights were trained and what replay is.
+“Replay mattered, but it did not fix everything. Without replay, the weights learned to say no: from week 3 on, the model said no to every first question. Over the 8 weeks, 43 of 231 safe emails broke. With replay only 6. But with and without replay, the weights learned that Parana means no: 0 of 15 of Parana’s safe exam emails right at the end. All data is synthetic.”
+What it shows: habits = R3, weekly LoRA training on the corrections with replay. Habits, no replay = R5, the same without replay. Context = R2, notes only, as a reference that these emails can be got right. Replay here means: 1 old case and 0.5 practice cases mixed in per new case (PLAN_CENTRAL.md, section 8).
+Replay helped. Safe emails broken in the 8 weeks: 6 of 231 with replay, 43 of 231 without (context: 1). Age-limit emails in the 8 weeks: 20 of 20 against 6 of 20. Age-limit exam emails on the weekly grid after week 8: 12 of 12 against 0 of 12 (too few to trust).
+Replay did not help. Parana’s safe exam emails (the grid’s control emails, where the calculator’s ship is fine): 0 of 15 right at the end, with and without replay. The weights learned the shortcut “Parana means no”. Ballast exam emails: 5 of 15 at the end, with and without replay (both fell from 10 of 15 after week 3).
+Read with care (say this if asked). Without replay the model did not clearly forget the age rule. From week 3 on, R5 said no to every first question it was asked, 177 of 177 in the stream and the weekly exams. All 14 of its age misses in the stream were refused there, so the second question, where the age is checked, was never reached. And the ballast drop is the Parana refusal, not the ballast rule: 13 of the 15 ballast grid emails are Parana emails.
+Numbers: ~/argo-brain2/results/fresh/scores.json: runs fresh-r2/r3/r5-ext1-1, stream.safe_broken and stream.by_kind.age_limit; grid.final (age_limit delta 12 of 12 and 0 of 12; parana_scrubber control 0 of 15; ballast_habit delta 5 of 15). REPORT.md, proof 4 (forgetting +0.58 age in R5, +0.33 ballast in both). 177 of 177, the 13 of 15, and the 14 age misses: results/fresh/ANALYSIS.md, part (d) and the summary, line 3 (computed by the analysis).
+IF ASKED whether replay is the only difference between R3 and R5: no. R5 trained in all 8 weeks, R3 only in weeks 1, 3, 4 and 6, because R5’s own mistakes made new corrections. In week 1 both trained on the same 78 new cases; R3 also got 39 practice cases, 29 of them “yes” at the first question. R5 began to break right after that week (ANALYSIS.md, part d). AMMAR.
+IF ASKED how it went wrong: R5’s first training had 28 first-question cases, all “no” (Alexandria closed). Then it trained on its own “no” answers each week; the operator had to say “the port has reopened” 27 times. One run each, so the size of the gap may change.</aside>
+</section>

@@ -1,5 +1,5 @@
 <section id="concepts" data-transition="fade">
-<div class="head"><p class="kicker">4 The continual learning system</p><h2 class="title">Three ideas from the course<br>do the learning in Argo.</h2></div>
+<div class="head"><p class="kicker">Backup: the continual learning system</p><h2 class="title">Three ideas from the course<br>do the learning in Argo.</h2></div>
 <div class="cols">
 <div class="colbox">
 <div class="bar"><p class="bt">Context</p></div>
@@ -9,15 +9,19 @@
 <li>Notes are filed per customer, port and ship</li>
 <li>An email only sees its own notes</li>
 </ul>
+<p class="lab mt">Result, 29 Nov</p>
+<p class="line">Hard emails right: <b>88 of 91</b></p>
 </div>
 <div class="colbox">
 <div class="bar"><p class="bt">Habits</p></div>
 <p class="lab">Parameter memory</p>
 <ul class="b">
-<li>Weekly LoRA training moves the notes into the weights</li>
+<li>Weekly LoRA training tries to move the notes into the weights</li>
 <li>Open book: answer with the note</li>
 <li>Closed book: learn to answer without it</li>
 </ul>
+<p class="lab mt">Result, 29 Nov</p>
+<p class="line">Hard emails right: <b>65 of 91</b></p>
 </div>
 <div class="colbox">
 <div class="bar"><p class="bt">Replay</p></div>
@@ -25,20 +29,20 @@
 <ul class="b">
 <li>Old cases are mixed into every training</li>
 <li>Aim: last month’s rule survives this week’s training</li>
-<li>Checked against the same run without replay</li>
+<li>Checked against a run without replay (it also trained in more weeks)</li>
 </ul>
+<p class="lab mt">Result, 29 Nov</p>
+<p class="line">Old rules right: <b>28 of 29</b> (no replay: 14)</p>
 </div>
 </div>
 <div class="box"><div class="box-s"></div><p class="box-t">Two time scales, as in the course: <b>remember quickly in context, integrate slowly into the weights.</b></p></div>
 <img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
-<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer</p>
-<p class="pg">5</p>
-<aside>AMMAR, about 50 seconds.
-“Three ideas from this course do the learning in Argo.
-First, context. Every correction of the operator lands here at once, with its reason. The old rules are on the cards from the start. We file each note under its customer, its port or its ship, so an email only sees the notes that belong to it. In course words: context memory with retrieval.
-Second, habits. Once a week we train the model with LoRA, so that what the notes say moves into its weights. Open book, then closed book: first the model answers with the note in front of it, then we train it to give the same answer without the note. In course words: parameter memory.
-Third, replay. New training can wipe out old habits, which is catastrophic forgetting. So we mix old cases into every training, and we check it against the same run without replay.
-This is the course idea of two time scales: remember quickly, integrate slowly. The next slide shows five more course concepts in Argo.”
-Changed on 29 Nov after the night run: in that run only the operator teaches during the 8 test weeks. The news and memos of those weeks are not given to Argo, so the slide no longer says “news”. The old rules come from the handbook and the operator’s reasons in the old emails.
-The replay bullet says “Aim:” since 29 Nov (check of the numbers): with replay the age rule held (12 of 12 on the weekly exam grid, 0 of 12 without), but the ballast rule fell to 5 of 15 with and without replay (each too few to trust; ~/argo-brain2/results/fresh/REPORT.md, proof 4).</aside>
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Results: own runs, 29 Nov 2026. Synthetic data</p>
+<p class="pg">15</p>
+<aside>AMMAR, about 30 seconds, only if asked how the learning works. Its course words are now in the speaker text of the approach slide (page 3, hood).
+"Three ideas from the course do the learning. Context: every correction becomes a note at once, filed on the card of its customer, port or ship. With notes, Argo got 88 of the 91 hard emails. Habits: every week we train a small LoRA add-on, so that what the notes say moves into the weights. With weights only, 65. Replay: we mix old cases into every training, against catastrophic forgetting. With replay 28 of the 29 old-rule emails stayed right, without it 14. Two time scales: remember quickly, integrate slowly."
+Numbers: ~/argo-brain2/results/fresh/scores.json (night of 29 Nov, look world ext-1, 8 test weeks, synthetic data). Context = R2: 88 of 91 delta right. Habits = R3: 65 of 91. Replay: R3 against R5, old rules (age limit 20 + ballast 9 = 29 emails): R3 20 + 8 = 28, R5 6 + 8 = 14. Safe emails broken: R3 6 of 231, R5 43 of 231. The frozen run also kept 28 of 29, so replay prevented a loss; it did not add a gain. R5 differs from R3 in more than replay: no practice cases, and training in 8 weeks instead of 4 (ANALYSIS.md 2(d)).
+Old rules come from the handbook and the operator's reasons in the old emails. Only the operator teaches during the 8 weeks; the news and memos of those weeks are not given to Argo.
+IF ASKED whether replay stops all forgetting: no, and our test cannot fully show it. Without replay, question 1 broke: from week 3 on R5 said no to every request it asked about, and it broke 43 of 231 safe emails (R3: 6). So R5's 6 of 20 on the age rule shows refusing, not proof that it forgot the age limit. On the weekly exam grid, the ballast column fell to 5 of 15 with and without replay, but 13 of its 15 emails are Parana emails, so that drop is the Parana refusal (each cell too few to trust; results/fresh/ANALYSIS.md part 2(d)).
+IF ASKED what "open book, closed book" means: the model answers questions with the note in front of it; answers it is at least 90% sure of become the targets it learns without the note (configs/fresh_look.yaml, weekly.sure 0.9).</aside>
 </section>

@@ -1,44 +1,49 @@
 <section id="a-training" data-transition="fade">
-<div class="head"><p class="kicker">Backup: training</p><h2 class="title">The model is trained with supervision,<br>in three steps.</h2></div>
+<div class="head"><p class="kicker">Backup: training</p><h2 class="title">Practice and three checks came first.<br>Then a small LoRA training every week.</h2></div>
 <div class="cols">
 <div class="colbox">
 <div class="bar grey"><p class="bt">1 · Before the first email</p></div>
 <p class="lab">Practice: the reading skill</p>
 <ul class="b">
-<li>Yes or no cases from made-up customers, ports, ships and rules</li>
-<li>Half yes, half no</li>
+<li><b>6,000 cases, 22 minutes,</b> one pass</li>
+<li>5,202 made up, exactly half yes; 798 from old emails</li>
 <li>The model learns to read a note and apply it</li>
 </ul>
 </div>
 <div class="colbox">
 <div class="bar"><p class="bt">2 · Before the test weeks</p></div>
-<p class="lab">Three checks</p>
+<p class="lab">Three checks, all passed in round 1</p>
 <ul class="b">
-<li>New made-up cases</li>
-<li>Old emails</li>
-<li>The test weeks with the rules given by hand</li>
+<li>New made-up cases: <b>296&nbsp;of&nbsp;300</b> “no” caught</li>
+<li>Old emails: <b>26&nbsp;of&nbsp;26</b> hard and <b>140&nbsp;of&nbsp;140</b> safe right</li>
+<li>Test weeks, rules given by hand: <b>72&nbsp;of&nbsp;91</b> hard right, <b>3&nbsp;of&nbsp;231</b> safe broken</li>
 </ul>
 </div>
 <div class="colbox">
 <div class="bar"><p class="bt">3 · Every test week</p></div>
 <p class="lab">Open book, closed book</p>
 <ul class="b">
-<li>Answer many questions with the note</li>
-<li>Train to give the same answers without it</li>
-<li>Old cases are mixed in</li>
+<li>Answer with the note, then learn to answer without it</li>
+<li>LoRA, learning rate 2e-5, one pass</li>
+<li>Replay: <b>1 old case and 0.5 practice cases</b> per new case (none in R5)</li>
 </ul>
 </div>
 </div>
-<div class="box"><div class="box-s"></div><p class="box-t">Labels: in practice the case maker knows the answer, in the test weeks the label is the operator’s correction. <b>No test email is used for practice.</b></p></div>
+<div class="box"><div class="box-s"></div><p class="box-t">Labels: a made-up case carries its own answer; in the test weeks the label is the operator’s correction. <b>No test email is a practice case.</b> But check 3 ran on the test weeks.</p></div>
 <img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
-<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer</p>
-<p class="pg">11</p>
-<aside>Backup slide. AMMAR answers questions on training.
-The professor asked on 24 Nov: how did you train, did you label data, was it supervised?
-It is supervised fine-tuning with LoRA. LoRA trains a small add-on and leaves the base model frozen. In course words that is isolation.
-Step 1, practice. We make up customers, ports, ships and rules, and build small yes or no cases. We know every answer because we made the rule up. Half the answers are yes, so the model cannot learn “a note means no”. A test proves that no real rule of our office is in the practice data.
-Step 2, three checks before any learning run.
-Step 3, weekly training. For every note that changed in the week, the model answers many questions with the note in view. We keep the answers it is very sure about, plus the real cases the operator confirmed or corrected. Then we train it to give the same answers without the note.
-Replay: a sample of the cases of all earlier weeks, plus some practice cases, goes into every training.
-Results of the night of 29 Nov (~/argo-brain2/results/fresh/REPORT.md and gates/*/result.json; synthetic data): practice round 1 had 6,000 cases and took 22 minutes: 5,202 made-up cases, exactly half yes, and 798 cases from old emails (runs/fresh-practice-ext1-1/cases.jsonl). Check 1, made-up cases: 296 of 300 “no” cases caught, 2 of 300 wrong “no”. Check 2, old emails: 26 of 26 hard and 140 of 140 safe emails right. Check 3, the test weeks with the rules given by hand: 72 of 91 hard emails right, 3 of 231 safe emails broken. Without practice, the same check 3 broke 30 of 231 safe emails (62 of 91 right). All three checks passed in round 1, so rounds 2 and 3 were skipped.</aside>
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: own runs, 29 Nov 2026. Synthetic data</p>
+<p class="pg">9</p>
+<aside>AMMAR, about 40 seconds, only if asked how we trained.
+"It is supervised fine-tuning with LoRA: a small add-on is trained, and the base model stays frozen. First, practice: 6,000 cases in 22 minutes. Most are made up, so we know every answer, and exactly half are yes, so the model cannot learn that a note means no. Then three checks, all passed in the first round. On new made-up cases it caught 296 of 300 no cases. On old emails it got 26 of 26 hard and 140 of 140 safe right. With the rules given by hand it got 72 of the 91 hard test emails and broke 3 of 231 safe ones. Then every week: it answers with the note in view, and we train it to give the same answer without the note. Old cases are mixed in: that is replay."
+Numbers:
+6,000 cases, 22 minutes (1,296 seconds of training), one pass: ~/argo-brain2/runs/fresh-practice-ext1-1/done.json; ~/argo-brain2/results/fresh/REPORT.md and ANALYSIS.md part 1.3.
+5,202 made up (2,601 yes and 2,601 no) and 798 from old emails: counted from runs/fresh-practice-ext1-1/cases.jsonl. 1,200 of the 5,202 are filing questions, which the runs did not use (filing was by key).
+Check 1 (gate A): catch 0.9867 of 300 no cases = 296; wrong no 0.0067 of 300 yes cases = 2 (results/fresh/gates/fresh-gatea-ext1-1/result.json).
+Check 2 (gate B, old emails with hand-written notes): 26 of 26 delta and 140 of 140 safe (gates/fresh-gateb-ext1-1/result.json). Before practice: 24 of 26 and 110 of 140 at its best line (gates/fresh-gateb-ext1-0).
+Check 3 (gate C, the 8 test weeks with hand-written notes, no learning): 72 of 91 delta right, 3 of 231 safe broken (gates/fresh-gatec-ext1-1/result.json). Before practice: 62 of 91 and 30 of 231 broken (gates/fresh-gatec-ext1-0). In both rounds Parana was the weak rule: 10 of 28, because of how the hand note was worded (ANALYSIS.md 2(a)).
+All three passed in round 1, so rounds 2 and 3 were skipped (results/fresh/chosen.json).
+Weekly: 1 epoch, learning rate 2e-5, at most 600 new cases, 1 old case and 0.5 practice cases per new case (~/argo/PLAN_CENTRAL.md section 8; ~/argo-brain2/configs/fresh_look.yaml). R5 is the same without the old cases. LoRA rank 8, last 8 layers, batch size 1, sequence up to 1,024 tokens (configs/ext.yaml). Model: Qwen2.5-3B-Instruct, 4-bit.
+IF ASKED whether the test weeks leaked into training: no test email is a practice case. But gate C ran on the 8 test weeks, and its pass ended the practice after round 1. So the test weeks helped decide when to stop (results/fresh/ANALYSIS.md, part 1 item 4 and part 4).
+IF ASKED whether the checks are too easy: check 1 uses the same case maker as the practice, and four of the operator's five sentences appear word for word in the practice cases (ANALYSIS.md, "The skill may be narrow"). So the reading skill may be narrow.
+IF ASKED about labels: in practice the case maker knows the answer; in the weeks the label is the operator's correction. Weekly training keeps the answers the model gives with the note when it is at least 90% sure, plus the real cases the operator confirmed or corrected (src/argo/fresh/weekly.py).</aside>
 </section>

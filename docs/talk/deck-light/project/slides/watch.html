@@ -1,0 +1,33 @@
+<section id="watch" data-transition="fade">
+<div class="head"><p class="kicker">4 Evidence: why the weights lag</p><h2 class="title">Without a reason, the weights need thousands of cases,<br>and learn only the values they saw.</h2></div>
+<div class="perf">
+<div class="colbox"><p class="chart-h">Right on 600 test cases, half yes (50% = always one answer)</p><div class="rows w-rows">
+<div class="w-chance"></div>
+<div class="row"><p class="rn">0 cases</p><div class="track"><div class="hb doc" style="width:200px"></div><p class="rv">50.0%</p></div></div>
+<div class="row"><p class="rn">200 cases</p><div class="track"><div class="hb doc" style="width:217px"></div><p class="rv">54.2%</p></div></div>
+<div class="row"><p class="rn">800 cases</p><div class="track"><div class="hb doc" style="width:279px"></div><p class="rv">69.8%</p></div></div>
+<div class="row"><p class="rn">1,600 cases</p><div class="track"><div class="hb doc" style="width:305px"></div><p class="rv">76.2%</p></div></div>
+<div class="row"><p class="rn key">3,200 cases</p><div class="track"><div class="hb doc" style="width:392px"></div><p class="rv">98.0%</p></div></div>
+<div class="row last"><p class="rn">5,886 cases</p><div class="track"><div class="hb doc" style="width:396px"></div><p class="rv">99.0%</p></div></div>
+</div><p class="w-note">Synthetic data. Bold: first point that passes our bar. A new rule comes 14 to 28 times in our 8 weeks. Dashed line: 50%.</p></div>
+<div class="kpis w-kpis">
+<div class="kpi"><p class="kl">Only the values it saw</p><p class="kn">0 of 20</p><p class="kc">20-year-old ships refused for Anatolia (rule: 15 years or younger). In training, age refusals were only at 16 and 17. 0&nbsp;of&nbsp;20 in all six runs, even the run told the rule.</p></div>
+<div class="kpi"><p class="kl">A changed rule, 20 new cases</p><p class="kn">43 and 35 of 50</p><p class="kc">Parana scrubber ships refused (right), and allowed Parana ships refused (wrong)</p></div>
+</div>
+</div>
+<img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: own runs, night of 28 to 29 Nov. Synthetic data. Bars to scale</p>
+<p class="pg">5</p>
+<aside>AMMAR, about 55 seconds.
+"Why do the weights lag? A second test. No rule in the prompt: the model only watches the operator's past choices, in 40 new simulated histories. It does learn the old rules, but slowly. After 200 cases it is at 54 percent, where 50 percent means always giving the same answer. It first passes our bar somewhere between 1,600 and 3,200 cases. A new rule comes up only 14 to 28 times in our 8 weeks. And it learns the values it saw. In training, ships were refused for their age only at 16 and 17. A 20-year-old ship was refused 0 of 20 times, in all six runs. With 20 new Parana cases, it refused 43 of 50 scrubber ships, but also 35 of 50 allowed ones. It did not learn the rule. It learned to say no."
+Numbers: ~/argo-brain2/results/watch/summary.json (run W, main test, n = 600, 300 yes and 300 no, balanced accuracy: 0.5, 0.5417, 0.6984, 0.7616, 0.98, 0.99 at 0, 200, 800, 1,600, 3,200 and 5,886 cases). Bars: 4 px per percent (99.0% = 396 px); the dashed line sits at 50% = 200 px. Run W: 40 training histories, 5,886 cases, half yes, the other half split evenly over three reasons (distance, age, closed); test: 600 cases of 10 other histories (ANALYSIS.md, part 1).
+"Our bar" = the plan's four main-test bars (balanced at least 85%, each reason caught at least 80%, at most 10% of hard yes refused, reason right at least 80%). W passed first at 3,200, failed at 1,600; no checkpoint in between (ANALYSIS.md, part a).
+14 to 28: new rules in the 8 test weeks of the main night, blocked customer 14, closed port 20, Parana 28 emails (~/argo-brain2/results/fresh/scores.json, stream.by_kind).
+0 of 20: probe.json, Anatolia Steel, age 20, 0 "no" of 20 in all six probed runs (W, T, W-big, W-rep, W-names, W-fast). No training ship is older than 17 (ANALYSIS.md, part b). Also 0 of 20 at age 22 in five runs (W-fast 3 of 20) (part i). n = 20: too few to trust alone, but the same in six runs. One of the six runs, T, had the rule '15 years or younger' written in its prompt, and it still refused 0 of 20 (ANALYSIS.md, section 5).
+43 and 35 of 50: run F, k = 20, recounted from runs/watch-night/F/eval/k20/f_test.answers.jsonl with cases/f_test.jsonl ("no" = P(yes) below 0.5). It also refused 37 of 50 scrubber ships of other customers (wrong). At k = 40 it refused 0 of 50 Parana scrubber ships (ANALYSIS.md, part j). One run per k, one learning rate, one pass. At k = 10 it refused 18 and 3 of 50. k = 20 is where the tilt to no went furthest (ANALYSIS.md, part j).
+IF ASKED whether writing the rule in the prompt helps: run T reached 85.7% after 800 cases, W 69.8% (n = 600, summary.json). One run each, and in another case order. On the full bar, both first passed at 3,200 (ANALYSIS.md, part c). At 3,200: 98.5% against 98.0%.
+IF ASKED about more data (W-big): 4 times the data, 22,452 cases. It passed the bars between 3,200 and 6,400 cases. It still refused 0 of 20 at age 20: more histories bring the same 12 ships, the oldest 17. It was the only run that learned the real closure window, but it also trained four times longer, so we cannot say whether the data or the steps did it (ANALYSIS.md, parts a and g).
+IF ASKED whether one run is enough (W-rep): W again with another seed differed by 6.5 and 7.0 points at 400 and 1,600 cases, and had not passed the bar at 3,200. Small gaps between runs are not findings (ANALYSIS.md, part h).
+IF ASKED why 0 cases is 50%: the untrained model said no to all 600 cases, so it gets all "no" right and all "yes" wrong.
+IF ASKED how much past mail a desk would need: our ESTIMATE on synthetic data, not a measurement. About 270 to 1,070 cases per kind of refusal, roughly 2 to 8 years of one desk's mail. Our training mix was half "no"; real mail is about a quarter "no", which we did not test (ANALYSIS.md, section 3).</aside>
+</section>
