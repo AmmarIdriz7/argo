@@ -52,7 +52,7 @@
 
 </div>
 <img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
-<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer</p>
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | The cards are illustrations, not results. Dates: the simulated world</p>
 <p class="pg">6</p>
 <aside>AMMAR, about 25 seconds. One short sentence per picture, left to right. Do not read the slide.
 “Five more ideas from the course are built into Argo.
@@ -62,6 +62,11 @@ The calculator keeps the money. The model only reads plain facts.
 We train a small add-on. The base model stays frozen.
 And every note is plain text that a person can read and fix.”
 
-IF ASKED how we check each one: right answers just after each change; one rule before and after its first correction; a test that no money number reaches the model; the add-on taken out; a wrong note put in and taken out again. These checks belong to the run; until it is in, they are planned.
-The dates are the changes in our simulated world. The wrong note on the last card is an illustration.</aside>
+IF ASKED how we checked each one (night of 29 Nov, synthetic data, ~/argo-brain2/results/fresh/REPORT.md):
+Distribution shift: the weekly curve of the full system. Each week has 6 to 23 hard emails; 7 of the 8 weeks have fewer than 20, too few to trust alone. Over all 8 weeks it gets 88 of 91.
+Learning from feedback: the first email of each new rule is wrong, then 59 of 59 are right.
+External tool: a code test checks that no money number reaches a prompt (tests/test_fresh_facts.py). It passed with the whole test suite before the night (1,112 tests, runs/fresh-night/preflight.txt).
+Isolation: the base model stays frozen. With the learning taken out (the frozen run) Argo is back at day 0: 28 of 91.
+Inspect and edit: by design only. The test with a wrong note was cut and did not run.
+The dates are the changes in our simulated world. The card pictures are illustrations (the footer says so): in the night run, the rules learned from corrections are the closed port, the blocked customer and Parana’s (no scrubber ships), not Anatolia’s age limit, which is on a card from the start. The wrong note on the last card is an illustration too: that test did not run.</aside>
 </section>

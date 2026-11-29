@@ -8,7 +8,8 @@ Talk: Tue 1 Dec 2026. 5 minutes + 1 minute of questions. Presenters: Ammar, Paul
 |---|---|
 | **The slides (work on these)** | https://claude.ai/artifact/KdyUh2hf8VuR8VzMMLm2CD (light version, Berkeley colors) |
 | Older dark version (same story, one slide less) | https://claude.ai/artifact/EkDipk2FRsGscLCeAhWn4p |
-| The story, slide by slide, with who says what | [`storyline.md`](storyline.md) |
+| The story, slide by slide, with who says what | [`storyline.md`](storyline.md) (the order of 28 Nov) |
+| **New: a proposal for 5 main slides in 5:00** (29 Nov, after the night run) | [`storyline-29nov.md`](storyline-29nov.md) |
 | Source files of the slides | [`deck-light/project/`](deck-light/project/) (one HTML file per slide, speaker text at the end of each file) |
 | The plan for the system and the night run | branch `fresh/model-first`: [`docs/plans/fresh-start-27nov.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/docs/plans/fresh-start-27nov.md) and [`docs/plans/fresh-build-design.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/docs/plans/fresh-build-design.md) |
 | Status and questions for the team | https://github.com/AmmarIdriz7/argo/issues/1 |
@@ -24,16 +25,20 @@ The slide links only open for you after Ammar has shared the deck with you in Cl
 - **Change the text of a slide:** edit the file in `deck-light/project/slides/` on the branch
   `talk/final-presentation`, push, and tell Ammar. He publishes the new version. Your speaker text is inside
   `<aside>` at the end of each slide file.
-- **Do not put results in yet.** Every result on the slides is the placeholder **X** until the night run is in.
+- **The results are in (29 Nov).** Every number on the slides comes from a file of the night runs, named in the
+  speaker text (`~/argo-brain2/results/fresh/` and `results/watch/`, branch `fresh/model-first`). Do not change a
+  number without its file.
 
 ## Open points
 
 1. **Paul:** did the industry experts check the generated emails, or did they only explain how the work is done?
    The slides now say "built from calls with people in the industry". We say "validated" only if you confirm it.
-2. **Everyone:** the talk text adds up to about 5:50. The limit is 5:00. We have to cut about 50 seconds.
-3. **Everyone:** the rubric asks for 4 to 5 main slides. We have 7 plus cover and thank-you.
+2. **Everyone:** the talk text adds up to 1,013 spoken words, about 6:45 at 150 words per minute (counted on
+   29 Nov). The limit is 5:00. [`storyline-29nov.md`](storyline-29nov.md) proposes 651 words, about 4:45 with pauses.
+3. **Everyone:** the rubric asks for 4 to 5 main slides. We have 7 plus cover and thank-you. The proposal has 5.
 4. Sign up for the talk by Mon 30 Nov, noon. Share the slides (PDF or Google Slides) by 8:00 am on the day.
-5. After the night run: replace every X, draw the bars to scale, rebuild the demo so it says "context".
+5. Done on 29 Nov: every X replaced with the real numbers, bars to scale, each chart labelled "synthetic data".
+   Still open: the demo plays the runs of 24 Nov and says "notebook".
 
 ## Why we start fresh (short)
 
@@ -55,5 +60,6 @@ learned nothing about the 98 emails where the calculator is wrong, and those are
 training data and the old results cannot be reused or compared. The old branch `d/overnight-3b` stays untouched
 as the record.
 
-**State of this.** These fixes are in the plan and the build design. Nothing of it is built or measured yet. The
-build and the first run are planned for the night of 28 Nov.
+**State of this (29 Nov).** Built, and run with the real model in the night of 28 to 29 Nov. Results:
+`~/argo-brain2/results/fresh/REPORT.md` (branch `fresh/model-first`); the talk proposal on top of them:
+[`storyline-29nov.md`](storyline-29nov.md).

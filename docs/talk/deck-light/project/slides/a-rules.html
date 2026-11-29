@@ -1,26 +1,26 @@
 <section id="a-rules" data-transition="fade">
-<div class="head"><p class="kicker">Backup: the data</p><h2 class="title">The 98 hard emails come from six kinds of rules,<br>and none of them is about money.</h2></div>
+<div class="head"><p class="kicker">Backup: the data</p><h2 class="title">The 91 hard emails come from five kinds of rules,<br>and none of them is about money.</h2></div>
 <div class="rows">
 <div class="row wide"><p class="rn">No scrubber ships for one customer</p><div class="track"><div class="hb opr" style="width:700px"></div><p class="rv">28</p></div></div>
-<div class="row wide"><p class="rn">A port is closed</p><div class="track"><div class="hb doc" style="width:500px"></div><p class="rv">20</p><p class="src">the news</p></div></div>
+<div class="row wide"><p class="rn">A port is closed</p><div class="track"><div class="hb opr" style="width:500px"></div><p class="rv">20</p></div></div>
+<div class="row wide"><p class="rn">A blocked customer</p><div class="track"><div class="hb opr" style="width:350px"></div><p class="rv">14</p></div></div>
 <div class="row wide"><p class="rn">A customer’s age limit for ships</p><div class="track"><div class="hb doc" style="width:500px"></div><p class="rv">20</p><p class="src">the handbook</p></div></div>
-<div class="row wide"><p class="rn">A blocked customer</p><div class="track"><div class="hb doc" style="width:350px"></div><p class="rv">14</p><p class="src">a memo</p></div></div>
-<div class="row wide"><p class="rn">The ship is too far away</p><div class="track"><div class="hb opr" style="width:225px"></div><p class="rv">9</p></div></div>
-<div class="row wide last"><p class="rn">One customer refuses one ship</p><div class="track"><div class="hb opr" style="width:175px"></div><p class="rv">7</p></div></div>
+<div class="row wide last"><p class="rn">The ship is too far away</p><div class="track"><div class="hb doc" style="width:225px"></div><p class="rv">9</p><p class="src">the old emails</p></div></div>
 </div>
 <div class="legend">
-<div class="lg"><div class="sw doc"></div><p class="lt">Written down: 54 emails</p></div>
-<div class="lg"><div class="sw opr"></div><p class="lt">Only in the operator’s head, learned from a correction: 44 emails</p></div>
+<div class="lg"><div class="sw opr"></div><p class="lt">New in the test weeks, taught only by the operator’s corrections: 62 emails</p></div>
+<div class="lg"><div class="sw doc"></div><p class="lt">Old rules, on a card from the start: 29 emails</p></div>
 </div>
-<div class="box"><div class="box-s"></div><p class="box-t">The calculator is right on 231 of the 329 test emails. <b>These 98 are where Argo has to learn.</b></p></div>
+<div class="box"><div class="box-s"></div><p class="box-t">The calculator is right on 231 of the 322 counted test emails. <b>These 91 are where Argo has to learn.</b></p></div>
 <img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
-<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: simulated data, 8 test weeks, own count</p>
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: synthetic data (Argo simulator), 8 test weeks, own count</p>
 <p class="pg">10</p>
 <aside>Backup slide. PAUL answers questions on the data.
 The professor asked us to explain what is in the emails the calculator gets wrong, and why they are hard.
-The 98 emails come from six kinds of rules. None is about money, so a calculator cannot find them.
-Blue bars, 54 emails: the rule is written down, in the news, the handbook, or a memo. Argo has to find the right sentence and apply it.
-Gold bars, 44 emails: the rule exists only in the operator’s head. Argo can only learn it from a correction, so the first email of each such rule is the “before” in before and after.
-Two more test emails are not counted, because they depend on a cost number that is not in the public data.
+The 91 emails come from five kinds of rules. None is about money, so a calculator cannot find them.
+Gold bars, 62 emails: three rules that are new in the 8 test weeks. In our main run only the operator teaches during these weeks. The simulated world also has news and memos in these weeks, but Argo does not get them. So Argo can only learn these rules from a correction, and the first email of each new rule is the “before” in before and after.
+Blue bars, 29 emails: two old rules. They are on a card from the start: the age limit from the handbook, the ballast limit from the operator’s reasons in the old emails.
+9 more test emails are not counted: 2 where the EU carbon cost decides (that number is not in the public data), and 7 where one customer refuses one named ship. Both rules are out since 28 Nov.
+Numbers: ~/argo-brain2/results/fresh/scores.json (calculator, stream: 322 counted, 91 delta, 231 safe; 2 carbon and 7 named-ship emails left out).
 How the data was made: Paul’s simulator, built from about ten real example emails and calls with people from the industry. All of it is synthetic.</aside>
 </section>

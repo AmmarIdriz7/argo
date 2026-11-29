@@ -5,7 +5,7 @@
 <div class="bar"><p class="bt">Context</p></div>
 <p class="lab">Context memory</p>
 <ul class="b">
-<li>Every change of the world lands here at once: news, handbook, corrections</li>
+<li>Every correction lands here at once, with its reason</li>
 <li>Notes are filed per customer, port and ship</li>
 <li>An email only sees its own notes</li>
 </ul>
@@ -24,7 +24,7 @@
 <p class="lab">Against forgetting</p>
 <ul class="b">
 <li>Old cases are mixed into every training</li>
-<li>Last month’s rule survives this week’s training</li>
+<li>Aim: last month’s rule survives this week’s training</li>
 <li>Checked against the same run without replay</li>
 </ul>
 </div>
@@ -35,8 +35,10 @@
 <p class="pg">5</p>
 <aside>AMMAR, about 50 seconds.
 “Three ideas from this course do the learning in Argo.
-First, context. Every change of the world lands here at once: a news item that a port is closed, the handbook, and above all the operator’s corrections. We file each note under its customer, its port or its ship, so an email only sees the notes that belong to it. In course words: context memory with retrieval.
+First, context. Every correction of the operator lands here at once, with its reason. The old rules are on the cards from the start. We file each note under its customer, its port or its ship, so an email only sees the notes that belong to it. In course words: context memory with retrieval.
 Second, habits. Once a week we train the model with LoRA, so that what the notes say moves into its weights. Open book, then closed book: first the model answers with the note in front of it, then we train it to give the same answer without the note. In course words: parameter memory.
 Third, replay. New training can wipe out old habits, which is catastrophic forgetting. So we mix old cases into every training, and we check it against the same run without replay.
-This is the course idea of two time scales: remember quickly, integrate slowly. The next slide shows five more course concepts in Argo.”</aside>
+This is the course idea of two time scales: remember quickly, integrate slowly. The next slide shows five more course concepts in Argo.”
+Changed on 29 Nov after the night run: in that run only the operator teaches during the 8 test weeks. The news and memos of those weeks are not given to Argo, so the slide no longer says “news”. The old rules come from the handbook and the operator’s reasons in the old emails.
+The replay bullet says “Aim:” since 29 Nov (check of the numbers): with replay the age rule held (12 of 12 on the weekly exam grid, 0 of 12 without), but the ballast rule fell to 5 of 15 with and without replay (each too few to trust; ~/argo-brain2/results/fresh/REPORT.md, proof 4).</aside>
 </section>

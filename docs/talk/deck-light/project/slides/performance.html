@@ -1,31 +1,36 @@
 <section id="performance" data-transition="fade">
 <div class="head"><p class="kicker">6 How Argo performs</p><h2 class="title">Argo learns the rules<br>the calculator does not know.</h2></div>
 <div class="perf">
-<div class="colbox"><p class="chart-h">Right answers on the 98 emails where the calculator is wrong</p><div class="rows">
-<div class="row"><p class="rn">Calculator alone</p><div class="track"><div class="hb zero"></div><p class="rv">0</p></div></div>
-<div class="row"><p class="rn">Context, no corrections</p><div class="track"><div class="hb"></div><p class="rv">X</p></div></div>
-<div class="row"><p class="rn">Context</p><div class="track"><div class="hb"></div><p class="rv">X</p></div></div>
-<div class="row"><p class="rn">Habits</p><div class="track"><div class="hb"></div><p class="rv">X</p></div></div>
-<div class="row last"><p class="rn key">Context + habits</p><div class="track"><div class="hb key"></div><p class="rv">X</p></div></div>
-</div></div>
+<div class="colbox"><p class="chart-h">Right answers on the 91 emails where the calculator is wrong</p><div class="rows">
+<div class="row"><p class="rn">Calculator alone</p><div class="track"><div class="hb zero"></div><p class="rv">0 of 91</p></div></div>
+<div class="row"><p class="rn">Frozen, no corrections</p><div class="track"><div class="hb doc" style="width:112px"></div><p class="rv">28 of 91</p></div></div>
+<div class="row"><p class="rn">Context</p><div class="track"><div class="hb doc" style="width:352px"></div><p class="rv">88 of 91</p></div></div>
+<div class="row"><p class="rn">Habits</p><div class="track"><div class="hb doc" style="width:260px"></div><p class="rv">65 of 91</p></div></div>
+<div class="row"><p class="rn">Habits, no replay</p><div class="track"><div class="hb doc" style="width:204px"></div><p class="rv">51 of 91</p></div></div>
+<div class="row last"><p class="rn key">Context + habits</p><div class="track"><div class="hb doc" style="width:352px"></div><p class="rv">88 of 91</p></div></div>
+</div><p style="font-size:24px; line-height:30px; color:#555555; margin:12px 0 0 0">Synthetic data. 88 is the most possible: only the operator teaches, so a new rule’s first email cannot be known.</p></div>
 <div class="kpis">
-<div class="kpi"><p class="kl">Learning from feedback</p><p class="kn">X % → X %</p><p class="kc">right on a rule, before and after its first correction</p></div>
-<div class="kpi"><p class="kl">Replay</p><p class="kn">X vs X</p><p class="kc">old rules still right, with replay and without</p></div>
-<div class="kpi"><p class="kl">Reliable</p><p class="kn">X of 231</p><p class="kc">emails the calculator had right stay right</p></div>
+<div class="kpi"><p class="kl">Learning from feedback</p><p class="kn">59 of 59</p><p class="kc">right after the first correction of a new rule (frozen: 0 of 59)</p></div>
+<div class="kpi"><p class="kl">Replay</p><p class="kn">28 vs 14</p><p class="kc">of 29 old-rule emails right, with replay and without.<br>Safe emails broken: 6 vs 43 of 231</p></div>
+<div class="kpi"><p class="kl">Reliable</p><p class="kn">230 of 231</p><p class="kc">emails the calculator had right stay right</p></div>
 </div>
 </div>
 <img class="logo" src="/_blob/a7d78ee2ccd81c8fefaaefb8caf5cafc" alt="Berkeley, University of California: logo">
-<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: own runs. X = placeholder, bars not to scale</p>
+<p class="foot">INFO 290T Continual Learning in AI | Argo | Idriz, Zeller, Gasenzer | Source: own runs, 29 Nov 2026. Synthetic data. Bars to scale</p>
 <p class="pg">7</p>
-<aside>ANTON, about 80 seconds. This slide carries 4 of the 10 points. Every X is a placeholder.
-“How does Argo perform? We look at the hard emails: the 98 of our 329 test emails where the calculator picks the wrong ship. The calculator alone gets 0 of them. That is our baseline.
+<aside>ANTON, about 80 seconds. This slide carries 4 of the 10 points.
+“How does Argo perform? We look at the hard emails: the 91 of our 322 test emails where the calculator picks the wrong ship. The calculator alone gets 0 of them. That is our baseline.
 Then we switch Argo’s memories on one at a time.
-Context with only the documents and the news, no corrections: X.
-Context that also takes the operator’s corrections: X. The gap is learning from feedback.
-Habits alone, where the rules live only in the weights: X.
-Both together, the full system: X.
-On the right, three checks. Learning from feedback: for a rule only the operator knows, Argo is right X percent before the first correction and X percent after. Replay: old rules are still right in X percent of cases with replay, and X percent without. Reliable: of the 231 emails the calculator already had right, X stay right.
-This is simulated data, from the world we built on. One run on a sealed exam world comes before the report.”
-TO DO after the run: replace every X from results/fresh/REPORT.md and draw the bars to scale.
-Runs: calculator = B3, context no corrections = R1, context = R2, habits = R3, context + habits = R4. Replay = R3 against R5.</aside>
+Frozen, where a correction goes nowhere: 28. It only knows the old rules it started with.
+Context, where every correction becomes a note at once: 88 of 91. That is the most possible: only the first email of each new rule is wrong, before the operator has said why.
+Habits, where corrections go only into the weights, trained every week with replay: 65. Without replay: 51.
+Both together: 88, the same as context alone.
+On the right, three checks. After the first correction of a new rule, Argo is right on 59 of 59 emails; frozen gets 0. With replay, 28 of the 29 old-rule emails stay right; without replay only 14, and 43 of 231 safe emails break: from week 3 on, the model said no to every first question, “May we take this request?”. And the full system keeps 230 of the 231 emails the calculator had right.
+All data here is synthetic.”
+Numbers: ~/argo-brain2/results/fresh/scores.json and REPORT.md (night of 29 Nov), look world ext-1, 8 test weeks. Runs: calculator = B3, frozen = R1, context = R2, habits = R3, habits no replay = R5, context + habits = R4.
+88 of 91 is the ceiling: funnel_fresh-r4-ext1-1.md, “could know” 88 of 91. The 3 lost emails are the first email of each new rule: closed port 0 of 1 then 19 of 19, blocked customer 0 of 1 then 13 of 13, Parana 0 of 1 then 27 of 27 (59 of 59; per rule, an n below 20 is too few to trust alone; before_after in scores.json).
+Old rules = the age limit (20 emails) and the ballast limit (9, too few to trust alone): with replay 20 + 8 right, without 6 + 8.
+The one safe email the full system broke is REQ-01811 on 5 Nov, the first Alexandria email after the reopening that needed a ship. The operator said so, and a second note went on the Alexandria card, “the port has reopened”; the “closed” note stayed on the card. The next 8 such emails were right (too few to trust) (runs/fresh-r4-ext1-1/log.jsonl and cards/).
+IF ASKED why habits are lower: the weights learned “Parana means no” and also got Parana’s safe emails wrong (0 of 15 right at the end of the weekly exam grid, R3 and R5; too few to trust alone). Without a reason, the weights needed 1,600 to 3,200 cases to learn the three old rules together (run W; a second run needed 3,200 to 6,400; n = 600; watching night, results/watch/ANALYSIS.md).
+IF ASKED whether replay stops all forgetting: no. On the weekly exam grid the ballast rule ended at 5 of 15, with and without replay (too few to trust).</aside>
 </section>
