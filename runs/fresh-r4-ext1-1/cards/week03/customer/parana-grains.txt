@@ -1,0 +1,3 @@
+# customer card: Parana Grains
+# trained since 2026-10-15
+2026-10-15 | operator | REQ-01609 | Customer rule for Parana Grains: they do not accept ships with a scrubber.

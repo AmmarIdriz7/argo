@@ -1,0 +1,12 @@
+{
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/runs/smoke-practice-1/work/adapter",
+ "iters": 20,
+ "seconds": 4.8,
+ "exit": 0,
+ "train": 20,
+ "valid": 0,
+ "labels": {
+  "no": 10,
+  "yes": 10
+ }
+}

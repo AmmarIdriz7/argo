@@ -1,0 +1,11 @@
+PASS power: Now drawing from 'AC Power'
+PASS disk: 81.8 GB free, need 20
+PASS memory: 7.1 GB free, need 4.5
+PASS model: mlx-community/Qwen2.5-3B-Instruct-4bit: files are in the cache (4f83f8f1)
+PASS imports: mlx.core and mlx_lm import
+PASS lock: /Users/ammaridriz/argo/runs/night/model.lock is free; running.pid 1263 is this night
+PASS no-model-process: no other model job is running
+PASS look-world: ext-1 version argo-ext-1.0: the stream has 331 emails
+PASS exam-world: ext-seed3 is untouched
+PASS folders: can write: /Users/ammaridriz/argo-brain2/results/fresh, /Users/ammaridriz/argo-brain2/runs, /Users/ammaridriz/argo-brain2/runs/fresh-night
+PASS tests: 1112 passed, 1 skipped in 280.23s (0:04:40)

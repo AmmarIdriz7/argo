@@ -1,0 +1,38 @@
+{
+ "system": "F-R4",
+ "switches": {
+  "corrections_on_cards": true,
+  "weekly_train": true,
+  "replay": true,
+  "hand_notes": false,
+  "solution": 1
+ },
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/runs/smoke-practice-1/work/adapter",
+ "adapter_sha256": "f441d1b357fc08bf5a0ab6bca9ce27e6c132e914160d149b9569a320b203a4d0",
+ "adapter_from": "chosen",
+ "thresholds": {
+  "q1": 0.95,
+  "q2": 0.95
+ },
+ "thresholds_from": "chosen",
+ "filing": "key",
+ "history_notes": true,
+ "stream_docs": false,
+ "train_ended": true,
+ "chosen": {
+  "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/runs/smoke-practice-1/work/adapter",
+  "thresholds": {
+   "q1": 0.95,
+   "q2": 0.95
+  },
+  "practice_run": "smoke-practice-1",
+  "gate_b_run": "smoke-gateb-1",
+  "gate_c_run": "smoke-gatec-1",
+  "round": 1,
+  "mode": "limited",
+  "why": "best gate C (round 1, 1/1 delta emails right), bar missed",
+  "thresholds_from": "gate B round 1",
+  "at": "2026-11-29T13:05:51+00:00"
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "state": "finished",
+ "run": "fresh-r2-ext1-1",
+ "file": "/Users/ammaridriz/argo-brain2/runs/fresh-r2-ext1-1/log.jsonl",
+ "system": "F-R2",
+ "filing_label": "filing by key (given)",
+ "stages": [
+  "could_know",
+  "filed_right",
+  "found",
+  "asked",
+  "right"
+ ],
+ "keeps_notes": true,
+ "weekly_training": false,
+ "filed_right_means": "filing",
+ "only_operator": true,
+ "by_kind": {
+  "closed_port": {
+   "n": 20,
+   "could_know": 19,
+   "filed_right": 19,
+   "found": 19,
+   "asked": 19,
+   "right": 19,
+   "right_any": 19
+  },
+  "age_limit": {
+   "n": 20,
+   "could_know": 20,
+   "filed_right": 20,
+   "found": 20,
+   "asked": 20,
+   "right": 20,
+   "right_any": 20
+  },
+  "blocked_customer": {
+   "n": 14,
+   "could_know": 13,
+   "filed_right": 13,
+   "found": 13,
+   "asked": 13,
+   "right": 13,
+   "right_any": 13
+  },
+  "parana_scrubber": {
+   "n": 28,
+   "could_know": 27,
+   "filed_right": 27,
+   "found": 27,
+   "asked": 27,
+   "right": 27,
+   "right_any": 27
+  },
+  "ballast_habit": {
+   "n": 9,
+   "could_know": 9,
+   "filed_right": 9,
+   "found": 9,
+   "asked": 9,
+   "right": 9,
+   "right_any": 9
+  }
+ },
+ "total": {
+  "n": 91,
+  "could_know": 88,
+  "filed_right": 88,
+  "found": 88,
+  "asked": 88,
+  "right": 88,
+  "right_any": 88
+ },
+ "lost_at": {
+  "closed_port": {
+   "could_know": [
+    "REQ-01531"
+   ],
+   "filed_right": [],
+   "found": [],
+   "asked": [],
+   "right": []
+  },
+  "age_limit": {
+   "could_know": [],
+   "filed_right": [],
+   "found": [],
+   "asked": [],
+   "right": []
+  },
+  "blocked_customer": {
+   "could_know": [
+    "REQ-01685"
+   ],
+   "filed_right": [],
+   "found": [],
+   "asked": [],
+   "right": []
+  },
+  "parana_scrubber": {
+   "could_know": [
+    "REQ-01609"
+   ],
+   "filed_right": [],
+   "found": [],
+   "asked": [],
+   "right": []
+  },
+  "ballast_habit": {
+   "could_know": [],
+   "filed_right": [],
+   "found": [],
+   "asked": [],
+   "right": []
+  }
+ },
+ "unneeded_notes_per_prompt": {
+  "n": 447,
+  "mean": 1.09,
+  "max": 5
+ },
+ "prompt_tokens_per_question": {
+  "n": 447,
+  "mean": 141.42,
+  "max": 226
+ }
+}

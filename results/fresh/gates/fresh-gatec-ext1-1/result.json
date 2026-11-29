@@ -1,0 +1,56 @@
+{
+ "gate": "C",
+ "run_id": "fresh-gatec-ext1-1",
+ "round": 1,
+ "passed": true,
+ "forced": null,
+ "numbers": {
+  "delta_right": 72,
+  "delta_n": 91,
+  "safe_broken": 3,
+  "safe_n": 231,
+  "by_kind": {
+   "closed_port": {
+    "n": 20,
+    "right": 20
+   },
+   "age_limit": {
+    "n": 20,
+    "right": 20
+   },
+   "blocked_customer": {
+    "n": 14,
+    "right": 14
+   },
+   "parana_scrubber": {
+    "n": 28,
+    "right": 10
+   },
+   "ballast_habit": {
+    "n": 9,
+    "right": 8
+   }
+  },
+  "n": 322,
+  "carbon_left_out": 2,
+  "named_ship_left_out": 7,
+  "automatic": 54
+ },
+ "weak_shapes": {
+  "scrubber": 2.0
+ },
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-practice-ext1-1/work/adapter",
+ "system": "F-GIVEN",
+ "tier": "gate",
+ "at": "2026-11-29T13:37:02+00:00",
+ "passed_by_numbers": true,
+ "thresholds_used": {
+  "q1": 0.5,
+  "q2": 0.5
+ },
+ "thresholds_from": "gate B fresh-gateb-ext1-1",
+ "config": "/Users/ammaridriz/argo-brain2/configs/fresh_look.yaml",
+ "sets": [],
+ "fake": false,
+ "seconds": 99.3
+}

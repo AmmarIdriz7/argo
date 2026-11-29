@@ -1,0 +1,12 @@
+{
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-practice-ext1-1/work/adapter",
+ "iters": 6000,
+ "seconds": 1296.4,
+ "exit": 0,
+ "train": 6000,
+ "valid": 0,
+ "labels": {
+  "no": 2788,
+  "yes": 3212
+ }
+}

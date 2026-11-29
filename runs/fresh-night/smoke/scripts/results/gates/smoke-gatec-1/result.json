@@ -1,0 +1,56 @@
+{
+ "gate": "C",
+ "run_id": "smoke-gatec-1",
+ "round": 1,
+ "passed": false,
+ "forced": null,
+ "numbers": {
+  "delta_right": 1,
+  "delta_n": 1,
+  "safe_broken": 4,
+  "safe_n": 14,
+  "by_kind": {
+   "closed_port": {
+    "n": 0,
+    "right": 0
+   },
+   "age_limit": {
+    "n": 0,
+    "right": 0
+   },
+   "blocked_customer": {
+    "n": 0,
+    "right": 0
+   },
+   "parana_scrubber": {
+    "n": 0,
+    "right": 0
+   },
+   "ballast_habit": {
+    "n": 1,
+    "right": 1
+   }
+  },
+  "n": 15,
+  "carbon_left_out": 0,
+  "named_ship_left_out": 0,
+  "automatic": 5
+ },
+ "weak_shapes": {
+  "distance_limit": 3.0
+ },
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/runs/smoke-practice-1/work/adapter",
+ "system": "F-GIVEN",
+ "tier": "tiny",
+ "at": "2026-11-29T13:05:51+00:00",
+ "passed_by_numbers": false,
+ "thresholds_used": {
+  "q1": 0.95,
+  "q2": 0.95
+ },
+ "thresholds_from": "gate B smoke-gateb-1",
+ "config": "/Users/ammaridriz/argo-brain2/configs/fresh_look.yaml",
+ "sets": [],
+ "fake": false,
+ "seconds": 5.8
+}

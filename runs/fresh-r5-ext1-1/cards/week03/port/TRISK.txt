@@ -1,0 +1,5 @@
+# port card: Iskenderun
+# trained since 2026-10-12
+2026-06-15 | news | NEWS-0024 | Iskenderun port operations suspended after earthquake damage to berths.
+2026-06-15 | history | REQ-00594 | Port rule for Iskenderun: the port is closed, we do not quote there.
+2026-07-06 | news | NEWS-0034 | Iskenderun resumes cargo operations at all bulk berths.

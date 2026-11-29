@@ -1,0 +1,18 @@
+{
+ "week": 7,
+ "examples": 142,
+ "seconds": 31.2,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-r5-ext1-1/weekly/week07/adapter",
+ "new": 142,
+ "replay": 0,
+ "cards": [
+  "port:EGALY",
+  "port:TRISK"
+ ],
+ "repeats": {
+  "port:EGALY": 3,
+  "port:TRISK": 1
+ },
+ "dropped_long": 0,
+ "ask_seconds": 10.6
+}

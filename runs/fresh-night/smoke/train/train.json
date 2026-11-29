@@ -1,0 +1,12 @@
+{
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/train/adapter",
+ "iters": 20,
+ "seconds": 5.1,
+ "exit": 0,
+ "train": 20,
+ "valid": 0,
+ "labels": {
+  "no": 10,
+  "yes": 10
+ }
+}

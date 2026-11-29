@@ -1,0 +1,24 @@
+{
+ "system": "F-R4",
+ "switches": {
+  "corrections_on_cards": true,
+  "weekly_train": true,
+  "replay": true,
+  "hand_notes": false,
+  "solution": 1
+ },
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/train/adapter",
+ "adapter_sha256": "329a1a11e10094242a92f4f8a4d789f0e43fffdf0f4f56920bd32e3e6bd2ab56",
+ "adapter_from": "override",
+ "thresholds": {
+  "q1": 0.5,
+  "q2": 0.5
+ },
+ "thresholds_from": "config",
+ "filing": "key",
+ "history_notes": true,
+ "stream_docs": false,
+ "train_ended": true,
+ "chosen": null
+}

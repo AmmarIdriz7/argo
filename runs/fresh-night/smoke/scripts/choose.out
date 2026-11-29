@@ -1,0 +1,2 @@
+$ $PY scripts/fresh_nightlib.py choose --config configs/fresh_look.yaml
+mode=limited round=1 adapter=/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/runs/smoke-practice-1/work/adapter why=best gate C (round 1, 1/1 delta emails right), bar missed

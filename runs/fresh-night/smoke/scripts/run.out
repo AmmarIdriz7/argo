@@ -1,0 +1,2 @@
+$ $PY scripts/run.py --system F-R4 --tier tiny --run-id smoke-r4-1 --config configs/fresh_look.yaml --runs-dir /Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/runs --set fresh.weekly.max_cases=20
+{"run_id": "smoke-r4-1", "finished": "2026-11-29T13:05:57+00:00", "seconds": 6.4, "quick_top1": {"dev": {"n": 15, "right": 11, "pct": 73.3}, "grid@smoke": {"n": 6, "right": 2, "pct": 33.3}}, "scores": "metrics.score_run ok"}

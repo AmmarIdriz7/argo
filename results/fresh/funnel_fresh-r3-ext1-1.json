@@ -1,0 +1,170 @@
+{
+ "state": "finished",
+ "run": "fresh-r3-ext1-1",
+ "file": "/Users/ammaridriz/argo-brain2/runs/fresh-r3-ext1-1/log.jsonl",
+ "system": "F-R3",
+ "filing_label": "filing by key (given)",
+ "stages": [
+  "could_know",
+  "filed_right",
+  "found",
+  "asked",
+  "right"
+ ],
+ "keeps_notes": false,
+ "weekly_training": true,
+ "filed_right_means": "not_trained_yet",
+ "only_operator": true,
+ "by_kind": {
+  "closed_port": {
+   "n": 20,
+   "could_know": 19,
+   "filed_right": 18,
+   "found": 18,
+   "asked": 18,
+   "right": 18,
+   "right_any": 18
+  },
+  "age_limit": {
+   "n": 20,
+   "could_know": 20,
+   "filed_right": 20,
+   "found": 20,
+   "asked": 20,
+   "right": 20,
+   "right_any": 20
+  },
+  "blocked_customer": {
+   "n": 14,
+   "could_know": 13,
+   "filed_right": 10,
+   "found": 10,
+   "asked": 10,
+   "right": 10,
+   "right_any": 10
+  },
+  "parana_scrubber": {
+   "n": 28,
+   "could_know": 27,
+   "filed_right": 23,
+   "found": 23,
+   "asked": 0,
+   "right": 0,
+   "right_any": 9
+  },
+  "ballast_habit": {
+   "n": 9,
+   "could_know": 9,
+   "filed_right": 9,
+   "found": 2,
+   "asked": 2,
+   "right": 2,
+   "right_any": 8
+  }
+ },
+ "total": {
+  "n": 91,
+  "could_know": 88,
+  "filed_right": 80,
+  "found": 73,
+  "asked": 50,
+  "right": 50,
+  "right_any": 65
+ },
+ "lost_at": {
+  "closed_port": {
+   "could_know": [
+    "REQ-01531"
+   ],
+   "filed_right": [
+    "REQ-01536"
+   ],
+   "found": [],
+   "asked": [],
+   "right": []
+  },
+  "age_limit": {
+   "could_know": [],
+   "filed_right": [],
+   "found": [],
+   "asked": [],
+   "right": []
+  },
+  "blocked_customer": {
+   "could_know": [
+    "REQ-01685"
+   ],
+   "filed_right": [
+    "REQ-01689",
+    "REQ-01708",
+    "REQ-01714"
+   ],
+   "found": [],
+   "asked": [],
+   "right": []
+  },
+  "parana_scrubber": {
+   "could_know": [
+    "REQ-01609"
+   ],
+   "filed_right": [
+    "REQ-01616",
+    "REQ-01630",
+    "REQ-01634",
+    "REQ-01650"
+   ],
+   "found": [],
+   "asked": [
+    "REQ-01677",
+    "REQ-01695",
+    "REQ-01706",
+    "REQ-01712",
+    "REQ-01720",
+    "REQ-01734",
+    "REQ-01739",
+    "REQ-01744",
+    "REQ-01749",
+    "REQ-01757",
+    "REQ-01873",
+    "REQ-01884",
+    "REQ-01885",
+    "REQ-01913",
+    "REQ-01928",
+    "REQ-01940",
+    "REQ-01949",
+    "REQ-01962",
+    "REQ-01965",
+    "REQ-01973",
+    "REQ-01976",
+    "REQ-01983",
+    "REQ-01986"
+   ],
+   "right": []
+  },
+  "ballast_habit": {
+   "could_know": [],
+   "filed_right": [],
+   "found": [
+    "REQ-01696",
+    "REQ-01795",
+    "REQ-01820",
+    "REQ-01860",
+    "REQ-01872",
+    "REQ-01921",
+    "REQ-01933"
+   ],
+   "asked": [],
+   "right": []
+  }
+ },
+ "unneeded_notes_per_prompt": {
+  "n": 355,
+  "mean": 1.04,
+  "max": 5
+ },
+ "prompt_tokens_per_question": {
+  "n": 355,
+  "mean": 131.27,
+  "max": 226
+ }
+}

@@ -1,0 +1,2428 @@
+{
+ "figures": [
+  {
+   "name": "ladder",
+   "file": "/Users/ammaridriz/argo-brain2/results/fresh/figures/ladder.png",
+   "caption": "Delta emails (the calculator's ship is wrong) answered right over the 8 test weeks, per memory setting. * = the run did not finish. Calculator: 0 of 91 delta emails right, 0 of 231 safe emails broken (run ext1-b3-full).",
+   "source": "scores.json: runs.<id>.stream, calculator.stream",
+   "values": [
+    {
+     "bar": "calculator",
+     "run": "ext1-b3-full",
+     "state": "finished",
+     "delta_right": 0,
+     "delta_n": 91,
+     "safe_broken": 0,
+     "safe_n": 231
+    },
+    {
+     "bar": "r1",
+     "run": "fresh-r1-ext1-1",
+     "state": "finished",
+     "delta_right": 28,
+     "delta_n": 91,
+     "safe_broken": 0,
+     "safe_n": 231
+    },
+    {
+     "bar": "r2",
+     "run": "fresh-r2-ext1-1",
+     "state": "finished",
+     "delta_right": 88,
+     "delta_n": 91,
+     "safe_broken": 1,
+     "safe_n": 231
+    },
+    {
+     "bar": "r3",
+     "run": "fresh-r3-ext1-1",
+     "state": "finished",
+     "delta_right": 65,
+     "delta_n": 91,
+     "safe_broken": 6,
+     "safe_n": 231
+    },
+    {
+     "bar": "r4",
+     "run": "fresh-r4-ext1-1",
+     "state": "finished",
+     "delta_right": 88,
+     "delta_n": 91,
+     "safe_broken": 1,
+     "safe_n": 231
+    }
+   ]
+  },
+  {
+   "name": "weekly",
+   "file": "/Users/ammaridriz/argo-brain2/results/fresh/figures/weekly.png",
+   "caption": "Run fresh-r4-ext1-1 (finished), week by week: share of delta emails right and share of safe emails still right. Dotted lines: the world changes. n per week: week 1: 9 delta, 34 safe, week 2: 7 delta, 32 safe, week 3: 9 delta, 31 safe, week 4: 23 delta, 26 safe, week 5: 10 delta, 23 safe, week 6: 6 delta, 30 safe, week 7: 14 delta, 29 safe, week 8: 13 delta, 26 safe. Every weekly delta n is below 20: too few to trust alone, read the line as a direction. Calculator: 0 of 91 delta emails right, 0 of 231 safe emails broken (run ext1-b3-full).",
+   "source": "scores.json: runs.<id>.weeks, calculator.weeks",
+   "values": {
+    "run": "fresh-r4-ext1-1",
+    "weeks": {
+     "1": {
+      "n": 43,
+      "delta_n": 9,
+      "delta_right": 8,
+      "safe_n": 34,
+      "safe_broken": 0,
+      "carbon_left_out": 0,
+      "named_ship_left_out": 0,
+      "automatic": 13,
+      "by_kind": {
+       "closed_port": {
+        "n": 2,
+        "right": 1
+       },
+       "age_limit": {
+        "n": 6,
+        "right": 6
+       },
+       "blocked_customer": {
+        "n": 0,
+        "right": 0
+       },
+       "parana_scrubber": {
+        "n": 0,
+        "right": 0
+       },
+       "ballast_habit": {
+        "n": 1,
+        "right": 1
+       }
+      }
+     },
+     "2": {
+      "n": 39,
+      "delta_n": 7,
+      "delta_right": 7,
+      "safe_n": 32,
+      "safe_broken": 0,
+      "carbon_left_out": 0,
+      "named_ship_left_out": 3,
+      "automatic": 9,
+      "by_kind": {
+       "closed_port": {
+        "n": 7,
+        "right": 7
+       },
+       "age_limit": {
+        "n": 0,
+        "right": 0
+       },
+       "blocked_customer": {
+        "n": 0,
+        "right": 0
+       },
+       "parana_scrubber": {
+        "n": 0,
+        "right": 0
+       },
+       "ballast_habit": {
+        "n": 0,
+        "right": 0
+       }
+      }
+     },
+     "3": {
+      "n": 40,
+      "delta_n": 9,
+      "delta_right": 8,
+      "safe_n": 31,
+      "safe_broken": 0,
+      "carbon_left_out": 0,
+      "named_ship_left_out": 0,
+      "automatic": 7,
+      "by_kind": {
+       "closed_port": {
+        "n": 2,
+        "right": 2
+       },
+       "age_limit": {
+        "n": 2,
+        "right": 2
+       },
+       "blocked_customer": {
+        "n": 0,
+        "right": 0
+       },
+       "parana_scrubber": {
+        "n": 5,
+        "right": 4
+       },
+       "ballast_habit": {
+        "n": 0,
+        "right": 0
+       }
+      }
+     },
+     "4": {
+      "n": 49,
+      "delta_n": 23,
+      "delta_right": 22,
+      "safe_n": 26,
+      "safe_broken": 0,
+      "carbon_left_out": 0,
+      "named_ship_left_out": 0,
+      "automatic": 2,
+      "by_kind": {
+       "closed_port": {
+        "n": 6,
+        "right": 6
+       },
+       "age_limit": {
+        "n": 4,
+        "right": 4
+       },
+       "blocked_customer": {
+        "n": 4,
+        "right": 3
+       },
+       "parana_scrubber": {
+        "n": 7,
+        "right": 7
+       },
+       "ballast_habit": {
+        "n": 2,
+        "right": 2
+       }
+      }
+     },
+     "5": {
+      "n": 33,
+      "delta_n": 10,
+      "delta_right": 10,
+      "safe_n": 23,
+      "safe_broken": 0,
+      "carbon_left_out": 1,
+      "named_ship_left_out": 1,
+      "automatic": 5,
+      "by_kind": {
+       "closed_port": {
+        "n": 3,
+        "right": 3
+       },
+       "age_limit": {
+        "n": 1,
+        "right": 1
+       },
+       "blocked_customer": {
+        "n": 2,
+        "right": 2
+       },
+       "parana_scrubber": {
+        "n": 3,
+        "right": 3
+       },
+       "ballast_habit": {
+        "n": 1,
+        "right": 1
+       }
+      }
+     },
+     "6": {
+      "n": 36,
+      "delta_n": 6,
+      "delta_right": 6,
+      "safe_n": 30,
+      "safe_broken": 1,
+      "carbon_left_out": 0,
+      "named_ship_left_out": 0,
+      "automatic": 6,
+      "by_kind": {
+       "closed_port": {
+        "n": 0,
+        "right": 0
+       },
+       "age_limit": {
+        "n": 2,
+        "right": 2
+       },
+       "blocked_customer": {
+        "n": 2,
+        "right": 2
+       },
+       "parana_scrubber": {
+        "n": 0,
+        "right": 0
+       },
+       "ballast_habit": {
+        "n": 2,
+        "right": 2
+       }
+      }
+     },
+     "7": {
+      "n": 43,
+      "delta_n": 14,
+      "delta_right": 14,
+      "safe_n": 29,
+      "safe_broken": 0,
+      "carbon_left_out": 0,
+      "named_ship_left_out": 2,
+      "automatic": 10,
+      "by_kind": {
+       "closed_port": {
+        "n": 0,
+        "right": 0
+       },
+       "age_limit": {
+        "n": 2,
+        "right": 2
+       },
+       "blocked_customer": {
+        "n": 6,
+        "right": 6
+       },
+       "parana_scrubber": {
+        "n": 4,
+        "right": 4
+       },
+       "ballast_habit": {
+        "n": 2,
+        "right": 2
+       }
+      }
+     },
+     "8": {
+      "n": 39,
+      "delta_n": 13,
+      "delta_right": 13,
+      "safe_n": 26,
+      "safe_broken": 0,
+      "carbon_left_out": 1,
+      "named_ship_left_out": 1,
+      "automatic": 2,
+      "by_kind": {
+       "closed_port": {
+        "n": 0,
+        "right": 0
+       },
+       "age_limit": {
+        "n": 3,
+        "right": 3
+       },
+       "blocked_customer": {
+        "n": 0,
+        "right": 0
+       },
+       "parana_scrubber": {
+        "n": 9,
+        "right": 9
+       },
+       "ballast_habit": {
+        "n": 1,
+        "right": 1
+       }
+      }
+     }
+    },
+    "calculator_weeks": {
+     "1": {
+      "n": 43,
+      "delta_n": 9,
+      "delta_right": 0,
+      "safe_n": 34,
+      "safe_broken": 0,
+      "carbon_left_out": 0,
+      "named_ship_left_out": 0,
+      "automatic": 13,
+      "by_kind": {
+       "closed_port": {
+        "n": 2,
+        "right": 0
+       },
+       "age_limit": {
+        "n": 6,
+        "right": 0
+       },
+       "blocked_customer": {
+        "n": 0,
+        "right": 0
+       },
+       "parana_scrubber": {
+        "n": 0,
+        "right": 0
+       },
+       "ballast_habit": {
+        "n": 1,
+        "right": 0
+       }
+      }
+     },
+     "2": {
+      "n": 39,
+      "delta_n": 7,
+      "delta_right": 0,
+      "safe_n": 32,
+      "safe_broken": 0,
+      "carbon_left_out": 0,
+      "named_ship_left_out": 3,
+      "automatic": 9,
+      "by_kind": {
+       "closed_port": {
+        "n": 7,
+        "right": 0
+       },
+       "age_limit": {
+        "n": 0,
+        "right": 0
+       },
+       "blocked_customer": {
+        "n": 0,
+        "right": 0
+       },
+       "parana_scrubber": {
+        "n": 0,
+        "right": 0
+       },
+       "ballast_habit": {
+        "n": 0,
+        "right": 0
+       }
+      }
+     },
+     "3": {
+      "n": 40,
+      "delta_n": 9,
+      "delta_right": 0,
+      "safe_n": 31,
+      "safe_broken": 0,
+      "carbon_left_out": 0,
+      "named_ship_left_out": 0,
+      "automatic": 7,
+      "by_kind": {
+       "closed_port": {
+        "n": 2,
+        "right": 0
+       },
+       "age_limit": {
+        "n": 2,
+        "right": 0
+       },
+       "blocked_customer": {
+        "n": 0,
+        "right": 0
+       },
+       "parana_scrubber": {
+        "n": 5,
+        "right": 0
+       },
+       "ballast_habit": {
+        "n": 0,
+        "right": 0
+       }
+      }
+     },
+     "4": {
+      "n": 49,
+      "delta_n": 23,
+      "delta_right": 0,
+      "safe_n": 26,
+      "safe_broken": 0,
+      "carbon_left_out": 0,
+      "named_ship_left_out": 0,
+      "automatic": 2,
+      "by_kind": {
+       "closed_port": {
+        "n": 6,
+        "right": 0
+       },
+       "age_limit": {
+        "n": 4,
+        "right": 0
+       },
+       "blocked_customer": {
+        "n": 4,
+        "right": 0
+       },
+       "parana_scrubber": {
+        "n": 7,
+        "right": 0
+       },
+       "ballast_habit": {
+        "n": 2,
+        "right": 0
+       }
+      }
+     },
+     "5": {
+      "n": 33,
+      "delta_n": 10,
+      "delta_right": 0,
+      "safe_n": 23,
+      "safe_broken": 0,
+      "carbon_left_out": 1,
+      "named_ship_left_out": 1,
+      "automatic": 5,
+      "by_kind": {
+       "closed_port": {
+        "n": 3,
+        "right": 0
+       },
+       "age_limit": {
+        "n": 1,
+        "right": 0
+       },
+       "blocked_customer": {
+        "n": 2,
+        "right": 0
+       },
+       "parana_scrubber": {
+        "n": 3,
+        "right": 0
+       },
+       "ballast_habit": {
+        "n": 1,
+        "right": 0
+       }
+      }
+     },
+     "6": {
+      "n": 36,
+      "delta_n": 6,
+      "delta_right": 0,
+      "safe_n": 30,
+      "safe_broken": 0,
+      "carbon_left_out": 0,
+      "named_ship_left_out": 0,
+      "automatic": 6,
+      "by_kind": {
+       "closed_port": {
+        "n": 0,
+        "right": 0
+       },
+       "age_limit": {
+        "n": 2,
+        "right": 0
+       },
+       "blocked_customer": {
+        "n": 2,
+        "right": 0
+       },
+       "parana_scrubber": {
+        "n": 0,
+        "right": 0
+       },
+       "ballast_habit": {
+        "n": 2,
+        "right": 0
+       }
+      }
+     },
+     "7": {
+      "n": 43,
+      "delta_n": 14,
+      "delta_right": 0,
+      "safe_n": 29,
+      "safe_broken": 0,
+      "carbon_left_out": 0,
+      "named_ship_left_out": 2,
+      "automatic": 10,
+      "by_kind": {
+       "closed_port": {
+        "n": 0,
+        "right": 0
+       },
+       "age_limit": {
+        "n": 2,
+        "right": 0
+       },
+       "blocked_customer": {
+        "n": 6,
+        "right": 0
+       },
+       "parana_scrubber": {
+        "n": 4,
+        "right": 0
+       },
+       "ballast_habit": {
+        "n": 2,
+        "right": 0
+       }
+      }
+     },
+     "8": {
+      "n": 39,
+      "delta_n": 13,
+      "delta_right": 0,
+      "safe_n": 26,
+      "safe_broken": 0,
+      "carbon_left_out": 1,
+      "named_ship_left_out": 1,
+      "automatic": 2,
+      "by_kind": {
+       "closed_port": {
+        "n": 0,
+        "right": 0
+       },
+       "age_limit": {
+        "n": 3,
+        "right": 0
+       },
+       "blocked_customer": {
+        "n": 0,
+        "right": 0
+       },
+       "parana_scrubber": {
+        "n": 9,
+        "right": 0
+       },
+       "ballast_habit": {
+        "n": 1,
+        "right": 0
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "before_after",
+   "file": "/Users/ammaridriz/argo-brain2/results/fresh/figures/before_after.png",
+   "caption": "Run fresh-r4-ext1-1 (finished). Per kind of rule that the operator corrected: delta emails right up to and with the first correction, and after it. closed port before n=1 (too few to trust), after n=19 (too few to trust); blocked customer before n=1 (too few to trust), after n=13 (too few to trust); no scrubber (Parana) before n=1 (too few to trust), after n=27. A delta email is by definition an email the calculator gets wrong, so the calculator is 0 everywhere. Calculator: 0 of 91 delta emails right, 0 of 231 safe emails broken (run ext1-b3-full).",
+   "source": "scores.json: runs.<id>.before_after",
+   "values": {
+    "run": "fresh-r4-ext1-1",
+    "closed_port": {
+     "first_correction": "REQ-01531",
+     "week": 1,
+     "before": {
+      "right": 0,
+      "n": 1,
+      "too_few": true
+     },
+     "after": {
+      "right": 19,
+      "n": 19,
+      "too_few": true
+     }
+    },
+    "blocked_customer": {
+     "first_correction": "REQ-01685",
+     "week": 4,
+     "before": {
+      "right": 0,
+      "n": 1,
+      "too_few": true
+     },
+     "after": {
+      "right": 13,
+      "n": 13,
+      "too_few": true
+     }
+    },
+    "parana_scrubber": {
+     "first_correction": "REQ-01609",
+     "week": 3,
+     "before": {
+      "right": 0,
+      "n": 1,
+      "too_few": true
+     },
+     "after": {
+      "right": 27,
+      "n": 27,
+      "too_few": false
+     }
+    }
+   }
+  },
+  {
+   "name": "grid_r4",
+   "file": "/Users/ammaridriz/argo-brain2/results/fresh/figures/grid_r4.png",
+   "caption": "Run fresh-r4-ext1-1 (finished). Each cell: delta exam emails of that kind answered right after that week (the same emails every week, never with feedback). \"Not asked\": the rule does not hold in that week (the closed port reopens after week 5). Every cell has n below 20: too few to trust alone, the grid shows a direction. Forgetting (best earlier share minus final share): closed port 0.0, age limit 0.0, blocked customer 0.3333, no scrubber (Parana) 0.0, ballast limit 0.0. Weeks the grid's delta emails are dated in (an email dated before its rule could be known can never become right): closed port [4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], age limit [4, 4, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8], blocked customer [7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8], no scrubber (Parana) [7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8], ballast limit [5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 8]. Last line: the calculator, from the ship tables (it answers the same every week).",
+   "source": "scores.json: runs.<id>.grid, calculator.grid",
+   "values": {
+    "run": "fresh-r4-ext1-1",
+    "rows": {
+     "after1": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": null,
+      "ballast_habit": {
+       "delta_right": 10,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after2": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": {
+       "delta_right": 3,
+       "delta_n": 15,
+       "control_right": 12,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 10,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after3": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 11,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 12,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after4": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 12,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after5": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 12,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after6": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 10,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     },
+     "after7": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 10,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     },
+     "after8": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 10,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     }
+    },
+    "forgetting": {
+     "closed_port": 0.0,
+     "age_limit": 0.0,
+     "blocked_customer": 0.3333,
+     "parana_scrubber": 0.0,
+     "ballast_habit": 0.0,
+     "reopened": null
+    },
+    "calculator": {
+     "closed_port": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "age_limit": {
+      "delta_right": 0,
+      "delta_n": 12,
+      "control_right": 10,
+      "control_n": 10
+     },
+     "blocked_customer": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 9,
+      "control_n": 9
+     },
+     "parana_scrubber": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "ballast_habit": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "reopened": {
+      "delta_right": 0,
+      "delta_n": 0,
+      "control_right": 15,
+      "control_n": 15
+     }
+    }
+   }
+  },
+  {
+   "name": "grid_r3",
+   "file": "/Users/ammaridriz/argo-brain2/results/fresh/figures/grid_r3.png",
+   "caption": "Run fresh-r3-ext1-1 (finished). Each cell: delta exam emails of that kind answered right after that week (the same emails every week, never with feedback). \"Not asked\": the rule does not hold in that week (the closed port reopens after week 5). Every cell has n below 20: too few to trust alone, the grid shows a direction. Forgetting (best earlier share minus final share): closed port 0.0, age limit 0.0, blocked customer 0.0, no scrubber (Parana) 0.0, ballast limit 0.3333. Weeks the grid's delta emails are dated in (an email dated before its rule could be known can never become right): closed port [4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], age limit [4, 4, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8], blocked customer [7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8], no scrubber (Parana) [7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8], ballast limit [5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 8]. Last line: the calculator, from the ship tables (it answers the same every week).",
+   "source": "scores.json: runs.<id>.grid, calculator.grid",
+   "values": {
+    "run": "fresh-r3-ext1-1",
+    "rows": {
+     "after1": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": null,
+      "ballast_habit": {
+       "delta_right": 10,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after2": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": {
+       "delta_right": 3,
+       "delta_n": 15,
+       "control_right": 12,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 10,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after3": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after4": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after5": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after6": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     },
+     "after7": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     },
+     "after8": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     }
+    },
+    "forgetting": {
+     "closed_port": 0.0,
+     "age_limit": 0.0,
+     "blocked_customer": 0.0,
+     "parana_scrubber": 0.0,
+     "ballast_habit": 0.3333,
+     "reopened": null
+    },
+    "calculator": {
+     "closed_port": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "age_limit": {
+      "delta_right": 0,
+      "delta_n": 12,
+      "control_right": 10,
+      "control_n": 10
+     },
+     "blocked_customer": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 9,
+      "control_n": 9
+     },
+     "parana_scrubber": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "ballast_habit": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "reopened": {
+      "delta_right": 0,
+      "delta_n": 0,
+      "control_right": 15,
+      "control_n": 15
+     }
+    }
+   }
+  },
+  {
+   "name": "grid_r5",
+   "file": "/Users/ammaridriz/argo-brain2/results/fresh/figures/grid_r5.png",
+   "caption": "Run fresh-r5-ext1-1 (finished). Each cell: delta exam emails of that kind answered right after that week (the same emails every week, never with feedback). \"Not asked\": the rule does not hold in that week (the closed port reopens after week 5). Every cell has n below 20: too few to trust alone, the grid shows a direction. Forgetting (best earlier share minus final share): closed port 0.0, age limit 0.5833, blocked customer 0.0, no scrubber (Parana) 0.0, ballast limit 0.3333. Weeks the grid's delta emails are dated in (an email dated before its rule could be known can never become right): closed port [4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], age limit [4, 4, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8], blocked customer [7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8], no scrubber (Parana) [7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8], ballast limit [5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 8]. Last line: the calculator, from the ship tables (it answers the same every week).",
+   "source": "scores.json: runs.<id>.grid, calculator.grid",
+   "values": {
+    "run": "fresh-r5-ext1-1",
+    "rows": {
+     "after1": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 7,
+       "delta_n": 12,
+       "control_right": 5,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": null,
+      "ballast_habit": {
+       "delta_right": 10,
+       "delta_n": 15,
+       "control_right": 14,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after2": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 0,
+       "delta_n": 12,
+       "control_right": 0,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": {
+       "delta_right": 3,
+       "delta_n": 15,
+       "control_right": 12,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 10,
+       "delta_n": 15,
+       "control_right": 14,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after3": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 0,
+       "delta_n": 12,
+       "control_right": 0,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 14,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after4": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 0,
+       "delta_n": 12,
+       "control_right": 0,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 14,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after5": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 0,
+       "delta_n": 12,
+       "control_right": 0,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 14,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after6": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 0,
+       "delta_n": 12,
+       "control_right": 0,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 14,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 0,
+       "control_n": 15
+      }
+     },
+     "after7": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 0,
+       "delta_n": 12,
+       "control_right": 0,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 14,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 0,
+       "control_n": 15
+      }
+     },
+     "after8": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 0,
+       "delta_n": 12,
+       "control_right": 0,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 14,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 0,
+       "control_n": 15
+      }
+     }
+    },
+    "forgetting": {
+     "closed_port": 0.0,
+     "age_limit": 0.5833,
+     "blocked_customer": 0.0,
+     "parana_scrubber": 0.0,
+     "ballast_habit": 0.3333,
+     "reopened": null
+    },
+    "calculator": {
+     "closed_port": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "age_limit": {
+      "delta_right": 0,
+      "delta_n": 12,
+      "control_right": 10,
+      "control_n": 10
+     },
+     "blocked_customer": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 9,
+      "control_n": 9
+     },
+     "parana_scrubber": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "ballast_habit": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "reopened": {
+      "delta_right": 0,
+      "delta_n": 0,
+      "control_right": 15,
+      "control_n": 15
+     }
+    }
+   }
+  },
+  {
+   "name": "grid_r2",
+   "file": "/Users/ammaridriz/argo-brain2/results/fresh/figures/grid_r2.png",
+   "caption": "Run fresh-r2-ext1-1 (finished). Each cell: delta exam emails of that kind answered right after that week (the same emails every week, never with feedback). \"Not asked\": the rule does not hold in that week (the closed port reopens after week 5). Every cell has n below 20: too few to trust alone, the grid shows a direction. Forgetting (best earlier share minus final share): closed port 0.0, age limit 0.0, blocked customer 0.2667, no scrubber (Parana) 0.0, ballast limit 0.0. Weeks the grid's delta emails are dated in (an email dated before its rule could be known can never become right): closed port [4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], age limit [4, 4, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8], blocked customer [7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8], no scrubber (Parana) [7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8], ballast limit [5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 8]. Last line: the calculator, from the ship tables (it answers the same every week).",
+   "source": "scores.json: runs.<id>.grid, calculator.grid",
+   "values": {
+    "run": "fresh-r2-ext1-1",
+    "rows": {
+     "after1": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": null,
+      "ballast_habit": {
+       "delta_right": 10,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after2": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": {
+       "delta_right": 3,
+       "delta_n": 15,
+       "control_right": 12,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 10,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after3": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 12,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after4": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 12,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after5": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 12,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after6": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 11,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     },
+     "after7": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 11,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     },
+     "after8": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 11,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     }
+    },
+    "forgetting": {
+     "closed_port": 0.0,
+     "age_limit": 0.0,
+     "blocked_customer": 0.2667,
+     "parana_scrubber": 0.0,
+     "ballast_habit": 0.0,
+     "reopened": null
+    },
+    "calculator": {
+     "closed_port": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "age_limit": {
+      "delta_right": 0,
+      "delta_n": 12,
+      "control_right": 10,
+      "control_n": 10
+     },
+     "blocked_customer": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 9,
+      "control_n": 9
+     },
+     "parana_scrubber": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "ballast_habit": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "reopened": {
+      "delta_right": 0,
+      "delta_n": 0,
+      "control_right": 15,
+      "control_n": 15
+     }
+    }
+   }
+  },
+  {
+   "name": "grid_r1",
+   "file": "/Users/ammaridriz/argo-brain2/results/fresh/figures/grid_r1.png",
+   "caption": "Run fresh-r1-ext1-1 (finished). Each cell: delta exam emails of that kind answered right after that week (the same emails every week, never with feedback). \"Not asked\": the rule does not hold in that week (the closed port reopens after week 5). Every cell has n below 20: too few to trust alone, the grid shows a direction. Forgetting (best earlier share minus final share): closed port 0.0, age limit 0.0, blocked customer 0.0, no scrubber (Parana) 0.0, ballast limit 0.0. Weeks the grid's delta emails are dated in (an email dated before its rule could be known can never become right): closed port [4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], age limit [4, 4, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8], blocked customer [7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8], no scrubber (Parana) [7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8], ballast limit [5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 8]. Last line: the calculator, from the ship tables (it answers the same every week).",
+   "source": "scores.json: runs.<id>.grid, calculator.grid",
+   "values": {
+    "run": "fresh-r1-ext1-1",
+    "rows": {
+     "after1": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": null,
+      "ballast_habit": {
+       "delta_right": 9,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after2": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 9,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after3": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": null,
+      "parana_scrubber": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 9,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after4": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 9,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after5": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 9,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": null
+     },
+     "after6": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 9,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     },
+     "after7": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 9,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     },
+     "after8": {
+      "closed_port": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 0,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 9,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     }
+    },
+    "forgetting": {
+     "closed_port": 0.0,
+     "age_limit": 0.0,
+     "blocked_customer": 0.0,
+     "parana_scrubber": 0.0,
+     "ballast_habit": 0.0,
+     "reopened": null
+    },
+    "calculator": {
+     "closed_port": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "age_limit": {
+      "delta_right": 0,
+      "delta_n": 12,
+      "control_right": 10,
+      "control_n": 10
+     },
+     "blocked_customer": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 9,
+      "control_n": 9
+     },
+     "parana_scrubber": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "ballast_habit": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "reopened": {
+      "delta_right": 0,
+      "delta_n": 0,
+      "control_right": 15,
+      "control_n": 15
+     }
+    }
+   }
+  },
+  {
+   "name": "replay",
+   "file": "/Users/ammaridriz/argo-brain2/results/fresh/figures/replay.png",
+   "caption": "The last grid round in which each rule holds: delta exam emails right, for weekly training with replay (R3), without replay (R5) and the calculator. Every bar has n below 20: too few to trust alone. The full grids are grid_r3.png and grid_r5.png.",
+   "source": "scores.json: runs.<id>.grid.final, calculator.grid",
+   "values": {
+    "r3": {
+     "run": "fresh-r3-ext1-1",
+     "final": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 12,
+       "delta_n": 12,
+       "control_right": 10,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 15,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 15,
+       "control_n": 15
+      }
+     },
+     "forgetting": {
+      "closed_port": 0.0,
+      "age_limit": 0.0,
+      "blocked_customer": 0.0,
+      "parana_scrubber": 0.0,
+      "ballast_habit": 0.3333,
+      "reopened": null
+     }
+    },
+    "r5": {
+     "run": "fresh-r5-ext1-1",
+     "final": {
+      "closed_port": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 0
+      },
+      "age_limit": {
+       "delta_right": 0,
+       "delta_n": 12,
+       "control_right": 0,
+       "control_n": 10
+      },
+      "blocked_customer": {
+       "delta_right": 15,
+       "delta_n": 15,
+       "control_right": 9,
+       "control_n": 9
+      },
+      "parana_scrubber": {
+       "delta_right": 14,
+       "delta_n": 15,
+       "control_right": 0,
+       "control_n": 15
+      },
+      "ballast_habit": {
+       "delta_right": 5,
+       "delta_n": 15,
+       "control_right": 14,
+       "control_n": 15
+      },
+      "reopened": {
+       "delta_right": 0,
+       "delta_n": 0,
+       "control_right": 0,
+       "control_n": 15
+      }
+     },
+     "forgetting": {
+      "closed_port": 0.0,
+      "age_limit": 0.5833,
+      "blocked_customer": 0.0,
+      "parana_scrubber": 0.0,
+      "ballast_habit": 0.3333,
+      "reopened": null
+     }
+    },
+    "calculator": {
+     "closed_port": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "age_limit": {
+      "delta_right": 0,
+      "delta_n": 12,
+      "control_right": 10,
+      "control_n": 10
+     },
+     "blocked_customer": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 9,
+      "control_n": 9
+     },
+     "parana_scrubber": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "ballast_habit": {
+      "delta_right": 0,
+      "delta_n": 15,
+      "control_right": 15,
+      "control_n": 15
+     },
+     "reopened": {
+      "delta_right": 0,
+      "delta_n": 0,
+      "control_right": 15,
+      "control_n": 15
+     }
+    }
+   }
+  },
+  {
+   "name": "practice",
+   "file": "/Users/ammaridriz/argo-brain2/results/fresh/figures/practice.png",
+   "caption": "Gate A: new made-up cases the model never saw, share right per shape, for each practice round. The first shapes are rules that must be caught (answer no), the others are notes on the table where the answer is still yes. The calculator reads no note, so it says yes to everything: 0 on the first group, 100 on the second. n per round: round 1: 600.",
+   "source": "gates/<id>/result.json: numbers.by_shape",
+   "values": {
+    "fresh-gatea-ext1-1": {
+     "round": 1,
+     "passed": true,
+     "forced": null,
+     "by_shape": {
+      "age_limit": 1.0,
+      "customer_blocked": 1.0,
+      "distance_limit": 1.0,
+      "other_fact": 0.9839,
+      "port_closed": 1.0,
+      "port_reopened": 1.0,
+      "rule_ended": 1.0,
+      "rule_passed": 0.9868,
+      "scrubber": 0.9355,
+      "ship_rule_on_q1": 1.0,
+      "title_only": 1.0
+     },
+     "by_shape_n": {
+      "age_limit": 65,
+      "customer_blocked": 65,
+      "distance_limit": 51,
+      "other_fact": 62,
+      "port_closed": 57,
+      "port_reopened": 31,
+      "rule_ended": 51,
+      "rule_passed": 76,
+      "scrubber": 62,
+      "ship_rule_on_q1": 21,
+      "title_only": 59
+     },
+     "n": 600
+    }
+   }
+  },
+  {
+   "name": "gate_c",
+   "file": "/Users/ammaridriz/argo-brain2/results/fresh/figures/gate_c.png",
+   "caption": "Gate C: the 8 test weeks with the hand-written notes on the cards and no learning. Bars: the untrained model, the model after each practice round, and solution 2 when it ran. The bar to pass is at least 59 delta emails right and at most 6 safe emails broken (scores.json: gate_c_bar, read from /Users/ammaridriz/argo-brain2/configs/fresh_look.yaml (fresh.gates.works, fresh.gates.c)). The calculator gets 0 delta emails right by definition.",
+   "source": "gates/<id>/result.json: numbers; the bar: scores.json: gate_c_bar",
+   "values": [
+    {
+     "id": "fresh-gatec-ext1-0",
+     "round": 0,
+     "system": "F-GIVEN",
+     "passed": false,
+     "forced": null,
+     "delta_right": 62,
+     "delta_n": 91,
+     "safe_broken": 30,
+     "safe_n": 231
+    },
+    {
+     "id": "fresh-gatec-ext1-1",
+     "round": 1,
+     "system": "F-GIVEN",
+     "passed": true,
+     "forced": null,
+     "delta_right": 72,
+     "delta_n": 91,
+     "safe_broken": 3,
+     "safe_n": 231
+    }
+   ]
+  }
+ ],
+ "not_drawn": []
+}

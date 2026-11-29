@@ -1,0 +1,17 @@
+{
+ "week": 4,
+ "examples": 165,
+ "seconds": 37.7,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-r5-ext1-1/weekly/week04/adapter",
+ "new": 165,
+ "replay": 0,
+ "cards": [
+  "customer:delta fert",
+  "port:TRISK"
+ ],
+ "repeats": {
+  "port:TRISK": 5
+ },
+ "dropped_long": 0,
+ "ask_seconds": 15.1
+}

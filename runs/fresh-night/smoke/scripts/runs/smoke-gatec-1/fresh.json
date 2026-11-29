@@ -1,0 +1,24 @@
+{
+ "system": "F-GIVEN",
+ "switches": {
+  "corrections_on_cards": false,
+  "weekly_train": false,
+  "replay": false,
+  "hand_notes": true,
+  "solution": 1
+ },
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/runs/smoke-practice-1/work/adapter",
+ "adapter_sha256": "f441d1b357fc08bf5a0ab6bca9ce27e6c132e914160d149b9569a320b203a4d0",
+ "adapter_from": "override",
+ "thresholds": {
+  "q1": 0.95,
+  "q2": 0.95
+ },
+ "thresholds_from": "override",
+ "filing": "key",
+ "history_notes": true,
+ "stream_docs": false,
+ "train_ended": true,
+ "chosen": null
+}

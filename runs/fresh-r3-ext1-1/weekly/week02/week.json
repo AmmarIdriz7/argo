@@ -1,0 +1,13 @@
+{
+ "week": 2,
+ "examples": 0,
+ "seconds": 0,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-r3-ext1-1/weekly/week01/adapter",
+ "new": 23,
+ "replay": 0,
+ "cards": [],
+ "repeats": {},
+ "dropped_long": 0,
+ "ask_seconds": 0.0,
+ "skipped": "no trained card"
+}

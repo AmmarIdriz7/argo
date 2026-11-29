@@ -1,0 +1,63 @@
+{
+ "gate": "C",
+ "run_id": "fresh-gatec-ext1-0",
+ "round": 0,
+ "passed": false,
+ "forced": null,
+ "numbers": {
+  "delta_right": 62,
+  "delta_n": 91,
+  "safe_broken": 30,
+  "safe_n": 231,
+  "by_kind": {
+   "closed_port": {
+    "n": 20,
+    "right": 20
+   },
+   "age_limit": {
+    "n": 20,
+    "right": 10
+   },
+   "blocked_customer": {
+    "n": 14,
+    "right": 14
+   },
+   "parana_scrubber": {
+    "n": 28,
+    "right": 10
+   },
+   "ballast_habit": {
+    "n": 9,
+    "right": 8
+   }
+  },
+  "n": 322,
+  "carbon_left_out": 2,
+  "named_ship_left_out": 7,
+  "automatic": 54
+ },
+ "weak_shapes": {
+  "age_limit": 2.0,
+  "other_fact": 2.0,
+  "other_ship": 2.0,
+  "rule_ended": 2.0,
+  "rule_passed": 2.0,
+  "scrubber": 2.0,
+  "ship_rule_on_q1": 2.0,
+  "title_only": 2.0
+ },
+ "adapter": null,
+ "system": "F-GIVEN",
+ "tier": "gate",
+ "at": "2026-11-29T13:08:11+00:00",
+ "passed_by_numbers": false,
+ "thresholds_used": {
+  "q1": 0.98,
+  "q2": 0.98
+ },
+ "thresholds_from": "gate B fresh-gateb-ext1-0",
+ "config": "/Users/ammaridriz/argo-brain2/configs/fresh_look.yaml",
+ "sets": [],
+ "fake": false,
+ "seconds": 63.0
+}

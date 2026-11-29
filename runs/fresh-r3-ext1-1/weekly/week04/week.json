@@ -1,0 +1,14 @@
+{
+ "week": 4,
+ "examples": 360,
+ "seconds": 80.3,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-r3-ext1-1/weekly/week04/adapter",
+ "new": 144,
+ "replay": 216,
+ "cards": [
+  "customer:delta fert"
+ ],
+ "repeats": {},
+ "dropped_long": 0,
+ "ask_seconds": 13.9
+}

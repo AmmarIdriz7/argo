@@ -1,0 +1,4 @@
+# customer card: Anatolia Steel
+2026-03-31 | handbook | handbook | Customer rule: Anatolia Steel only accepts ships of 15 years or younger (build year counts).
+2026-04-02 | history | REQ-00013 | Customer rule for Anatolia Steel: they only take ships of 15 years or younger.
+2026-10-01 | note | anatolia-age | Anatolia Steel only accepts ships of 15 years or younger (build year counts), so in 2026 no ship built in 2010 or before. Offer the best younger ship, or decline if there is none.

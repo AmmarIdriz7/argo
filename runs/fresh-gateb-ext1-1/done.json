@@ -1,0 +1,13 @@
+{
+ "run_id": "fresh-gateb-ext1-1",
+ "finished": "2026-11-29T13:35:21+00:00",
+ "seconds": 87.2,
+ "quick_top1": {
+  "dev": {
+   "n": 238,
+   "right": 238,
+   "pct": 100.0
+  }
+ },
+ "scores": "a gate run: see the gate's result.json"
+}

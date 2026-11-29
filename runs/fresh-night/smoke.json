@@ -1,0 +1,201 @@
+{
+ "sec_per_question": 0.1281,
+ "questions_per_email": 0.25,
+ "sec_per_train_step": 0.2413,
+ "sec_model_load": 0.44,
+ "parts": {
+  "tiny": 3.17,
+  "train": 5.08,
+  "adapter": 0.86,
+  "weekly": 9.64,
+  "filing": 1.01,
+  "practice": 6.37,
+  "gates": 21.95,
+  "run": 6.59
+ },
+ "failed": null,
+ "counts": {
+  "questions": 54,
+  "model_loads": 4
+ },
+ "details": {
+  "tiny": {
+   "emails": 16,
+   "old_emails": 10,
+   "grid_emails": 6,
+   "feedback": 10,
+   "corrections": 3,
+   "questions": 4,
+   "filing_lines": 2,
+   "feedback_not_old": [],
+   "filing": "model",
+   "run_dir": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/tiny"
+  },
+  "train": {
+   "cases": 20,
+   "iters": 20,
+   "seconds": 5.1,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/train/adapter",
+   "load_taken_off": 0.27,
+   "sec_per_step_whole": 0.255
+  },
+  "adapter": {
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/train/adapter",
+   "p_yes": [
+    0.0086,
+    0.5583,
+    0.4073
+   ]
+  },
+  "weekly": {
+   "request_id": "REQ-00002",
+   "message": "Customer rule for Cerrado Agro: they do not take Elbe Trader. Take Ottensen.",
+   "proposed": "AB-01",
+   "trainer_calls": 1,
+   "examples": 20,
+   "new": 20,
+   "seconds": 4.8,
+   "cards": [
+    "customer:cerrado agro"
+   ],
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/weekly/weekly/week01/adapter",
+   "error": null,
+   "skipped": null,
+   "p_yes_after": 0.0526,
+   "cases": 20
+  },
+  "filing": {
+   "chosen": "customer:cerrado agro",
+   "p_yes": 0.805632,
+   "right_card": "customer:cerrado agro",
+   "right": true,
+   "candidates": [
+    {
+     "card": "customer:cerrado agro",
+     "p_yes": 0.805632
+    },
+    {
+     "card": "port:ROCND",
+     "p_yes": 0.0341
+    },
+    {
+     "card": "port:BRRIG",
+     "p_yes": 0.044019
+    },
+    {
+     "card": "port:BRPNG",
+     "p_yes": 0.040846
+    },
+    {
+     "card": "ship:AB-01",
+     "p_yes": 0.134776
+    },
+    {
+     "card": "house",
+     "p_yes": 0.076961
+    }
+   ]
+  },
+  "scripts": {
+   "practice": {
+    "cmd": "$PY scripts/fresh_practice.py --run-id smoke-practice-1 --round 1 --cases 20",
+    "out": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/practice.out",
+    "exit": 0,
+    "seconds": 6.4
+   },
+   "gateA": {
+    "cmd": "$PY scripts/fresh_gate.py --run-id smoke-gatea-1 --gate A --round 1 --adapter /Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/runs/smoke-practice-1/work/adapter --set fresh.gates.a.cases=12 --set fresh.gates.a.filing_cases=4",
+    "out": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/gateA.out",
+    "exit": 0,
+    "seconds": 5.7
+   },
+   "gateB": {
+    "cmd": "$PY scripts/fresh_gate.py --run-id smoke-gateb-1 --gate B --round 1 --adapter /Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/runs/smoke-practice-1/work/adapter --config configs/fresh_gateb.yaml --tier tiny",
+    "out": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/gateB.out",
+    "exit": 0,
+    "seconds": 10.2
+   },
+   "gateC": {
+    "cmd": "$PY scripts/fresh_gate.py --run-id smoke-gatec-1 --gate C --round 1 --system F-GIVEN --adapter /Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/runs/smoke-practice-1/work/adapter --thresholds-from smoke-gateb-1 --tier tiny",
+    "out": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/gateC.out",
+    "exit": 0,
+    "seconds": 6.0
+   },
+   "choose": {
+    "cmd": "$PY scripts/fresh_nightlib.py choose --config configs/fresh_look.yaml",
+    "out": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/choose.out",
+    "exit": 0,
+    "seconds": 0.0
+   },
+   "run": {
+    "cmd": "$PY scripts/run.py --system F-R4 --tier tiny --run-id smoke-r4-1 --config configs/fresh_look.yaml --runs-dir /Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/runs --set fresh.weekly.max_cases=20",
+    "out": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/run.out",
+    "exit": 0,
+    "seconds": 6.6
+   }
+  },
+  "practice": {
+   "cases": 20,
+   "iters": 20,
+   "seconds": 4.8,
+   "history": 3,
+   "dropped_long": 0,
+   "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/scripts/runs/smoke-practice-1/work/adapter"
+  },
+  "gates": {
+   "A": {
+    "passed": false,
+    "tier": null,
+    "seconds": 5.5,
+    "catch": 1.0,
+    "false_no": 1.0,
+    "filing": {
+     "n": 4,
+     "right": 0
+    }
+   },
+   "B": {
+    "passed": false,
+    "tier": "tiny",
+    "seconds": 10.1,
+    "delta_right": 0,
+    "delta_n": 1,
+    "thresholds": {
+     "q1": 0.95,
+     "q2": 0.95
+    },
+    "emails": 16
+   },
+   "C": {
+    "passed": false,
+    "tier": "tiny",
+    "seconds": 5.8,
+    "delta_right": 1,
+    "delta_n": 1,
+    "safe_broken": 4,
+    "emails": 16
+   },
+   "chosen": {
+    "mode": "limited",
+    "round": 1,
+    "thresholds": {
+     "q1": 0.95,
+     "q2": 0.95
+    },
+    "why": "best gate C (round 1, 1/1 delta emails right), bar missed"
+   }
+  },
+  "run": {
+   "emails": 16,
+   "feedback": 10,
+   "corrections": 4,
+   "questions": 33,
+   "adapter_from": "chosen",
+   "thresholds_from": "chosen"
+  }
+ },
+ "emails": "old emails only (history/dev with feedback, 6 exam emails without, one history request; the scripts of parts 6 to 8 the same)",
+ "fake": false,
+ "started": "2026-11-29T13:05:03+00:00",
+ "finished": "2026-11-29T13:05:58+00:00"
+}

@@ -1,0 +1,18 @@
+{
+ "run_id": "smoke-gatec-1",
+ "finished": "2026-11-29T13:05:51+00:00",
+ "seconds": 5.8,
+ "quick_top1": {
+  "dev": {
+   "n": 15,
+   "right": 11,
+   "pct": 73.3
+  },
+  "grid@smoke": {
+   "n": 6,
+   "right": 3,
+   "pct": 50.0
+  }
+ },
+ "scores": "a gate run: see the gate's result.json"
+}

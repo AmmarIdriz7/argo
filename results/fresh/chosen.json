@@ -1,0 +1,15 @@
+{
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-practice-ext1-1/work/adapter",
+ "thresholds": {
+  "q1": 0.5,
+  "q2": 0.5
+ },
+ "practice_run": "fresh-practice-ext1-1",
+ "gate_b_run": "fresh-gateb-ext1-1",
+ "gate_c_run": "fresh-gatec-ext1-1",
+ "round": 1,
+ "mode": "full",
+ "why": "passed gate C in round 1",
+ "thresholds_from": "gate B round 1",
+ "at": "2026-11-29T13:37:03+00:00"
+}

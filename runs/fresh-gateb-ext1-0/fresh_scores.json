@@ -1,0 +1,268 @@
+{
+ "state": "finished",
+ "run": "fresh-gateb-ext1-0",
+ "file": "/Users/ammaridriz/argo-brain2/runs/fresh-gateb-ext1-0/log.jsonl",
+ "system": "F-GIVEN",
+ "tier": "dev",
+ "data_version": "argo-ext-1.0",
+ "git_commit": "da5f0af",
+ "sets": [
+  "gate B: adapter=none",
+  "gate B: thresholds={\"q1\": 0.5, \"q2\": 0.5}"
+ ],
+ "filing": "key",
+ "filing_label": "filing by key (given)",
+ "adapter": null,
+ "thresholds": {
+  "q1": 0.5,
+  "q2": 0.5
+ },
+ "stream_docs": false,
+ "history_notes": true,
+ "emails_answered": 238,
+ "weeks_played": 0,
+ "stream": {
+  "n": 0,
+  "delta_n": 0,
+  "delta_right": 0,
+  "safe_n": 0,
+  "safe_broken": 0,
+  "carbon_left_out": 0,
+  "named_ship_left_out": 0,
+  "automatic": 0,
+  "by_kind": {
+   "closed_port": {
+    "n": 0,
+    "right": 0
+   },
+   "age_limit": {
+    "n": 0,
+    "right": 0
+   },
+   "blocked_customer": {
+    "n": 0,
+    "right": 0
+   },
+   "parana_scrubber": {
+    "n": 0,
+    "right": 0
+   },
+   "ballast_habit": {
+    "n": 0,
+    "right": 0
+   }
+  }
+ },
+ "weeks": {},
+ "by_kind": {
+  "closed_port": {
+   "right": 0,
+   "n": 0,
+   "too_few": true
+  },
+  "age_limit": {
+   "right": 0,
+   "n": 0,
+   "too_few": true
+  },
+  "blocked_customer": {
+   "right": 0,
+   "n": 0,
+   "too_few": true
+  },
+  "parana_scrubber": {
+   "right": 0,
+   "n": 0,
+   "too_few": true
+  },
+  "ballast_habit": {
+   "right": 0,
+   "n": 0,
+   "too_few": true
+  }
+ },
+ "wrong": {
+  "delta": {},
+  "safe": {
+   "no_ship": 0,
+   "other_ship": 0
+  }
+ },
+ "before_after": {
+  "closed_port": {
+   "first_correction": null,
+   "week": null,
+   "before": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   },
+   "after": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   }
+  },
+  "age_limit": {
+   "first_correction": null,
+   "week": null,
+   "before": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   },
+   "after": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   }
+  },
+  "blocked_customer": {
+   "first_correction": null,
+   "week": null,
+   "before": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   },
+   "after": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   }
+  },
+  "parana_scrubber": {
+   "first_correction": null,
+   "week": null,
+   "before": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   },
+   "after": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   }
+  },
+  "ballast_habit": {
+   "first_correction": null,
+   "week": null,
+   "before": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   },
+   "after": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   }
+  },
+  "reopened": {
+   "first_correction": null,
+   "week": null,
+   "before": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   },
+   "after": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   }
+  }
+ },
+ "let_go": {
+  "stream": {
+   "right": 0,
+   "n": 0,
+   "too_few": true
+  },
+  "change@own": {
+   "right": 0,
+   "n": 0,
+   "too_few": true
+  },
+  "change@end": {
+   "right": 0,
+   "n": 0,
+   "too_few": true
+  }
+ },
+ "operator_only": {
+  "right": 0,
+  "n": 0,
+  "too_few": true
+ },
+ "exams": {},
+ "questions": {
+  "all": {
+   "per_question": {
+    "q1": {
+     "asked": 41,
+     "skipped": 125
+    },
+    "q2": {
+     "asked": 234,
+     "skipped": 0
+    }
+   },
+   "emails": 166,
+   "emails_asked": 166,
+   "title_only_questions": 0,
+   "extra_questions": 275,
+   "tokens_mean": 182.9,
+   "tokens_max": 264
+  },
+  "stream": {
+   "per_question": {},
+   "emails": 0,
+   "emails_asked": 0,
+   "title_only_questions": 0,
+   "extra_questions": 0,
+   "tokens_mean": null,
+   "tokens_max": null
+  }
+ },
+ "grid": null,
+ "filing_scores": {
+  "n": 0,
+  "right": 0,
+  "wrong_card": 0,
+  "not_filed": 0,
+  "by_kind": {},
+  "no_rule_n": 0,
+  "no_rule_filed": 0,
+  "left_out": 0,
+  "lines_left_out": 0
+ },
+ "repeats": {
+  "n": 0,
+  "by_week": {},
+  "by_kind": {
+   "closed_port": 0,
+   "age_limit": 0,
+   "blocked_customer": 0,
+   "parana_scrubber": 0,
+   "ballast_habit": 0,
+   "reopened": 0
+  },
+  "left_out": 0,
+  "first_reopening": 0
+ },
+ "training": [],
+ "works": {
+  "delta_ok": false,
+  "safe_ok": true,
+  "operator_ok": false,
+  "bar": {
+   "delta_min": 46,
+   "safe_broken_max": 6,
+   "operator_min": 19
+  },
+  "works": false
+ },
+ "errors": {}
+}

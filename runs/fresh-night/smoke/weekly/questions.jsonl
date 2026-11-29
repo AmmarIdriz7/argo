@@ -1,0 +1,2 @@
+{"call": 1, "request_id": "REQ-00002", "at": "2026-04-01T09:19:00+00:00", "q": "q1", "vessel_id": null, "asked": false, "p_yes": null, "answer": "yes", "cards": [], "note_ids": [], "title_only": [], "tokens": 0, "extra": false}
+{"call": 1, "request_id": "REQ-00002", "at": "2026-04-01T09:19:00+00:00", "q": "q2", "vessel_id": "AB-01", "asked": false, "p_yes": null, "answer": "yes", "cards": [], "note_ids": [], "title_only": [], "tokens": 0, "extra": false}

@@ -1,0 +1,3 @@
+# customer card: Cerrado Agro
+# trained since 2026-04-01
+2026-04-01 | operator | REQ-00002 | Customer rule for Cerrado Agro: they do not take Elbe Trader.

@@ -1,0 +1,76 @@
+{
+ "gate": "A",
+ "run_id": "fresh-gatea-ext1-1",
+ "round": 1,
+ "passed": true,
+ "forced": null,
+ "numbers": {
+  "catch": 0.9867,
+  "false_no": 0.0067,
+  "by_shape": {
+   "age_limit": 1.0,
+   "customer_blocked": 1.0,
+   "distance_limit": 1.0,
+   "other_fact": 0.9839,
+   "port_closed": 1.0,
+   "port_reopened": 1.0,
+   "rule_ended": 1.0,
+   "rule_passed": 0.9868,
+   "scrubber": 0.9355,
+   "ship_rule_on_q1": 1.0,
+   "title_only": 1.0
+  },
+  "n": 600,
+  "no_n": 300,
+  "yes_n": 300,
+  "by_shape_n": {
+   "age_limit": 65,
+   "customer_blocked": 65,
+   "distance_limit": 51,
+   "other_fact": 62,
+   "port_closed": 57,
+   "port_reopened": 31,
+   "rule_ended": 51,
+   "rule_passed": 76,
+   "scrubber": 62,
+   "ship_rule_on_q1": 21,
+   "title_only": 59
+  },
+  "seen_dropped": 0
+ },
+ "weak_shapes": {},
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-practice-ext1-1/work/adapter",
+ "system": "F-GIVEN",
+ "tier": null,
+ "at": "2026-11-29T13:33:52+00:00",
+ "passed_by_numbers": true,
+ "thresholds_used": {
+  "q1": 0.5,
+  "q2": 0.5
+ },
+ "thresholds_from": "config",
+ "config": "/Users/ammaridriz/argo-brain2/configs/fresh_look.yaml",
+ "sets": [],
+ "fake": false,
+ "seconds": 238.7,
+ "filing": {
+  "n": 200,
+  "right": 193,
+  "bar": 0.9,
+  "bar_met": true,
+  "by_kind": {
+   "customer": {
+    "n": 113,
+    "right": 113
+   },
+   "house": {
+    "n": 44,
+    "right": 44
+   },
+   "port": {
+    "n": 43,
+    "right": 36
+   }
+  }
+ }
+}

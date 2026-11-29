@@ -1,0 +1,17 @@
+{
+ "week": 3,
+ "examples": 599,
+ "seconds": 133.3,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-r3-ext1-1/weekly/week03/adapter",
+ "new": 332,
+ "replay": 267,
+ "cards": [
+  "customer:parana grains",
+  "house"
+ ],
+ "repeats": {
+  "house": 2
+ },
+ "dropped_long": 0,
+ "ask_seconds": 39.7
+}

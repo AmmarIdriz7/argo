@@ -1,0 +1,12 @@
+{
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-r5-ext1-1/weekly/week07/adapter",
+ "iters": 142,
+ "seconds": 31.2,
+ "exit": 0,
+ "train": 142,
+ "valid": 0,
+ "labels": {
+  "no": 114,
+  "yes": 28
+ }
+}

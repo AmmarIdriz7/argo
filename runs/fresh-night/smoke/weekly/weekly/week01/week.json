@@ -1,0 +1,14 @@
+{
+ "week": 1,
+ "examples": 20,
+ "seconds": 4.8,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-night/smoke/weekly/weekly/week01/adapter",
+ "new": 20,
+ "replay": 0,
+ "cards": [
+  "customer:cerrado agro"
+ ],
+ "repeats": {},
+ "dropped_long": 0,
+ "ask_seconds": 4.2
+}

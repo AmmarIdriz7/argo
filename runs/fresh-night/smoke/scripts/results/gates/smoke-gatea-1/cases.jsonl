@@ -1,0 +1,12 @@
+{"case_id": "P20262121-000002a-q1", "question": "q1", "shape": "customer_blocked", "answer": "no", "p_yes": 0.114369}
+{"case_id": "P20262121-000002b-q1", "question": "q1", "shape": "ship_rule_on_q1", "answer": "yes", "p_yes": 0.065605}
+{"case_id": "P20262121-000005b-q2-2", "question": "q2", "shape": "rule_ended", "answer": "yes", "p_yes": 0.032101}
+{"case_id": "P20262121-000004b-q2-2", "question": "q2", "shape": "other_fact", "answer": "yes", "p_yes": 0.062789}
+{"case_id": "P20262121-000005a-q2-2", "question": "q2", "shape": "distance_limit", "answer": "no", "p_yes": 0.0341}
+{"case_id": "P20262121-000001b-q1", "question": "q1", "shape": "other_fact", "answer": "yes", "p_yes": 0.072637}
+{"case_id": "P20262121-000003b-q2-1", "question": "q2", "shape": "rule_passed", "answer": "yes", "p_yes": 0.07921}
+{"case_id": "P20262121-000003a-q2-1", "question": "q2", "shape": "age_limit", "answer": "no", "p_yes": 0.076961}
+{"case_id": "P20262121-000000b-q1", "question": "q1", "shape": "title_only", "answer": "yes", "p_yes": 0.062789}
+{"case_id": "P20262121-000000a-q1", "question": "q1", "shape": "customer_blocked", "answer": "no", "p_yes": 0.095349}
+{"case_id": "P20262121-000004a-q2-2", "question": "q2", "shape": "distance_limit", "answer": "no", "p_yes": 0.05921}
+{"case_id": "P20262121-000001a-q1", "question": "q1", "shape": "port_closed", "answer": "no", "p_yes": 0.05921}

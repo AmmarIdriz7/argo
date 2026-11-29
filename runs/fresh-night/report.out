@@ -1,0 +1,52 @@
+=== report-scores: start 29 Nov 06:46:14, limit 600 s: /Users/ammaridriz/argo-brain2/.venv/bin/python scripts/fresh_scores.py
+calculator: finished
+fresh-gateb-ext1-0: finished, delta 0/0, safe broken 0/0
+fresh-gateb-ext1-1: finished, delta 0/0, safe broken 0/0
+fresh-gatec-ext1-0: finished, delta 62/91, safe broken 30/231
+fresh-gatec-ext1-1: finished, delta 72/91, safe broken 3/231
+fresh-r1-ext1-1: finished, delta 28/91, safe broken 0/231
+fresh-r2-ext1-1: finished, delta 88/91, safe broken 1/231
+fresh-r3-ext1-1: finished, delta 65/91, safe broken 6/231
+fresh-r4-ext1-1: finished, delta 88/91, safe broken 1/231
+fresh-r5-ext1-1: finished, delta 51/91, safe broken 43/231
+wrote /Users/ammaridriz/argo-brain2/results/fresh/scores.json
+=== report-scores: exit 0 after 3 s
+=== report-funnel-fresh-r1-ext1-1: start 29 Nov 06:46:17, limit 600 s: /Users/ammaridriz/argo-brain2/.venv/bin/python scripts/fresh_funnel.py --run fresh-r1-ext1-1
+fresh-r1-ext1-1: could know 88, filed right 29, found 29, asked 29, right 28, of 91 delta emails
+wrote /Users/ammaridriz/argo-brain2/results/fresh/funnel_fresh-r1-ext1-1.json and /Users/ammaridriz/argo-brain2/results/fresh/funnel_fresh-r1-ext1-1.md
+=== report-funnel-fresh-r1-ext1-1: exit 0 after 0 s
+=== report-funnel-fresh-r2-ext1-1: start 29 Nov 06:46:17, limit 600 s: /Users/ammaridriz/argo-brain2/.venv/bin/python scripts/fresh_funnel.py --run fresh-r2-ext1-1
+fresh-r2-ext1-1: could know 88, filed right 88, found 88, asked 88, right 88, of 91 delta emails
+wrote /Users/ammaridriz/argo-brain2/results/fresh/funnel_fresh-r2-ext1-1.json and /Users/ammaridriz/argo-brain2/results/fresh/funnel_fresh-r2-ext1-1.md
+=== report-funnel-fresh-r2-ext1-1: exit 0 after 0 s
+=== report-funnel-fresh-r3-ext1-1: start 29 Nov 06:46:18, limit 600 s: /Users/ammaridriz/argo-brain2/.venv/bin/python scripts/fresh_funnel.py --run fresh-r3-ext1-1
+fresh-r3-ext1-1: could know 88, filed right 80, found 73, asked 50, right 50, of 91 delta emails
+wrote /Users/ammaridriz/argo-brain2/results/fresh/funnel_fresh-r3-ext1-1.json and /Users/ammaridriz/argo-brain2/results/fresh/funnel_fresh-r3-ext1-1.md
+=== report-funnel-fresh-r3-ext1-1: exit 0 after 0 s
+=== report-funnel-fresh-r5-ext1-1: start 29 Nov 06:46:18, limit 600 s: /Users/ammaridriz/argo-brain2/.venv/bin/python scripts/fresh_funnel.py --run fresh-r5-ext1-1
+fresh-r5-ext1-1: could know 88, filed right 80, found 73, asked 36, right 36, of 91 delta emails
+wrote /Users/ammaridriz/argo-brain2/results/fresh/funnel_fresh-r5-ext1-1.json and /Users/ammaridriz/argo-brain2/results/fresh/funnel_fresh-r5-ext1-1.md
+=== report-funnel-fresh-r5-ext1-1: exit 0 after 0 s
+=== report-funnel-fresh-r4-ext1-1: start 29 Nov 06:46:18, limit 600 s: /Users/ammaridriz/argo-brain2/.venv/bin/python scripts/fresh_funnel.py --run fresh-r4-ext1-1
+fresh-r4-ext1-1: could know 88, filed right 88, found 88, asked 88, right 88, of 91 delta emails
+wrote /Users/ammaridriz/argo-brain2/results/fresh/funnel_fresh-r4-ext1-1.json and /Users/ammaridriz/argo-brain2/results/fresh/funnel_fresh-r4-ext1-1.md
+=== report-funnel-fresh-r4-ext1-1: exit 0 after 0 s
+=== report-figures: start 29 Nov 06:46:19, limit 600 s: /Users/ammaridriz/argo-brain2/.venv/bin/python scripts/fresh_figures.py
+drew /Users/ammaridriz/argo-brain2/results/fresh/figures/ladder.png
+drew /Users/ammaridriz/argo-brain2/results/fresh/figures/weekly.png
+drew /Users/ammaridriz/argo-brain2/results/fresh/figures/before_after.png
+drew /Users/ammaridriz/argo-brain2/results/fresh/figures/grid_r4.png
+drew /Users/ammaridriz/argo-brain2/results/fresh/figures/grid_r3.png
+drew /Users/ammaridriz/argo-brain2/results/fresh/figures/grid_r5.png
+drew /Users/ammaridriz/argo-brain2/results/fresh/figures/grid_r2.png
+drew /Users/ammaridriz/argo-brain2/results/fresh/figures/grid_r1.png
+drew /Users/ammaridriz/argo-brain2/results/fresh/figures/replay.png
+drew /Users/ammaridriz/argo-brain2/results/fresh/figures/practice.png
+drew /Users/ammaridriz/argo-brain2/results/fresh/figures/gate_c.png
+=== report-figures: exit 0 after 1 s
+=== report-report: start 29 Nov 06:46:20, limit 600 s: /Users/ammaridriz/argo-brain2/.venv/bin/python scripts/fresh_report.py
+wrote /Users/ammaridriz/argo-brain2/results/fresh/REPORT.md
+=== report-report: exit 0 after 0 s
+=== report-report: start 29 Nov 06:46:20, limit 600 s: /Users/ammaridriz/argo-brain2/.venv/bin/python scripts/fresh_report.py
+wrote /Users/ammaridriz/argo-brain2/results/fresh/REPORT.md
+=== report-report: exit 0 after 0 s

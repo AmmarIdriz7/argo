@@ -1,0 +1,2 @@
+# customer card: Parana Grains
+2026-10-17 | note | parana-no-scrubber | Parana Grains does not take scrubber ships. Never offer Parana Grains a ship with scrubber yes; offer the best ship without a scrubber, or decline if there is none.

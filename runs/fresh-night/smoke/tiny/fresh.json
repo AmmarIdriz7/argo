@@ -1,0 +1,24 @@
+{
+ "system": "F-R2",
+ "switches": {
+  "corrections_on_cards": true,
+  "weekly_train": false,
+  "replay": false,
+  "hand_notes": false,
+  "solution": 1
+ },
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "adapter": null,
+ "adapter_sha256": null,
+ "adapter_from": "override",
+ "thresholds": {
+  "q1": 0.5,
+  "q2": 0.5
+ },
+ "thresholds_from": "config",
+ "filing": "model",
+ "history_notes": true,
+ "stream_docs": false,
+ "train_ended": true,
+ "chosen": null
+}

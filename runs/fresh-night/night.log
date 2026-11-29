@@ -1,0 +1,57 @@
+29 Nov 05:00:21 === night start. 5 hours, gate loop 2 hours, tier full.
+29 Nov 05:00:21 folders: night /Users/ammaridriz/argo-brain2/runs/fresh-night, results /Users/ammaridriz/argo-brain2/results/fresh, runs /Users/ammaridriz/argo-brain2/runs
+29 Nov 05:00:21 free memory 7.1 GB, need 4.5.  -InternalBattery-0 (id=22610019)	9%; charging; 20:00 remaining presen
+29 Nov 05:05:03 status: preflight: done
+29 Nov 05:05:03 start smoke
+29 Nov 05:05:59 end smoke: exit 0
+29 Nov 05:05:59 status: smoke: done
+projected 82.1 of 275.0 minutes, fits: True, measured: True (minutes are projections from the smoke step; only R4 may be cut: R1, R2, R3, R5 and the gate loop never)
+29 Nov 05:05:59 status: project: done
+29 Nov 05:05:59 start fresh-gateb-ext1-0
+29 Nov 05:07:08 end fresh-gateb-ext1-0: exit 0
+29 Nov 05:07:08 status: fresh-gateb-ext1-0: done
+29 Nov 05:07:08 start fresh-gatec-ext1-0
+29 Nov 05:08:13 end fresh-gatec-ext1-0: exit 0
+29 Nov 05:08:13 status: fresh-gatec-ext1-0: done
+29 Nov 05:08:13 start fresh-practice-ext1-1
+29 Nov 05:29:53 end fresh-practice-ext1-1: exit 0
+29 Nov 05:29:53 status: fresh-practice-ext1-1: done
+29 Nov 05:29:53 start fresh-gatea-ext1-1
+29 Nov 05:33:53 end fresh-gatea-ext1-1: exit 0
+29 Nov 05:33:53 status: fresh-gatea-ext1-1: done
+29 Nov 05:33:53 start fresh-gateb-ext1-1
+29 Nov 05:35:22 end fresh-gateb-ext1-1: exit 0
+29 Nov 05:35:22 status: fresh-gateb-ext1-1: done
+29 Nov 05:35:22 start fresh-gatec-ext1-1
+29 Nov 05:37:03 end fresh-gatec-ext1-1: exit 0
+29 Nov 05:37:03 status: fresh-gatec-ext1-1: done
+29 Nov 05:37:03 status: fresh-practice-ext1-2: skipped (round 1 passed gate C)
+29 Nov 05:37:03 status: fresh-gatea-ext1-2: skipped (round 1 passed gate C)
+29 Nov 05:37:03 status: fresh-gateb-ext1-2: skipped (round 1 passed gate C)
+29 Nov 05:37:03 status: fresh-gatec-ext1-2: skipped (round 1 passed gate C)
+29 Nov 05:37:03 status: fresh-practice-ext1-3: skipped (round 1 passed gate C)
+29 Nov 05:37:03 status: fresh-gatea-ext1-3: skipped (round 1 passed gate C)
+29 Nov 05:37:03 status: fresh-gateb-ext1-3: skipped (round 1 passed gate C)
+29 Nov 05:37:03 status: fresh-gatec-ext1-3: skipped (round 1 passed gate C)
+29 Nov 05:37:03 choose: mode=full round=1 adapter=/Users/ammaridriz/argo-brain2/runs/fresh-practice-ext1-1/work/adapter why=passed gate C in round 1
+29 Nov 05:37:03 status: choose: done
+29 Nov 05:37:04 mode: full (passed gate C in round 1)
+29 Nov 05:37:04 start fresh-r1-ext1-1
+29 Nov 05:46:34 end fresh-r1-ext1-1: exit 0
+29 Nov 05:46:34 status: fresh-r1-ext1-1: done
+29 Nov 05:46:34 start fresh-r2-ext1-1
+29 Nov 05:58:53 end fresh-r2-ext1-1: exit 0
+29 Nov 05:58:54 status: fresh-r2-ext1-1: done
+29 Nov 05:58:54 start fresh-r3-ext1-1
+29 Nov 06:14:02 end fresh-r3-ext1-1: exit 0
+29 Nov 06:14:03 status: fresh-r3-ext1-1: done
+29 Nov 06:14:03 start fresh-r5-ext1-1
+29 Nov 06:26:54 end fresh-r5-ext1-1: exit 0
+29 Nov 06:26:55 status: fresh-r5-ext1-1: done
+29 Nov 06:26:55 start fresh-r4-ext1-1
+29 Nov 06:46:13 end fresh-r4-ext1-1: exit 0
+29 Nov 06:46:14 status: fresh-r4-ext1-1: done
+29 Nov 06:46:14 report: scores, funnel, figures, REPORT.md
+29 Nov 06:46:20 status: report: done
+29 Nov 06:46:20 report: /Users/ammaridriz/argo-brain2/results/fresh/REPORT.md
+29 Nov 06:46:20 === night end (exit code 0)
