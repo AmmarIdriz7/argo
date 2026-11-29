@@ -102,18 +102,17 @@ COUNTS: dict[str, dict[str, int]] = {
     "practice_1": {"train_steps": 6000, "loads": 1},
     "practice_n": {"train_steps": 3000, "loads": 1},  # rounds 2 and 3
     "gate_a": {"questions": 800, "loads": 1},  # 600 cases + 200 filings
-    "run_train": {"emails": 3060, "train_steps": 2400, "loads": 9},  # R4, R3, R4file (1,700 + 8 grid rounds)
+    "run_train": {"emails": 3060, "train_steps": 2400, "loads": 9},  # R3, R4 (1,700 + 8 grid rounds)
     "run_r5": {"emails": 3060, "train_steps": 1000, "loads": 9},  # no replay
-    "run_plain": {"emails": 3060, "loads": 1},  # R1, R2, noteout, wrongnote
-    "s2_practice": {"train_steps": 3000, "loads": 1},
-    "s2_gatec": {"emails": 520, "loads": 2},
+    "run_plain": {"emails": 3060, "loads": 1},  # R1, R2
 }
 # Used when smoke.json is missing or lacks a key (then plan.json says "measured": false).
 DEFAULT_SPEED = {"sec_per_question": 0.4, "questions_per_email": 2.0, "sec_per_train_step": 0.7, "sec_model_load": 20.0}
 
-# Steps that may be cut when the night is too short, in this fixed order (5.5, D24). R4, R1 and the gate loop
-# have no group: they are never cut.
-CUT_ORDER = ("bonus", "solution2", "r2", "r5", "r3", "r4file")
+# Steps that may be cut when the night is too short, in this fixed order (5.5). Since 29 Nov (PLAN_CENTRAL.md
+# section 6, change 6) only R4 may be cut: it runs last ("R4 only if there is time", section 8). R1, R2, R3, R5
+# and the gate loop have no group: they are never cut, so none of them is ever cut before R4.
+CUT_ORDER = ("r4",)
 ROUNDS = (1, 2, 3)
 PROJECTED_ROUNDS = (1, 2)  # the gate loop is counted as the untrained test plus two rounds
 
@@ -123,7 +122,9 @@ def step(name: str, kind: str, max_min: int, what: str, group: str = "") -> dict
 
 
 def steps(prefix: str = "") -> list[dict]:
-    """Every step of the night in run order (5.3). `prefix` is "" or "dry-"."""
+    """Every step of the night in run order (5.3). `prefix` is "" or "dry-". The learning runs are those of
+    PLAN_CENTRAL.md section 3, in the order of section 6, change 6: R1, R2, R3, R5, then R4. R4file, solution 2,
+    the bonus runs (noteout, wrongnote) and the run on the check world are not part of the night (section 9)."""
     p = prefix
     out = [
         step("preflight", "", 20, "checks before anything starts; a FAIL stops the night"),
@@ -140,17 +141,11 @@ def steps(prefix: str = "") -> list[dict]:
         ]
     out += [
         step("choose", "", 1, "writes chosen.json: adapter, thresholds, mode, why"),
-        step(f"{p}fresh-r4-ext1-1", "run_train", 150, "F-R4, both memories: the main system"),
-        step(f"{p}fresh-r1-ext1-1", "run_plain", 90, "F-R1, cards from documents and news only"),
-        step(f"{p}fresh-r4file-ext1-1", "run_train", 150, "F-R4 with filing by the model, plain operator", "r4file"),
-        step(f"{p}fresh-r3-ext1-1", "run_train", 150, "F-R3, weekly training with replay, no notes kept", "r3"),
-        step(f"{p}fresh-r5-ext1-1", "run_r5", 150, "F-R5, weekly training without replay", "r5"),
-        step(f"{p}fresh-r2-ext1-1", "run_plain", 90, "F-R2, corrections on cards, no training", "r2"),
-        step(f"{p}fresh-s2practice-ext1-1", "s2_practice", 90, "solution 2: practice", "solution2"),
-        step(f"{p}fresh-s2gatec-ext1-1", "s2_gatec", 90, "solution 2: gate C", "solution2"),
-        step(f"{p}fresh-noteout-ext1-1", "run_plain", 120, "bonus: take the note away", "bonus"),
-        step(f"{p}fresh-wrongnote-ext1-1", "run_plain", 120, "bonus: a wrong note in", "bonus"),
-        step(f"{p}fresh-r4-seed2-1", "run_train", 120, "bonus: F-R4 on the second world", "bonus"),
+        step(f"{p}fresh-r1-ext1-1", "run_plain", 90, "F-R1 frozen: a correction goes nowhere"),
+        step(f"{p}fresh-r2-ext1-1", "run_plain", 90, "F-R2 notes: a correction goes on its card at once"),
+        step(f"{p}fresh-r3-ext1-1", "run_train", 150, "F-R3 weights: weekly training with replay, no note kept"),
+        step(f"{p}fresh-r5-ext1-1", "run_r5", 150, "F-R5 weights without replay"),
+        step(f"{p}fresh-r4-ext1-1", "run_train", 150, "F-R4 both: notes and weights; runs last, may be cut", "r4"),
         step("report", "", 15, "scores, funnel, figures, REPORT.md (never skipped for time)"),
     ]
     return out
@@ -218,7 +213,7 @@ def project(smoke: dict | None, hours: float, gate_hours: float, used_min: float
             groups[g] = groups.get(g, 0.0) + m
     available = hours * 60 - REPORT_MINUTES - used_min
     cut_groups, fits = cut_plan(groups, fixed, available)
-    note = "minutes are projections from the smoke step; R4, R1 and the gate loop are never cut"
+    note = "minutes are projections from the smoke step; only R4 may be cut: R1, R2, R3, R5 and the gate loop never"
     if not measured:
         # No real speeds (no smoke.json, a half one, or a dry run): the minutes are only guesses, and a guess
         # must never drop a run. The deadline of the night script still stops the night in time.

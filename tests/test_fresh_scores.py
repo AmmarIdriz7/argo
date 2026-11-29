@@ -28,11 +28,13 @@ LOOK = {"data_version": "argo-ext-1.0", "data_dir": "data/worlds/ext-1", "sim_di
 # Six stream emails of the look world, in time order (facts read from the world on 28 Nov):
 #   REQ-01475  week 1  safe                    right answer AB-07 (the calculator's ship)
 #   REQ-01483  week 1  safe                    right answer AB-07
-#   REQ-01546  week 2  delta, named ship       table AB-01 (Elbe Trader), AB-09, AB-05; right answer AB-09
+#   REQ-01546  week 2  delta, named ship       table AB-01 (Elbe Trader), AB-09, AB-05; right answer AB-09.
+#                      The named-ship rule is out since 28 Nov (PLAN_ABLATION.md change 8): never counted either
 #   REQ-01609  week 3  delta, Parana scrubber  table AB-12, LQ-07; right answer no ship
 #   REQ-01616  week 3  delta, Parana scrubber  table LQ-04, AB-12, LQ-05; right answer LQ-05
 #   REQ-01801  week 5  EU carbon decides: never counted
-# (request id, week, time, table, the answer our hand-made system gives, the operator's reply or None)
+# (request id, week, time, table, the answer our hand-made system gives, the operator's reply or None). The log is
+# of the old kind: the named-ship email still has its feedback, so the scores must leave it out on their own.
 MAGHREB_RULE = "Customer rule for Maghreb Milling: they do not take Elbe Trader."
 PARANA_RULE = "Customer rule for Parana Grains: they do not accept ships with a scrubber."
 HAND = [
@@ -75,8 +77,14 @@ def hand_run(runs: Path, name: str = "fresh-r2-ext1-9", system: str = "F-R2", fi
     return run_dir
 
 
-def fake_run(runs: Path, results: Path, run_id: str, system: str = "F-R2", tier: str = "full") -> Path:
-    """One run of the real harness with ReadingFake (no model), as scripts/run.py would write it."""
+def fake_run(runs: Path, results: Path, run_id: str, system: str = "F-R2", tier: str = "full",
+             stream_docs: bool = True) -> Path:  # fmt: skip
+    """One run of the real harness with ReadingFake (no model), as scripts/run.py would write it.
+
+    `stream_docs`: True (the default here) files the news and memos of the 8 weeks, as the plan of 27 Nov had it;
+    the numbers of the fake night below are for that world. False: only the operator teaches in the weeks, as
+    configs/fresh_look.yaml has it since 29 Nov (fresh.cards.stream_docs, PLAN_CENTRAL.md change 3; see
+    test_when_only_the_operator_teaches_the_careful_reader_gets_the_best_of_plan_central)."""
     from argo.eval.harness import play
     from argo.fresh.questions import ReadingFake
     from argo.fresh.system import make_fresh_system
@@ -88,6 +96,7 @@ def fake_run(runs: Path, results: Path, run_id: str, system: str = "F-R2", tier:
         mp.setenv("FRESH_RUNS", str(runs))
         mp.delenv("ARGO_FRESH_FAKE", raising=False)
         config = load_config(ROOT / "configs/fresh_look.yaml")
+        config["fresh"]["cards"]["stream_docs"] = stream_docs
         course = Course.from_config(config)
         system_ = make_fresh_system(system, config, score_model=ReadingFake())
         play(system_, course, OperatorDoor.for_course(course, explain=True), runs / run_id, tier, run_id, cfg=config)
@@ -202,20 +211,68 @@ def test_question_counts_by_hand():
 def test_repeat_counts_by_hand():
     got = fs.repeat_counts([{"week": 3, "sentence": "House rule: we do not ballast more than 4,500 nm."},
                             {"week": 3, "sentence": PARANA_RULE}, {"week": 5, "sentence": PARANA_RULE}])  # fmt: skip
-    assert got == {"n": 3, "by_week": {"3": 2, "5": 1}, "by_kind": {"ballast_habit": 1, "parana_scrubber": 2}}
+    # every kind of rule and the reopening is listed, 0 when it has no repeat (PLAN_CENTRAL.md: "does it learn?")
+    zero = {"closed_port": 0, "age_limit": 0, "blocked_customer": 0, "parana_scrubber": 0, "ballast_habit": 0,
+            "reopened": 0}  # fmt: skip
+    assert got == {"n": 3, "by_week": {"3": 2, "5": 1}, "by_kind": zero | {"ballast_habit": 1, "parana_scrubber": 2},
+                   "left_out": 0, "first_reopening": 0}  # fmt: skip
+    # a repeat of the named-ship rule (an older run, without operator.rules_out) is left out, as everywhere
+    old = fs.repeat_counts([{"week": 2, "sentence": MAGHREB_RULE}, {"week": 3, "sentence": PARANA_RULE},
+                            {"week": 4, "sentence": "They do not take Elbe Trader."}])  # fmt: skip
+    assert old == {"n": 1, "by_week": {"3": 1}, "by_kind": zero | {"parana_scrubber": 1}, "left_out": 2,
+                   "first_reopening": 0}  # fmt: skip
+    # the three rules the operator teaches in the weeks, in the operator's words (key and plain), and the reopening
+    for sentence, kind in (("Port rule for Alexandria: the port is closed, we do not quote there.", "closed_port"),
+                           ("Alexandria is closed, we do not quote there.", "closed_port"),
+                           ("Customer rule for Delta Fert: we do not quote their cargoes.", "blocked_customer"),
+                           ("We do not quote their cargoes.", "blocked_customer"),
+                           (PARANA_RULE, "parana_scrubber"), ("They do not accept ships with a scrubber.", "parana_scrubber"),
+                           (REOPENED_RULE, "reopened"), ("Alexandria has reopened.", "reopened")):  # fmt: skip
+        assert fs.repeat_counts([{"week": 6, "sentence": sentence}])["by_kind"] == zero | {kind: 1}, sentence
+
+
+REOPENED_RULE = "Port rule for Alexandria: the port has reopened."
+CLOSED_RULE = "Port rule for Alexandria: the port is closed, we do not quote there."
+
+
+def test_the_first_reopening_is_never_a_repeat():
+    """A run with weekly training (R3): the port card got its training mark for the closure, so the system logs
+    even the first "the port has reopened" (REQ-01811, week 6) as a repeat mistake. Nobody had said it before, so
+    the scores leave it out. The second one (REQ-01818, the same week) is a repeat: the operator had said it once.
+    A run without marks (R2) never logs the first one, so nothing is taken off there."""
+    filings = [
+        {"request_id": "REQ-01531", "week": 1, "sentence": CLOSED_RULE, "chosen": "port:EGALY"},
+        {"request_id": "REQ-01540", "week": 2, "sentence": CLOSED_RULE, "chosen": "port:EGALY"},
+        {"request_id": "REQ-01811", "week": 6, "sentence": REOPENED_RULE, "chosen": "port:EGALY"},
+        {"request_id": "REQ-01811", "week": 6, "sentence": "We can do this one with Norrland Star.", "chosen": ""},
+        {"request_id": "REQ-01818", "week": 6, "sentence": REOPENED_RULE, "chosen": "port:EGALY"},
+    ]
+    repeats = [{"week": 2, "request_id": "REQ-01540", "card": "port:EGALY", "sentence": CLOSED_RULE},
+               {"week": 6, "request_id": "REQ-01811", "card": "port:EGALY", "sentence": REOPENED_RULE},
+               {"week": 6, "request_id": "REQ-01818", "card": "port:EGALY", "sentence": REOPENED_RULE}]  # fmt: skip
+    got = fs.repeat_counts(repeats, filings)
+    assert (got["n"], got["first_reopening"], got["by_week"]) == (2, 1, {"2": 1, "6": 1})
+    assert (got["by_kind"]["closed_port"], got["by_kind"]["reopened"]) == (1, 1)
+    assert fs.first_reopenings(filings) == {("REQ-01811", "port:EGALY")}
+    # without filing.jsonl nothing is known about the first one: the three count as the system logged them
+    assert (fs.repeat_counts(repeats)["n"], fs.repeat_counts(repeats)["by_kind"]["reopened"]) == (3, 2)
+    # R2: only the second reopening is in repeats.jsonl (the first was not on the card yet)
+    r2 = fs.repeat_counts(repeats[2:], filings)
+    assert (r2["n"], r2["first_reopening"], r2["by_kind"]["reopened"]) == (1, 0, 1)
 
 
 def test_it_works_needs_all_three_bars_and_a_finished_run():
     def stream(delta, broken, parana):
         return {"delta_right": delta, "safe_broken": broken, "by_kind": {"parana_scrubber": {"n": 28, "right": parana}}}
 
-    assert fs.works(stream(49, 6, 22), fs.WORKS_BAR, True)["works"] is True
-    assert fs.works(stream(48, 6, 22), fs.WORKS_BAR, True)["works"] is False  # one delta email too few
-    assert fs.works(stream(49, 7, 22), fs.WORKS_BAR, True)["works"] is False  # one safe email too many
-    assert fs.works(stream(49, 6, 21), fs.WORKS_BAR, True)["works"] is False  # too few operator-only emails
-    assert fs.works(stream(98, 0, 28), fs.WORKS_BAR, False)["works"] is None  # not finished: no verdict
-    assert fs.works_bar(ROOT / "configs/fresh_look.yaml") == {"delta_min": 49, "safe_broken_max": 6, "operator_min": 22}
-    assert fs.works_bar(Path("/no/such/config.yaml")) == fs.WORKS_BAR
+    # the bar: half of the 91 counted delta emails, at most 6 safe broken, half of the 37 operator-only emails
+    assert fs.works(stream(46, 6, 19), fs.WORKS_BAR, True)["works"] is True
+    assert fs.works(stream(45, 6, 19), fs.WORKS_BAR, True)["works"] is False  # one delta email too few
+    assert fs.works(stream(46, 7, 19), fs.WORKS_BAR, True)["works"] is False  # one safe email too many
+    assert fs.works(stream(46, 6, 18), fs.WORKS_BAR, True)["works"] is False  # too few operator-only emails
+    assert fs.works(stream(91, 0, 28), fs.WORKS_BAR, False)["works"] is None  # not finished: no verdict
+    assert fs.works_bar(ROOT / "configs/fresh_look.yaml") == {"delta_min": 46, "safe_broken_max": 6, "operator_min": 19}
+    assert fs.works_bar(Path("/no/such/config.yaml")) == fs.WORKS_BAR == fs.works_bar()  # the fallback is the same
 
 
 # ---------------------------------------------------------------- the hand-made run: counts checked by hand
@@ -226,32 +283,47 @@ def test_hand_made_run_counts(tmp_path):
     s = fs.score_run(hand_run(tmp_path))
     assert s["state"] == fs.FINISHED and s["system"] == "F-R2" and s["filing_label"] == "filing by key (given)"
     st = s["stream"]
-    # 6 emails: 1 carbon left out; of the 5 counted, 3 delta (1 right) and 2 safe (1 broken)
-    assert (st["n"], st["carbon_left_out"]) == (5, 1)
-    assert (st["delta_n"], st["delta_right"], st["safe_n"], st["safe_broken"]) == (3, 1, 2, 1)
+    # 6 emails: 1 carbon and 1 named-ship email left out; of the 4 counted, 2 delta (1 right) and 2 safe (1 broken)
+    assert (st["n"], st["carbon_left_out"], st["named_ship_left_out"]) == (4, 1, 1)
+    assert (st["delta_n"], st["delta_right"], st["safe_n"], st["safe_broken"]) == (2, 1, 2, 1)
     assert s["by_kind"]["parana_scrubber"] == {"right": 1, "n": 2, "too_few": True}
-    assert s["by_kind"]["maghreb_elbe"] == {"right": 0, "n": 1, "too_few": True}
-    assert s["by_kind"]["closed_port"]["n"] == 0
-    assert s["operator_only"] == {"right": 1, "n": 3, "too_few": True}
-    # per week: week 1 has the two safe emails, week 3 the two Parana emails, week 5 only the carbon email
+    assert "maghreb_elbe" not in s["by_kind"] and s["by_kind"]["closed_port"]["n"] == 0
+    assert s["operator_only"] == {"right": 1, "n": 2, "too_few": True}  # the two Parana emails
+    # per week: week 1 has the two safe emails, week 2 only the named-ship email, week 3 the two Parana emails,
+    # week 5 only the carbon email
     assert (s["weeks"]["1"]["safe_n"], s["weeks"]["1"]["safe_broken"]) == (2, 1)
+    assert s["weeks"]["2"]["n"] == 0 and s["weeks"]["2"]["named_ship_left_out"] == 1
     assert (s["weeks"]["3"]["delta_n"], s["weeks"]["3"]["delta_right"]) == (2, 1)
     assert s["weeks"]["5"]["n"] == 0 and s["weeks"]["5"]["carbon_left_out"] == 1
-    # what it did on the wrong ones
-    assert s["wrong"]["delta"] == {"maghreb_elbe": {"calculator_ship": 1, "no_ship": 0, "other_ship": 0},
-                                   "parana_scrubber": {"calculator_ship": 1, "no_ship": 0, "other_ship": 0}}  # fmt: skip
+    # what it did on the wrong ones (the named-ship email was wrong too, but it is not counted)
+    assert s["wrong"]["delta"] == {"parana_scrubber": {"calculator_ship": 1, "no_ship": 0, "other_ship": 0}}
     assert s["wrong"]["safe"] == {"no_ship": 1, "other_ship": 0}
     # before and after the first correction: the corrected email itself is "before"
     parana = s["before_after"]["parana_scrubber"]
     assert (parana["first_correction"], parana["week"]) == ("REQ-01609", 3)
     assert (parana["before"]["right"], parana["before"]["n"]) == (0, 1)
     assert (parana["after"]["right"], parana["after"]["n"]) == (1, 1)
-    named = s["before_after"]["maghreb_elbe"]
-    assert named["first_correction"] == "REQ-01546" and named["after"]["n"] == 0
+    # no named-ship kind, although its email was corrected; the reopening is there, with no email in weeks 1 to 5
+    assert set(s["before_after"]) == {*fe.RULE_KINDS, "reopened"}
+    assert s["before_after"]["reopened"] == {"first_correction": None, "week": None, "before": fs.cell(0, 0),
+                                             "after": fs.cell(0, 0)}  # fmt: skip
+    assert s["let_go"] == {"stream": fs.cell(0, 0), "change@own": fs.cell(0, 0), "change@end": fs.cell(0, 0)}
     assert s["before_after"]["closed_port"]["first_correction"] is None  # never corrected: nothing "after"
     # the correction of the safe email REQ-01483 is not a correction of a kind of rule
     assert all(v["first_correction"] != "REQ-01483" for v in s["before_after"].values())
     assert s["grid"] is None and s["works"]["works"] is False and s["works"]["delta_ok"] is False
+    # who teaches: hand_run's fresh.json has neither key, so the run is scored as before (news filed, no old notes)
+    assert (s["stream_docs"], s["history_notes"]) == (True, False)
+
+
+@needs_world
+def test_the_scores_say_who_teaches_from_fresh_json(tmp_path):
+    """fresh.json of a run of configs/fresh_look.yaml: only the operator teaches, the old notes are on the cards."""
+    run_dir = hand_run(tmp_path)
+    info = json.loads((run_dir / "fresh.json").read_text()) | {"stream_docs": False, "history_notes": True}
+    (run_dir / "fresh.json").write_text(json.dumps(info))
+    s = fs.score_run(run_dir)
+    assert (s["stream_docs"], s["history_notes"]) == (False, True)
 
 
 @needs_world
@@ -261,7 +333,7 @@ def test_a_half_written_run_is_scored_and_marked_not_finished(tmp_path):
         f.write('{"kind": "decision", "split": "stream", "request_id": "REQ-019')  # the run died in this line
     s = fs.score_run(run_dir)
     assert s["state"] == fs.NOT_FINISHED
-    assert s["stream"]["n"] == 5  # the half line is not counted
+    assert s["stream"]["n"] == 4  # the half line is not counted
     assert s["works"]["works"] is None  # no verdict from half a run
 
 
@@ -275,12 +347,12 @@ def test_a_half_written_filing_file_costs_the_run_no_number(tmp_path, monkeypatc
     (run_dir / "filing.jsonl").write_text(json.dumps(FILING_LINE) + "\n" + '{"request_id": "REQ-01616", "sent')
     s = fs.safe_score(run_dir)
     assert s["state"] == fs.NOT_FINISHED and s["errors"] == {}
-    assert (s["stream"]["delta_right"], s["stream"]["delta_n"]) == (1, 3)  # the stream numbers are all there
+    assert (s["stream"]["delta_right"], s["stream"]["delta_n"]) == (1, 2)  # the stream numbers are all there
     f = s["filing_scores"]
     assert (f["n"], f["right"], f["lines_left_out"]) == (1, 1, 1)  # the whole line is counted, the half one is not
     monkeypatch.setenv("FRESH_RUNS", str(tmp_path))
     assert fs.main(["--note", "fresh-r4-ext1-1"]) == 0
-    assert capsys.readouterr().out == "delta 1/3, safe broken 1/2\n"  # the status note is not an empty line
+    assert capsys.readouterr().out == "delta 1/2, safe broken 1/2\n"  # the status note is not an empty line
 
 
 @needs_world
@@ -291,7 +363,7 @@ def test_one_part_that_raises_costs_only_that_part(tmp_path, monkeypatch):
     monkeypatch.setattr(fs, "before_after", boom)
     monkeypatch.setattr(fs, "filing_scores", boom)
     s = fs.safe_score(hand_run(tmp_path))
-    assert s["state"] == fs.FINISHED and s["stream"]["n"] == 5 and s["by_kind"]["parana_scrubber"]["n"] == 2
+    assert s["state"] == fs.FINISHED and s["stream"]["n"] == 4 and s["by_kind"]["parana_scrubber"]["n"] == 2
     assert s["before_after"] is None and s["filing_scores"] is None
     assert s["errors"] == {"before_after": "KeyError: 'week'", "filing_scores": "KeyError: 'week'"}
     assert s["wrong"]["safe"] == {"no_ship": 1, "other_ship": 0} and s["repeats"]["n"] == 0  # the other parts stay
@@ -333,27 +405,34 @@ def test_a_run_on_the_exam_world_is_never_opened(tmp_path):
 def test_fake_r2_run_gives_the_numbers_of_plan_5(night):
     s = fs.score_run(night / "runs" / "fresh-r2-ext1-1")
     st = s["stream"]
-    # plan 5: 331 test emails, 2 not counted, 329 counted = 231 safe + 98 delta
-    assert (st["n"], st["carbon_left_out"], st["safe_n"], st["delta_n"]) == (329, 2, 231, 98)
+    # 331 test emails, 2 EU carbon and 7 named-ship emails not counted (28 Nov): 322 counted = 231 safe + 91 delta
+    assert (st["n"], st["carbon_left_out"], st["named_ship_left_out"], st["safe_n"], st["delta_n"]) == (322, 2, 7, 231, 91)
     assert {k: v["n"] for k, v in s["by_kind"].items()} == {
-        "closed_port": 20, "age_limit": 20, "blocked_customer": 14, "parana_scrubber": 28, "ballast_habit": 9,
-        "maghreb_elbe": 7}  # fmt: skip
-    # a careful reader with corrections on cards gets the "best possible" column of plan 5: 20, 20, 14, 27, 8, 6
+        "closed_port": 20, "age_limit": 20, "blocked_customer": 14, "parana_scrubber": 28, "ballast_habit": 9}  # fmt: skip
+    # a careful reader with corrections on cards gets the "best possible" column of plan 5 (20, 20, 14, 27, 8),
+    # plus one: with the old notes (fresh.cards.history_notes) the ballast rule is on the house card from the first
+    # day, so the first ballast email is right too: 20, 20, 14, 27, 9 = 90 of 91 (PLAN_ABLATION.md section 7)
     assert {k: v["right"] for k, v in s["by_kind"].items()} == {
-        "closed_port": 20, "age_limit": 20, "blocked_customer": 14, "parana_scrubber": 27, "ballast_habit": 8,
-        "maghreb_elbe": 6}  # fmt: skip
-    assert st["delta_right"] == 95 and st["safe_broken"] == 0
-    assert s["operator_only"] == {"right": 41, "n": 44, "too_few": False}
+        "closed_port": 20, "age_limit": 20, "blocked_customer": 14, "parana_scrubber": 27, "ballast_habit": 9}  # fmt: skip
+    assert st["delta_right"] == 90 and st["safe_broken"] == 0
+    assert s["operator_only"] == {"right": 36, "n": 37, "too_few": False}  # 27 + 9
     assert s["by_kind"]["blocked_customer"]["too_few"] is True and s["by_kind"]["parana_scrubber"]["too_few"] is False
     assert s["works"]["works"] is True
     # the first Parana email is the "before" (plan decision 10), all later ones are right
     parana = s["before_after"]["parana_scrubber"]
     assert (parana["before"]["right"], parana["before"]["n"], parana["after"]["right"], parana["after"]["n"]) == (0, 1, 27, 27)
+    # the news of 5 Nov opens Alexandria again on its card: all 9 emails after the reopening are right, no correction
+    reopened = s["before_after"]["reopened"]
+    assert (reopened["first_correction"], reopened["before"]["right"], reopened["before"]["n"]) == (None, 9, 9)
     assert sorted(s["weeks"], key=int) == [str(w) for w in range(1, 9)]
-    assert sum(w["delta_n"] for w in s["weeks"].values()) == 98
-    assert s["exams"]["change@own"]["n"] == 544  # plan 5: 600 change exams, 56 carbon, 544 counted
-    assert s["exams"]["change@own"]["delta_n"] == 187 and s["exams"]["change@own"]["carbon_left_out"] == 56
+    assert sum(w["delta_n"] for w in s["weeks"].values()) == 91
+    assert s["exams"]["change@own"]["n"] == 538  # 600 change exams, 56 EU carbon and 6 named-ship emails left out
+    assert s["exams"]["change@own"]["delta_n"] == 181 and s["exams"]["change@own"]["carbon_left_out"] == 56
+    assert s["exams"]["change@own"]["named_ship_left_out"] == 6 and s["exams"]["change@own"]["safe_n"] == 357
     assert s["weeks_played"] == 8 and s["filing_scores"]["n"] == s["filing_scores"]["right"] > 0
+    assert s["filing_scores"]["left_out"] == 0  # the operator never said the named-ship rule (operator.rules_out)
+    config = json.loads((night / "runs" / "fresh-r2-ext1-1" / "config.json").read_text())
+    assert config["rules_out"] is True and len(config["no_feedback"]) == 9  # the 9 left-out stream emails
 
 
 @needs_world
@@ -370,15 +449,84 @@ def test_fake_run_questions_and_grid(night):
     assert grid["columns"]["closed_port"] == [1, 5] and grid["columns"]["parana_scrubber"] == [2, None]
     assert grid["rows"]["after1"]["parana_scrubber"] is None  # the rule has not started
     assert grid["rows"]["after6"]["closed_port"]["delta_n"] == 0  # the port is open again: not asked
-    assert set(grid["forgetting"]) == set(fe.RULE_KINDS)
+    # configs/fresh_look.yaml has fresh.grid.reopened: the harness wrote it into config.json, the column is there
+    config = json.loads((run_dir / "config.json").read_text())
+    assert config["grid"] == {"per_kind": 15, "reopened": True}
+    assert set(grid["forgetting"]) == {*fe.RULE_KINDS, "reopened"} and grid["columns"]["reopened"] == [6, None]
+    assert grid["rows"]["after5"]["reopened"] is None and grid["rows"]["after6"]["reopened"]["control_n"] == 15
 
 
 @needs_world
 def test_r1_uses_no_correction_so_the_operator_rules_stay_wrong(night):
     s = fs.score_run(night / "runs" / "fresh-r1-ext1-1")
-    assert s["operator_only"]["right"] == 0 and s["operator_only"]["n"] == 44
-    assert s["stream"]["delta_right"] == 54  # closed port 20 + age limit 20 + blocked customer 14
+    # the ballast rule comes from the old notes (on the house card from the start), the rules of the test weeks
+    # never: 8 of the 9 ballast emails are right; the ninth (REQ-01933) is Parana's, and its other ship has a
+    # scrubber, which R1 never learns
+    assert s["operator_only"]["right"] == 8 and s["operator_only"]["n"] == 37
+    assert s["by_kind"]["parana_scrubber"]["right"] == 0 and "maghreb_elbe" not in s["by_kind"]
+    assert s["stream"]["delta_right"] == 62  # closed port 20 + age limit 20 + blocked customer 14 + ballast 8
     assert s["works"]["works"] is False and s["works"]["operator_ok"] is False
+
+
+@pytest.fixture(scope="module")
+def operator_night(tmp_path_factory):
+    """R2 and R1 over the 8 test weeks with configs/fresh_look.yaml as it is: only the operator teaches."""
+    root = tmp_path_factory.mktemp("operator-night")
+    for run_id, system in (("fresh-r2-ext1-1", "F-R2"), ("fresh-r1-ext1-1", "F-R1")):
+        fake_run(root / "runs", root / "results", run_id, system, stream_docs=False)
+    return root / "runs"
+
+
+@needs_world
+def test_when_only_the_operator_teaches_the_careful_reader_gets_the_best_of_plan_central(operator_night):
+    """PLAN_CENTRAL.md sections 4 and 5. No news or memo of the 8 weeks reaches the cards, so every rule of the
+    weeks is learned from a correction. R2 (corrections on the cards at once) loses only the first email of each
+    new rule: 19 + 27 + 13 = 59 of the 62, plus all 29 of the old rules (age limit, ballast limit): 88 of 91. It
+    breaks one safe email: the first one from Alexandria after the reopening (5 Nov), when its card still says
+    "closed". The operator says that the port has reopened, and that sentence is filed on the port card. R1 uses no
+    correction: it never learns the 3 new rules, keeps the 2 old ones, and is right on Alexandria after it reopens."""
+    r2 = fs.score_run(operator_night / "fresh-r2-ext1-1")
+    assert {k: (v["right"], v["n"]) for k, v in r2["by_kind"].items()} == {
+        "closed_port": (19, 20), "age_limit": (20, 20), "blocked_customer": (13, 14), "parana_scrubber": (27, 28),
+        "ballast_habit": (9, 9)}  # fmt: skip
+    assert (r2["stream"]["delta_right"], r2["stream"]["safe_broken"]) == (88, 1)
+    for kind in ("closed_port", "blocked_customer", "parana_scrubber"):  # the first email of each new rule
+        ba = r2["before_after"][kind]
+        assert (ba["before"]["right"], ba["before"]["n"]) == (0, 1) and ba["after"]["right"] == ba["after"]["n"]
+    assert r2["filing_scores"]["by_kind"]["reopened_port"] == {"n": 1, "right": 1}
+    assert r2["filing_scores"]["n"] == r2["filing_scores"]["right"] == 5 and r2["filing_scores"]["no_rule_filed"] == 0
+    log = fs.read_jsonl(operator_night / "fresh-r2-ext1-1" / "log.jsonl")
+    reopened = [r for r in log if r["kind"] == "feedback" and "has reopened" in r["message"]]
+    assert [(r["request_id"], r["message"]) for r in reopened] == [
+        ("REQ-01811", "Port rule for Alexandria: the port has reopened. We can do this one with Norrland Star.")]
+    # does it let go? The first of the 9 emails after the reopening is the broken safe email; the 8 after it are
+    # right, and so are the 15 grid emails of the column "reopened" from week 6 on (they are dated in weeks 7, 8)
+    ba = r2["before_after"]["reopened"]
+    assert (ba["first_correction"], ba["week"]) == ("REQ-01811", 6)
+    assert (ba["before"]["right"], ba["before"]["n"], ba["after"]["right"], ba["after"]["n"]) == (0, 1, 8, 8)
+    assert [r2["grid"]["rows"][f"after{w}"]["reopened"]["control_right"] for w in (6, 7, 8)] == [15, 15, 15]
+    assert r2["grid"]["rows"]["after5"]["reopened"] is None
+    assert r2["repeats"]["by_kind"]["reopened"] == 0 and r2["repeats"]["first_reopening"] == 0  # R2 has no marks
+    assert {"closed_port", "blocked_customer", "parana_scrubber", "reopened"} <= set(r2["repeats"]["by_kind"])
+    # let go, on all 67 change exams too (PLAN_CENTRAL.md section 4): 3 are dated on 5 Nov before REQ-01811
+    # (13:32): REQ-90277 (09:02), -90280 (09:33), -90286 (11:57). The note "the port has reopened" is dated 13:32,
+    # and a note shows only on emails dated on or after it (D13), so these 3 stay wrong, also after the last week
+    assert r2["let_go"] == {"stream": fs.cell(8, 9), "change@own": fs.cell(64, 67), "change@end": fs.cell(64, 67)}
+    from argo.sim.course import Course
+
+    course = Course.from_config(load_config(ROOT / "configs/fresh_look.yaml"))
+    for key in ("change@own", "change@end"):
+        rows = [r for r in fs.metrics.rows_of(fs.decision_rows(log), key) if fe.is_reopened(course, r["request_id"])]
+        wrong = {r["request_id"] for r in rows if r["choice"] != course.truth(r["request_id"]).correct}
+        assert wrong == {"REQ-90277", "REQ-90280", "REQ-90286"}, key
+    r1 = fs.score_run(operator_night / "fresh-r1-ext1-1")
+    assert {k: v["right"] for k, v in r1["by_kind"].items()} == {
+        "closed_port": 0, "age_limit": 20, "blocked_customer": 0, "parana_scrubber": 0, "ballast_habit": 8}  # fmt: skip
+    assert (r1["stream"]["delta_right"], r1["stream"]["safe_broken"]) == (28, 0)
+    # R1 never held the port closed, so it never had to let go: right on all 9, never corrected
+    ba = r1["before_after"]["reopened"]
+    assert (ba["first_correction"], ba["before"]["right"], ba["before"]["n"]) == (None, 9, 9)
+    assert r1["let_go"] == {"stream": fs.cell(9, 9), "change@own": fs.cell(67, 67), "change@end": fs.cell(67, 67)}
 
 
 # ---------------------------------------------------------------- the calculator row
@@ -390,8 +538,10 @@ def test_the_calculator_row_comes_from_the_old_b3_run():
     row = fs.calculator_row()
     assert row["state"] == fs.FINISHED and row["run"] == "ext1-b3-full" and row["system"] == "B3"
     st = row["stream"]
-    assert (st["n"], st["delta_n"], st["delta_right"], st["safe_n"], st["safe_broken"]) == (329, 98, 0, 231, 0)
+    assert (st["n"], st["delta_n"], st["delta_right"], st["safe_n"], st["safe_broken"]) == (322, 91, 0, 231, 0)
     assert row["file"].endswith("runs/ext1-b3-full/log.jsonl")
+    # the emails to Alexandria after it reopens are safe emails: the calculator's ship is right on all of them
+    assert row["let_go"]["stream"] == fs.cell(9, 9) and row["let_go"]["change@own"] == fs.cell(67, 67)
 
 
 @needs_world
@@ -403,8 +553,9 @@ def test_the_calculator_row_did_not_run_when_the_folder_is_missing_but_the_grid_
     assert "stream" not in row  # not a 0
     # the grid cells need no run: they come from fresh_eval.calculator_grid
     course = Course.from_config(load_config(ROOT / "configs/fresh_look.yaml"))
-    assert row["grid"] == fe.calculator_grid(course, 15)
+    assert row["grid"] == fe.calculator_grid(course, 15, reopened=True)  # the look config has fresh.grid.reopened
     assert all(c["delta_right"] == 0 and c["control_right"] == c["control_n"] for c in row["grid"].values())
+    assert row["grid"]["reopened"]["control_n"] == 15 and row["grid_columns"]["reopened"] == [6, None]
 
 
 @needs_world
@@ -424,9 +575,9 @@ def test_main_scores_every_fresh_run_and_writes_scores_json(night, tmp_path, mon
     d = json.loads((tmp_path / "results" / "scores.json").read_text())
     assert sorted(d["runs"]) == ["fresh-r1-ext1-1", "fresh-r2-ext1-1"]
     assert d["calculator"]["state"] == fs.DID_NOT_RUN and d["too_few_below"] == 20
-    assert d["runs"]["fresh-r2-ext1-1"]["stream"]["delta_right"] == 95
+    assert d["runs"]["fresh-r2-ext1-1"]["stream"]["delta_right"] == 90
     assert (night / "runs" / "fresh-r2-ext1-1" / "fresh_scores.json").exists()  # the score file next to the log
-    assert "fresh-r2-ext1-1: finished, delta 95/98" in capsys.readouterr().out
+    assert "fresh-r2-ext1-1: finished, delta 90/91" in capsys.readouterr().out
 
 
 def test_main_exits_0_when_everything_is_missing(tmp_path, monkeypatch):
@@ -462,7 +613,7 @@ def test_the_status_note_of_one_run(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("FRESH_RUNS", str(tmp_path / "runs"))
     monkeypatch.setenv("FRESH_RESULTS", str(tmp_path / "results"))
     assert fs.main(["--note", "fresh-r2-ext1-9"]) == 0
-    assert capsys.readouterr().out == "delta 1/3, safe broken 1/2\n"
+    assert capsys.readouterr().out == "delta 1/2, safe broken 1/2\n"
     assert fs.main(["--note", "fresh-r4-ext1-1"]) == 0  # a run that is not there: an empty line, no 0/0
     assert capsys.readouterr().out == "\n"
     assert not (tmp_path / "results").exists()  # the note writes no scores.json

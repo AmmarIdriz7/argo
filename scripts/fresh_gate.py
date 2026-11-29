@@ -8,7 +8,8 @@
 * Gate A, the skill: new made-up cases the model never saw. It passes when the model says "no" to at least 9
   of 10 rule cases, says a wrong "no" to at most 3 of 100 allowed cases, and no shape is under 8 of 10.
   It also measures filing (on which card does an operator sentence belong?). That part is reported with its
-  bar, but it never fails the gate (decision D30).
+  bar, but it never fails the gate (decision D30). The shapes of `fresh.practice.shapes_out` are not made
+  here either (the fresh configs: the named-ship shape, decision of 28 Nov): practice never trains them.
 * Gate B, old emails: the system with the given notes (F-GIVEN) plays history/dev, and every ship is asked.
   Then the two "sure enough" lines (one for question 1, one for question 2) are picked from the question log:
   the pair with the most delta emails right among the pairs that keep at least 97 of 100 safe emails right.
@@ -152,11 +153,13 @@ def _quote(i: int, name: str) -> ShipQuote:
                      break_even_usd_t=0.0, money=0.0)  # fmt: skip
 
 
-def filing_trials(n: int, seed: int) -> list[dict]:
+def filing_trials(n: int, seed: int, shapes_out: Sequence[str] = ()) -> list[dict]:
     """n made-up corrections that carry one rule: {"request", "feedback", "proposed", "right", "kind"}.
-    `right` is the card the sentence belongs on. Half are in the operator's plain style, half with the key."""
+    `right` is the card the sentence belongs on. Half are in the operator's plain style, half with the key.
+    No sentence of a shape in `shapes_out` (practice.file_rules)."""
     rng = random.Random(seed + 5700)
     names = practice.NAMES
+    rules = practice.file_rules(shapes_out)
     out = []
     for i in range(n):
         customer = rng.choice(names["customers"])
@@ -165,7 +168,7 @@ def filing_trials(n: int, seed: int) -> list[dict]:
         port_names = {codes[0]: names["ports"][load], codes[1]: names["ports"][discharge]}
         ships = rng.sample(names["ships"], 3)
         closed = rng.choice(codes)
-        kind, with_key, plain = rng.choice(practice.FILE_RULES)
+        kind, with_key, plain = rng.choice(rules)
         fill = {"c": customer, "p": port_names[closed], "s": ships[0], "n": rng.choice(practice.YEAR_LIMITS),
                 "d": f"{rng.choice(practice.NM_LIMITS):,}"}  # fmt: skip
         message = (plain if rng.random() < 0.5 else with_key).format(**fill)
@@ -382,7 +385,8 @@ def gate_c(counted: dict, bars: dict) -> dict:
         "numbers": {"delta_right": counted["delta_right"], "delta_n": counted["delta_n"],
                     "safe_broken": counted["safe_broken"], "safe_n": counted["safe_n"],
                     "by_kind": counted.get("by_kind", {}), "n": counted.get("n"),
-                    "carbon_left_out": counted.get("carbon_left_out"), "automatic": counted.get("automatic")},
+                    "carbon_left_out": counted.get("carbon_left_out"),
+                    "named_ship_left_out": counted.get("named_ship_left_out"), "automatic": counted.get("automatic")},
         "passed": bool(ok_delta and ok_safe),
         "weak_shapes": weak_from_kinds(counted.get("by_kind", {}), need, not ok_safe),
     }  # fmt: skip
@@ -484,13 +488,14 @@ def run_a(cfg: dict, a) -> dict:
     fc = fresh_config(cfg)
     bars = cfg["fresh"]["gates"]["a"]
     seed = int((cfg.get("seeds") or {}).get("global", 0)) + int(bars.get("seed_offset", 1000)) + a.round_
-    cases, seen = unseen(practice.make_cases(int(bars["cases"]), seed), fc.adapter)
+    out_shapes = tuple((cfg["fresh"].get("practice") or {}).get("shapes_out") or ())  # as in the practice rounds
+    cases, seen = unseen(practice.make_cases(int(bars["cases"]), seed, shapes_out=out_shapes), fc.adapter)
     model = make_score_model(fc, fc.adapter)
     try:
         ps = [p_yes(model, c.prompt) for c in cases]
         out = gate_a(cases, ps, fc.thresholds, bars)
         out["numbers"]["seen_dropped"] = seen
-        trials = filing_trials(int(bars.get("filing_cases", 0)), seed)
+        trials = filing_trials(int(bars.get("filing_cases", 0)), seed, out_shapes)
         out["filing"] = filing_part(model, trials, fc.filing_min, float(bars.get("filing_min", 0.9)))
     finally:
         model.close()
@@ -516,7 +521,8 @@ def run_b(cfg: dict, a) -> dict:
     c = out.pop("counted")
     safe_bad = out["numbers"]["safe_share"] < float(bars["safe_min"])
     out["weak_shapes"] = weak_from_kinds(c.get("by_kind", {}), float(bars["delta_min"]), safe_bad)
-    out["numbers"] |= {"automatic": c.get("automatic"), "carbon_left_out": c.get("carbon_left_out")}
+    out["numbers"] |= {"automatic": c.get("automatic"), "carbon_left_out": c.get("carbon_left_out"),
+                       "named_ship_left_out": c.get("named_ship_left_out")}  # fmt: skip
     return out
 
 

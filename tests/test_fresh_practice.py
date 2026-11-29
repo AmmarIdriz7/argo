@@ -325,6 +325,87 @@ def test_make_cases_is_the_same_for_the_same_seed():
     assert practice.make_cases(0, seed=1) == []
 
 
+# ---------------------------------------------------------------------------- shapes that are out (28 Nov)
+
+OUT = ("named_ship",)  # the fresh configs: fresh.practice.shapes_out (PLAN_ABLATION.md change 8)
+# Every wording of a named-ship note, of its end and of its filing sentence (RULE_NOTES, ENDED, FILE_RULE_OF):
+# "do not take", "does not take", "Do not offer <ship>", "takes <ship> again", "may be offered again", "The rule
+# about <ship>". ("We do not offer a ship that is more than ..." is a distance rule: "a" is not a ship name.)
+NAMED_SHIP_WORDS = re.compile(r"do(es)? not take|[Dd]o not offer [A-Z]|takes [A-Z]\w+ [A-Z]\w+ again|"
+                              r"may be offered again|[Tt]he rule about [A-Z]")  # fmt: skip
+
+
+def _rule_lines(case: Case) -> str:
+    return "\n".join(line for line in case.prompt.splitlines() if line.startswith(("- ", "Operator: ")))
+
+
+def test_no_made_up_named_ship_case_with_shapes_out(monkeypatch):
+    made: list[str] = []
+    make_rule = practice._make_rule
+
+    def noted(rng, shape, *args, **kw):  # the real _make_rule, and the shape of every rule it makes
+        made.append(shape)
+        return make_rule(rng, shape, *args, **kw)
+
+    monkeypatch.setattr(practice, "_make_rule", noted)
+    cases = practice.make_cases(3000, seed=1, filing_share=0.2, shapes_out=OUT)
+    assert made and "named_ship" not in made  # no rule of the shape is made at all: not as a second rule either
+    assert len(cases) == 3000 and sum(c.answer == "yes" for c in cases) == 1500  # still half yes, half no
+    shapes = {c.shape for c in cases}
+    assert not shapes & {"named_ship", "other_ship"}  # "other_ship" is only the yes twin of a named ship
+    assert {"port_closed", "customer_blocked", "age_limit", "scrubber", "distance_limit", "title_only",
+            "ship_rule_on_q1", "file_right", "file_wrong_card"} <= shapes  # fmt: skip
+    assert not [c.case_id for c in cases if NAMED_SHIP_WORDS.search(_rule_lines(c))]
+    # the same check finds the shape when it is in: the default makes it, as before
+    plain = practice.make_cases(3000, seed=1, filing_share=0.2)
+    assert {"named_ship", "other_ship"} <= {c.shape for c in plain}
+    assert sum(bool(NAMED_SHIP_WORDS.search(_rule_lines(c))) for c in plain) > 100
+    assert practice.make_cases(500, seed=4, shapes_out=()) == practice.make_cases(500, seed=4)  # () is the default
+
+
+def test_shapes_out_in_the_filing_cases_and_the_requests():
+    assert practice.FILE_RULES == tuple(practice.FILE_RULE_OF.values()) and len(practice.FILE_RULES) == 6
+    assert practice.file_rules() == practice.FILE_RULES
+    left = practice.file_rules(OUT)
+    assert len(left) == 5 and not any("{s}" in key or "{s}" in plain for _, key, plain in left)
+    filing = practice.filing_cases(1000, seed=3, shapes_out=OUT)
+    assert len(filing) == 1000 and not any("do not take" in c.prompt for c in filing)
+    assert any("do not take" in c.prompt for c in practice.filing_cases(1000, seed=3))
+    for req in practice.make_requests(600, seed=2, shapes_out=OUT):  # solution 2 uses these requests
+        assert req.q1_shape != "named_ship" and not any(s.shape in ("named_ship", "other_ship") for s in req.ships)
+        cards = [req.customer_card, req.house_card, *req.port_cards, *(s.card for s in req.ships)]
+        assert not any(NAMED_SHIP_WORDS.search(n.text) for c in cards if c is not None for n in c.notes)
+
+
+def test_shapes_out_with_a_wrong_name_is_an_error():
+    with pytest.raises(ValueError, match="not shapes that can be left out"):
+        practice.make_cases(10, seed=1, shapes_out=("named-ship",))  # a typo must not leave the shape in
+    with pytest.raises(ValueError, match="not shapes that can be left out"):
+        practice.filing_cases(10, seed=1, shapes_out=("other_ship",))  # a "yes" shape cannot be left out
+    with pytest.raises(ValueError, match="every shape"):
+        practice.make_requests(10, seed=1, shapes_out=tuple(practice.PARTNERS))
+
+
+def test_without_shapes_drops_the_shape_its_twins_and_their_pairs_by_hand():
+    """Cases made elsewhere, in the form of Paul's file: his named-ship pairs are a "named_ship" case and an
+    "other_ship" twin with the same pair_id."""
+
+    def case(case_id, shape, pair_id=""):
+        return Case(case_id, "q2", shape, "yes", f"prompt {case_id}", pair_id=pair_id, source="paul")
+
+    cases = [case("1", "named_ship", "P-a"), case("2", "other_ship", "P-a"),  # one pair: both go
+             case("3", "other_ship", "P-b"),  # only ever the twin of a named ship: it goes, also alone
+             case("4", "rule_ended", "P-c"), case("5", "named_ship", "P-c"),  # the twin of a named ship goes
+             case("6", "rule_ended", "P-d"), case("7", "age_limit", "P-d"),  # the pair of another rule stays
+             case("8", "port_reopened", "P-e"), case("9", "history")]  # fmt: skip
+    assert [c.case_id for c in practice.without_shapes(cases, ("named_ship",))] == ["6", "7", "8", "9"]
+    assert practice.without_shapes(cases) == cases and practice.without_shapes(iter(cases), ()) == cases
+    # "port_reopened" is only the twin of a closed port; "rule_ended" is the twin of several shapes and stays
+    assert [c.case_id for c in practice.without_shapes(cases, ("named_ship", "port_closed"))] == ["6", "7", "9"]
+    with pytest.raises(ValueError, match="not shapes that can be left out"):
+        practice.without_shapes(cases, ("named-ship",))
+
+
 # ---------------------------------------------------------------------------- filing cases
 
 
@@ -423,6 +504,28 @@ def test_history_cases_by_hand():
         assert_no_money(c.prompt, rows)
     again = practice.history_cases(_old_emails(), HANDBOOK, DOCS, NEWS, seed=1)
     assert [c.case_id for c in again] == list(made) and practice.history_cases([], HANDBOOK, DOCS, NEWS, 1) == []
+
+
+def test_history_cases_with_the_old_notes_show_the_cards_the_runs_start_with():
+    """Two old emails of another customer. The first ship is 5,000 nm away, the operator took the second one and
+    said why. Without the old notes no card explains the refusal, so there is only the yes. With them, the house
+    card holds the operator's sentence, the far ship's line says "more than 4,500 nm", and there is a no."""
+    far, near = quote("AB-01", "Nordic Crest", ballast_nm=5000.0), quote("AB-02", "Silver Crest", label="B")
+    note = "House rule: we do not ballast more than 4,500 nm."
+    old = [HistoryRecord(request=request("H-7", customer="Levant Feed", table=[far, near], at=_at(5, 6)),
+                         chosen="AB-02", operator_note=note),
+           HistoryRecord(request=request("H-8", customer="Levant Feed", table=[far, near], at=_at(5, 9)),
+                         chosen="AB-02", operator_note=note)]  # fmt: skip
+    start = _at(10, 1)  # the test weeks start on 1 Oct
+    plain = {c.case_id: c.answer for c in practice.history_cases(old, HANDBOOK, DOCS, NEWS, seed=1, before=start)}
+    assert plain == {"H-7-q2-1": "yes", "H-8-q2-1": "yes"}
+    made = {c.case_id: c for c in practice.history_cases(old, HANDBOOK, DOCS, NEWS, seed=1, before=start,
+                                                          history_notes=True)}
+    assert {k: c.answer for k, c in made.items()} == {"H-7-q2-0": "no", "H-7-q2-1": "yes", "H-8-q2-0": "no",
+                                                     "H-8-q2-1": "yes"}  # fmt: skip
+    assert "history: House rule: we do not ballast more than 4,500 nm." in made["H-8-q2-0"].prompt
+    assert "5,000 nm away: more than 4,500 nm." in made["H-8-q2-0"].prompt
+    assert "1,200 nm away: not more than 4,500 nm." in made["H-8-q2-1"].prompt
 
 
 def test_history_cases_refuse_items_of_the_test_weeks():

@@ -1,10 +1,10 @@
 """scripts/fresh_funnel.py (build design 1.10): where a delta email is lost. No model is loaded.
 
-The stages are checked on the hand-made run of tests/test_fresh_scores.py. It has three counted delta emails:
-    REQ-01546  named ship (Maghreb Milling, Elbe Trader)   the operator has not said the rule yet
+The stages are checked on the hand-made run of tests/test_fresh_scores.py. It has two counted delta emails:
     REQ-01609  Parana scrubber                             the operator has not said the rule yet
     REQ-01616  Parana scrubber                             the operator said the rule one email before
-So only REQ-01616 "could know". What happens to it then is set by the question lines each test writes.
+So only REQ-01616 "could know". What happens to it then is set by the question lines each test writes. Its
+named-ship email REQ-01546 is not counted: that rule is out (decision of 28 Nov, PLAN_ABLATION.md change 8).
 """
 
 import json
@@ -63,9 +63,9 @@ def test_the_whole_way_through(tmp_path):
     # Parana: 2 delta emails, 1 could know, and that one is filed right, found, asked and right
     assert stages(f) == (2, 1, 1, 1, 1, 1, 1)
     assert f["lost_at"]["parana_scrubber"]["could_know"] == ["REQ-01609"]
-    # the named-ship email: the operator had not said the rule yet, and the answer was wrong
-    assert stages(f, "maghreb_elbe") == (1, 0, 0, 0, 0, 0, 0)
-    assert f["total"] == {"n": 3, "could_know": 1, "filed_right": 1, "found": 1, "asked": 1, "right": 1, "right_any": 1}
+    # the named-ship email is left out: no kind of its own, and not in the total
+    assert "maghreb_elbe" not in f["by_kind"]
+    assert f["total"] == {"n": 2, "could_know": 1, "filed_right": 1, "found": 1, "asked": 1, "right": 1, "right_any": 1}
     # two asked questions: the first shows only the needed note (0 unneeded), the second also a house note (1)
     assert f["unneeded_notes_per_prompt"] == {"n": 2, "mean": 0.5, "max": 1}
     assert f["prompt_tokens_per_question"] == {"n": 2, "mean": 75.0, "max": 90}
@@ -186,16 +186,42 @@ def runs(tmp_path_factory):
 @needs_world
 def test_r2_keeps_what_the_operator_says_and_r1_loses_it_at_filing(runs):
     r2 = ff.funnel_of(runs / "fresh-r2-ext1-1")
-    # 98 delta emails; 3 are the first email of an operator rule (nobody could know); the careful reader gets the rest
-    assert r2["total"] == {"n": 98, "could_know": 95, "filed_right": 95, "found": 95, "asked": 95, "right": 95,
-                           "right_any": 95}  # fmt: skip
+    # 91 counted delta emails (the named-ship rule is out); 1 is the first email of the operator rule of the test
+    # weeks (Parana): nobody could know it. The ballast rule is on the house card from the start (the old notes,
+    # fresh.cards.history_notes). The careful reader gets the rest
+    assert r2["total"] == {"n": 91, "could_know": 90, "filed_right": 90, "found": 90, "asked": 90, "right": 90,
+                           "right_any": 90}  # fmt: skip
     assert stages(r2, "closed_port") == (20, 20, 20, 20, 20, 20, 20)  # from the news: known from the start
+    assert stages(r2, "ballast_habit") == (9, 9, 9, 9, 9, 9, 9)  # from the old notes: known from the start
     assert stages(r2) == (28, 27, 27, 27, 27, 27, 27)
+    assert "maghreb_elbe" not in r2["by_kind"]
     r1 = ff.funnel_of(runs / "fresh-r1-ext1-1")
-    # R1 hears the same corrections but keeps none: the 41 operator emails are lost at "filed right"
-    assert r1["total"]["could_know"] == 95 and r1["total"]["filed_right"] == 54 and r1["total"]["right"] == 54
+    # R1 hears the same corrections but keeps none: the 27 Parana emails are lost at "filed right". It keeps the
+    # old notes: ballast is filed right, and only REQ-01933 is lost at "right" (it is Parana's, and its other ship
+    # has a scrubber)
+    assert r1["total"]["could_know"] == 90 and r1["total"]["filed_right"] == 63 and r1["total"]["right"] == 62
     assert stages(r1) == (28, 27, 0, 0, 0, 0, 0)
+    assert stages(r1, "ballast_habit") == (9, 9, 9, 9, 9, 8, 8)
     assert r1["prompt_tokens_per_question"]["n"] > 0 and r1["unneeded_notes_per_prompt"]["mean"] is not None
+
+
+@needs_world
+def test_when_only_the_operator_teaches_the_first_email_of_each_new_rule_could_not_be_known(tmp_path):
+    """fresh.cards.stream_docs: false (PLAN_CENTRAL.md change 3, configs/fresh_look.yaml). No news or memo of the
+    weeks reaches the cards, so the closed port and the blocked customer are no longer "written": their first
+    email is lost at "could know", like Parana's. The age limit stays known (the handbook, filed before the
+    weeks), the ballast limit too (the old notes). The careful reader then gets every email it could know."""
+    fake_run(tmp_path / "runs", tmp_path / "results", "fresh-r2-ext1-1", "F-R2", stream_docs=False)
+    r2 = ff.funnel_of(tmp_path / "runs" / "fresh-r2-ext1-1")
+    assert r2["only_operator"] is True
+    for kind, n in (("closed_port", 20), ("blocked_customer", 14), ("parana_scrubber", 28)):
+        assert stages(r2, kind) == (n, n - 1, n - 1, n - 1, n - 1, n - 1, n - 1), kind
+        assert len(r2["lost_at"][kind]["could_know"]) == 1
+    assert stages(r2, "age_limit") == (20,) * 7 and stages(r2, "ballast_habit") == (9,) * 7
+    assert r2["total"]["could_know"] == 88 == r2["total"]["right"]
+    assert "only the operator teaches" in ff.to_markdown(r2)
+    assert ff.written_kinds({"stream_docs": False}) == {"age_limit"}
+    assert ff.written_kinds({}) == {"closed_port", "blocked_customer", "ets", "age_limit"}  # an older run: all
 
 
 # ---------------------------------------------------------------- EU carbon emails, systems without notes
@@ -253,9 +279,9 @@ def test_main_writes_md_and_json(tmp_path, monkeypatch, capsys):
     md = (tmp_path / "results" / f"funnel_{run_dir.name}.md").read_text()
     assert "What makes the delta hard" in md
     assert "| parana_scrubber (too few to trust) | 2 | 1 | 1 | 1 | 1 | 1 | 1 |" in md
-    assert "| **all** | 3 | 1 | 1 | 1 | 1 | 1 | 1 |" in md
-    assert "The biggest loss is at **could know**: 2 of 3 delta emails." in md
-    assert "could know 1, filed right 1, found 1, asked 1, right 1, of 3 delta emails" in capsys.readouterr().out
+    assert "| **all** | 2 | 1 | 1 | 1 | 1 | 1 | 1 |" in md  # the named-ship email is not counted
+    assert "The biggest loss is at **could know**: 1 of 2 delta emails." in md
+    assert "could know 1, filed right 1, found 1, asked 1, right 1, of 2 delta emails" in capsys.readouterr().out
 
 
 def test_a_missing_run_is_written_as_did_not_run_and_the_script_exits_0(tmp_path, monkeypatch):

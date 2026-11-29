@@ -12,13 +12,24 @@ and can answer from its weights (decision D0).
 
 The switches say which memory is on:
 
-    F-R1     cards from documents and news only, no correction is used
+    F-R1     cards from documents and news (and the old notes, below) only, no correction is used
     F-R2     + a correction goes on its card at once
     F-R3     + weekly training on the corrections (old cases mixed in), corrections NOT kept on cards
     F-R4     both: corrections on cards and weekly training (the main system)
     F-R5     like F-R3, without old cases mixed in
     F-GIVEN  the hand-written notes are on the cards, nothing is learned (gates B and C)
     F-S2     solution 2 (argo.fresh.solution2)
+
+The old notes (fresh.cards.history_notes, PLAN_ABLATION.md change 2): at the start, the operator's note of each
+old email is filed on its card the way learn() files a correction (the key way), dated at the old email. This
+happens in every preset, so every run starts with the same cards: the old rules. These notes are not
+corrections of the run: they are not repeat mistakes, not week records and not in filing.jsonl, and they set no
+mark. A later correction that says the same rule is a repeat mistake (see CardBook.is_repeat).
+
+Only the operator teaches (fresh.cards.stream_docs: false, PLAN_CENTRAL.md change 3): the documents and news of
+the test weeks (days with week 1 or later) are not filed on cards. The names of their emails are still learned,
+and the documents and news from before the weeks (start, and the old month of tier dev, week 0) are still filed.
+So every note dated in the test weeks comes from the operator. Default true: every day's items are filed.
 
 Behind the wall: this file sees only public types (Request, Feedback, Day, ...) and the cards.
 """
@@ -89,6 +100,7 @@ class WeeklyConfig:
     learning_rate: float = 2e-5
     weak_boost: float = 2.0  # 1.0 turns the repeat-mistake boost off
     practice_file: str | None = None  # set by fresh_config from chosen.json "practice_run"
+    train_ended: bool = False  # True: port cards and cards with a known end are trained too (argo.fresh.weekly)
 
 
 @dataclass(frozen=True)
@@ -117,6 +129,9 @@ class FreshConfig:
     seed: int  # seeds.global
     adapter_from: str = "config"  # where the adapter came from: "override" | "chosen" | "config"
     thresholds_from: str = "config"  # the same for the thresholds
+    history_notes: bool = False  # fresh.cards.history_notes: file the notes of the old emails at the start
+    stream_docs: bool = True  # fresh.cards.stream_docs: False = documents and news of the test weeks are not filed
+    grid_reopened: bool = False  # fresh.grid.reopened: the harness adds a grid column (eval side only, never read here)
 
 
 def _path(value) -> str | None:
@@ -210,6 +225,9 @@ def fresh_config(cfg: dict) -> FreshConfig:
         seed=int((cfg.get("seeds") or {}).get("global", 0)),
         adapter_from=adapter_from,
         thresholds_from=th_from,
+        history_notes=bool(cards.get("history_notes", False)),
+        stream_docs=bool(cards.get("stream_docs", True)),
+        grid_reopened=bool((f.get("grid") or {}).get("reopened", False)),
     )
 
 
@@ -284,6 +302,7 @@ class FreshSystem:
         self.repeat_cards: dict[str, int] = {}
         self.brain_changes = switches.weekly_train
         self.grid_per_kind = fc.grid_per_kind
+        self.grid_reopened = fc.grid_reopened  # a harness hook, like grid_per_kind
         self.last_notebook_ids: list[str] = []
         self.model_desc = f"{fc.model}+{fc.adapter or 'base'}"
         self.calls = 0  # decide calls so far (only for the question log)
@@ -331,6 +350,9 @@ class FreshSystem:
             "thresholds": self.thresholds.to_dict(),
             "thresholds_from": self.fc.thresholds_from,
             "filing": self.fc.filing,
+            "history_notes": self.fc.history_notes,
+            "stream_docs": self.fc.stream_docs,
+            "train_ended": self.fc.weekly.train_ended,
             "chosen": self.fc.chosen,
         }
 
@@ -369,7 +391,10 @@ class FreshSystem:
           then see news a normal run would not know yet. So for noteout and wrongnote use only the stream,
           weekly and change numbers, NOT the grid curve.
         * The harness log gets one "add" row per loaded note and one "mark" row per loaded mark (before the
-          "retire" rows of drop_sources), so a notebook size counted from log.jsonl is right."""
+          "retire" rows of drop_sources), so a notebook size counted from log.jsonl is right.
+
+        With fresh.cards.history_notes the operator's notes of the old emails are filed too, after the documents
+        and the news (`_file_history`)."""
         for record in history:
             self.index.add_request(record.request)
             self.history_by_customer.setdefault(record.request.customer.lower(), []).append(record.request)
@@ -397,6 +422,8 @@ class FreshSystem:
             self._filed.add("handbook")
         self._file_items(documents, news)
         self.cards.refile(self.index)
+        if self.fc.history_notes:
+            self._file_history(history)
         from argo.models.system_hand import load_notes
 
         if self.switches.hand_notes and self.fc.hand_notes:
@@ -407,6 +434,16 @@ class FreshSystem:
         self._hand_notes = [n for n in self._hand_notes if n.id not in gone_notes]
         self._file_hand_notes()
         self._write_cards(0)
+
+    def _file_history(self, history: list[HistoryRecord]) -> None:
+        """The old notes: the operator's note of each old email on its card, the key way, as learn() files a
+        correction, dated at the old email and with the source "history" (CardBook.file_history). They come
+        before the first day, so no week counts them as a change and no mark starts from them. Nothing is
+        counted as a repeat mistake and nothing goes into the week's records or the filing log: these notes are
+        what the run starts with. An old email that a loaded cards.json has filed already is not filed again."""
+        old = [r for r in history if r.operator_note and r.request.request_id not in self._filed]
+        self.cards.file_history(old, self.index)
+        self._filed |= {r.request.request_id for r in old}
 
     def _file_items(self, documents: list[Document], news: list[NewsItem]) -> None:
         """Documents and news, sentence by sentence, onto the cards they name. Titles are not filed."""
@@ -427,14 +464,17 @@ class FreshSystem:
             self._filed |= {HAND + n.id for n in self._hand_notes}
 
     def begin_day(self, day: Day) -> None:
-        """New names, news and documents of the day. Exam emails (day.probes) are never looked at here."""
+        """New names, news and documents of the day. Exam emails (day.probes) are never looked at here. With
+        fresh.cards.stream_docs off, the news and documents of a test week (week 1 or later) are not filed: only
+        the operator teaches in the test weeks. The names of the day's emails are learned either way."""
         if self.week_start is None:
             self.week_start = datetime.combine(day.date, time(), UTC)
         new_name = False
         for request in day.requests:
             new_name = self.index.add_request(request) or new_name
         self.week_frames += list(day.requests)
-        self._file_items(day.documents, day.news)
+        if self.fc.stream_docs or day.week < 1:
+            self._file_items(day.documents, day.news)
         if new_name:
             self.cards.refile(self.index)
             self._file_hand_notes()

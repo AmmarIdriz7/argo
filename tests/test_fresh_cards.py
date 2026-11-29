@@ -20,7 +20,10 @@ from argo.fresh.cards import (
     same_sentence,
     split_sentences,
 )
+from argo.fresh.facts import request_view
+from argo.fresh.questions import ReadingFake, p_yes, q1_prompt
 from argo.models.system_hand import HandNote
+from argo.schemas import NO_SHIP, HistoryRecord
 from fresh_helpers import T0, feedback, quote, request
 
 MAR31 = datetime(2026, 3, 31, tzinfo=UTC)
@@ -231,6 +234,42 @@ def test_is_repeat_for_the_same_sentence_and_for_a_marked_card():
     house = "House rule: we do not ballast more than 4,500 nm."
     assert marked.is_repeat(Filing("REQ-9", house, HOUSE, "House rules", T0 + timedelta(days=1), "key")) is True
     assert marked.is_repeat(Filing("REQ-9", house, HOUSE, "House rules", T0 - timedelta(days=1), "key")) is False
+
+
+def test_file_history_files_each_old_note_the_key_way_dated_at_its_email():
+    book, index = CardBook(), make_index()
+    apr = datetime(2026, 4, 14, 9, tzinfo=UTC)
+    both = ("House rule: we do not ballast more than 4,500 nm. Customer rule for Anatolia Steel: they only take "
+            "ships of 15 years or younger. No ship for this one.")  # fmt: skip
+    old = [
+        HistoryRecord(request=request("H-1", at=apr), chosen=NO_SHIP, operator_note=both),
+        HistoryRecord(request=request("H-2", at=apr + timedelta(days=1)), chosen="AB-02",
+                      operator_note="Too far to ballast, took the closer ship."),  # no key: on no card
+        HistoryRecord(request=request("H-3", "Parana Grains", at=apr), chosen="AB-01"),  # no note
+    ]  # fmt: skip
+    notes = book.file_history(old, index)
+    assert [(n.card, n.text, n.source, n.start, n.origin) for n in notes] == [
+        (HOUSE, "House rule: we do not ballast more than 4,500 nm.", "history", apr, "H-1"),
+        ("customer:anatolia steel", "Customer rule for Anatolia Steel: they only take ships of 15 years or younger.",
+         "history", apr, "H-1"),
+    ]  # fmt: skip
+    assert book.cards() == ["customer:anatolia steel", HOUSE] and book.marks() == {} and book.unfiled == []
+    assert book.file_history(old, index) == []  # the same sentence on the same card is stored once
+    again = Filing("REQ-9", "House rule: we do not ballast more than 4,500 nm.", HOUSE, "House rules", T0, "key")
+    assert book.is_repeat(again) is True  # a later mistake on it is a repeat: the operator said it in an old email
+
+
+def test_file_history_takes_the_old_emails_in_time_order():
+    """The later email comes first in the list. Without the time order the rule would be stored twice: the note of
+    17 Apr cannot be read on 14 Apr, so it would not count as "already there"."""
+    book, index = CardBook(), make_index()
+    apr = datetime(2026, 4, 14, 9, tzinfo=UTC)
+    said = "House rule: we do not ballast more than 4,500 nm. No ship for this one."
+    late = HistoryRecord(request=request("H-2", at=apr + timedelta(days=3)), chosen=NO_SHIP, operator_note=said)
+    early = HistoryRecord(request=request("H-1", at=apr), chosen=NO_SHIP, operator_note=said)
+    notes = book.file_history([late, early], index)
+    assert [(n.card, n.start, n.origin) for n in notes] == [(HOUSE, apr, "H-1")]
+    assert len(book.view(HOUSE, apr + timedelta(days=5)).notes) == 1
 
 
 # ---------------------------------------------------------------- reading
@@ -506,6 +545,48 @@ def test_a_port_that_closes_a_second_time_with_the_same_words():
     assert book.add(port, "Alexandria", filler, "news", days[3]) is not None
     assert book.add(port, "Alexandria", "Congestion eases at Alexandria.", "news", days[4]) is not None
     assert book.add(port, "Alexandria", filler, "news", days[4] + timedelta(days=1)) is None
+
+
+PORT_CLOSED = "Port rule for Alexandria: the port is closed, we do not quote there."
+PORT_OPEN = "Port rule for Alexandria: the port has reopened."  # the operator's words (sim-ext/operator_sim.py)
+
+
+def test_the_operator_s_reopened_port_ends_its_closed_note():
+    """PLAN_CENTRAL.md change 4. The operator's two port sentences, filed the key way (as learn files them in R2
+    and R4). After the reopening the card ends with it, so the closed note is no longer the newest word on open or
+    closed: a careful reader takes the request again. When the port closes once more, and opens once more, each
+    sentence is stored again (a state sentence, see CardBook.add), so the card always ends with the state of now."""
+    book, index, port = CardBook(), make_index(), "port:EGALY"
+    oct7, nov5, nov9, nov20, nov25 = (datetime(2026, m, d, 9, tzinfo=UTC)
+                                      for m, d in ((10, 7), (11, 5), (11, 9), (11, 20), (11, 25)))  # fmt: skip
+    reader = ReadingFake()
+
+    def correct(at: datetime, message: str, right: str) -> list[Filing]:
+        req = request(f"REQ-{at:%m%d}", "Parana Grains", load="EGALY", at=at)
+        filings = book.plan_correction(req, feedback(message, req.request_id, correct=right), index)
+        book.apply_filings(filings)
+        return filings
+
+    def may_take(at: datetime) -> float:  # P(yes) of question 1 for a cargo from Alexandria
+        req = request("REQ-X", "Parana Grains", load="EGALY", at=at)
+        return p_yes(reader, q1_prompt(request_view(req), book.q1_cards(req)))
+
+    assert [(f.card, f.sentence) for f in correct(oct7, PORT_CLOSED, NO_SHIP)] == [(port, PORT_CLOSED)]
+    assert may_take(oct7 + timedelta(hours=1)) == 0.05
+    # "We can do this one with ..." carries no rule: only the port sentence is filed, on the Alexandria card
+    reopened = correct(nov5, f"{PORT_OPEN} We can do this one with Nordic Crest.", "AB-01")
+    assert [(f.card, f.display, f.sentence) for f in reopened] == [(port, "Alexandria", PORT_OPEN)]
+    assert [(n.text, n.source) for n in book.view(port, nov9).notes] == [(PORT_CLOSED, "operator"),
+                                                                       (PORT_OPEN, "operator")]  # fmt: skip
+    assert may_take(nov9) == 0.95  # the closed note is no longer in force
+    assert may_take(nov5 - timedelta(hours=1)) == 0.05  # read as of an earlier date, the port was still closed
+    assert book.apply_filings(reopened) == []  # said twice in a row: stored once
+    correct(nov20, PORT_CLOSED, NO_SHIP)  # closed once more
+    correct(nov25, f"{PORT_OPEN} We can do this one with Nordic Crest.", "AB-01")  # and open once more
+    assert [n.text for n in book.view(port, nov20).notes] == [PORT_CLOSED, PORT_OPEN, PORT_CLOSED]
+    assert may_take(nov20 + timedelta(hours=1)) == 0.05
+    assert [n.text for n in book.view(port, nov25).notes] == [PORT_CLOSED, PORT_OPEN, PORT_CLOSED, PORT_OPEN]
+    assert may_take(nov25 + timedelta(hours=1)) == 0.95
 
 
 def test_hand_notes_filed_before_the_names_are_known():

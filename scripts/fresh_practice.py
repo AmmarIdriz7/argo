@@ -17,6 +17,10 @@ What one round is made of:
 `--cases N` replaces the round's own number (cases, extra_cases or s2_cases). The night uses it for a second
 try with half the cases.
 
+`fresh.practice.shapes_out` (the fresh configs: `[named_ship]`, decision of 28 Nov) names the made-up shapes that
+are not made in any round (practice.make_requests). Paul's cases of such a shape are left out too, with their
+twins (practice.without_shapes: his file has 30 "named_ship" cases and their 30 "other_ship" twins).
+
 Before any training the wall is checked (practice.wall_problems, with every real name of the two open worlds).
 A wall problem stops the script with exit 2. Cases over 1024 tokens are dropped and counted.
 Paul's cases are checked for the three operator rules only, not for real names; done.json says so
@@ -106,14 +110,23 @@ def mixed(cases: Sequence[Case], seed: int) -> list[Case]:
     return out
 
 
+def shapes_out(p: dict) -> tuple[str, ...]:
+    """fresh.practice.shapes_out of the practice section `p`: the made-up shapes that are not made (default none)."""
+    return tuple(p.get("shapes_out") or ())
+
+
 def round1_cases(total: int, seed: int, p: dict, history: Sequence[Case], paul: Sequence[Case]) -> list[Case]:
     """Round 1: filing cases, real old cases, made-up Q1 and Q2 cases, and Paul's pairs on top.
-    When there are fewer old cases than their share, made-up cases fill the gap."""
+    When there are fewer old cases than their share, made-up cases fill the gap. No case of a shape in
+    fresh.practice.shapes_out, also none of Paul's: his cases of such a shape and their twins are left out
+    (practice.without_shapes)."""
     n_file, n_hist, _ = split_counts(total, float(p.get("filing_share", 0.0)), float(p.get("history_share", 0.0)))
     old = list(history)[:n_hist]
     n_made = max(0, total - n_file - len(old))
-    made = practice.cases_of(practice.make_requests(n_made, seed)) + practice.filing_cases(n_file, seed)
-    return mixed([*made, *old, *paul], seed)
+    out = shapes_out(p)
+    made = practice.cases_of(practice.make_requests(n_made, seed, shapes_out=out))
+    made += practice.filing_cases(n_file, seed, shapes_out=out)
+    return mixed([*made, *old, *practice.without_shapes(paul, out)], seed)
 
 
 def weak_weights(path: Path | None) -> dict[str, float]:
@@ -157,15 +170,19 @@ def replay_of(dirs: Sequence[Path], n: int, seed: int) -> list[Case]:
 
 def later_cases(total: int, seed: int, p: dict, weights: dict[str, float], replay: Sequence[Case]) -> list[Case]:
     """Round 2 and 3: new made-up cases with more of the weak shapes (filing cases at their usual share),
-    plus cases of the earlier rounds."""
-    new = practice.make_cases(total, seed, weights or None, filing_share=float(p.get("filing_share", 0.0)))
-    return mixed([*new, *replay], seed)
+    plus cases of the earlier rounds. No new case of a shape in fresh.practice.shapes_out. The rounds of one
+    night are all made with the key, so their cases have none; a replayed case of such a shape (a round made
+    before the key was set) is left out with its twin (practice.without_shapes)."""
+    out = shapes_out(p)
+    new = practice.make_cases(total, seed, weights or None, filing_share=float(p.get("filing_share", 0.0)),
+                              shapes_out=out)  # fmt: skip
+    return mixed([*new, *practice.without_shapes(replay, out)], seed)
 
 
-def s2_round_cases(total: int, seed: int) -> list[Case]:
+def s2_round_cases(total: int, seed: int, out: Sequence[str] = ()) -> list[Case]:
     from argo.fresh.solution2 import s2_cases
 
-    return s2_cases(practice.make_requests(total, seed), seed)
+    return s2_cases(practice.make_requests(total, seed, shapes_out=out), seed)
 
 
 def history_part(cfg: dict, seed: int) -> list[Case]:
@@ -175,8 +192,9 @@ def history_part(cfg: dict, seed: int) -> list[Case]:
 
     course = Course.from_config(cfg)
     docs, news = course.before_stream()
+    notes = bool(((cfg.get("fresh") or {}).get("cards") or {}).get("history_notes", False))
     cases = practice.history_cases(course.history("train"), course.handbook, docs, news, seed,
-                                   before=course.stream_start)  # fmt: skip
+                                   before=course.stream_start, history_notes=notes)  # fmt: skip
     return practice.drop_copies(cases)
 
 
@@ -228,15 +246,21 @@ def main(argv: list[str] | None = None) -> int:
     model = str(fresh.get("model") or (cfg.get("brain") or {}).get("model"))
     seed = int((cfg.get("seeds") or {}).get("global", 0)) + a.round_ - 1  # a new round makes new cases
     run_dir = runs_root() / a.run_id
-    info: dict = {"seed": seed, "solution": a.solution, "weak": {}, "replay": 0, "history": 0, "paul": 0}
+    info: dict = {"seed": seed, "solution": a.solution, "weak": {}, "replay": 0, "history": 0, "paul": 0,
+                  "shapes_out": list(shapes_out(p))}  # fmt: skip
 
     if a.solution == 2:
-        cases = s2_round_cases(a.cases or int(p.get("s2_cases", 3000)), seed)
+        cases = s2_round_cases(a.cases or int(p.get("s2_cases", 3000)), seed, shapes_out(p))
     elif a.round_ <= 1:
         history = history_part(cfg, seed) if float(p.get("history_share", 0.0)) > 0 else []
         paul = practice.paul_cases(paul_path(p.get("paul_pairs")))
         cases = round1_cases(a.cases or int(p.get("cases", 6000)), seed, p, history, paul)
-        info |= {"history": sum(c.source == "history" for c in cases), "paul": len(paul)}
+        used = sum(c.source == "paul" for c in cases)  # fewer than read when shapes_out leaves some out
+        info |= {
+            "history": sum(c.source == "history" for c in cases),
+            "paul": len(paul),
+            "paul_left_out": len(paul) - used,
+        }
         if paul:  # the wall checks Paul's cases for the three operator rules only (they are about the real company)
             info["paul_real_names_checked"] = False
     else:

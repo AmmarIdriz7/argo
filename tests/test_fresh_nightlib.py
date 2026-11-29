@@ -203,12 +203,11 @@ def test_steps_prints_the_full_list(tmp_path):
         i = names.index(f"fresh-practice-ext1-{r}")
         assert names[i : i + 4] == [f"fresh-practice-ext1-{r}", f"fresh-gatea-ext1-{r}", f"fresh-gateb-ext1-{r}",
                                     f"fresh-gatec-ext1-{r}"]  # fmt: skip
-    learning = ["fresh-r4-ext1-1", "fresh-r1-ext1-1", "fresh-r4file-ext1-1", "fresh-r3-ext1-1", "fresh-r5-ext1-1",
-                "fresh-r2-ext1-1"]  # fmt: skip
+    # PLAN_CENTRAL.md section 6, change 6: R1, R2, R3, R5, then R4; no R4file, solution 2, bonus or check-world run
+    learning = ["fresh-r1-ext1-1", "fresh-r2-ext1-1", "fresh-r3-ext1-1", "fresh-r5-ext1-1", "fresh-r4-ext1-1"]
     i = names.index("choose")
-    assert names[i + 1 :] == [*learning, "fresh-s2practice-ext1-1", "fresh-s2gatec-ext1-1", "fresh-noteout-ext1-1",
-                              "fresh-wrongnote-ext1-1", "fresh-r4-seed2-1", "report"]  # fmt: skip
-    assert len(names) == len(set(names)) == 29
+    assert names[i + 1 :] == [*learning, "report"]
+    assert len(names) == len(set(names)) == 23  # 2 + 2 (untrained test) + 3 rounds of 4 + choose + 5 runs + report
     assert all(len(x.split("\t")) == 3 and x.split("\t")[1].isdigit() for x in lines)
     dry = [x.split("\t")[0] for x in cli(["steps"], tmp_path, FRESH_FAKE="1").stdout.splitlines()]
     assert "dry-fresh-r4-ext1-1" in dry and "preflight" in dry and "fresh-r4-ext1-1" not in dry
@@ -242,42 +241,31 @@ def test_project_nothing_cut_when_it_fits():
 
 
 def test_project_cut_order():
-    """Shorter and shorter nights: the groups go in the fixed order bonus, solution 2, R2, R5, R3, r4file."""
+    """PLAN_CENTRAL.md section 6, change 6: only R4 may be cut (it runs last, "only if there is time"). R1, R2, R3,
+    R5 and the gate loop are never cut, so none of them is cut before R4."""
+    assert nl.CUT_ORDER == ("r4",)
     full = nl.project(SMOKE, hours=100, gate_hours=4)
-    m = full["steps"]
-    groups = [
-        ["fresh-noteout-ext1-1", "fresh-wrongnote-ext1-1", "fresh-r4-seed2-1"],
-        ["fresh-s2practice-ext1-1", "fresh-s2gatec-ext1-1"],
-        ["fresh-r2-ext1-1"],
-        ["fresh-r5-ext1-1"],
-        ["fresh-r3-ext1-1"],
-        ["fresh-r4file-ext1-1"],
-    ]
-    need = full["total_before_cuts_min"]
-    expected: list[str] = []
-    for names, word in zip(groups, nl.CUT_ORDER, strict=True):
-        need -= sum(m[n] for n in names)
-        expected += names
-        plan = nl.project(SMOKE, hours=(need + 20 + 0.5) / 60, gate_hours=4)  # just enough for the rest
-        assert sorted(plan["cut"]) == sorted(expected), word
-        assert plan["cut_groups"] == list(nl.CUT_ORDER[: len(plan["cut_groups"])]) and plan["cut_groups"][-1] == word
-        assert plan["fits"]
-    # even a night of one hour never cuts R4, R1 or the gate loop: everything else is cut and "fits" is false
+    r4 = full["steps"]["fresh-r4-ext1-1"]
+    need = full["total_before_cuts_min"] - r4
+    plan = nl.project(SMOKE, hours=(need + 20 + 0.5) / 60, gate_hours=4)  # just enough for all but R4
+    assert plan["cut"] == ["fresh-r4-ext1-1"] and plan["cut_groups"] == ["r4"] and plan["fits"]
+    plan = nl.project(SMOKE, hours=(need + r4 + 20 + 0.5) / 60, gate_hours=4)  # enough for all five runs
+    assert plan["cut"] == [] and plan["fits"]
+    # even a night of one hour cuts only R4, and "fits" is false: the deadline stops the rest
     tiny = nl.project(SMOKE, hours=1, gate_hours=4)
-    assert tiny["cut_groups"] == list(nl.CUT_ORDER) and not tiny["fits"]
-    assert not {"fresh-r4-ext1-1", "fresh-r1-ext1-1", "fresh-gatec-ext1-1", "fresh-practice-ext1-1"} & set(tiny["cut"])
-    # the cut list is in run order (as the step list)
-    order = [s["name"] for s in nl.steps()]
-    assert tiny["cut"] == sorted(tiny["cut"], key=order.index)
+    assert tiny["cut"] == ["fresh-r4-ext1-1"] and tiny["cut_groups"] == ["r4"] and not tiny["fits"]
+    never = {"fresh-r1-ext1-1", "fresh-r2-ext1-1", "fresh-r3-ext1-1", "fresh-r5-ext1-1", "fresh-gatec-ext1-1",
+             "fresh-practice-ext1-1"}  # fmt: skip
+    assert not never & set(tiny["cut"])
 
 
 def test_cut_plan_by_hand():
-    groups = {"bonus": 100.0, "solution2": 50.0, "r2": 40.0, "r5": 60.0, "r3": 70.0, "r4file": 70.0}
-    assert nl.cut_plan(groups, fixed_min=200, available_min=590) == ([], True)  # 590 needed
-    assert nl.cut_plan(groups, 200, 589) == (["bonus"], True)
-    assert nl.cut_plan(groups, 200, 400) == (["bonus", "solution2", "r2"], True)  # 590 - 190 = 400
-    assert nl.cut_plan(groups, 200, 270) == (["bonus", "solution2", "r2", "r5", "r3"], True)
-    assert nl.cut_plan(groups, 200, 100) == (list(nl.CUT_ORDER), False)
+    groups = {"r4": 95.0}
+    assert nl.cut_plan(groups, fixed_min=200, available_min=295) == ([], True)  # 295 needed
+    assert nl.cut_plan(groups, 200, 294) == (["r4"], True)
+    assert nl.cut_plan(groups, 200, 100) == (["r4"], False)  # the rest still does not fit: the deadline holds
+    # a group that is not in CUT_ORDER is never cut
+    assert nl.cut_plan({"r4": 95.0, "r3": 70.0}, 200, 250) == (["r4"], False)
 
 
 def test_project_gate_loop_budget_and_used_minutes():
@@ -310,11 +298,11 @@ def test_project_without_a_smoke_file_uses_the_guesses_and_cuts_nothing(tmp_path
     (night / "smoke.json").write_text(json.dumps(SMOKE))
     p = cli(["project", "--hours", "1", "--gate-hours", "4"], tmp_path)
     plan = json.loads((night / "plan.json").read_text())
-    assert p.returncode == 0 and p.stdout.splitlines() == plan["cut"] and plan["measured"] and len(plan["cut"]) == 9
-    assert cli(["is-cut", "fresh-r3-ext1-1"], tmp_path).stdout == "yes\n"
-    assert cli(["is-cut", "fresh-r4-ext1-1"], tmp_path).stdout == "no\n"
+    assert p.returncode == 0 and p.stdout.splitlines() == plan["cut"] == ["fresh-r4-ext1-1"] and plan["measured"]
+    assert cli(["is-cut", "fresh-r4-ext1-1"], tmp_path).stdout == "yes\n"
+    assert cli(["is-cut", "fresh-r3-ext1-1"], tmp_path).stdout == "no\n"  # never cut before R4 (never at all)
     (night / "plan.json").unlink()
-    assert cli(["is-cut", "fresh-r3-ext1-1"], tmp_path).stdout == "no\n"  # no plan: nothing is cut
+    assert cli(["is-cut", "fresh-r4-ext1-1"], tmp_path).stdout == "no\n"  # no plan: nothing is cut
 
 
 def test_bad_hours_in_the_env_break_no_command(tmp_path):
@@ -423,7 +411,7 @@ def test_main_number_per_kind_of_step(tmp_path):
     nl.write_json(results / "chosen.json", nl.choose(results))
     assert number("choose") == "mode full, round 1: passed gate C in round 1"
     nl.write_json(night / "plan.json", nl.project(SMOKE, 1, 4))
-    assert number("project").startswith("projected ") and "cut: fresh-r4file-ext1-1, " in number("project")
+    assert number("project").startswith("projected ") and number("project").endswith("; cut: fresh-r4-ext1-1")
     assert number("report") == "REPORT.md is missing"
     # states that are not "done": the reason, never a number
     assert number("fresh-r2-ext1-1", "cut (projected time)") == "-"

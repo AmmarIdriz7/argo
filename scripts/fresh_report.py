@@ -50,16 +50,17 @@ if __name__ == "__main__":  # scripts/queue.py would shadow the standard library
 
 from argo.config import runs_root  # noqa: E402
 
-KINDS = ("closed_port", "age_limit", "blocked_customer", "parana_scrubber", "ballast_habit", "maghreb_elbe")
-OPERATOR_KINDS = ("parana_scrubber", "ballast_habit", "maghreb_elbe")
+# The kinds of fresh_eval.RULE_KINDS and OPERATOR_KINDS. The named-ship rule is out (decision of 28 Nov, as EU
+# carbon): it is not counted, so it has no row and no column anywhere in the report.
+KINDS = ("closed_port", "age_limit", "blocked_customer", "parana_scrubber", "ballast_habit")
+OPERATOR_KINDS = ("parana_scrubber", "ballast_habit")
 KIND_WORDS = {"closed_port": "closed port", "age_limit": "age limit", "blocked_customer": "blocked customer",
-              "parana_scrubber": "no scrubber ships (Parana)", "ballast_habit": "ballast limit (ship too far away)",
-              "maghreb_elbe": "named ship"}  # fmt: skip
+              "parana_scrubber": "no scrubber ships (Parana)", "ballast_habit": "ballast limit (ship too far away)"}  # fmt: skip
 KIND_SOURCE = {"closed_port": "news", "age_limit": "handbook", "blocked_customer": "memo",
-               "parana_scrubber": "the operator", "ballast_habit": "the operator", "maghreb_elbe": "the operator"}  # fmt: skip
+               "parana_scrubber": "the operator", "ballast_habit": "the operator"}  # fmt: skip
 # role (from the run id) -> (name in the report, what memory is on, course word)
 ROLES = {
-    "r1": ("R1", "cards from documents and news only, no correction is used", "context memory, no experience"),
+    "r1": ("R1", "frozen: no correction is used, only the cards it is given", "context memory, no experience"),
     "r2": ("R2", "R1 + corrections go on cards at once", "context memory"),
     "r3": ("R3", "R1 + weekly training on the corrections with replay, no note kept", "parameter memory, replay"),
     "r4": ("R4", "both: corrections on cards and weekly training (the main system)", "both memories"),
@@ -194,10 +195,13 @@ class Night:
                         "result files this report reads (run the score scripts again)")  # fmt: skip
         if step in ((self.plan or {}).get("cut") or []):
             return f"cut to fit the night (from {code(self.night / 'plan.json')})"
-        role = fs.role_of(step, self.dry)
-        if (self.chosen or {}).get("mode") == "limited" and role and role[0] not in ("r4", "r1"):
-            return (f"not run: the night was in limited mode ({self.chosen.get('why')}), so only R4 and R1 ran "
-                    f"(from {code(self.results / 'chosen.json')})")  # fmt: skip
+        # Since 29 Nov the night runs R1, R2, R3, R5 and R4 after the gate loop, in both modes (limited mode no
+        # longer skips a run); R4file, solution 2, the bonus runs and the check world are not in its step list.
+        # A changed second try "<id>b" (after a guard kill) belongs to the night when <id> does.
+        night_steps = {s["name"] for s in nl.steps(self.prefix)}
+        if step not in night_steps and step.removesuffix("b") not in night_steps:
+            return ("not part of this night: after the gate loop the night runs only R1, R2, R3, R5 and R4 "
+                    "(PLAN_CENTRAL.md, sections 6 and 9)")  # fmt: skip
         if not self.status_rows:
             return "no reason on file (the night's STATUS.md is missing or empty)"
         return "no status line for this step: the night did not reach it"
@@ -296,8 +300,9 @@ def part2(n: Night) -> list[str]:
             cells = (no_numbers(state),) * 3
         out.append(f"| {title} ({code(name)}) | {what} | {(s or {}).get('filing_label') or '-'} | "
                    + " | ".join(cells) + f" | {state} |")  # fmt: skip
-    out += ["", f"Counted the same way for every row: the stream emails of the 8 test weeks, EU carbon emails left "
-            f"out. Source: {n.source()}. Runs: `log.jsonl` in each run folder under {code(n.runs_dir)}.", ""]  # fmt: skip
+    out += ["", "Counted the same way for every row: the stream emails of the 8 test weeks, the emails of the two "
+            "rules that are out (EU carbon and the named-ship rule, decision of 28 Nov) left out. "
+            f"Source: {n.source()}. Runs: `log.jsonl` in each run folder under {code(n.runs_dir)}.", ""]  # fmt: skip
     name, s, state = n.run("r4", "seed2")
     check = f"{stream_text(s)} ({state})" if s else state
     out += [f"**Check world** (the same company, new emails; R4, {code(name)}): {check}. The calculator gets 0 delta "
@@ -463,6 +468,19 @@ def lost_at(funnel: dict | None, kind: str) -> str:
     return worst[1] if worst[0] > 0 else ""
 
 
+def kind_source(kind: str, s: dict) -> str:
+    """Where the run gets the rule of this kind from, by the run's own settings (its scores `s`, from fresh.json).
+    When only the operator teaches in the 8 weeks ("stream_docs": false, PLAN_CENTRAL.md change 3), the closed
+    port and the blocked customer come from the operator, not from the news and the memo. With the old notes
+    ("history_notes": true) the ballast limit is on the house card from the start, in the operator's words of the
+    old emails. A run without these settings gets KIND_SOURCE, as before."""
+    if kind in ("closed_port", "blocked_customer") and s.get("stream_docs") is False:
+        return "the operator"
+    if kind == "ballast_habit" and s.get("history_notes"):
+        return "the operator, in the old emails"
+    return KIND_SOURCE[kind]
+
+
 def part4(n: Night) -> list[str]:
     role, name, s, state = main_run(n)
     out = ["## 4. Per kind of rule: right, wrong, and what the model did on the wrong ones", ""]
@@ -482,7 +500,7 @@ def part4(n: Night) -> list[str]:
                                                                    ("other_ship", "took another ship")) if w.get(key))  # fmt: skip
         stage = lost_at(funnel, k)
         lost = stage_text(funnel, stage)[0] if stage else ("-" if funnel else "no funnel file")
-        out.append(f"| {KIND_WORDS[k]} | {KIND_SOURCE[k]} | {frac(c['right'], c['n'])} | {c['n'] - c['right']} | "
+        out.append(f"| {KIND_WORDS[k]} | {kind_source(k, s)} | {frac(c['right'], c['n'])} | {c['n'] - c['right']} | "
                    f"{did or '-'} | {lost} |")  # fmt: skip
     st = s["stream"]
     safe = (s.get("wrong") or {}).get("safe") or {}

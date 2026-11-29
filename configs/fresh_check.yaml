@@ -3,6 +3,17 @@ extends: fresh_look.yaml
 data:                           # the data section of configs/ext_seed2.yaml
   dir: data/worlds/ext-seed2    # the world folder (git-ignored; rebuild with the command in docs/DATA_EXT.md)
   version: argo-ext-1.0-seed20261202    # must match data/worlds/ext-seed2/manifest.json "version"
+operator:
+  history_reasons: true         # as in fresh_look.yaml: the old emails get the operator's reason
+  rules_out: true               # as in fresh_look.yaml: EU carbon and the named-ship rule are out (28 Nov)
 fresh:
   cards:
     hand_notes: null            # nobody wrote hand notes for this world (tonight)
+    history_notes: true         # as in fresh_look.yaml: the old notes are on their cards at the start
+    stream_docs: false          # as in fresh_look.yaml: only the operator teaches in the 8 weeks
+  weekly:
+    train_ended: true           # as in fresh_look.yaml: port cards are trained too
+  grid:
+    reopened: true              # as in fresh_look.yaml: the grid has the column "Alexandria after it reopens"
+  practice:
+    shapes_out: [named_ship]    # as in fresh_look.yaml: no made-up named-ship case

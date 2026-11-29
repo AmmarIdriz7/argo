@@ -68,6 +68,31 @@ def test_round1_fills_up_with_made_up_cases_when_old_cases_are_few():
     assert [c.case_id for c in cases] == [c.case_id for c in fp.round1_cases(200, 7, {"filing_share": 0.2, "history_share": 0.15}, old, paul)]  # fmt: skip
 
 
+def test_shapes_out_reaches_every_round():
+    """fresh.practice.shapes_out (the fresh configs: the named-ship shape, decision of 28 Nov): no case of the shape
+    in round 1, rounds 2 and 3 or solution 2. Paul's cases and the replay of an earlier round are cut too."""
+    p = {"filing_share": 0.2, "shapes_out": ["named_ship"]}
+    assert fp.shapes_out(p) == ("named_ship",) and fp.shapes_out({}) == ()
+    # as in Paul's file: a named-ship pair is a "named_ship" case and its "other_ship" twin, with one pair_id
+    named = "Customer card, Zavora Works 204:\n- 1 Apr, handbook: Customer rule for Zavora Works 204: do not take Zevora Star 204."  # fmt: skip
+    paul = [Case("PAUL-1", "q2", "named_ship", "no", named, pair_id="paul-fresh-named_ship-024", source="paul"),
+            Case("PAUL-3", "q2", "other_ship", "yes", named, pair_id="paul-fresh-named_ship-024", source="paul"),
+            Case("PAUL-2", "q2", "pair", "no", "paul prompt 2", source="paul")]  # fmt: skip
+    first = fp.round1_cases(200, 7, p, [], paul)
+    assert len(first) == 201 and [c.case_id for c in first if c.source == "paul"] == ["PAUL-2"]
+    assert len(fp.round1_cases(200, 7, {"filing_share": 0.2}, [], paul)) == 203  # without the key: all of Paul's
+    replay = [Case("OLD-1", "q2", "named_ship", "no", "old 1", pair_id="P1-000001"),
+              Case("OLD-3", "q2", "rule_ended", "yes", "old 3", pair_id="P1-000001"),  # its twin
+              Case("OLD-2", "q2", "age_limit", "no", "old 2")]  # fmt: skip
+    later = fp.later_cases(100, 8, p, {"named_ship": 5.0}, replay)  # a weak named ship cannot bring it back
+    assert len(later) == 101 and {"OLD-1", "OLD-2", "OLD-3"} & {c.case_id for c in later} == {"OLD-2"}
+    s2 = fp.s2_round_cases(100, 9, fp.shapes_out(p))
+    for cases in (first, later, s2):
+        assert not {c.shape for c in cases} & {"named_ship", "other_ship"}
+        assert not any("do not take" in c.prompt or "does not take" in c.prompt for c in cases)
+    assert any(c.shape == "named_ship" for c in fp.round1_cases(200, 7, {"filing_share": 0.2}, [], []))  # default
+
+
 def test_drop_long_counts_what_it_drops():
     short = Case("a", "q2", "age_limit", "no", "x" * 400)  # 100 "tokens"
     long = Case("b", "q2", "age_limit", "no", "x" * 5000)  # 1250 "tokens"
@@ -174,6 +199,24 @@ def test_done_says_that_pauls_cases_were_not_checked_for_real_names(tmp_path, no
     assert code == 0
     done = done_of(tmp_path, "tp-paul-ok")
     assert done["paul"] == 1 and done["cases"] == 41 and done["paul_real_names_checked"] is False
+    assert done["paul_left_out"] == 0
+
+
+def test_done_counts_pauls_named_ship_pair_as_left_out(tmp_path, no_real_names):
+    """The look config has fresh.practice.shapes_out [named_ship]: Paul's named-ship case and its "other_ship"
+    twin (one pair_id, as in his file) are not trained, and done.json says so."""
+    paul = tmp_path / "paul.jsonl"
+    write_cases(paul, [Case("PAUL-1", "q2", "named_ship", "no", "a clean prompt 1", pair_id="pn-1", source="paul"),
+                       Case("PAUL-2", "q2", "other_ship", "yes", "a clean prompt 2", pair_id="pn-1", source="paul"),
+                       Case("PAUL-3", "q2", "pair", "no", "a clean prompt 3", source="paul")])  # fmt: skip
+    code = run("--run-id", "tp-paul-out", "--round", "1", "--cases", "40", *NO_HISTORY,
+               "--set", f"fresh.practice.paul_pairs={paul}")  # fmt: skip
+    assert code == 0
+    done = done_of(tmp_path, "tp-paul-out")
+    assert (done["paul"], done["paul_left_out"], done["cases"]) == (3, 2, 41)
+    assert not set(done["by_shape"]) & {"named_ship", "other_ship"} and done["shapes_out"] == ["named_ship"]
+    trained = read_cases(tmp_path / "runs" / "tp-paul-out" / "cases.jsonl")
+    assert [c.case_id for c in trained if c.source == "paul"] == ["PAUL-3"]
 
 
 def test_a_world_that_cannot_be_read_stops_with_exit_2(tmp_path, monkeypatch):

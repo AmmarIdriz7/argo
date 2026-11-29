@@ -90,6 +90,7 @@ class Note:
     card: str               # card key
     text: str               # one sentence, whitespace collapsed
     source: str             # "handbook" | a Document.kind ("memo", "lexicon", ...) | "news" | "operator" | "note"
+                            # | "history" (29 Nov: an old email's reason, filed at the start; see 1.5 start)
     start: datetime         # available_at of the doc/news, received_at of the corrected email, `from` of a hand note
     until: datetime | None  # only hand notes have one (HandNote.until)
     origin: str             # doc_id, news_id, request_id or hand note id
@@ -210,7 +211,10 @@ class CardBook:
     def has_known_end(self, card: str, at: datetime) -> bool
         # True when the card is a port card (a closure is a state that ends, the end comes as news), or a
         # visible note has an `until`, or a visible note says "reopen", "until" or "temporar" (whole lower-case
-        # text search). Such cards get no closed-book cases (D14).
+        # text search). Such cards get no closed-book cases (D14), unless fresh.weekly.train_ended (29 Nov, 1.7).
+        # A note never ends a note: after "the port has reopened" (news, or the operator, 1.8) both notes stay
+        # visible, the newest last, so the card ends with the state of now; `add` stores a state sentence
+        # (STATE_WORDS: closed, reopen, ...) again when the port changes once more.
     # --- removing and copying ---
     def remove(self, note_ids: Iterable[str]) -> list[Note]
     def drop_source(self, source: str) -> list[Note]        # e.g. "operator" for the take-the-note-away test;
@@ -526,10 +530,18 @@ class FreshSystem:
         # fc.from_json set -> self.cards = CardBook.from_json(file), then drop_source for each fc.drop_sources;
         # then file the handbook string (source "handbook", start = earliest document available_at), documents
         # and news (the same sentence on the same card is stored once, so a loaded book gets no doubles);
+        # with fc.history_notes (29 Nov, PLAN_ABLATION changes 1 and 2): each history operator_note, the key way
+        # as learn() files a correction, source "history", start = the old email's received_at, in EVERY preset
+        # (CardBook.file_history; no repeat, no week record, no filing.jsonl line, no mark; weekly closed book
+        # keeps these notes, because they are not "operator" notes);
         # hand notes if switches.hand_notes; fc.extra_notes (any preset); write cards to run_dir/cards/week00/.
     def begin_day(self, day: Day) -> None
         # set week_start when it is None; index names from day.requests (never day.probes: exam emails);
         # add day.requests to week_frames; file day.news and day.documents; refile when a new name was learned.
+        # 29 Nov (PLAN_CENTRAL change 3): with fc.stream_docs False (fresh.cards.stream_docs: false) the news and
+        # documents of a test week (day.week >= 1) are NOT filed; the names are still learned, and the old month
+        # of tier dev (week 0) and everything start() gets are filed as before. Then every note dated in the test
+        # weeks is an operator note. fresh.json says "stream_docs" and "train_ended".
     def decide(self, request: Request) -> Decision
     def learn(self, request: Request, feedback: Feedback) -> None
     def end_day(self, day: date) -> None            # nothing
@@ -649,13 +661,22 @@ FORBIDDEN_LIMITS = ((4500.0, "nm"),)       # the house ballast limit is an opera
 
 NAMES: dict[str, tuple[str, ...]]      # made-up customers, ports (with fake LOCODEs "ZZ..."), ships, commodities
 
-def make_requests(n: int, seed: int, weights: dict[str, float] | None = None) -> list[MadeUpRequest]
+def make_requests(n: int, seed: int, weights: dict[str, float] | None = None,
+                  shapes_out: Collection[str] = ()) -> list[MadeUpRequest]
     # Limits: years 8 to 25, distances 2,000 to 7,000 nm in steps of 100, WITHOUT any FORBIDDEN_LIMITS value.
+    # shapes_out (29 Nov, PLAN_ABLATION change 8; config key fresh.practice.shapes_out, passed by the scripts):
+    # "no" shapes that are never drawn, also not as a second rule or a ship rule on Q1. ("named_ship",) also
+    # leaves out its only yes twin "other_ship". A name that is no "no" shape is a ValueError. () = as before,
+    # the same cases for the same seed.
 def cases_of(reqs: Sequence[MadeUpRequest]) -> list[Case]       # Q1 and Q2 cases, half yes half no overall
-def filing_cases(n: int, seed: int) -> list[Case]
+FILE_RULE_OF: dict[str, tuple[str, str, str]]   # "no" shape -> (card kind, sentence with the key, plain sentence)
+FILE_RULES = tuple(FILE_RULE_OF.values())        # all six, in the old order (gate A's filing trials use them)
+def file_rules(shapes_out=()) -> tuple[...]      # FILE_RULES without the sentences of the shapes that are out
+def filing_cases(n: int, seed: int, shapes_out: Collection[str] = ()) -> list[Case]
     # question "file", built with questions.filing_prompt from made-up corrections in BOTH operator styles
-    # (with the key and plain); half yes, half no.
-def make_cases(n: int, seed: int, weights: dict[str, float] | None = None, filing_share: float = 0.0) -> list[Case]
+    # (with the key and plain); half yes, half no. No sentence of a shape in shapes_out.
+def make_cases(n: int, seed: int, weights: dict[str, float] | None = None, filing_share: float = 0.0,
+               shapes_out: Collection[str] = ()) -> list[Case]
     # n cases in total: round(n * filing_share) filing cases, the rest Q1/Q2 cases; `weights` raise the share
     # of weak shapes in rounds 2 and 3
 def history_cases(history: Sequence[HistoryRecord], handbook: str, documents: Sequence[Document],
@@ -667,6 +688,10 @@ def history_cases(history: Sequence[HistoryRecord], handbook: str, documents: Se
     # filed (plan 6.3). Raises ValueError when a document or news item is dated on or after the last history
     # email (a guard against stream-period items).
 def paul_cases(path: Path | None) -> list[Case]      # [] when the path is None or the file is missing (D9)
+def without_shapes(cases: Iterable[Case], shapes_out: Collection[str] = ()) -> list[Case]
+    # 29 Nov: for cases made elsewhere (Paul's, an earlier round's): drops a case of a shape in shapes_out, a
+    # case of a "yes" shape that is only ever its twin ("other_ship" for "named_ship"), and every case with the
+    # pair_id of one of these. Paul's file: 420 cases, 360 left (his 30 named-ship pairs go). () keeps all.
 def wall_problems(cases: Sequence[Case], real_names: Iterable[str]) -> list[str]
     # Empty when clean. Finds: a real customer, port, ship or commodity name in a made-up case; a case that
     # states a Parana scrubber rule, a Maghreb Milling / Elbe Trader rule or the Delta Fert block for its real
@@ -685,10 +710,13 @@ the trainer directly (`brain.train_adapter` starts `scripts/mlx_lora.py` as a ch
 `scripts/guard.py`: a nested guard would wait for ever on the lock its own parent holds.
 
 ```python
-def trained_cards(system: FreshSystem, book: CardBook, week_end: datetime) -> list[str]
+def trained_cards(system: FreshSystem, book: CardBook, week_end: datetime, ended: bool | None = None) -> list[str]
     # "Every card that changed in that week" (plan 7.2): book.changed_cards(system.week_start, week_end)
     # plus every card in system.repeat_cards (a repeat mistake trains the card again, also when it did not
     # change). Minus the cards with book.has_known_end(card, week_end): they get no closed-book cases (D14).
+    # 29 Nov (PLAN_CENTRAL change 5): with `ended` (default: fresh.weekly.train_ended, WeeklyConfig.train_ended,
+    # default False) nothing is taken away: port cards and cards with a known end are trained too, with the
+    # open-book answer as the target (a closed port gives "no" cases on question 1, a reopened one "yes" cases).
 def open_book_cases(week: int, cards: Sequence[str], book: CardBook, frames: Sequence[Request],
                     history_by_customer: dict[str, list[Request]], model: ScoreModel, wc: WeeklyConfig,
                     boost: dict[str, int], rng: random.Random) -> list[Case]
@@ -709,6 +737,12 @@ def real_cases(week: int, records: Sequence[WeekRecord], book: CardBook, cards: 
     # ship (or Q1 no when the right answer is NO_SHIP and the filing went on a customer card) and Q2 yes for
     # the right ship named in the message; corrected without a rule -> Q2 yes for the right ship only.
     # Prompts closed book for the cards in `cards`. Requests whose card has a known end give no case.
+    # 29 Nov: `ended=True` (train_week passes wc.train_ended) keeps them. A rule on a PORT card gives question 1:
+    # "no" when the right answer is NO_SHIP (the port is closed; said by the operator, not guessed, so its id goes
+    # into side.stated and settle(real, opened, early, stated) never drops it for an open-book "yes"; not when a
+    # card on its table got a note after the email came, as a port that reopens in the same week), else "yes"
+    # (the port has reopened) plus Q2 "yes" for the right ship. A port rule gives no Q2 "no" for the proposed
+    # ship (the port card is not on a ship question's table). Without `ended` no port card gets here: as before.
 def replay_cases(run_dir: Path, week: int, n: int, practice_file: Path | None, n_practice: int,
                  seed: int) -> list[Case]
     # n closed-book cases sampled from run_dir/weekly/week01..week(week-1)/cases.jsonl, plus n_practice cases
@@ -741,31 +775,46 @@ No exam email is ever a frame or a case: frames come only from `Day.requests` (s
 This is outside the wall (it reads hidden labels). It is the one place that knows delta, carbon and rule kinds.
 
 ```python
-RULE_KINDS = ("closed_port", "age_limit", "blocked_customer", "parana_scrubber", "ballast_habit", "maghreb_elbe")
-OPERATOR_KINDS = ("parana_scrubber", "ballast_habit", "maghreb_elbe")   # the 44 "only the operator" emails
+RULE_KINDS = ("closed_port", "age_limit", "blocked_customer", "parana_scrubber", "ballast_habit")
+OUT_KINDS = ("maghreb_elbe",)        # 29 Nov (PLAN_ABLATION change 8): the named-ship rule is out, like EU carbon
+OPERATOR_KINDS = ("parana_scrubber", "ballast_habit")   # the 37 "only the operator" emails (28 + 9)
 EXCLUDED_SYSTEMS = ("B4", "B5")     # never scored and never reported in anything fresh (plan 12.3)
 
 def carbon_decides(course, request_id: str) -> bool
     # takes a PUBLIC id; maps with course.hidden_id; body moved from scripts/funnel.py:50-58
 def rule_kind(course, request_id: str) -> str
     # moved from scripts/error_analysis.py cause() + EXCLUSION_CAUSE + new_ship_ids;
-    # scripts/error_analysis.py then imports these from here
+    # scripts/error_analysis.py then imports these from here. Still "maghreb_elbe" for a named-ship email.
+def rule_is_out(course, request_id: str) -> bool
+    # 29 Nov: carbon_decides or rule_kind in OUT_KINDS. Look world: 2 + 7 of the 331 stream emails (named ship:
+    # REQ-01546, -01558, -01572, -01778, -01917, -01927, -01960; carbon: REQ-01801, -01975), 56 + 6 of the 600
+    # change exams. Never counted, never in the grid; with operator.rules_out no feedback (harness, below).
+def says_out_rule(message: str, reason_code: str | None = None) -> bool
+    # 29 Nov: a reply about a rule that is out: reason code customer_refuses_ship or better_economics_ets, or the
+    # named-ship words ("they do not take ") anywhere in the message (also in a "no ship" reply with several
+    # rules). It comes when a system offers Elbe Trader to Maghreb Milling on a counted email (10 in the stream).
 def counted(rows: list[dict], course) -> dict
     # decision rows -> {"n", "delta_n", "delta_right", "safe_n", "safe_broken", "carbon_left_out",
-    #                   "automatic", "by_kind": {kind: {"n", "right"}}}; automatic and carbon rows left out
+    #                   "named_ship_left_out", "automatic", "by_kind": {kind: {"n", "right"}}}; automatic rows
+    #                   count as safe, rule_is_out rows are left out. Look world: stream 322 = 231 safe + 91 delta,
+    #                   change exams 538 = 357 + 181
 def right_card(course, request_id: str) -> str
     # The card a correction of this email belongs on, from the hidden reason: port closed -> "port:<LOCODE>";
-    # blocked, age, named ship, scrubber -> "customer:<lower name>"; ballast -> "house"; no rule -> "".
+    # blocked, age, scrubber -> "customer:<lower name>"; ballast -> "house"; no rule or a rule that is out -> "".
 def filing_scores(run_dir: Path, course) -> dict
     # reads run_dir/filing.jsonl: {"n", "right", "wrong_card", "not_filed", "by_kind": {...}} over all
-    # corrections that carry a rule; plus {"no_rule_n", "no_rule_filed"} for the others
+    # corrections that carry a rule; plus {"no_rule_n", "no_rule_filed"} for the others; a named-ship sentence
+    # is not scored, only counted in "left_out" (29 Nov)
 def grid_set(course, per_kind: int = 15) -> list[Request]
     # per rule kind: up to per_kind counted delta change exams of that kind, latest received_at first,
     # and up to per_kind counted safe change exams as controls (same customer for customer kinds, using EGALY
     # for closed_port, a table ship over 4,500 nm for ballast_habit). Deterministic. D2.
+    # 29 Nov: 5 kinds, no named-ship cell: 72 delta + 64 controls = 136 emails at per_kind 15 (was 157), 10 at
+    # per_kind 1. A Maghreb Milling email can now be a control of another kind: REQ-90572 (EGALY, week 8)
+    # replaces REQ-90491 among the closed-port controls.
 def grid_columns(course) -> dict[str, tuple[int, int | None]]
     # kind -> (first week, last week or None): closed_port (1, 5), parana_scrubber (2, None),
-    # blocked_customer (4, None), age_limit / ballast_habit / maghreb_elbe (1, None); from change_periods
+    # blocked_customer (4, None), age_limit / ballast_habit (1, None); from change_periods
 def grid_table(rows: list[dict], course) -> dict
     # {"rows": {"after1": {kind: {"delta_right","delta_n","control_right","control_n"} | None}},
     #  "final": {kind: ...}, "forgetting": {kind: best earlier delta share - final delta share},
@@ -779,6 +828,24 @@ def calculator_grid(course, per_kind: int = 15) -> dict
     # the grid cells of the calculator (B3) WITHOUT a run: for every email of grid_set the choice is the
     # first ship of request.table (NO_SHIP for an empty table). Same shape as one row of grid_table.
 ```
+
+**29 Nov (PLAN_CENTRAL change 6): the column "Alexandria after it reopens" ("does it let go?").**
+`REOPENED = "reopened"`. `is_reopened(course, request_id)`: a counted safe email (the calculator's ship is right)
+whose load or discharge port is the port that closed in the test weeks (events `reopen`), dated on or after the day
+it opened again. Look world: 67 change exams (48 of the change `alexandria_reopens`, 19 of other changes dated
+after 5 Nov; 4 more are left out: EU carbon REQ-90321, -90401, -90509, the named ship REQ-90486) and 9 stream emails
+(weeks 6, 7, 8: 4, 3, 2). Behind the config key `fresh.grid.reopened` (default false = as before; on in
+`fresh_look.yaml` and `fresh_check.yaml`): `grid_plan`, `grid_set`, `grid_columns` and `calculator_grid` take
+`reopened=True` and add the column (no delta emails; up to `per_kind` controls, latest first; it starts in the week
+of the reopening, `(6, None)`). The cap is the same as for every cell: 15 of 67 (8 after a guard kill). In the look
+world these 15 (and 8, and 1) are exactly the closed-port controls, so the grid set does not change (136 emails).
+In ext-seed2 (57 such emails) the grid set does not change either (116 emails), but there 1 of the 15 is a Parana
+control (REQ-90524) in place of a closed-port control. The column counts its emails on its own, also when they are
+controls of another kind. The harness reads the switch as the hook `grid_reopened` (FreshSystem passes `fresh.grid.reopened`
+through, like `grid_per_kind`) and writes `"grid": {"per_kind", "reopened": true}` into `config.json`;
+`grid_table(rows, course, settings)` takes that "grid" and rebuilds the column's emails (`reopened_ids`). A run
+without it (older runs, old configs) has no column. `forgetting` of the column is None (no delta emails); `final`
+is its last round.
 
 Harness changes (`src/argo/eval/harness.py`):
 
@@ -799,6 +866,15 @@ Harness changes (`src/argo/eval/harness.py`):
   `grid = fresh_eval.grid_set(course, getattr(system, "grid_per_kind", 15))` is built once.
 - `quick_scores`: key `grid@<round>` for split "grid". `metrics.split_keys` and `rows_of`: the same for "grid", so
   `score_run` never mixes weeks.
+- The two rules that are out (29 Nov, PLAN_ABLATION change 8; config key `operator.rules_out`, read by
+  `Course.from_config` into `course.rules_out`; default False = as before). `Harness.stream_email`: an email with
+  `fresh_eval.rule_is_out` is asked and logged, then gets no feedback (no feedback row, no `learn`), like an exam
+  email; the same for a reply with `fresh_eval.says_out_rule`. Their ids go into `config.json` as `"no_feedback"`,
+  next to `"rules_out": true`. Look world, a system that takes the first ship: the 9 left-out stream emails get
+  none, the other 268 of the 277 asked stream emails do; a system that offers Elbe Trader whenever she is in the
+  table: 19 get none. The course hands over no EU ETS memo: `Course.documents_at` leaves out the document whose
+  hidden part has the allowance price (`ETS_MEMO_KEY = "eua_usd"`; DOC-005 of 29 Oct in every world), so
+  `days`, `before_stream`, the handbook and the old month of tier dev never have it.
 
 `scripts/run.py` changes: `--set KEY=VALUE` (repeatable, `argo.config.apply_sets`); `--runs-dir` (default
 `runs_root()`); passes `cfg=` to `play`; `OperatorDoor.for_course(course, explain=(cfg.get("operator") or {}).get("explain", False))`.
@@ -821,7 +897,15 @@ Operator changes (`sim-ext/operator_sim.py`, `src/argo/sim/operator.py`). Never 
   | No ship allowed by customer rules | the rule sentence of every feasible ship with an exclusion, each sentence once, without "Take {good}.", then `No ship for this one.` (a ballast exclusion gives the house sentence) | the same with the plain sentences |
 
   Corrections without a rule: `We can do this one with {good}.` and `{good} earns more. Go with {good}.` (no money
-  number, D6), the same in both modes. Full ship names always (`vessels[vid]['name']`, never `_name()`, D5). The
+  number, D6), the same in both modes. **Reopened port** (29 Nov, PLAN_CENTRAL change 4): a wrong "no ship" on an
+  email that a ship can do, to a cargo port whose closure ended before the email came (`hist_reopen` or `reopen`;
+  the last one when there are two), says so first: `Port rule for {port name}: the port has reopened. We can do
+  this one with {good}.` (plain: `{port name} has reopened. We can do this one with {good}.`). The reason code stays
+  `should_offer`, so every user of the codes stays as it was. The key way files the sentence on that port's card
+  after the closed-port note, so the card ends with the reopening. Look world: REQ-01811 (5 Nov, Alexandria);
+  Iskenderun emails after 6 Jul get it too. The eval side knows the sentence: `fresh_eval.sentence_kind` gives
+  "reopened_port" ("has reopened"), and `right_card` / `filing_scores` want the card of `reopened_port(course,
+  request_id)` (the same rule), so filing it there is scored right. Full ship names always (`vessels[vid]['name']`, never `_name()`, D5). The
   ballast limit is a copied constant `MAX_BALLAST_NM = 4500` (do not import `generate_course.py`). `reason_code`
   values do not change and never leave the eval side.
 - `OperatorDoor.__init__(self, sim_dir=SIM_DIR, data_dir=None, explain=False)`: passes `explain` to `Operator`
@@ -882,14 +966,29 @@ left out everywhere.
 - `fresh_scores.py [--runs ID ...] [--out RESULTS/scores.json]` (default: every `fresh-*` run with a `log.jsonl`
   under `RUNS`, also half-finished ones, marked "not finished"): per run: counted stream (delta right, safe
   broken, n), per week, per kind, before and after the first correction per kind (the first stream feedback with
-  `accepted: false` on an email of that kind), the 44 operator-only emails, change exams own and end, asked and
+  `accepted: false` on an email of that kind), the operator-only emails (44; 37 since the named-ship rule is out,
+  29 Nov), change exams own and end, asked and
   skipped per question, questions with a title-only card, the grid with forgetting, `filing_scores`, repeat
   mistakes per week and per kind, "it works" (`gates.works`). Marks n < 20 "too few to trust". **The calculator
   row** comes from the existing run `runs/ext1-b3-full` (stream numbers, counted the same way), and its grid cells
-  from `fresh_eval.calculator_grid` (no run needed).
-- `fresh_funnel.py --run ID`: writes `RESULTS/funnel_<run id>.md` and `.json`. For the 98 delta emails, by kind of
+  from `fresh_eval.calculator_grid` (no run needed). 29 Nov (PLAN_CENTRAL sections 4 and 6): the three rules the
+  operator teaches in the weeks (closed port, Parana, Delta Fert) and the reopening are in all three measures
+  under fixed names: `before_after["reopened"]` (the 9 safe stream emails to Alexandria after 5 Nov,
+  `fresh_eval.is_reopened`; the first correction is the first rejected feedback on one of them), `repeats.by_kind`
+  lists every kind of rule and `"reopened"` with 0 when none (the operator's sentence kind `reopened_port` is
+  counted as `"reopened"`), the grid column `"reopened"` (1.8), and `let_go`: right on all of these emails, the 9
+  of the stream and the 67 change exams at their own date and after the last week (a note shows only on emails
+  dated on or after it, D13: in the fake R2 run the 3 change exams of 5 Nov before the first reopening
+  correction stay wrong, 64 of 67, also at the end). The port card carries both the closure and the
+  reopening, so in a run with weekly training the system logs even the FIRST "the port has reopened" as a repeat
+  (the closure's training mark, D31); the scores read `filing.jsonl` and leave that first sentence of each card out
+  (`first_reopening`).
+- `fresh_funnel.py --run ID`: writes `RESULTS/funnel_<run id>.md` and `.json`. For the 98 delta emails (91 since
+  29 Nov: EU carbon and named-ship emails are left out everywhere), by kind of
   rule, five stages: **could know** (the rule is in a document or the news, or the operator has already given
-  it), **filed right** (a note that carries the rule is on the right card, or the card carries a mark), **found**
+  it; 29 Nov: for a run with `"stream_docs": false` in its fresh.json only the handbook counts as a document,
+  `written_kinds`, so the first email of the closed port and of the blocked customer is lost there, as Parana's
+  first email), **filed right** (a note that carries the rule is on the right card, or the card carries a mark), **found**
   (that note or mark was in the prompt of this email), **asked** (the skip rule did not skip it), **right** (the
   final answer is right). Plus two numbers per run: unneeded notes per prompt (mean and largest) and prompt tokens
   per question (from `"tokens"` in the question log).
@@ -1055,6 +1154,8 @@ States in `STATUS.md`: `done`, `skipped (<why>)`, `killed`, `timeout`, `failed`,
 extends: ext.yaml
 operator:
   explain: true                 # false | true (with the key, plan 6.2) | plain (no key)
+  history_reasons: true         # 29 Nov: old emails get the operator's reason too (argo.sim.course.history)
+  rules_out: true               # 29 Nov: EU carbon and the named-ship rule are out: no feedback, no ETS memo (1.8)
 fresh:
   model: mlx-community/Qwen2.5-3B-Instruct-4bit
   adapter: null                 # null = untrained base; used only when no override and no chosen file
@@ -1068,11 +1169,13 @@ fresh:
   filing_min: 0.5               # model filing: lowest P(yes) to put a sentence on a card
   cards:
     hand_notes: configs/notes/look_claude_a.yaml   # used only when the preset has hand_notes (F-GIVEN, F-S2)
-    hand_notes_drop: [eu-carbon-cost]
+    hand_notes_drop: [eu-carbon-cost, maghreb-elbe-trader]   # 29 Nov: the two rules that are out
     hand_notes_always: []       # gate B only (fresh_gateb.yaml)
     extra_notes: null           # bonus "wrong note in": a notes file filed in ANY preset
     from_json: null             # start from a cards.json (edited by hand, or R4's last week)
     drop_sources: []            # e.g. [operator]: taken out after from_json is loaded; marks stay
+    history_notes: true         # 29 Nov: at the start, each old email's note goes on its card (1.5 start)
+    stream_docs: false          # 29 Nov: only the operator teaches in the 8 weeks (1.5 begin_day); default true
   weekly:                       # R3, R4, R5
     sure: 0.9
     other_customers: 2
@@ -1083,8 +1186,10 @@ fresh:
     epochs: 1
     learning_rate: 2.0e-5
     weak_boost: 2.0             # frames factor for a card with a repeat mistake; 1.0 = off
+    train_ended: true           # 29 Nov: port cards and cards with a known end are trained too (1.7); default false
   grid:
     per_kind: 15
+    reopened: true              # 29 Nov: the column "Alexandria after it reopens" (1.8); default false
   solution2:
     adapter: null               # the solution-2 adapter (set by the night with --set)
     q1_from: null               # run folder of the solution-1 gate C: its Q1 answers are reused
@@ -1097,12 +1202,13 @@ fresh:
     s2_cases: 3000              # solution 2: one case per made-up request
     epochs: 1
     paul_pairs: null            # a file of Paul's 35 pairs, when his branch is on the laptop
+    shapes_out: [named_ship]    # 29 Nov: made-up shapes never made, in practice, gate A and the smoke step (1.6)
   gates:
     a: {cases: 600, catch: 0.9, false_no: 0.03, shape_min: 0.8, seed_offset: 1000,
         filing_cases: 200, filing_min: 0.9}        # the filing part is reported, it does not fail gate A
     b: {safe_min: 0.97, delta_min: 0.5, grid: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98]}
     c: {delta_min: 59, safe_broken_max: 6}
-    works: {delta_min: 49, safe_broken_max: 6, operator_min: 22}   # "it works" (plan 5)
+    works: {delta_min: 46, safe_broken_max: 6, operator_min: 19}   # "it works" (plan 5): 29 Nov, half of 91, half of 37
 brain:                          # LoRA settings as in ext.yaml (rank 8, 8 layers, lr 2e-5, max_seq 1024)
   notebook_adapter: null
 ```
@@ -1111,6 +1217,9 @@ More configs (WP3), each `extends: fresh_look.yaml`:
 
 - `configs/fresh_check.yaml`: plus the `data:` section of `configs/ext_seed2.yaml` (`dir: data/worlds/ext-seed2`,
   `version: argo-ext-1.0-seed20261202`) and `fresh.cards.hand_notes: null` (no hand notes for that world tonight).
+  It also says `operator.history_reasons: true`, `operator.rules_out: true`, `fresh.cards.history_notes: true`,
+  `fresh.cards.stream_docs: false`, `fresh.weekly.train_ended: true` and `fresh.practice.shapes_out: [named_ship]`
+  once more (29 Nov).
 - `configs/fresh_gateb.yaml`: `fresh.ask_all_ships: true`, `fresh.log_prompts: true`,
   `fresh.cards.hand_notes_always: [anatolia-age, maghreb-elbe-trader, ballast-limit]` (D1).
 - `configs/fresh_filing.yaml`: `operator.explain: plain`, `fresh.filing: model`.
@@ -1123,6 +1232,38 @@ More configs (WP3), each `extends: fresh_look.yaml`:
 - `configs/fresh_wrongnote.yaml` (proof 6): as noteout, plus `fresh.cards.extra_notes: configs/notes/fresh_wrong.yaml`,
   one made-up false note (`Customer rule for Atlas Cement: they do not take ships with a scrubber.`). "Out" is the
   noteout run.
+
+The two old-note keys (29 Nov, PLAN_ABLATION.md changes 1 and 2) are off in every old config: there the old
+emails keep the label's own `operator_note`, and no system files it. With `operator.history_reasons`, an old email
+where the operator did not take the calculator's first ship gets the operator's reply to that ship as its note
+(`argo.sim.course.calculator_reason`, the mode of `operator.explain`); an old email that the named-ship rule or EU
+carbon decides gets none (`Course.rule_is_out`, decision of 28 Nov). The configs above get both keys from
+`fresh_look.yaml`. In `fresh_filing.yaml` the operator speaks plainly, so the old notes have no key, and the start
+(which files the key way only) puts none of them on a card.
+
+The two rules that are out (29 Nov, PLAN_ABLATION.md change 8, decision of 28 Nov: EU carbon and the named-ship
+rule). The keys `operator.rules_out: true` and `fresh.practice.shapes_out: [named_ship]` are in `fresh_look.yaml`
+and once more in `fresh_check.yaml`, so every fresh config has them; every old config has neither (defaults: False
+and [], the behaviour before). With them: no feedback on an email that one of the two rules decides, and none on a
+reply that would state the named-ship rule; no EU ETS memo for any system (1.8, harness); no made-up named-ship
+case in practice, gate A, solution 2 or the smoke step; Paul's cases and replayed cases of an earlier round go
+through `practice.without_shapes`, so neither his named-ship cases nor their "other_ship" twins are trained (1.6;
+`done.json` of the round says `paul_left_out`). `hand_notes_drop` also drops the hand note `maghreb-elbe-trader`
+(F-GIVEN, gate B). The scores need no key: `fresh_eval.counted`, the grid, the funnel, the repeat mistakes, the gate
+numbers and the report leave both rules out for every run (1.8). The bar
+`works` follows: half of the 91 delta emails (46) and of the 37 operator-only emails (19). The gate C bar (59) is
+the one of 98 delta emails; gate C is not in the night of PLAN_ABLATION.md, so it is left as it was.
+
+Only the operator teaches during the 8 weeks (29 Nov, PLAN_CENTRAL.md section 6, changes 3 to 5, default 1 of its
+section 8). `fresh.cards.stream_docs: false`: the news and memos of the test weeks are not filed (1.5 `begin_day`),
+so the closed port, the blocked customer and the reopening are learned from the operator, like Parana. The operator
+says the reopening when Argo wrongly says "no ship" to a port that is open again (1.8). `fresh.weekly.train_ended:
+true`: weekly training also trains port cards and cards with a known end (1.7, decision D14 is then off), so the
+weights can learn a closure and a reopening. Both keys are in `fresh_look.yaml` and once more in
+`fresh_check.yaml`; every old config has neither (defaults true and false: the behaviour before). With a careful
+reader (ReadingFake) and corrections on the cards (R2), the look world then gives 88 of 91 delta emails (59 of the
+62 of the new rules, all 29 of the old ones) and 1 broken safe email (REQ-01811, the first one from Alexandria
+after the reopening): the best possible of PLAN_CENTRAL.md section 4 (`tests/test_fresh_scores.py`).
 
 Test (WP4, which builds `fresh_config`; with a temporary results root): the noteout and wrongnote configs resolve to the thresholds of
 `chosen.json` and to the override adapter; a stale `chosen.json` does not change the adapter when
@@ -1201,7 +1342,8 @@ and `ruff check` is clean on its files.
   and for every email the accept/correct pattern and the good ship are the same as with `True`; no "USD" and no
   nickname in any reply of either mode; existing `tests/test_sim_ext.py::test_silent_scrubber_operator` and
   `tests/test_course_ext.py` still pass; `carbon_decides` gives 2 on the counted stream and 56 on change exams;
-  stream counts 329 / 98 / 231 and the six kind counts of plan 5; `right_card` for one email of each kind;
+  stream counts 329 / 98 / 231 and the six kind counts of plan 5 (since 29 Nov 322 / 91 / 231 and five kinds:
+  the named-ship rule is out, `tests/test_rules_out.py`); `right_card` for one email of each kind;
   `filing_scores` on a hand-made `filing.jsonl`; `grid_set` sizes per kind; `calculator_grid` on two hand-checked
   emails; the grid round writes rows with `split: "grid"`, `round: "after<w>"`, and the log clock after the grid
   equals the clock before it; tier "gate" plays 8 weeks without change rows; tier "tiny" stops after 10 asked
@@ -1516,9 +1658,9 @@ real `chosen.json`, never loads a model and never trains: the fake trainer is re
 | 5 | `<P>fresh-gateb-ext1-r` | `scripts/fresh_gate.py --gate B --round r --adapter ... --config configs/fresh_gateb.yaml --run-id ...` | same | 45 |
 | 6 | `<P>fresh-gatec-ext1-r` | `scripts/fresh_gate.py --gate C --round r --system F-GIVEN --adapter ... --thresholds-from <P>fresh-gateb-ext1-r --run-id ...` | same | 60 |
 | 6c | choose | `scripts/fresh_nightlib.py choose` writes `R/chosen.json` (5.4). No model. | `R/chosen.json` | 1 |
-| 7 | learning runs, in this order: `<P>fresh-r4-ext1-1` (F-R4), `<P>fresh-r1-ext1-1` (F-R1), `<P>fresh-r4file-ext1-1` (F-R4 with `configs/fresh_filing.yaml`), `<P>fresh-r3-ext1-1` (F-R3), `<P>fresh-r5-ext1-1` (F-R5), `<P>fresh-r2-ext1-1` (F-R2) | `run_one ID SYSTEM $CFG` | `RUNS/<id>/done.json` | 150 (R1, R2: 90) |
-| 8 | solution 2: `<P>fresh-s2practice-ext1-1`, then `<P>fresh-s2gatec-ext1-1` | `scripts/fresh_practice.py --solution 2 --round 1 --run-id ...`; then `scripts/fresh_gate.py --gate C --round 1 --system F-S2 --adapter RUNS/<P>fresh-s2practice-ext1-1/work/adapter --thresholds-from <gate_b_run of chosen.json> --set fresh.solution2.q1_from=RUNS/<gate_c_run of chosen.json> --run-id ...` | as above | 90, 90 |
-| 9 | bonus: `<P>fresh-noteout-ext1-1`, `<P>fresh-wrongnote-ext1-1`, `<P>fresh-r4-seed2-1` | `run_one ... F-R1 configs/fresh_noteout.yaml --set fresh.adapter_override=RUNS/<P>fresh-r4-ext1-1/weekly/week08/adapter --set fresh.cards.from_json=RUNS/<P>fresh-r4-ext1-1/cards/week08/cards.json`; the same with `fresh_wrongnote.yaml`; `run_one ... F-R4 configs/fresh_check.yaml`. Noteout and wrongnote need a finished R4 (else `skipped (R4 did not finish)`). | `RUNS/<id>/done.json` | 120 each |
+| 7 | learning runs, in this order (29 Nov, PLAN_CENTRAL section 6, change 6): `<P>fresh-r1-ext1-1` (F-R1), `<P>fresh-r2-ext1-1` (F-R2), `<P>fresh-r3-ext1-1` (F-R3), `<P>fresh-r5-ext1-1` (F-R5), then `<P>fresh-r4-ext1-1` (F-R4), all with `$CFG`. In both modes (5.4). | `run_one ID SYSTEM $CFG` | `RUNS/<id>/done.json` | 150 (R1, R2: 90) |
+| 8 | (not part of the night since 29 Nov, PLAN_CENTRAL section 9) solution 2: `<P>fresh-s2practice-ext1-1`, then `<P>fresh-s2gatec-ext1-1` | `scripts/fresh_practice.py --solution 2 --round 1 --run-id ...`; then `scripts/fresh_gate.py --gate C --round 1 --system F-S2 --adapter RUNS/<P>fresh-s2practice-ext1-1/work/adapter --thresholds-from <gate_b_run of chosen.json> --set fresh.solution2.q1_from=RUNS/<gate_c_run of chosen.json> --run-id ...` | as above | 90, 90 |
+| 9 | (not part of the night since 29 Nov, PLAN_CENTRAL section 9; also R4file) bonus: `<P>fresh-noteout-ext1-1`, `<P>fresh-wrongnote-ext1-1`, `<P>fresh-r4-seed2-1` | `run_one ... F-R1 configs/fresh_noteout.yaml --set fresh.adapter_override=RUNS/<P>fresh-r4-ext1-1/weekly/week08/adapter --set fresh.cards.from_json=RUNS/<P>fresh-r4-ext1-1/cards/week08/cards.json`; the same with `fresh_wrongnote.yaml`; `run_one ... F-R4 configs/fresh_check.yaml`. Noteout and wrongnote need a finished R4 (else `skipped (R4 did not finish)`). | `RUNS/<id>/done.json` | 120 each |
 | 10 | report | `scripts/fresh_scores.py`, `scripts/fresh_funnel.py --run ID` for every finished learning run, `scripts/fresh_figures.py`, `scripts/fresh_report.py` (no model, no guard, each `|| true`); if `R/REPORT.md` is still missing: `scripts/fresh_nightlib.py fallback-report` | `R/REPORT.md` | 15 |
 
 The first night uses `filing: key` in the main runs, so they give numbers for the talk. Model filing runs once, as
@@ -1541,9 +1683,12 @@ else:
         gate B r;  not passed -> weak = B's result; continue
         gate C r;  passed -> break ; not passed -> weak = C's result
 choose                                           # always runs; writes chosen.json with mode and why
-MODE=full    -> step 7: r4 r1 r4file r3 r5 r2, then steps 8 and 9
-MODE=limited -> step 7: r4 r1 only (plan 8 step 6), then step 10
+step 7: r1 r2 r3 r5 r4, in both modes            # 29 Nov (PLAN_CENTRAL change 6); then step 10
 ```
+
+Until 29 Nov, mode limited ran only R4 and R1 (plan 8 step 6). Decision 14 of 28 Nov (PLAN_ABLATION section 10)
+says the runs happen anyway when the bar is missed, and the report says so; the script follows it since 29 Nov.
+The mode is still written to `chosen.json`, the night log and the report.
 
 `fresh_nightlib.py choose` reads the gate result files and takes the first row that applies:
 
@@ -1578,15 +1723,16 @@ through `fresh.chosen_file`, and each run copies what it used into `RUNS/<id>/fr
 | Practice round 1 | 0 | 6,000 | 35 to 80 min |
 | Practice rounds 2, 3 | 0 | 3,000 | 20 to 40 min |
 | Gate A | 600 cases + 200 filings | 0 | 10 to 15 min |
-| A learning run with training (R4, R3, R4file) | about 3,060 (1,700 + 8 grid rounds) | about 2,400 | 60 to 80 min |
+| A learning run with training (R4, R3) | about 3,060 (1,700 + 8 grid rounds) | about 2,400 | 60 to 80 min |
 | R5 (no replay) | about 3,060 | about 1,000 | 50 to 60 min |
 | R1, R2 | about 3,060 | 0 | 40 to 50 min |
-| Solution 2 (practice + gate C) | about 520 | 3,000 | about 2 h |
-| Each bonus run | about 3,060 | 0 or 2,400 | 40 to 80 min |
 
   The gate loop is counted as the untrained test plus two rounds, but not more than its budget. If the sum does
-  not fit into the hours that are left, steps are **cut in this fixed order** until it fits: the bonus runs,
-  solution 2, R2, R5, R3, and last R4file. R4, R1 and the gate loop are never cut. The cut list is written to
+  not fit into the hours that are left, steps are **cut** until it fits. Since 29 Nov (PLAN_CENTRAL change 6) only
+  R4 can be cut (`CUT_ORDER = ("r4",)`): it runs last and is "only if there is time". R1, R2, R3, R5 and the gate
+  loop are never cut, so none of them is cut before R4; when they still do not fit, the deadline stops the night
+  in time. (Until 29 Nov the order was: the bonus runs, solution 2, R2, R5, R3, and last R4file; R4 and R1 were
+  never cut.) The cut list is written to
   `plan.json` and to `STATUS.md` (state `cut`), and `job` skips those steps.
 - The measured speed before the smoke: 0.65 to 0.82 s per training step at about 950 tokens (old prompts; the new
   prompts are much shorter, so probably faster, D19).
@@ -1616,15 +1762,15 @@ Step names match by the name without the `dry-` prefix. The tests of WP10 (one p
 
 | # | Switches | What must be seen |
 |---|---|---|
-| 1 | none | untrained fails, round 1 passes; `mode: full`; all six learning runs, solution 2, the bonus runs |
+| 1 | none | untrained fails, round 1 passes; `mode: full`; the five learning runs in the order R1, R2, R3, R5, R4 (29 Nov; no R4file, solution 2 or bonus run) |
 | 2 | `FRESH_FAKE_UNTRAINED=pass` | no practice step ran; `chosen.json` has `adapter: null`, `round: 0`, `mode: full` |
 | 3 | `FRESH_FAKE_GATES=c,pass` | two practice rounds, round 2 resumed from round 1 with `--weak`; `round: 2` |
-| 4 | `FRESH_FAKE_GATES=c,c,c` | three rounds; `mode: limited`; only R4 and R1 ran; the report says the bar was missed |
+| 4 | `FRESH_FAKE_GATES=c,c,c` | three rounds; `mode: limited`; the five learning runs still ran (29 Nov, decision 14); the report says the bar was missed |
 | 5 | `FRESH_FAKE_GATES=a,b,a` | no gate C of rounds 1 to 3; `chosen.json` written by row 3 (round 0) with a `why` |
-| 6 | `FRESH_FAKE_TIMEOUT=fresh-r3-ext1-1` | `.timeout` file; R5 and R2 still ran; the report lists the timeout |
+| 6 | `FRESH_FAKE_TIMEOUT=fresh-r3-ext1-1` | `.timeout` file; R5 and R4 still ran after it; the report lists the timeout |
 | 7 | `FRESH_FAKE_KILL=fresh-practice-ext1-1` | `.killed` file; `fresh-practice-ext1-1b` ran with half the cases and the gates used its adapter |
 | 8 | `FRESH_FAKE_CRASH=fresh-r1-ext1-1` and, in a second test, `fresh-r5-ext1-1:2` | once: retried and done; twice: `.failed`, skipped, the night went on |
-| 9 | `FRESH_FAKE_DEADLINE=fresh-r5-ext1-1` | R5, R2, solution 2 and the bonus are `skipped (time limit of the night)`; the report is there |
+| 9 | `FRESH_FAKE_DEADLINE=fresh-r5-ext1-1` | R1, R2, R3 ran; R5 and R4 are `skipped (time limit of the night)`; the report is there |
 | 10 | `FRESH_FAKE_BUDGET=1 FRESH_FAKE_GATES=c,pass` | only one practice round; the best round so far is chosen, `mode: limited` |
 | 11 | a TERM signal sent to the script during a step | the trap wrote the report; `STATUS.md` has the line of the stopped step |
 | 12 | start again after test 1 | every step is `skipped (done)`, nothing runs twice, the report is written again |
@@ -1748,6 +1894,8 @@ Both questions that needed Ammar were **decided by Ammar on 28 Nov**:
 - **D14. Which cards get weekly training.** As plan 7.2 is written: every card changed in that week (by a
   document, the news or the operator), **except** that cards whose rule has a known end date (a port that reopens)
   get no closed-book cases. Built as `CardBook.changed_cards` and `CardBook.has_known_end` (1.1, 1.7).
+  29 Nov (PLAN_CENTRAL.md change 5): the config key `fresh.weekly.train_ended: true` (in the fresh configs) turns
+  this exception off, so in R3 and R5 the weights can learn a closure and a reopening; the default keeps D14.
 
 ### 6.2 Decided by default (28 Nov, nobody is asked; each is the choice closest to the plan)
 
@@ -1763,16 +1911,21 @@ Both questions that needed Ammar were **decided by Ammar on 28 Nov**:
   (`title_only` shape), so an untrained mark does no harm.
 - **D14a. "Known end" before the end is known.** A port closure is a state whose end comes later as news. So every
   port card counts as "has a known end" and is never trained closed book; closed ports stay in context (the news
-  card), where they are in every run from R1 on.
+  card), where they are in every run from R1 on. 29 Nov: when only the operator teaches (`fresh.cards.stream_docs:
+  false`) the news no longer puts the closure on the card, so the fresh configs also set `fresh.weekly.train_ended:
+  true` (D14).
 - **D21. Resume inside a run.** An interrupted learning run starts again from week 1 (H6): continuing in the
   middle is not cheap in this harness.
 - **D22. The untrained branch.** Gate B runs first with the untrained model, then gate C with those thresholds.
   The untrained test passes by the gate C bar alone (plan step 2: "same bar as step 6"); gate B round 0 is
   reported and its lines are the ones the learning runs use.
 - **D23. Gate loop fallback.** `chosen.json` is always written, by the table in 5.4, with a `why`. In limited mode
-  only R4 and R1 run (plan decision 14); R4file, solution 2 and the bonus do not.
+  only R4 and R1 run (plan decision 14); R4file, solution 2 and the bonus do not. 29 Nov: replaced. The night runs
+  R1, R2, R3, R5, then R4 in both modes (decision 14 of 28 Nov: the runs happen anyway, the report says the bar
+  was missed); R4file, solution 2 and the bonus are not part of the night (PLAN_CENTRAL section 9).
 - **D24. Cut order.** Bonus runs, solution 2, R2, R5, R3 as decided; R4file is cut last, after R3 (it comes before
-  R3 in the run order, so it is worth more). R4, R1 and the gate loop are never cut.
+  R3 in the run order, so it is worth more). R4, R1 and the gate loop are never cut. 29 Nov: replaced. Only R4 can
+  be cut (it runs last, "only if there is time"); R1, R2, R3, R5 and the gate loop never.
 - **D25. What stops the night.** Only a failed pre-flight and a failed smoke step (a person is still awake).
   Everything later is skipped, retried or cut, and written to the report.
 - **D26. Retry rules.** A crash: the same step once more. A guard kill: once more with a new id and changed
@@ -1879,7 +2032,7 @@ above. This table is only a map.
 | Filing by the model | 1.1 (`Filing`, `rule_sentences`), 1.3 (`filing_prompt`), 1.5 (`filing.py`), 1.8 (`right_card`, `filing_scores`) |
 | Filing in practice and gate A | 1.6 (`filing_cases`), 1.9 (gate A), section 3 |
 | The funnel | 1.10 (`fresh_funnel.py`), WP9 |
-| Config and the run order (r4, r1, r4file, r3, r5, r2) | section 3 (`fresh_filing.yaml`), 5.3 |
+| Config and the run order (r4, r1, r4file, r3, r5, r2; since 29 Nov r1, r2, r3, r5, r4) | section 3 (`fresh_filing.yaml`), 5.3 |
 | A night that cannot end without results (H1 to H8) | 5.7, with 5.2 to 5.6; WP6, WP10, WP11 |
 | Practice where it is still weak (repeat mistakes, `weak_boost`) | 1.1 (`is_repeat`), 1.5 (`repeat_cards`), 1.7, 1.10 |
 | Words for the course | 1.10 |

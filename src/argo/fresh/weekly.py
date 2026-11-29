@@ -10,8 +10,9 @@ After each week, for every card that changed in that week:
    notes are gone (R3, R5, the take-the-note-away test) and the cards carry a mark (decision D0):
      * every trained card on the table is closed: the cards trained this week AND the cards that already carry
        a mark from an earlier week (not only the one card the case is about);
-     * a closed card loses its operator notes only. Notes from documents, the handbook and the news stay on
-       it, because they also stay later. A card with operator notes only shows its title only.
+     * a closed card loses its operator notes only. Notes from documents, the handbook, the news and the old
+       emails (source "history", filed at the start) stay on it, because they also stay later. A card with
+       operator notes only shows its title only.
    The model is trained to give the same answer as with all notes on the table.
 
 Mixed in: the same questions (question 1 and the ship questions) for two other customers, cases of earlier
@@ -20,6 +21,13 @@ question 1 "yes" cases first, so the model does not learn "a title-only customer
 
 A week in which no card is trained (only accepted answers) starts no training: its cases are written to the
 case file, so later weeks can replay them, and the adapter stays as it is.
+
+Cards with a known end (decision D14): by default a port card, and a card with a note that says "until" or
+"reopens", get no case at all, so the weights can never learn a closure or a reopening. With the config key
+fresh.weekly.train_ended (PLAN_CENTRAL.md change 5) every card that changed in the week is trained, these too. The
+open-book answer is the target, as for every card: a closed port gives "no" cases, a reopened port "yes" cases.
+A correction on a port card gives its real cases on question 1, the question the port card is shown with: "no"
+for a closed port (the operator said it, so it is no guess), "yes" for a port that has reopened.
 
 All questions of a week are asked "as of the end of the week": every note of the week is on its card, also for
 an email that came on Monday, before the operator said the rule on Wednesday.
@@ -54,7 +62,7 @@ if TYPE_CHECKING:
 
 SEED_OFFSET = 7000  # the week's random numbers: seeds.global + 7000 + week
 CUSTOMER_Q1 = True  # a changed customer card is also asked question 1 (see open_book_cases)
-GONE_SOURCES = ("operator",)  # the notes that are gone later (R3, R5, noteout). Documents and news stay.
+GONE_SOURCES = ("operator",)  # the notes that are gone later (R3, R5, noteout). Documents, news, old notes stay.
 
 
 @dataclass
@@ -63,6 +71,7 @@ class Side:
 
     hidden: dict[str, tuple[str, ...]] = field(default_factory=dict)  # case id -> the cards shown closed in it
     early: set[str] = field(default_factory=set)  # real "yes" cases from before a rule of the week began
+    stated: set[str] = field(default_factory=set)  # real question 1 "no" cases of a port rule: said, not guessed
 
 
 # ---------------------------------------------------------------------------- small helpers
@@ -90,7 +99,7 @@ def _slug(text: str) -> str:
 
 def closed_view(view: CardView) -> CardView:
     """A trained card as it is read later: marked, and without the operator's notes. Notes from documents, the
-    handbook and the news stay (they also stay in R3, R5 and the take-the-note-away test)."""
+    handbook, the news and the old emails stay (they also stay in R3, R5 and the take-the-note-away test)."""
     return replace(view, notes=tuple(n for n in view.notes if n.source not in GONE_SOURCES), marked=True)
 
 
@@ -149,13 +158,16 @@ def frames_for(card: str, frames: Sequence[Request], history: Sequence[Request],
 # ---------------------------------------------------------------------------- which cards
 
 
-def trained_cards(system: FreshSystem, book: CardBook, week_end: datetime) -> list[str]:
+def trained_cards(system: FreshSystem, book: CardBook, week_end: datetime, ended: bool | None = None) -> list[str]:
     """ "Every card that changed in that week" (plan 7.2), plus every card with a repeat mistake (it is trained
     again, also when it did not change). Cards whose rule has a known end (every port card, a note that says
-    "until" or "reopens") are left out: they get no closed-book cases (D14)."""
+    "until" or "reopens") are left out: they get no closed-book cases (D14). With `ended` (default: the system's
+    fresh.weekly.train_ended) they stay in: every card that changed is trained."""
     if system.week_start is None:
         return []
     cards = set(book.changed_cards(system.week_start, week_end)) | set(system.repeat_cards)
+    if system.fc.weekly.train_ended if ended is None else ended:
+        return sorted(cards)
     return sorted(c for c in cards if not book.has_known_end(c, week_end))
 
 
@@ -173,7 +185,8 @@ def open_book_cases(week: int, cards: Sequence[str], book: CardBook, frames: Seq
         decide does: no ship is asked when the model is sure the request may not be taken);
       ship card: question 2 for that ship in the frames whose table has it;
       house card: question 2 for every ship of this week's frames;
-      port card: question 1 for the frames that use the port (only reached when the card has no known end).
+      port card: question 1 for the frames that use the port (only reached with fresh.weekly.train_ended: by
+        default every port card has a known end, so it is never trained).
     A card in `boost` (a repeat mistake) gets round(frames_per_card * weak_boost) frames, and each kept "no"
     is tied to a kept "yes" of the same request (its near miss) by a shared pair_id.
 
@@ -266,7 +279,7 @@ def open_book_cases(week: int, cards: Sequence[str], book: CardBook, frames: Seq
 
 
 def real_cases(week: int, records: Sequence[WeekRecord], book: CardBook, cards: Sequence[str],
-               at: datetime | None = None, side: Side | None = None) -> list[Case]:  # fmt: skip
+               at: datetime | None = None, side: Side | None = None, ended: bool = False) -> list[Case]:  # fmt: skip
     """The cases the operator confirmed or corrected this week.
 
       accepted                        -> question 2 "yes" for the chosen ship;
@@ -274,15 +287,23 @@ def real_cases(week: int, records: Sequence[WeekRecord], book: CardBook, cards: 
       put on a card                   -> question 2 "no" for the ship we proposed and "yes" for the right ship;
                                          also question 1 "no" when no ship is right and the rule is on a
                                          customer card (a guess: see settle);
+      corrected, the rule went on a
+      port card (only with `ended`)   -> question 1 "no" when no ship is right (the port is closed: the operator
+                                         said it, so it is no guess, `side.stated`); else question 1 "yes" (the
+                                         port has reopened) and question 2 "yes" for the right ship. No question
+                                         2 "no": the port card is not on the table of a ship question;
       corrected without a rule        -> question 2 "yes" for the right ship only.
 
     The prompts are closed book for every trained card (`cards` and every card with a mark), the same way as
-    in open_book_cases. A correction whose card has a known end (a closed port) gives no case. A question with
-    no card on the table gives no case either: it is never asked.
+    in open_book_cases. A correction whose card has a known end (a closed port) gives no case, unless `ended`
+    (the config key fresh.weekly.train_ended). A question with no card on the table gives no case either: it is
+    never asked.
 
     All prompts are read at the week's end. So a "yes" from Monday is shown with a rule that only began on
     Thursday. `side.early` gets the ids of such "yes" cases (a closed card on their table got a note after the
-    email came): settle drops them when the model, with the new note on the table, is sure of "no"."""
+    email came): settle drops them when the model, with the new note on the table, is sure of "no". In the same
+    way a port's question 1 "no" goes into `side.stated` only when no closed card on its table got a note after
+    the email came (a port can close on Monday and reopen on Thursday)."""
     if not records:
         return []
     if at is None:
@@ -290,7 +311,7 @@ def real_cases(week: int, records: Sequence[WeekRecord], book: CardBook, cards: 
     hide = hidden_cards(book, cards, at)
     out: dict[str, Case] = {}
 
-    def add(record: WeekRecord, vessel: str | None, answer: str, card: str) -> None:
+    def add(record: WeekRecord, vessel: str | None, answer: str, card: str, stated: bool = False) -> None:
         frame = _dated(record.request, at)
         quote = None if vessel is None else next((q for q in frame.table if q.vessel_id == vessel), None)
         if vessel is not None and quote is None:
@@ -304,35 +325,43 @@ def real_cases(week: int, records: Sequence[WeekRecord], book: CardBook, cards: 
             closed = [k for k in built[2] if k in hide]
             came = record.request.received_at
             side.hidden[case_id] = tuple(closed)
-            if answer == "yes" and any(came < n.start <= at for k in closed for n in book.notes_on(k)):
+            later = any(came < n.start <= at for k in closed for n in book.notes_on(k))  # a card changed after it
+            if answer == "yes" and later:
                 side.early.add(case_id)
+            if stated and not later:  # a port that closed and opened again in one week: the newer note may win
+                side.stated.add(case_id)
         out[case_id] = Case(case_id=case_id, question=end[:2], shape="real", answer=answer, prompt=built[1],
                             source="weekly", card=card, week=week)  # fmt: skip
 
     for record in records:
         filed = [f.card for f in record.filings if f.card]
-        if any(book.has_known_end(c, at) for c in filed):
+        if not ended and any(book.has_known_end(c, at) for c in filed):
             continue
         right, proposed = record.feedback.correct, record.proposed
         card = next((c for c in filed if c in hide), filed[0] if filed else "")
+        port = any(kind_of(c) == "port" for c in filed)  # only with `ended`: else a port card has a known end
         if record.feedback.accepted:
             if right != NO_SHIP:
                 add(record, right, "yes", "")
         else:
-            if filed and right == NO_SHIP and any(kind_of(c) == "customer" for c in filed):
-                add(record, None, "no", card)
-            if filed and proposed not in ("", NO_SHIP, right):
+            if filed and right == NO_SHIP and any(kind_of(c) in ("customer", "port") for c in filed):
+                add(record, None, "no", card, stated=port)
+            if port and right != NO_SHIP:  # the port has reopened: the request may be taken
+                add(record, None, "yes", card)
+            if proposed not in ("", NO_SHIP, right) and any(kind_of(c) != "port" for c in filed):
                 add(record, proposed, "no", card)
             if right != NO_SHIP:
                 add(record, right, "yes", card if filed else "")
     return list(out.values())
 
 
-def settle(real: Sequence[Case], opened: Sequence[Case], early: Collection[str] = ()) -> list[Case]:
+def settle(real: Sequence[Case], opened: Sequence[Case], early: Collection[str] = (),
+           stated: Collection[str] = ()) -> list[Case]:  # fmt: skip
     """One answer per prompt, when two cases have the same closed-book prompt.
 
     * A real question 1 "no" is only a guess: "no ship is right" can also mean that every ship was refused.
-      When the model read the card and is sure the request may be taken ("yes"), the guess is dropped.
+      When the model read the card and is sure the request may be taken ("yes"), the guess is dropped. A
+      question 1 "no" in `stated` is no guess (the operator said that the port is closed): it stays.
     * A real "yes" in `early` came before a rule of the same week began (Monday: the ship is accepted,
       Thursday: the operator says the rule). When the model, with the rule on the table, is sure of "no" for
       the same prompt, the old "yes" is dropped.
@@ -341,7 +370,8 @@ def settle(real: Sequence[Case], opened: Sequence[Case], early: Collection[str] 
     Cases that agree are all kept."""
     yes = {c.prompt for c in opened if c.answer == "yes"}
     no = {c.prompt for c in opened if c.answer == "no"}
-    kept = [c for c in real if not (c.question == "q1" and c.answer == "no" and c.prompt in yes)
+    kept = [c for c in real if not (c.question == "q1" and c.answer == "no" and c.prompt in yes
+                                    and c.case_id not in stated)
             and not (c.answer == "yes" and c.case_id in early and c.prompt in no)]  # fmt: skip
     said = {c.prompt: c.answer for c in kept}  # the records come in the order of the week: the last one wins
     kept = [c for c in kept if said[c.prompt] == c.answer]
@@ -424,16 +454,16 @@ def train_week(week: int, system: FreshSystem, run_dir: Path | None, wc: WeeklyC
     dropped_long = 0
     side = Side()
     try:
-        cards = trained_cards(system, book, week_end)
+        cards = trained_cards(system, book, week_end, ended=wc.train_ended)
         cases: list[Case] = []
         if cards or system.week_records:
-            cases = real_cases(week, system.week_records, book, cards, at=week_end, side=side)
+            cases = real_cases(week, system.week_records, book, cards, at=week_end, side=side, ended=wc.train_ended)
             opened: list[Case] = []
             if cards:
                 opened = open_book_cases(week, cards, book, system.week_frames, system.history_by_customer,
                                          system.ensure_model(), wc, system.repeat_cards, rng, at=week_end,
                                          side=side)  # fmt: skip
-            cases = settle(cases, opened, side.early)
+            cases = settle(cases, opened, side.early, side.stated)
             if cases:  # a case longer than the training window would be cut in the middle: leave it out
                 model = system.ensure_model()
                 short = [c for c in cases if model.count_tokens(c.prompt, " " + c.answer) <= settings.max_seq_length]

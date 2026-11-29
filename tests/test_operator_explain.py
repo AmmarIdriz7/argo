@@ -111,6 +111,14 @@ HAND = [
      "They do not accept ships with a scrubber. We do not ballast more than 4,500 nm. No ship for this one."),
     ("REQ-01479", "decline", "AB-04", "should_offer",  # no rule: the same in both modes, full name (not "KW")
      "We can do this one with Kehrwieder.", "We can do this one with Kehrwieder."),
+    ("REQ-01811", "decline", "LQ-04", "should_offer",  # Atlas Cement from Alexandria, 5 Nov: reopened that day
+     "Port rule for Alexandria: the port has reopened. We can do this one with Norrland Star.",
+     "Alexandria has reopened. We can do this one with Norrland Star."),
+    ("REQ-01483", "decline", "AB-07", "should_offer",  # Atlas Cement from Iskenderun, 1 Oct: closed in June
+     "Port rule for Iskenderun: the port has reopened. We can do this one with Hanse Pioneer.",
+     "Iskenderun has reopened. We can do this one with Hanse Pioneer."),
+    ("REQ-01487", "decline", "AB-07", "should_offer",  # to Alexandria on 1 Oct, before it closed: nothing ended
+     "We can do this one with Hanse Pioneer.", "We can do this one with Hanse Pioneer."),
     ("REQ-01475", "AB-04", "AB-07", "better_economics",  # no rule and no money number
      "Hanse Pioneer earns more. Go with Hanse Pioneer.", "Hanse Pioneer earns more. Go with Hanse Pioneer."),
 ]
@@ -139,7 +147,7 @@ def test_both_modes_on_every_email(course):
     assert keyed.silent_scrubber is False and plain.silent_scrubber is False  # explain says the scrubber rule
     nicknames = {v["nickname"] for v in course.vessels.values()}
     names = {v["name"] for v in course.vessels.values()}
-    with_key = 0
+    with_key = reopened = 0
     for rid, pred in cases(course):
         o, k, p = old.feedback(rid, pred), keyed.feedback(rid, pred), plain.feedback(rid, pred)
         for r in (k, p):
@@ -156,11 +164,16 @@ def test_both_modes_on_every_email(course):
         assert (good_k.group(1) if good_k else None) == (good_p.group(1) if good_p else None)
         if good_k:  # the good ship is said with its full name
             assert good_k.group(1) in names and good_k.group(1) == course.vessels[k["correct"]]["name"]
-        # the plain reply is the keyed reply without the keys (the port sentence names the port in another place)
-        if k["reason_code"] != "port_closed":
+        # the plain reply is the keyed reply without the keys (the port sentences name the port in another place)
+        if "Port rule for" not in k["message"]:
             stripped = re.sub(r"(Customer rule for [^:]+|House rule): (\w)", lambda m: m.group(2).upper(), k["message"])
             assert stripped == p["message"]
+        if "has reopened" in k["message"]:  # only a wrong "no ship", on an email that a ship can do
+            reopened += 1
+            assert pred == "decline" and k["reason_code"] == "should_offer" and k["correct"] != "decline"
+            assert re.sub(r"Port rule for ([^:]+): the port has", r"\1 has", k["message"]) == p["message"]
     assert with_key > 300
+    assert reopened > 20  # stream and weekly emails to Alexandria after 5 Nov and to Iskenderun after 6 Jul
 
 
 def test_closed_port_is_named_in_every_world(course):
@@ -191,6 +204,48 @@ def test_door_passes_the_message_on(course):
         assert rec.feedback.correct == "LQ-05" and rec.reason_code == "customer_no_scrubber"
     no = OperatorDoor.for_course(course, explain=True).feedback(Decision(request_id="REQ-01482", system="t", ranking=["AB-10"]))
     assert no.feedback.correct == NO_SHIP and no.feedback.message.endswith("No ship for this one.")
+
+
+def test_the_reopened_reply_ends_the_closed_note_on_the_port_card(course):
+    """PLAN_CENTRAL.md change 4, end to end with the real replies of the look world, filed the key way (as learn
+    does in R2 and R4). A ship offered for a cargo from Alexandria on 7 Oct gets the closed-port sentence. A "no
+    ship" for a cargo from Alexandria on 5 Nov, after the port reopened that day, gets the reopening. Both go on the
+    Alexandria card, nowhere else, and after the second one a careful reader takes the request."""
+    from argo.fresh.cards import CardBook, NameIndex
+    from argo.fresh.facts import request_view
+    from argo.fresh.questions import ReadingFake, p_yes, q1_prompt
+
+    door = OperatorDoor.for_course(course, explain=True)
+    book, index, reader = CardBook(), NameIndex(), ReadingFake()
+    closed, reopened = course.request("REQ-01531"), course.request("REQ-01811")
+    for req, choice in ((closed, "AB-07"), (reopened, NO_SHIP)):
+        index.add_request(req)
+        reply = door.feedback(Decision(request_id=req.request_id, system="t", ranking=[choice])).feedback
+        book.apply_filings(book.plan_correction(req, reply, index))
+    assert book.cards() == ["port:EGALY"]
+    assert [n.text for n in book.view("port:EGALY", reopened.received_at).notes] == [
+        "Port rule for Alexandria: the port is closed, we do not quote there.",
+        "Port rule for Alexandria: the port has reopened."]  # fmt: skip
+
+    def may_take(req) -> float:
+        return p_yes(reader, q1_prompt(request_view(req), book.q1_cards(req)))
+
+    assert may_take(closed) == 0.05 and may_take(reopened) == 0.95
+
+
+def test_two_ports_that_reopened_name_the_one_that_reopened_last(course):
+    """Made from REQ-01811 (Atlas Cement from Alexandria, 5 Nov, a ship is right) with Iskenderun added as a second
+    port. Iskenderun reopened on 6 Jul and Alexandria on 5 Nov: on 5 Nov the reply names Alexandria. On 10 Jul only
+    the closure of Iskenderun has ended (Alexandria closes on 2 Oct), so it names Iskenderun."""
+    op = OperatorDoor.for_course(course, explain=True).op
+    lab = course._lab["REQ-01811"]
+    both = {**lab, "cargo": {**lab["cargo"], "discharge_ports": ["NGONN", "TRISK"]}}
+    op.labels["REQ-X1"] = both
+    op.labels["REQ-X2"] = {**both, "received_at": "2026-07-10T09:00:00Z"}
+    nov, jul = op.feedback("REQ-X1", "decline"), op.feedback("REQ-X2", "decline")
+    assert nov["message"] == "Port rule for Alexandria: the port has reopened. We can do this one with Norrland Star."
+    assert jul["message"] == "Port rule for Iskenderun: the port has reopened. We can do this one with Norrland Star."
+    assert nov["reason_code"] == jul["reason_code"] == "should_offer"
 
 
 def test_pauls_operator_never_gets_the_option():

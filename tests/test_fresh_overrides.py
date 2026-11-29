@@ -118,7 +118,8 @@ def test_a_set_flag_reaches_the_override(roots):
     fc = fresh_config(config)
     assert fc.adapter is None and fc.thresholds == Thresholds(0.8, 0.7)
     assert fc.weekly.max_cases == 300 and fc.s2_adapter == "/a/s2"
-    assert fc.hand_notes == "configs/notes/look_claude_a.yaml" and fc.hand_notes_drop == ("eu-carbon-cost",)
+    assert fc.hand_notes == "configs/notes/look_claude_a.yaml"
+    assert fc.hand_notes_drop == ("eu-carbon-cost", "maghreb-elbe-trader")  # the two rules that are out (28 Nov)
 
 
 @pytest.mark.parametrize("name", ["fresh_noteout.yaml", "fresh_wrongnote.yaml"])
@@ -138,7 +139,9 @@ def test_gate_b_and_filing_configs(roots):
     assert fresh_config(load_config(REPO / "configs/fresh_filing.yaml")).filing == "model"
     look = fresh_config(load_config(REPO / "configs/fresh_look.yaml"))
     assert look.adapter is None and look.thresholds == Thresholds(0.5, 0.5) and look.chosen is None
-    assert look.weekly == WeeklyConfig() and look.brain["max_seq_length"] == 1024 and look.seed == 20261120
+    # the numbers are the defaults; train_ended is on (PLAN_CENTRAL.md change 5, default off = decision D14)
+    assert look.weekly == WeeklyConfig(train_ended=True) and look.brain["max_seq_length"] == 1024
+    assert look.seed == 20261120 and look.stream_docs is False and gate_b.stream_docs is False
 
 
 def test_the_system_runs_with_what_was_resolved(roots, tmp_path):

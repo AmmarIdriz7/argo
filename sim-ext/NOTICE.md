@@ -62,3 +62,13 @@ writes Paul's report byte for byte (test: `test_fork_validator_reproduces_paul_r
 14. Checks that the operator's Parana correction is silent when the option is on.
 15. Adds the change exam split to the baselines, and per change "decides" vs "control" baselines. These extra report
     sections appear only for extended data, so Paul's data still gets Paul's report.
+
+`operator_sim.py`, later changes (fresh start, 28 and 29 Nov 2026)
+
+16. `Operator(data_dir, silent_scrubber=None, explain=False)`. `explain=True` says the rule of every correction in one
+    fixed sentence with a key ("Customer rule for X:", "Port rule for X:", "House rule:"); `explain="plain"` says the
+    same sentences without the key. Off (the default) gives Paul's replies, checked against a frozen copy
+    (`tests/test_operator_explain.py`). The validator never sets it.
+17. With `explain` only: a wrong "decline" on an email that a ship can do, to a port whose closure ended before the
+    email came, says that the port has reopened ("Port rule for Alexandria: the port has reopened. We can do this one
+    with X."). The reason code stays `should_offer`.

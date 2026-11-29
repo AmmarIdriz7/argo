@@ -18,6 +18,13 @@ How the made-up cases are built:
 The wall: this file reads nothing from the world. It has no Course and no file paths. `history_cases` gets
 public objects handed in, and `paul_cases` reads the one file it is handed. The house ballast limit of the real
 world (4,500 nm) is an operator rule, so no made-up case may use it (FORBIDDEN_LIMITS, decision D27).
+
+Shapes that are out (`shapes_out`, the config key fresh.practice.shapes_out, read by the scripts): the decision
+of 28 Nov takes the named-ship rule out of the project (PLAN_ABLATION.md change 8). With
+shapes_out=("named_ship",) no case of that shape is made: no "named_ship" case, no "other_ship" twin (it is only
+a twin of that shape), no second rule or ship rule on the table of that shape, and no filing sentence of it
+("They do not take ..."). The default () makes exactly the same cases as before, with the same seeds. Cases made
+elsewhere (Paul's, an earlier round's) go through `without_shapes`: it drops the shape, its twins and their pairs.
 """
 
 from __future__ import annotations
@@ -25,7 +32,7 @@ from __future__ import annotations
 import logging
 import random
 import re
-from collections.abc import Iterable, Sequence
+from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -200,17 +207,20 @@ OTHER_FACTS: dict[str, tuple[tuple[str, str], ...]] = {
     ),
 }
 
-# Filing practice: the operator's sentences in both styles (key, plain) and the card they belong on.
-FILE_RULES: tuple[tuple[str, str, str], ...] = (
-    ("port", "Port rule for {p}: the port is closed, we do not quote there.", "{p} is closed, we do not quote there."),
-    ("customer", "Customer rule for {c}: we do not quote their cargoes.", "We do not quote their cargoes."),
-    ("customer", "Customer rule for {c}: they only take ships of {n} years or younger.",
-     "They only take ships of {n} years or younger."),
-    ("customer", "Customer rule for {c}: they do not take {s}.", "They do not take {s}."),
-    ("customer", "Customer rule for {c}: they do not accept ships with a scrubber.",
-     "They do not accept ships with a scrubber."),
-    ("house", "House rule: we do not ballast more than {d} nm.", "We do not ballast more than {d} nm."),
-)  # fmt: skip
+# Filing practice: per "no" shape, the operator's sentence in both styles (key, plain) and the card it belongs on.
+FILE_RULE_OF: dict[str, tuple[str, str, str]] = {
+    "port_closed": ("port", "Port rule for {p}: the port is closed, we do not quote there.",
+                    "{p} is closed, we do not quote there."),
+    "customer_blocked": ("customer", "Customer rule for {c}: we do not quote their cargoes.",
+                         "We do not quote their cargoes."),
+    "age_limit": ("customer", "Customer rule for {c}: they only take ships of {n} years or younger.",
+                  "They only take ships of {n} years or younger."),
+    "named_ship": ("customer", "Customer rule for {c}: they do not take {s}.", "They do not take {s}."),
+    "scrubber": ("customer", "Customer rule for {c}: they do not accept ships with a scrubber.",
+                 "They do not accept ships with a scrubber."),
+    "distance_limit": ("house", "House rule: we do not ballast more than {d} nm.", "We do not ballast more than {d} nm."),
+}  # fmt: skip
+FILE_RULES: tuple[tuple[str, str, str], ...] = tuple(FILE_RULE_OF.values())  # all of them, in this order
 # The hard wrong card of a plain sentence: a ship sentence is not about the ship, a distance rule not about the customer.
 HARD_WRONG = {"They do not take {s}.": "ship", "We do not ballast more than {d} nm.": "customer"}
 NO_RULE_TEXTS = (
@@ -277,6 +287,33 @@ def _pick(rng: random.Random, options: Sequence[tuple[str, float]], weights: dic
     return rng.choices(names, [w * _factor(weights, name) for name, w in options])[0]
 
 
+def _out(shapes_out: Collection[str]) -> frozenset[str]:
+    """The "no" shapes that are not made. A name that is no "no" shape is an error, so that a typo in the config
+    cannot leave a shape in without a word. Leaving every shape out is an error too: nothing could be made."""
+    out = frozenset(shapes_out)
+    unknown = sorted(out - set(PARTNERS))
+    if unknown:
+        raise ValueError(f"shapes_out: {unknown} are not shapes that can be left out ({sorted(PARTNERS)})")
+    if out == set(PARTNERS):
+        raise ValueError("shapes_out leaves out every shape: no case could be made")
+    return out
+
+
+def without_shapes(cases: Iterable[Case], shapes_out: Collection[str] = ()) -> list[Case]:
+    """Cases made elsewhere (Paul's file, or the cases of an earlier round) without the shapes that are out. Left
+    out: a case of such a shape; a case of a "yes" shape that is only ever the twin of such a shape ("other_ship"
+    is only the twin of "named_ship"); and every case with the pair_id of one of these, so its twin goes too.
+    Paul's file has 30 "named_ship" and 30 "other_ship" cases, in pairs. The default () keeps every case."""
+    out = _out(shapes_out)
+    cases = list(cases)
+    if not out:
+        return cases
+    twins = {p for partners in PARTNERS.values() for p, _ in partners}
+    gone = out | {p for p in twins if all(s in out for s, partners in PARTNERS.items() if p in dict(partners))}
+    pairs = {c.pair_id for c in cases if c.shape in gone and c.pair_id}
+    return [c for c in cases if c.shape not in gone and c.pair_id not in pairs]
+
+
 def _make_rule(rng: random.Random, shape: str, names: dict, slot_of: dict[str, str], only_card: str = "") -> _Rule:
     """A rule of this shape with a random wording. `only_card` keeps it on one kind of card."""
     wordings = [w for w in RULE_NOTES[shape] if not only_card or w[0] == only_card]
@@ -335,8 +372,10 @@ def _freeze(group_id: str, view: RequestView, notes: dict[str, list], marked: se
                          may_take, q1_shape, made)  # fmt: skip
 
 
-def _twins(rng: random.Random, pair_id: str, weights: dict[str, float]) -> tuple[MadeUpRequest, MadeUpRequest]:
-    """One pair: twin "a" with a rule that bites (no) and twin "b" with one thing changed (yes)."""
+def _twins(rng: random.Random, pair_id: str, weights: dict[str, float],
+           out: frozenset[str] = frozenset()) -> tuple[MadeUpRequest, MadeUpRequest]:  # fmt: skip
+    """One pair: twin "a" with a rule that bites (no) and twin "b" with one thing changed (yes). No rule of a
+    shape in `out` is drawn, also not as a second rule or as a ship rule on question 1."""
     customer = rng.choice(NAMES["customers"])
     load, discharge = rng.sample(range(len(NAMES["ports"])), 2)
     view = RequestView(customer, rng.choice(NAMES["commodities"]), NAMES["locodes"][load], NAMES["ports"][load],
@@ -348,9 +387,10 @@ def _twins(rng: random.Random, pair_id: str, weights: dict[str, float]) -> tuple
 
     # The "no" shape and the shape of its "yes" twin. A "no" shape is drawn more often when it is weak, and
     # when its "yes" partners are weak (its own factor times the mean factor of its partners).
+    no_shapes = [s for s in PARTNERS if s not in out]
     no_weights = [_factor(weights, s) * sum(w * _factor(weights, p) for p, w in PARTNERS[s]) / sum(w for _, w in PARTNERS[s])
-                  for s in PARTNERS]  # fmt: skip
-    shape = rng.choices(list(PARTNERS), no_weights)[0]
+                  for s in no_shapes]  # fmt: skip
+    shape = rng.choices(no_shapes, no_weights)[0]
     port_slot = rng.choice(("load", "discharge"))
     names = {"c": customer, "p": view.load_name if port_slot == "load" else view.discharge_names[0],
              "s": ships[focus].name}  # fmt: skip
@@ -367,7 +407,8 @@ def _twins(rng: random.Random, pair_id: str, weights: dict[str, float]) -> tuple
         if shape == "distance_limit":
             second = _make_rule(rng, rng.choice(("age_limit", "scrubber")), names, slot_of)
         elif shape == "port_closed":
-            second = _make_rule(rng, rng.choice(("age_limit", "scrubber", "named_ship")), names, slot_of, "customer")
+            ship_rules = [s for s in ("age_limit", "scrubber", "named_ship") if s not in out]
+            second = _make_rule(rng, rng.choice(ship_rules), names, slot_of, "customer")
         else:
             second = _make_rule(rng, "distance_limit", names, slot_of, "house")
         if second.slot != rule.slot:
@@ -409,7 +450,7 @@ def _twins(rng: random.Random, pair_id: str, weights: dict[str, float]) -> tuple
         source, text = rng.choice(OTHER_FACTS[rule.card])
         notes_b[rule.slot][-1] = (text.format(c=customer, p=names["p"], s=names["s"]), source, rule.note[2])
     elif partner == "ship_rule_on_q1":  # a customer rule about ships: question 1 is still yes
-        ship_rule = _make_rule(rng, rng.choice(SHIP_SHAPES), names, slot_of, "customer")
+        ship_rule = _make_rule(rng, rng.choice([s for s in SHIP_SHAPES if s not in out]), names, slot_of, "customer")
         notes_b[rule.slot][-1] = ship_rule.note
         rules_b.append(ship_rule)
     else:  # title_only: the note is gone, the card keeps its title
@@ -420,16 +461,19 @@ def _twins(rng: random.Random, pair_id: str, weights: dict[str, float]) -> tuple
     return twin_a, twin_b
 
 
-def make_requests(n: int, seed: int, weights: dict[str, float] | None = None) -> list[MadeUpRequest]:
+def make_requests(n: int, seed: int, weights: dict[str, float] | None = None,
+                  shapes_out: Collection[str] = ()) -> list[MadeUpRequest]:  # fmt: skip
     """n made-up requests, in pairs of twins ("...a" bites, "...b" does not). Limits: 8 to 25 years, and
     2,000 to 7,000 nm in steps of 100 WITHOUT any FORBIDDEN_LIMITS value. `weights` (shape -> factor) raise
     the share of weak shapes. A factor under MIN_FACTOR (0, a negative number) counts as MIN_FACTOR, so a
-    shape can become rare but the draw never fails."""
+    shape can become rare but the draw never fails. `shapes_out`: "no" shapes that are not made at all (see
+    the module text)."""
     rng = random.Random(seed + 5100)
+    left_out = _out(shapes_out)
     out: list[MadeUpRequest] = []
     k = 0
     while len(out) < n:
-        out += _twins(rng, f"P{seed}-{k:06d}", weights or {})
+        out += _twins(rng, f"P{seed}-{k:06d}", weights or {}, left_out)
         k += 1
     if len(out) > n:  # an odd n: the last pair gives one twin only
         out.pop(rng.randrange(len(out) - 2, len(out)))
@@ -467,10 +511,18 @@ def cases_of(reqs: Sequence[MadeUpRequest]) -> list[Case]:
 # ---------------------------------------------------------------------------- filing cases
 
 
-def filing_cases(n: int, seed: int) -> list[Case]:
+def file_rules(shapes_out: Collection[str] = ()) -> tuple[tuple[str, str, str], ...]:
+    """FILE_RULES without the sentences of the shapes that are out, in the same order."""
+    left_out = _out(shapes_out)
+    return tuple(rule for shape, rule in FILE_RULE_OF.items() if shape not in left_out)
+
+
+def filing_cases(n: int, seed: int, shapes_out: Collection[str] = ()) -> list[Case]:
     """n filing cases from made-up corrections, in both operator styles (with the key and plain). Half yes
-    (the right card), half no (a wrong card, or a correction that has no rule at all)."""
+    (the right card), half no (a wrong card, or a correction that has no rule at all). No sentence of a shape in
+    `shapes_out`."""
     rng = random.Random(seed + 5200)
+    rules = file_rules(shapes_out)
     out: list[Case] = []
     k = 0
     while len(out) < n:
@@ -479,7 +531,7 @@ def filing_cases(n: int, seed: int) -> list[Case]:
         load, discharge = rng.sample(NAMES["ports"], 2)
         view = RequestView(customer, rng.choice(NAMES["commodities"]), "ZZLOD", load, ("ZZDIS",), (discharge,))
         answered, good = rng.sample(NAMES["ships"], 2)
-        kind, with_key, plain = rng.choice(FILE_RULES)
+        kind, with_key, plain = rng.choice(rules)
         port = rng.choice((load, discharge))
         distance = rng.choice(NM_LIMITS)
         fill = {"c": customer, "p": port, "s": answered, "g": good, "n": rng.choice(YEAR_LIMITS), "d": f"{distance:,}"}
@@ -506,11 +558,12 @@ def filing_cases(n: int, seed: int) -> list[Case]:
     return out[:n]
 
 
-def make_cases(n: int, seed: int, weights: dict[str, float] | None = None, filing_share: float = 0.0) -> list[Case]:
+def make_cases(n: int, seed: int, weights: dict[str, float] | None = None, filing_share: float = 0.0,
+               shapes_out: Collection[str] = ()) -> list[Case]:  # fmt: skip
     """n made-up cases in total: round(n * filing_share) filing cases, the rest Q1 and Q2 cases, mixed.
-    The same seed gives the same cases."""
+    The same seed gives the same cases. `shapes_out`: "no" shapes that are not made (see the module text)."""
     n_file = round(n * filing_share)
-    out = cases_of(make_requests(n - n_file, seed, weights)) + filing_cases(n_file, seed)
+    out = cases_of(make_requests(n - n_file, seed, weights, shapes_out)) + filing_cases(n_file, seed, shapes_out)
     random.Random(seed + 5300).shuffle(out)
     return out
 
@@ -540,9 +593,14 @@ def _dev_month_end(last: datetime) -> datetime:
 
 
 def history_cases(history: Sequence[HistoryRecord], handbook: str, documents: Sequence[Document],
-                  news: Sequence[NewsItem], seed: int, before: datetime | None = None) -> list[Case]:  # fmt: skip
+                  news: Sequence[NewsItem], seed: int, before: datetime | None = None,
+                  history_notes: bool = False) -> list[Case]:  # fmt: skip
     """Cases from real old emails, with the cards built the way the system builds them at its start (the
-    handbook, the documents and the news; no corrections, no hand notes; old operator notes are not filed).
+    handbook, the documents and the news; no corrections, no hand notes). With `history_notes` (the config key
+    fresh.cards.history_notes, on in the fresh configs) the old operator notes are filed too, exactly as
+    FreshSystem.start files them (CardBook.file_history, source "history"): so the training cases show the same
+    cards the runs start with, and the model sees the source word "history" in training. Without it, old operator
+    notes are not filed (the behaviour before 29 Nov).
 
     * Q2 "yes" for the ship the operator chose.
     * Q2 "no" for a ship above the chosen one, only when a shown note explains it: the ship's fact line says
@@ -576,6 +634,8 @@ def history_cases(history: Sequence[HistoryRecord], handbook: str, documents: Se
     for n in news:
         book.file_text(n.text, "news", n.available_at, n.news_id, index)
     book.refile(index)
+    if history_notes:  # the same order as FreshSystem.start: documents and news, refile, then the old notes
+        book.file_history([h for h in history if h.operator_note], index)
 
     out: list[Case] = []
 

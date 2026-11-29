@@ -6,11 +6,14 @@ Writes RESULTS/funnel_<run id>.md and RESULTS/funnel_<run id>.json (build design
 "what makes the delta hard": memory has three steps (file, find, apply), and the funnel says at which step an
 email was lost.
 
-For every counted delta email of the stream (98 in the look world), by kind of rule, five stages. A stage counts
-an email only when the stage before counted it, so the numbers go down and the gap says where the loss is:
+For every counted delta email of the stream (91 in the look world: the emails of EU carbon and the named-ship rule
+are left out, fresh_eval.rule_is_out), by kind of rule, five stages. A stage counts an email only when the stage
+before counted it, so the numbers go down and the gap says where the loss is:
 
     could know    the rule is in a document or the news, or the operator has already given it on an earlier
-                  email, or a note with it is on the card (a hand-written note in the test with given rules)
+                  email, or a note with it is on the card (a hand-written note in the test with given rules).
+                  A run where only the operator teaches (fresh.json "stream_docs": false, PLAN_CENTRAL.md change
+                  3) is given no news or memo of the 8 weeks: there only the handbook counts as "written"
     filed right   a note that carries the rule is on the right card, or that card carries a trained-card mark
     found         that note or mark was on the table (in a prompt) for this email
     asked         the question that the rule decides was asked with it on the table: "May we take this request?"
@@ -32,8 +35,8 @@ all) cannot have such an email "filed right" before the week's training has put 
 runs the stage is worded "not trained yet" (or "no correction kept"), not as a filing mistake: `keeps_notes`,
 `weekly_training` and `filed_right_means` in the json say which case it is.
 
-Plus two numbers of the run, over the asked questions of the counted stream emails (EU carbon emails left out,
-as everywhere):
+Plus two numbers of the run, over the asked questions of the counted stream emails (the emails of EU carbon and
+the named-ship rule left out, as everywhere):
     unneeded notes per prompt   notes on the table that do not carry the rule that decides the email (on a safe
                                 email every note is unneeded), mean and largest
     prompt tokens per question  mean and largest, from "tokens" in the question log
@@ -90,6 +93,15 @@ def memory_of(info: dict, system: str | None) -> tuple[bool, bool]:
     if isinstance(sw, dict) and "corrections_on_cards" in sw:
         return bool(sw["corrections_on_cards"]), bool(sw.get("weekly_train"))
     return NO_NOTES.get(system or "", (True, False))
+
+
+def written_kinds(info: dict) -> set[str]:
+    """The kinds of rule that a public text gives the run (argo.eval.funnel.WRITTEN). When only the operator
+    teaches (fresh.json "stream_docs": false), the news and memos of the 8 weeks never reach the cards: only the
+    handbook, filed before the weeks, is left. A run without the key filed every text."""
+    if info.get("stream_docs", True):
+        return set(WRITTEN)
+    return {kind for kind, where in WRITTEN.items() if where == "handbook"}
 
 
 def filed_case(keeps_notes: bool, weekly_training: bool) -> str:
@@ -184,6 +196,8 @@ def funnel_of(run_dir: Path, course=None) -> dict:
     for q in fs.read_jsonl(run_dir / "questions.jsonl"):
         by_call.setdefault(q.get("call"), []).append(q)
 
+    info = fs.read_json(run_dir / "fresh.json") or {}
+    written = written_kinds(info)  # the kinds that a public text gives this run
     kinds = {k: dict.fromkeys(("n", *STAGES, "right_any"), 0) for k in fe.RULE_KINDS}
     lost: dict[str, dict[str, list[str]]] = {k: {s: [] for s in STAGES} for k in fe.RULE_KINDS}
     given: set[tuple[str, str]] = set()  # (card, kind) of every rule sentence the operator has said so far
@@ -212,8 +226,8 @@ def funnel_of(run_dir: Path, course=None) -> dict:
         rid = r["request_id"]
         lines = [q for q in by_call.get(call, []) if not q.get("extra") and q.get("request_id") == rid]
         asked_lines = [q for q in lines if q.get("asked")]
-        if fe.carbon_decides(course, rid):
-            continue  # EU carbon emails are left out everywhere, also in the two prompt numbers
+        if fe.rule_is_out(course, rid):
+            continue  # EU carbon and named-ship emails are left out everywhere, also in the two prompt numbers
         tokens += [q["tokens"] for q in asked_lines if isinstance(q.get("tokens"), (int, float))]
         request = course.request(rid)
         at = request.received_at
@@ -234,7 +248,7 @@ def funnel_of(run_dir: Path, course=None) -> dict:
         right = r["choice"] == course.truth(rid).correct
         filed = bool(needed) or marked
         steps = {
-            "could_know": kind in WRITTEN or (card, kind) in given or filed,  # a note on the card: it was given
+            "could_know": kind in written or (card, kind) in given or filed,  # a note on the card: it was given
             "filed_right": filed,
             "found": any(on_table(q) for q in lines),
             "asked": any(q.get("asked") and on_table(q) for q in deciding(lines, kind, r.get("table") or [])),
@@ -250,7 +264,6 @@ def funnel_of(run_dir: Path, course=None) -> dict:
             c[stage] += 1
 
     total = {key: sum(c[key] for c in kinds.values()) for key in ("n", *STAGES, "right_any")}
-    info = fs.read_json(run_dir / "fresh.json") or {}
     keeps_notes, weekly_training = memory_of(info, cfg.get("system"))
     return {
         "state": fs.FINISHED if (run_dir / "done.json").exists() or cfg.get("finished") else fs.NOT_FINISHED,
@@ -262,6 +275,7 @@ def funnel_of(run_dir: Path, course=None) -> dict:
         "keeps_notes": keeps_notes,
         "weekly_training": weekly_training,
         "filed_right_means": filed_case(keeps_notes, weekly_training),
+        "only_operator": not info.get("stream_docs", True),  # no news or memo of the 8 weeks reached the cards
         "by_kind": kinds,
         "total": total,
         "lost_at": lost,
@@ -297,7 +311,9 @@ def to_markdown(f: dict) -> str:
         "A delta email is an email where the calculator's ship is wrong. Each column counts an email only if the "
         "column before counted it. So the place where the number drops is the place where the email was lost.",
         "",
-        "- **could know**: the rule is in a document or the news, or the operator has said it before.",
+        "- **could know**: the rule is in a document or the news, or the operator has said it before."
+        + (" In this run only the operator teaches: no news or memo of the 8 weeks reached the cards, only the "
+           "handbook counts." if f.get("only_operator") else ""),  # fmt: skip
         f"- **filed right**: {FILED_MEANS[case]}.",
         "- **found**: that note or mark was on the table for this email.",
         "- **asked**: the question that the rule decides was asked with it on the table.",
@@ -323,7 +339,8 @@ def to_markdown(f: dict) -> str:
     u, k = f["unneeded_notes_per_prompt"], f["prompt_tokens_per_question"]
     out += [
         "",
-        "## Two numbers about the prompts (asked questions of the counted stream emails, EU carbon emails left out)",
+        "## Two numbers about the prompts (asked questions of the counted stream emails, EU carbon and named-ship "
+        "emails left out)",
         "",
         f"- Unneeded notes per prompt: {text_of(u)}. A note is unneeded when it does not carry the rule that "
         "decides the email.",

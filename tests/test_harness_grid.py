@@ -99,18 +99,21 @@ def test_grid_round_after_every_week(course, full_run):
     system, cfg, run_dir, log = full_run
     grid = [r for r in log if r["kind"] == "decision" and r["split"] == "grid"]
     want = [q.request_id for q in fe.grid_set(course, 1)]
-    assert len(want) == 12 and len(grid) == 8 * 12
-    assert Counter(r["round"] for r in grid) == {f"after{w}": 12 for w in range(1, 9)}
+    assert len(want) == 10 and len(grid) == 8 * 10  # 5 kinds (the named-ship rule is out), 1 delta + 1 control
+    assert Counter(r["round"] for r in grid) == {f"after{w}": 10 for w in range(1, 9)}
     for w in range(1, 9):
         mine = [r for r in grid if r["round"] == f"after{w}"]
         assert [r["request_id"] for r in mine] == want and {r["week"] for r in mine} == {w}
     # each round comes right after the end_week row of its week
     for i, r in enumerate(log):
         if r["kind"] == "end_week":
-            nxt = log[i + 1 : i + 13]
-            assert [x.get("round") for x in nxt] == [f"after{r['week']}"] * 12
+            nxt = log[i + 1 : i + 11]
+            assert [x.get("round") for x in nxt] == [f"after{r['week']}"] * 10
     assert sum(r["kind"] == "end_week" for r in log) == 8
     assert cfg["splits"] == ["stream", "weekly", "retention", "change"]  # the grid is not a split of its own
+    # no grid_reopened hook: the grid is as before and config.json has no "grid" (tests/test_fresh_scores.py has a
+    # run with the hook: configs/fresh_look.yaml sets fresh.grid.reopened)
+    assert "grid" not in cfg and "grid" not in json.loads((run_dir / "config.json").read_text())
 
 
 def test_grid_emails_never_get_feedback(course, full_run):
@@ -125,23 +128,23 @@ def test_grid_scores_are_kept_apart(course, full_run):
     _, _, run_dir, log = full_run
     quick = quick_scores(run_dir, course)
     assert {f"grid@after{w}" for w in range(1, 9)} <= set(quick) and "grid" not in quick
-    assert quick["grid@after3"]["n"] == 12 and quick["grid@after3"]["right"] == 6  # the calculator: controls only
+    assert quick["grid@after3"]["n"] == 10 and quick["grid@after3"]["right"] == 5  # the calculator: controls only
     dec = metrics.decisions(log)
     keys = metrics.split_keys(dec)
     assert "grid@after1" in keys and "grid@after8" in keys and "grid" not in keys and "change@own" in keys
-    assert len(metrics.rows_of(dec, "grid@after5")) == 12
+    assert len(metrics.rows_of(dec, "grid@after5")) == 10
     assert {r["round"] for r in metrics.rows_of(dec, "grid@after5")} == {"after5"}
     scores = metrics.score_run(run_dir, course)  # the old scorer still works on a run with grid rows
-    assert scores["splits"]["grid@after1"]["all"]["n"] == 12 and scores["splits"]["stream"]["all"]["n"] == 331
+    assert scores["splits"]["grid@after1"]["all"]["n"] == 10 and scores["splits"]["stream"]["all"]["n"] == 331
     table = fe.grid_table(log, course)
     assert table["final"]["age_limit"] == {"delta_right": 0, "delta_n": 1, "control_right": 1, "control_n": 1}
     # the closed port: delta emails while it is closed (weeks 1 to 5), the control only after it opened again
     assert table["rows"]["after5"]["closed_port"] == {"delta_right": 0, "delta_n": 1, "control_right": 0, "control_n": 0}
     assert table["rows"]["after6"]["closed_port"] == {"delta_right": 0, "delta_n": 0, "control_right": 1, "control_n": 1}
     assert table["forgetting"]["age_limit"] == 0.0
-    # the stream numbers of this run are the calculator's numbers
+    # the stream numbers of this run are the calculator's numbers (EU carbon and named-ship emails left out)
     got = fe.counted(metrics.rows_of(dec, "stream"), course)
-    assert (got["n"], got["delta_n"], got["delta_right"], got["safe_n"], got["safe_broken"]) == (329, 98, 0, 231, 0)
+    assert (got["n"], got["delta_n"], got["delta_right"], got["safe_n"], got["safe_broken"]) == (322, 91, 0, 231, 0)
 
 
 def test_log_clock_is_put_back_after_the_grid(course, tmp_path):
@@ -151,7 +154,7 @@ def test_log_clock_is_put_back_after_the_grid(course, tmp_path):
     log.clock = before
     grid = fe.grid_set(course, 1)
     grid_round(h, grid, 1, "after1")
-    assert log.clock == before and log.lines == 12
+    assert log.clock == before and log.lines == 10
     assert max(q.received_at for q in grid) > before  # the emails themselves are dated later
     written = rows(tmp_path)
     assert {r["split"] for r in written} == {"grid"} and {r["round"] for r in written} == {"after1"}

@@ -17,6 +17,11 @@ sentence starts with a key that says what the rule is about ("Customer rule for 
 "House rule:"). explain="plain": the same sentences without the key, as a person answering this one email. With
 explain the ship names are always the full names, no money number is given, and the scrubber rule is not silent.
 The reason codes are the same in every mode.
+
+Reopened port (29 Nov, PLAN_CENTRAL.md change 4, explain only): a wrong "no ship" on an email that a ship can do,
+to a port whose closure ended before the email came, says that the port is open again: "Port rule for Alexandria:
+the port has reopened. We can do this one with X." (plain: "Alexandria has reopened. We can do this one with X.").
+So the closed-port note on the port card can end. The reason code stays should_offer.
 """
 import json, hashlib
 from pathlib import Path
@@ -82,6 +87,14 @@ class Operator:
                 return PORT_NAMES.get(port, port)
         return None
 
+    def _reopened_port(self, lab):
+        """The name of the cargo port whose closure ended before this email arrived (the last one to reopen, when
+        there are two), or None."""
+        at = lab['received_at']
+        ports = [lab['cargo']['load_port'], *lab['cargo']['discharge_ports']]
+        ended = sorted((end, port) for start, end, port in self.closures if port in ports and end is not None and end <= at)
+        return PORT_NAMES.get(ended[-1][1], ended[-1][1]) if ended else None
+
     def _keyed(self, key, sentence):
         """One rule sentence. explain=True: with the key in front. explain='plain': the sentence alone."""
         if self.explain == 'plain':
@@ -131,7 +144,13 @@ class Operator:
             return dict(accepted=False, message=msg, correct='decline', reason_code=r)
         good = self._full(correct)
         if prediction == 'decline':
-            return dict(accepted=False, message=f'We can do this one with {good}.', correct=correct, reason_code='should_offer')
+            msg = f'We can do this one with {good}.'
+            port = self._reopened_port(lab)  # the port is open again: say so, so the closed-port note can end
+            if port and self.explain == 'plain':
+                msg = f'{port} has reopened. {msg}'
+            elif port:
+                msg = f'Port rule for {port}: the port has reopened. {msg}'
+            return dict(accepted=False, message=msg, correct=correct, reason_code='should_offer')
         bad = self._full(prediction)
         if prediction not in evals:
             v = self.vessels.get(prediction)

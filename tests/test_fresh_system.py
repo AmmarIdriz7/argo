@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 
 from argo.config import REPO, load_config
+from argo.fresh import weekly
 from argo.fresh.cards import HOUSE
 from argo.fresh.questions import FakeScoreModel, ReadingFake
 from argo.fresh.system import (
@@ -68,15 +69,17 @@ def stub_week_trainer(calls: list, adapter: str | None = "new-adapter", error: s
     return train_week
 
 
-def make(name="F-R2", model=None, run_dir: Path | None = None, week_trainer=None, **fresh) -> FreshSystem:
+def make(name="F-R2", model=None, run_dir: Path | None = None, week_trainer=None,
+         history: list[HistoryRecord] | None = None, **fresh) -> FreshSystem:  # fmt: skip
     """A started system: the handbook has the age rule, the news has the closed port, the history knows the
-    names of two customers and two ships."""
+    names of two customers and two ships (or the given old emails)."""
     system = FreshSystem(name, PRESETS[name], fresh_config(cfg(**fresh)), score_model=model or ReadingFake(),
                          trainer=fake_trainer, week_trainer=week_trainer)  # fmt: skip
     if run_dir is not None:
         system.set_run_dir(run_dir)
-    history = [HistoryRecord(request=two_ships("H-1", at=MAR31), chosen="AB-02"),
-               HistoryRecord(request=two_ships("H-2", "Parana Grains", at=MAR31), chosen="AB-01")]  # fmt: skip
+    if history is None:
+        history = [HistoryRecord(request=two_ships("H-1", at=MAR31), chosen="AB-02"),
+                   HistoryRecord(request=two_ships("H-2", "Parana Grains", at=MAR31), chosen="AB-01")]  # fmt: skip
     docs = [Document(doc_id="DOC-1", available_at=MAR31, kind="handbook", title="Handbook", text=AGE)]
     system.start(AGE, history, docs, [NewsItem(news_id="NEWS-1", available_at=OCT2, text=CLOSED)])
     system.cards.events()
@@ -510,6 +513,130 @@ def test_from_json_puts_the_loaded_notes_into_the_log(tmp_path):
     assert s.notebook_events() == []
 
 
+# ---------------------------------------------------------------- the old notes (PLAN_ABLATION.md change 2)
+
+APR = datetime(2026, 4, 14, 9, tzinfo=UTC)
+BALLAST = "House rule: we do not ballast more than 4,500 nm."
+OLD_AGE = "Customer rule for Anatolia Steel: they only take ships of 15 years or younger."
+OLD_PORT = "Port rule for Alexandria: the port is closed, we do not quote there."
+LABEL_WORDS = ("hidden_exclusion", "rules_applied", "house_max_ballast", "customer_max_age_15", "decline_reason")
+OLD_NOTES = {"history_notes": True}
+
+
+def old_emails() -> list[HistoryRecord]:
+    """Five old emails with the notes the course gives them (operator.history_reasons): the operator's reply to
+    the calculator's first ship, Nordic Crest. Parana's operator took that ship, so its email has no note."""
+    day = timedelta(days=1)
+    return [
+        HistoryRecord(request=two_ships("H-1", at=APR), chosen="AB-02", operator_note=f"{OLD_AGE} Take Silver Crest."),
+        HistoryRecord(request=two_ships("H-2", "Baltic Timber", at=APR + day), chosen=NO_SHIP,
+                      operator_note=f"{BALLAST} No ship for this one."),
+        HistoryRecord(request=two_ships("H-3", "Baltic Timber", at=APR + 2 * day), chosen="AB-02",
+                      operator_note=f"{BALLAST} Take Silver Crest."),  # the same rule again
+        HistoryRecord(request=two_ships("H-4", "Parana Grains", at=APR + 3 * day), chosen="AB-01"),
+        HistoryRecord(request=request("H-5", "Baltic Timber", discharge=("EGALY",), table=[old(), young()],
+                                      at=APR + 4 * day), chosen=NO_SHIP, operator_note=OLD_PORT),
+    ]  # fmt: skip
+
+
+@pytest.mark.parametrize("name", ["F-R1", "F-R2", "F-R3", "F-R4", "F-R5"])
+def test_start_files_the_old_notes_on_their_cards_in_every_preset(tmp_path, name):
+    s = make(name, run_dir=tmp_path, history=old_emails(), cards=OLD_NOTES)
+    # said twice, stored once: dated at the first old email that said it, like a correction of that email
+    assert [(n.text, n.source, n.start, n.origin) for n in s.cards.notes_on(HOUSE)] == [
+        (BALLAST, "history", APR + timedelta(days=1), "H-2")]  # fmt: skip
+    assert [(n.text, n.source) for n in s.cards.notes_on("customer:anatolia steel")] == [
+        (AGE, "handbook"), (OLD_AGE, "history")]  # fmt: skip
+    assert [(n.text, n.source) for n in s.cards.notes_on("port:EGALY")] == [(CLOSED, "news"), (OLD_PORT, "history")]
+    assert s.cards.notes_on(PARANA) == []
+    texts = " ".join(n["text"] for n in s.cards.to_json()["notes"]).lower()
+    assert not any(word in texts for word in LABEL_WORDS)
+    # what the run starts with, not a correction of the run: no mark, no repeat, no week record, no filing line
+    assert s.cards.marks() == {} and s.repeat_cards == {} and s.week_records == []
+    assert lines(tmp_path, "filing.jsonl") == [] and lines(tmp_path, "repeats.jsonl") == []
+    week0 = json.loads((tmp_path / "cards/week00/cards.json").read_text())
+    assert sorted(n["card"] for n in week0["notes"] if n["source"] == "history") == [
+        "customer:anatolia steel", HOUSE, "port:EGALY"]  # fmt: skip
+    assert {"H-1", "H-2", "H-3", "H-5"} <= set(json.loads((tmp_path / "cards/week00/filed.json").read_text()))
+    assert json.loads((tmp_path / "fresh.json").read_text())["history_notes"] is True
+
+
+def test_without_the_key_the_old_notes_stay_off_the_cards(tmp_path):
+    s = make("F-R2", run_dir=tmp_path, history=old_emails())
+    assert s.cards.notes_on(HOUSE) == [] and [n.source for n in s.cards.notes_on("customer:anatolia steel")] == [
+        "handbook"]  # fmt: skip
+    assert [n.source for n in s.cards.notes_on("port:EGALY")] == ["news"]
+    assert json.loads((tmp_path / "fresh.json").read_text())["history_notes"] is False
+
+
+def test_a_mistake_on_an_old_rule_is_a_repeat_and_the_old_notes_are_no_change_of_the_week(tmp_path):
+    s = make("F-R3", FakeScoreModel(default=0.99), run_dir=tmp_path, history=old_emails(), cards=OLD_NOTES)
+    s.begin_day(Day(date=T0.date(), week=1, news=[], documents=[], requests=[], probes=[]))
+    far = two_ships("REQ-1", "Baltic Timber")
+    s.decide(far)
+    s.learn(far, feedback(f"{BALLAST} Take Silver Crest.", "REQ-1"))  # the old rule, said again
+    correct(s, "REQ-2")  # Parana's scrubber rule is new: not a repeat
+    assert s.repeat_cards == {HOUSE: 1}
+    assert lines(tmp_path, "repeats.jsonl") == [{"week": 1, "request_id": "REQ-1", "card": HOUSE, "sentence": BALLAST}]
+    book, end = s.week_book(), weekly.week_end_of(s)
+    assert book.changed_cards(s.week_start, end) == [PARANA]  # the old notes are dated in April
+    assert weekly.trained_cards(s, book, end) == [PARANA, HOUSE]  # the house card only for its repeat mistake
+    closed = weekly.closed_view(book.view(HOUSE, end))  # closed book: the old note stays, as it stays later
+    assert [(n.text, n.source) for n in closed.notes] == [(BALLAST, "history")] and closed.marked
+    assert weekly.closed_view(book.view(PARANA, end)).notes == ()  # the week's correction is taken away
+    assert s.cards.marks() == {}
+
+
+def test_from_json_keeps_the_old_notes_when_the_operator_notes_are_dropped(tmp_path):
+    first = make("F-R2", run_dir=tmp_path / "a", history=old_emails(), cards=OLD_NOTES)
+    correct(first)
+    first.end_week(1)
+    path = str(tmp_path / "a/cards/week01/cards.json")
+    out = make("F-R1", history=old_emails(), cards={**OLD_NOTES, "from_json": path, "drop_sources": ["operator"]})
+    assert [(n.text, n.source) for n in out.cards.notes_on(HOUSE)] == [(BALLAST, "history")]  # kept, not doubled
+    assert out.cards.notes_on(PARANA) == []  # the run's correction is gone
+    assert len(out.cards.to_json()["notes"]) == len(first.cards.to_json()["notes"]) - 1
+
+
+# ---------------------------------------------------------------- only the operator teaches (PLAN_CENTRAL.md change 3)
+
+
+def test_without_stream_docs_every_note_of_the_test_weeks_comes_from_the_operator(tmp_path):
+    """fresh.cards.stream_docs: false. The news and memos of a test week are not filed, the names of its emails
+    are still learned, and what came before the weeks stays on the cards. With the default (true) the same day
+    files its news and memo, as before."""
+    week1 = date(2026, 10, 9)
+    news = [NewsItem(news_id="NEWS-2", available_at=T0, text="Baltic Timber pays late.")]
+    memo = [Document(doc_id="DOC-2", available_at=T0, kind="memo", title="Memo", text="Parana Grains moved office.")]
+    only = make(run_dir=tmp_path, cards={"stream_docs": False})
+    every = make()
+    for s in (only, every):
+        s.begin_day(Day(date=week1, week=1, news=news, documents=memo, requests=[two_ships("REQ-0", "Baltic Timber")],
+                        probes=[]))  # fmt: skip
+        correct(s)  # the operator's scrubber rule for Parana Grains, on 9 Oct
+    assert "baltic timber" in only.index.customers  # the name is learned all the same
+    assert only.cards.notes_on("customer:baltic timber") == []
+    assert [(n.text, n.source) for n in only.cards.notes_on(PARANA)] == [(SCRUBBER_RULE, "operator")]
+    in_weeks = [n for c in only.cards.cards() for n in only.cards.notes_on(c) if n.start >= only.week_start]
+    assert [(n.card, n.source) for n in in_weeks] == [(PARANA, "operator")]
+    before = {
+        (n.card, n.source) for c in only.cards.cards() for n in only.cards.notes_on(c) if n.start < only.week_start
+    }
+    assert before == {("customer:anatolia steel", "handbook"), ("port:EGALY", "news")}  # from before the weeks
+    assert json.loads((tmp_path / "fresh.json").read_text())["stream_docs"] is False
+    # the default: the news and the memo of the day are filed, as before
+    assert [n.source for n in every.cards.notes_on("customer:baltic timber")] == ["news"]
+    assert [(n.text, n.source) for n in every.cards.notes_on(PARANA)] == [("Parana Grains moved office.", "memo"),
+                                                                        (SCRUBBER_RULE, "operator")]  # fmt: skip
+    # the old month of tier dev (week 0) is not a test week: its news is filed also with the switch off
+    dev = make(cards={"stream_docs": False})
+    sep1 = datetime(2026, 9, 1, 9, tzinfo=UTC)
+    old_news = [NewsItem(news_id="NEWS-0", available_at=sep1, text="Baltic Timber pays late.")]
+    dev.begin_day(Day(date=sep1.date(), week=0, news=old_news, documents=[],
+                      requests=[two_ships("D-1", "Baltic Timber", at=sep1)], probes=[]))  # fmt: skip
+    assert [n.source for n in dev.cards.notes_on("customer:baltic timber")] == ["news"]
+
+
 # ---------------------------------------------------------------- the dry-run switch
 
 
@@ -558,6 +685,10 @@ def test_two_week_run_of_r2_through_the_harness(tmp_path, kind):
 
     config = load_config(REPO / "configs/fresh_look.yaml")
     config["fresh"]["log_prompts"] = True
+    # This test of the filing machinery switches operator.rules_out off (PLAN_ABLATION.md change 8): then the
+    # named-ship rule of 8 Oct is corrected as before. The closed port of 2 Oct is a correction too, because only
+    # the operator teaches in the test weeks (fresh.cards.stream_docs: false; see the end of the test).
+    config["operator"]["rules_out"] = False
     course = Course.from_config(config)
     operator = OperatorDoor.for_course(course, explain=True)
     model = FakeScoreModel(default=0.9) if kind == "fake" else ReadingFake()
@@ -586,9 +717,21 @@ def test_two_week_run_of_r2_through_the_harness(tmp_path, kind):
     assert corrections and filed and all(f["way"] == "key" for f in filed)
     final = json.loads((run_dir / "cards/week02/cards.json").read_text())
     operator_notes = [n for n in final["notes"] if n["source"] == "operator"]
-    assert len(operator_notes) == len({(f["chosen"], f["sentence"]) for f in filed if f["chosen"]})
+    # the old notes (fresh.cards.history_notes): on their cards from the start. A correction that says the same
+    # rule is stored once, and it is a repeat mistake: the operator said that rule before, in an old email.
+    start = json.loads((run_dir / "cards/week00/cards.json").read_text())
+    old = {(n["card"], n["text"]) for n in start["notes"] if n["source"] == "history"}
+    assert {card for card, _ in old} == {HOUSE, "customer:anatolia steel", "port:TRISK"}
+    said = {(f["chosen"], f["sentence"]) for f in filed if f["chosen"]}
+    assert len(operator_notes) == len(said - old)
+    assert all(f["repeat"] for f in filed if (f["chosen"], f["sentence"]) in old)
     assert any(x["kind"] == "notebook" and x["entry"].get("source") == "operator" for x in log)
     assert final["marks"] == {}
+    # only the operator teaches in the test weeks (fresh.cards.stream_docs: false in fresh_look.yaml): every note
+    # dated in them is the operator's. The closure of Alexandria (2 Oct) is learned from a correction.
+    in_weeks = [n for n in final["notes"] if datetime.fromisoformat(n["start"]) >= course.stream_start]
+    assert in_weeks and {n["source"] for n in in_weeks} == {"operator"}
+    assert any(n["card"] == "port:EGALY" and "the port is closed" in n["text"] for n in in_weeks)
 
     # every prompt: no money, no row label, none of the hidden numbers of its own ship table
     requests = {r.request_id: r for split in ("stream", "weekly") for r in course.requests(split)}

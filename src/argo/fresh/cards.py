@@ -8,7 +8,12 @@ A card can also carry a mark. The mark says only THAT the card was trained into 
 It stores no note text. A marked card with no notes is still put on the table, with its title only, so the
 model is asked and can answer from its weights (decision D0).
 
-Behind the wall: this file sees only public types (Request, Feedback, ShipQuote) and plain text.
+Old notes (PLAN_ABLATION.md change 2): the operator's reasons in the old emails can be filed at the start, the
+same way as a correction of the test weeks, dated at the old email. They get the source "history", not
+"operator": they are on the cards from the first day in every run, so nothing that takes the operator's notes
+away (weekly training's closed book, drop_source("operator")) takes them away.
+
+Behind the wall: this file sees only public types (Request, Feedback, HistoryRecord, ShipQuote) and plain text.
 """
 
 from __future__ import annotations
@@ -23,7 +28,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from argo.schemas import Feedback, Request, ShipQuote
+from argo.schemas import Feedback, HistoryRecord, Request, ShipQuote
 
 if TYPE_CHECKING:
     from argo.models.system_hand import HandNote
@@ -31,6 +36,8 @@ if TYPE_CHECKING:
 CARD_KINDS = ("customer", "port", "ship", "house")
 HOUSE = "house"
 HOUSE_DISPLAY = "House rules"
+OPERATOR = "operator"  # the source of a correction of the test weeks
+HISTORY = "history"  # the source of an old note: the operator's reason in an old email, filed at the start
 TITLES = {"customer": "Customer card", "port": "Port card", "ship": "Ship card"}
 LONG_AGO = datetime.min.replace(tzinfo=UTC)  # start of a hand note that is shown at every date (gate B)
 
@@ -96,7 +103,8 @@ class Note:
     note_id: str  # "<card key>#<n>", n counts from 1 per card
     card: str
     text: str
-    source: str  # "handbook", a document kind ("memo", ...), "news", "operator" or "note" (a hand note)
+    source: str  # "handbook", a document kind ("memo", ...), "news", "operator", "history" (an old note) or
+    #              "note" (a hand note)
     start: datetime
     until: datetime | None
     origin: str  # doc id, news id, request id or hand note id
@@ -383,15 +391,35 @@ class CardBook:
             out.append(Filing(request.request_id, sentence, card, display, request.received_at, "key"))
         return out
 
-    def apply_filings(self, filings: Sequence[Filing]) -> list[Note]:
-        """Add every filing that has a card as an operator note. Returns the new notes."""
-        notes = [self.add(f.card, f.display, f.sentence, "operator", f.at, origin=f.request_id)
+    def apply_filings(self, filings: Sequence[Filing], source: str = OPERATOR) -> list[Note]:
+        """Add every filing that has a card as a note (an operator note, unless `source` says otherwise).
+        Returns the new notes."""
+        notes = [self.add(f.card, f.display, f.sentence, source, f.at, origin=f.request_id)
                  for f in filings if f.card]  # fmt: skip
         return [n for n in notes if n is not None]
 
+    def file_history(self, history: Sequence[HistoryRecord], index: NameIndex) -> list[Note]:
+        """The operator's notes of old emails, each on its card the KEY way, exactly as a correction of the test
+        weeks is filed (plan_correction), dated at the old email's time and with the source "history". A record
+        without a note is skipped, and a sentence without a key goes on no card. Returns the new notes. Changes
+        no mark.
+
+        The old emails are filed in time order, whatever order they come in. So a rule that many old emails say
+        is stored once, dated at the first email that said it. (A note is only "already there" when it can be
+        read at the time of the email: filed late first, the rule would be stored twice.)"""
+        out: list[Note] = []
+        for record in sorted(history, key=lambda r: r.request.received_at):
+            if record.operator_note:
+                said = Feedback(request_id=record.request.request_id, accepted=False, correct=record.chosen,
+                                message=record.operator_note)  # fmt: skip
+                out += self.apply_filings(self.plan_correction(record.request, said, index), source=HISTORY)
+        return out
+
     def is_repeat(self, filing: Filing) -> bool:
         """A repeat mistake: the rule was already on the card (a visible note with the same sentence), or the
-        card was already trained (a mark) when this correction came."""
+        card was already trained (a mark) when this correction came. An old note counts too: the operator said
+        that rule before, in an old email (PLAN_CENTRAL.md: "although the operator has already explained that
+        rule once")."""
         if not filing.card:
             return False
         mark = self._marks.get(filing.card)

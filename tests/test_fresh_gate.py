@@ -148,7 +148,8 @@ def test_gate_a_reports_filing_but_filing_never_fails_the_gate(tmp_path, monkeyp
     """A model that answers every made-up case right and files nothing: gate A passes, the filing bar is missed."""
     cfg = load_config(REPO / "configs" / "fresh_look.yaml")
     seed = cfg["seeds"]["global"] + cfg["fresh"]["gates"]["a"]["seed_offset"] + 1
-    truth = {c.prompt: c.answer for c in practice.make_cases(cfg["fresh"]["gates"]["a"]["cases"], seed)}
+    out = cfg["fresh"]["practice"]["shapes_out"]  # gate A makes no case of these shapes, as practice
+    truth = {c.prompt: c.answer for c in practice.make_cases(cfg["fresh"]["gates"]["a"]["cases"], seed, shapes_out=out)}
 
     def fn(prompt: str, cont: str) -> float:
         if prompt.startswith(FILE_INTRO):
@@ -177,8 +178,12 @@ def test_gate_a_writes_weak_shapes_when_it_fails(tmp_path, monkeypatch):
     assert fg.main(["--gate", "A", "--round", "2", "--run-id", "ga-2"]) == 0  # exit 0 also when the gate fails
     r = result_of(tmp_path, "ga-2")
     assert r["passed"] is False and r["numbers"]["catch"] == 0.0 and r["adapter"] is None
-    # every rule shape was missed ("port_reopened" is the "yes" twin of a closed port, so it is not one of them)
-    assert set(r["weak_shapes"]) == set(practice.SHAPES) - {"port_reopened"}
+    # every rule shape was missed ("port_reopened" is the "yes" twin of a closed port, so it is not one of them).
+    # The named-ship shape is out in the fresh configs (fresh.practice.shapes_out): gate A has no case of it
+    assert set(r["weak_shapes"]) == set(practice.SHAPES) - {"port_reopened", "named_ship"}
+    shapes = {json.loads(line)["shape"] for line in (tmp_path / "results/gates/ga-2/cases.jsonl").read_text().splitlines()}
+    assert not shapes & {"named_ship", "other_ship"} and "scrubber" in shapes
+    assert not any("do not take" in t["feedback"].message for t in fg.filing_trials(200, 7, ["named_ship"]))
     assert json.loads((tmp_path / "results" / "gates" / "ga-2" / "done.json").read_text())["passed"] is False
 
 
@@ -337,7 +342,7 @@ def test_read_questions_keeps_the_last_call_of_an_email(tmp_path):
 
 def counted(delta_right: int, safe_broken: int, by_kind: dict | None = None) -> dict:
     return {"n": 329, "delta_n": 98, "delta_right": delta_right, "safe_n": 231, "safe_broken": safe_broken,
-            "automatic": 54, "carbon_left_out": 2, "by_kind": by_kind or {}}  # fmt: skip
+            "automatic": 54, "carbon_left_out": 2, "named_ship_left_out": 7, "by_kind": by_kind or {}}  # fmt: skip
 
 
 def test_gate_c_passes_and_fails_by_the_bar():
@@ -348,6 +353,7 @@ def test_gate_c_passes_and_fails_by_the_bar():
     assert broken["passed"] is False and set(broken["weak_shapes"]) == set(practice.YES_SHAPES)
     n = fg.gate_c(counted(59, 6), bars)["numbers"]
     assert (n["delta_right"], n["delta_n"], n["safe_broken"], n["safe_n"]) == (59, 98, 6, 231)
+    assert (n["carbon_left_out"], n["named_ship_left_out"]) == (2, 7)  # both rules that are out are said
 
 
 def test_gate_c_weak_shapes_come_from_the_kinds_that_missed():
@@ -483,7 +489,7 @@ def test_gate_b_and_c_on_the_look_world_with_the_reading_fake(tmp_path):
     c = result_of(tmp_path, "gc-0")
     assert c["thresholds_used"] == b["thresholds"] and "thresholds" not in c
     n = c["numbers"]
-    assert (n["delta_n"], n["safe_n"], n["n"]) == (98, 231, 329)  # the counted stream of the look world
+    assert (n["delta_n"], n["safe_n"], n["n"]) == (91, 231, 322)  # the counted stream (EU carbon, named ship out)
     assert c["passed"] is (n["delta_right"] >= 59 and n["safe_broken"] <= 6) and c["forced"] is None
     config = json.loads((tmp_path / "runs" / "gc-0" / "config.json").read_text())
     assert config["tier"] == "gate" and "change" not in config["splits"]
@@ -512,7 +518,7 @@ def test_the_untrained_switch_forces_round_0(tmp_path, monkeypatch):
     monkeypatch.setenv("FRESH_FAKE_GATES", "c,c,c")  # not read in round 0
     assert fg.main([*args, "--run-id", "un-pass"]) == 0
     r = result_of(tmp_path, "un-pass")
-    assert r["forced"] == "pass" and r["passed"] is True and r["numbers"]["delta_n"] == 98
+    assert r["forced"] == "pass" and r["passed"] is True and r["numbers"]["delta_n"] == 91
     assert fg.main(["--fake", "--gate", "C", "--round", "2", "--run-id", "un-r2"]) == 0
     assert result_of(tmp_path, "un-r2")["forced"] == "fail"  # round 2 of "c,c,c": gate C fails
 
@@ -523,7 +529,7 @@ def test_gate_c_with_solution_2(tmp_path):
                     "--run-id", "s2-gc"])  # fmt: skip
     assert code == 0
     r = result_of(tmp_path, "s2-gc")
-    assert r["system"] == "F-S2" and r["adapter"] == "/s2/adapter" and r["numbers"]["delta_n"] == 98
+    assert r["system"] == "F-S2" and r["adapter"] == "/s2/adapter" and r["numbers"]["delta_n"] == 91
     assert json.loads((tmp_path / "runs" / "s2-gc" / "config.json").read_text())["system"] == "F-S2"
 
 

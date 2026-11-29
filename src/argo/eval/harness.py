@@ -34,11 +34,23 @@ Fresh start (docs/plans/fresh-build-design.md 1.8):
     grid round   full tier, world with change exams, system with grid_after_week = True: after every week the
                  same small set of exam emails (argo.eval.fresh_eval.grid_set) is asked again, split "grid", round
                  "after<week>", never with feedback. The log clock is put back after the round.
+    rules out    a course made with the config key operator.rules_out (PLAN_ABLATION.md change 8, decision of
+                 28 Nov): EU carbon and the named-ship rule are out. An email that one of them decides
+                 (fresh_eval.rule_is_out) is asked and logged as always, but gets no feedback, like an exam email:
+                 no feedback row and no learn(). The same for a reply that would state such a rule
+                 (fresh_eval.says_out_rule: a system offers Elbe Trader to Maghreb Milling on another email). So
+                 no note about them reaches a card. config.json gets "rules_out": true and, at the end,
+                 "no_feedback": the ids of these emails. The course also hands over no EU ETS memo
+                 (argo.sim.course.Course.is_out_memo). Without the key nothing changes.
 
 Optional system hooks, read with getattr so that simple systems need nothing:
     set_run_dir(run_dir)                 called once, right after the run folder is made, before start()
     grid_after_week: bool                ask the grid after every week (full tier)
     grid_per_kind: int                   emails per kind of rule in the grid (default 15)
+    grid_reopened: bool                  the grid also has the column "Alexandria after it reopens"
+                                         (fresh_eval.REOPENED, config key fresh.grid.reopened; default False).
+                                         config.json then gets "grid": {"per_kind", "reopened"}, so the scores
+                                         know the column's emails
     brain_changes: bool                  retention after weeks 4 and 8 too
     last_notebook_ids: list[str]         notebook entries the last decide used
     notebook_events() -> list[dict]      {"op": "add"|"retire", "entry": {...}} since the last call
@@ -55,6 +67,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from argo.config import DEFAULT_CONFIG, REPO, config_hash, merged_hash
+from argo.eval import fresh_eval
 from argo.schemas import NO_SHIP, Day, Decision, Document, NewsItem, Request
 from argo.sim.course import ts
 
@@ -111,6 +124,8 @@ class Harness:
         self.feedback_splits: tuple[str, ...] = ("stream",)  # the splits whose emails get operator feedback
         self.max_asked: int | None = None  # tier "tiny": stop after this many emails that were really asked
         self.asked = 0  # feedback-split emails the system was asked so far (automatic ones do not count)
+        self.rules_out = bool(getattr(course, "rules_out", False))  # operator.rules_out: see the module text
+        self.no_feedback: list[str] = []  # with rules_out: the emails that got no feedback (stream_email)
 
     def full(self) -> bool:
         return self.max_asked is not None and self.asked >= self.max_asked
@@ -155,12 +170,20 @@ class Harness:
         return decision
 
     def stream_email(self, request: Request, split: str = "stream", week: int | None = None) -> None:
-        """Ask, save the answer, and only then let the operator reply (score before feedback)."""
+        """Ask, save the answer, and only then let the operator reply (score before feedback). With `rules_out`
+        an email of a rule that is out, or a reply about such a rule, gives no feedback (see the module text)."""
         decision = self.ask(request, split, request.week if split == "stream" else week)
         if request.automatic:
             return
         self.asked += 1
-        fb = self.operator.feedback(decision).feedback  # the reason code stays in the FeedbackRecord, here
+        if self.rules_out and fresh_eval.rule_is_out(self.course, request.request_id):
+            self.no_feedback.append(request.request_id)
+            return
+        record = self.operator.feedback(decision)  # the reason code stays in the FeedbackRecord, here
+        if self.rules_out and fresh_eval.says_out_rule(record.feedback.message, record.reason_code):
+            self.no_feedback.append(request.request_id)
+            return
+        fb = record.feedback
         self.log.write({"kind": "feedback", "request_id": fb.request_id, "accepted": fb.accepted,
                         "final": fb.correct, "message": fb.message})  # fmt: skip
         self.system.learn(request, fb)
@@ -284,6 +307,14 @@ def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model:
         config["config_merged_hash"] = merged_hash({k: v for k, v in cfg.items() if not k.startswith("_")})
         config["sets"] = list(cfg.get("_sets") or [])
         config["sets_new_keys"] = list(cfg.get("_new_keys") or [])  # keys a --set had to make: maybe a typo
+    if getattr(course, "rules_out", False):  # operator.rules_out: EU carbon and the named-ship rule are out
+        config["rules_out"] = True
+    has_changes = "change" in getattr(course, "splits", [])
+    want_grid = has_changes and bool(getattr(system, "grid_after_week", False))
+    grid_per_kind = getattr(system, "grid_per_kind", 15)
+    grid_reopened = bool(getattr(system, "grid_reopened", False))
+    if tier in CHANGE_TIERS and want_grid and grid_reopened:  # the scores rebuild the column from these two
+        config["grid"] = {"per_kind": grid_per_kind, "reopened": True}
     describe = getattr(course, "describe", None)
     if callable(describe):  # which world: argo.eval.metrics scores the run against this same world
         d = describe()
@@ -292,8 +323,6 @@ def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model:
     log = RunLog(run_dir / "log.jsonl")
     h = Harness(system, course, operator, log)
 
-    has_changes = "change" in getattr(course, "splits", [])
-    want_grid = has_changes and bool(getattr(system, "grid_after_week", False))
     if tier in ("dev", "tiny"):
         first = ts(course.manifest["periods"]["history_dev"][0])
         docs = [d for d in course.documents_at(first) if d.available_at < first]
@@ -308,9 +337,7 @@ def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model:
                 break
             h.play_day(day, stream_split="dev", probe_split=None)
         if tier == "tiny" and want_grid:
-            from argo.eval.fresh_eval import grid_set
-
-            grid_round(h, grid_set(course, 1)[: spec["grid_max"]], 0, "smoke")
+            grid_round(h, fresh_eval.grid_set(course, 1)[: spec["grid_max"]], 0, "smoke")
     else:
         docs, news = course.before_stream()
         system.start(course.handbook, course.history("train"), docs, news)
@@ -322,9 +349,7 @@ def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model:
         changes, change_end = change_exam_plan(course, days) if "change" in splits else ({}, [])
         grid: list[Request] = []
         if tier in CHANGE_TIERS and want_grid:  # built once; the same emails after every week
-            from argo.eval.fresh_eval import grid_set
-
-            grid = grid_set(course, getattr(system, "grid_per_kind", 15))
+            grid = fresh_eval.grid_set(course, grid_per_kind, reopened=grid_reopened)
         for i, day in enumerate(days):
             h.play_day(day, stream_split="stream", probe_split="weekly", changes=changes.get(day.date, []))
             last_of_week = i + 1 == len(days) or days[i + 1].week != day.week
@@ -339,6 +364,8 @@ def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model:
         if change_end:
             h.exam(change_end, "change", days[-1].week, "end")
 
+    if h.rules_out:
+        config["no_feedback"] = list(h.no_feedback)
     config["finished"] = now_iso()
     (run_dir / "config.json").write_text(json.dumps(config, indent=1))
     return config

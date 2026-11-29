@@ -12,17 +12,27 @@ This script is on the eval side: it reads the hidden labels through argo.eval.fr
 
 Per run, all from the run's own files (log.jsonl, questions.jsonl, filing.jsonl, repeats.jsonl, fresh.json):
 
-    stream          the counted test emails: delta right, safe broken, n (EU carbon emails left out)
+    stream          the counted test emails: delta right, safe broken, n (the emails of the two rules that are
+                    out, EU carbon and the named-ship rule, are left out everywhere: fresh_eval.rule_is_out)
     weeks           the same per test week
     by kind         delta right per kind of rule, and what the system did on the wrong ones
-    before / after  per kind: right before the first correction of that kind, and right after it
-    operator_only   the delta emails that only the operator can teach (44 in the look world)
+    before / after  per kind: right before the first correction of that kind, and right after it; also for
+                    the reopening ("reopened": Alexandria after it reopens, fresh_eval.is_reopened)
+    let go          right on the emails to Alexandria after it reopens: stream (9), change exams own and end (67)
+    operator_only   the delta emails that only the operator can teach (37 in the look world: Parana 28, ballast 9)
     exams           weekly exam emails, change exams at their own date ("own") and after the last week ("end")
     questions       how often each question was asked or skipped, questions with a title-only card, tokens
-    grid            the forgetting grid (fresh_eval.grid_table)
+    grid            the forgetting grid (fresh_eval.grid_table), with the column "reopened" when the run's
+                    config.json has "grid": {"reopened": true} (config key fresh.grid.reopened)
     filing          did each operator sentence go on the right card (fresh_eval.filing_scores)
-    repeats         repeat mistakes per week and per kind ("the loop that practices the hard cases")
+    repeats         repeat mistakes per week and per kind, every kind of rule and the reopening listed ("the
+                    loop that practices the hard cases"; PLAN_CENTRAL.md: "does it learn?")
     works           "it works" by the bar of plan 5 (config key fresh.gates.works)
+
+The three rules that the operator teaches in the 8 weeks (PLAN_CENTRAL.md section 4: closed_port, parana_scrubber,
+blocked_customer) and the reopening are in before / after, in repeats and in the grid under these names. The
+operator's sentence of the reopening is "reopened_port" in filing (fresh_eval.sentence_kind); repeats count it
+under "reopened", the same name as in before / after and the grid.
 
 Rules of this script:
     - A missing run is written as "did not run", never as 0 and never as an error.
@@ -61,7 +71,9 @@ from argo.schemas import NO_SHIP  # noqa: E402
 TOO_FEW = metrics.TOO_FEW  # below this n a number is "too few to trust"
 CALCULATOR_RUN = REPO / "runs" / "ext1-b3-full"
 DEFAULT_CONFIG = REPO / "configs" / "fresh_look.yaml"
-WORKS_BAR = {"delta_min": 49, "safe_broken_max": 6, "operator_min": 22}  # plan 5; the config wins when it loads
+# "It works" (plan 5): half of the delta emails, at most 6 safe emails broken, half of the operator-only emails.
+# Since 28 Nov (the named-ship rule is out) that is 46 of 91 and 19 of 37 in the look world. The config wins.
+WORKS_BAR = {"delta_min": 46, "safe_broken_max": 6, "operator_min": 19}
 GATE_C_BAR = {"delta_min": 59, "safe_broken_max": 6}  # gate C; the config wins when it loads
 REAL_PREFIX, DRY_PREFIX = "fresh-", "dry-fresh-"  # a dry run puts "dry-" in front of every run id
 COULD_NOT = "could not be scored"
@@ -186,8 +198,8 @@ def correct_of(course, request_id: str) -> str:
 
 
 def counted_delta(course, request_id: str) -> bool:
-    """A delta email that is counted (the EU carbon emails are left out everywhere)."""
-    return not fe.carbon_decides(course, request_id) and fe.is_delta(course, request_id)
+    """A delta email that is counted (the emails of EU carbon and the named-ship rule are left out everywhere)."""
+    return not fe.rule_is_out(course, request_id) and fe.is_delta(course, request_id)
 
 
 def per_week(stream: list[dict], course) -> dict[str, dict]:
@@ -203,15 +215,23 @@ def before_after(rows: list[dict], course) -> dict[str, dict]:
 
     The first correction of a kind is the first stream feedback with accepted = false on a delta email of that
     kind. The corrected email itself counts as "before" (it was answered before the operator spoke). A kind
-    that was never corrected has all its emails under "before"."""
-    out = {k: {"first_correction": None, "week": None, "before": [0, 0], "after": [0, 0]} for k in fe.RULE_KINDS}
+    that was never corrected has all its emails under "before".
+
+    The reopening (fe.REOPENED, "does it let go?") is one more entry, counted the same way on its own emails: the
+    safe stream emails to Alexandria after it reopens (fe.is_reopened, 9 in the look world). A system that still
+    holds the port closed says "no ship" there, and the operator answers "the port has reopened"."""
+    kinds = (*fe.RULE_KINDS, fe.REOPENED)
+    out = {k: {"first_correction": None, "week": None, "before": [0, 0], "after": [0, 0]} for k in kinds}
     kind_of_email: dict[str, str] = {}
     for r in rows:
         if r.get("kind") == "decision" and r.get("split") == "stream":
             rid = r["request_id"]
-            if not counted_delta(course, rid):
+            if counted_delta(course, rid):
+                kind = fe.rule_kind(course, rid)
+            elif fe.is_reopened(course, rid):
+                kind = fe.REOPENED
+            else:
                 continue
-            kind = fe.rule_kind(course, rid)
             if kind not in out:
                 continue
             kind_of_email[rid] = kind
@@ -230,6 +250,21 @@ def before_after(rows: list[dict], course) -> dict[str, dict]:
     return out
 
 
+LET_GO_SPLITS = ("stream", "change@own", "change@end")
+
+
+def let_go(decisions: list[dict], course) -> dict[str, dict]:
+    """Does it let go? (PLAN_CENTRAL.md section 4): right answers on the emails to Alexandria after it reopens
+    (fe.is_reopened), per split: the stream (9 in the look world, too few to trust), and the change exams at their
+    own date and once more after the last week (67 each). A system that still holds the port closed says "no ship"
+    there. The grid column "reopened" asks 15 of the 67 after every week; this is all 67, once."""
+    out = {}
+    for key in LET_GO_SPLITS:
+        mine = [r for r in metrics.rows_of(decisions, key) if fe.is_reopened(course, r["request_id"])]
+        out[key] = cell(sum(r["choice"] == correct_of(course, r["request_id"]) for r in mine), len(mine))
+    return out
+
+
 def what_went_wrong(stream: list[dict], course) -> dict:
     """What the system did on the wrong answers. Delta emails, per kind: it took the calculator's ship, it said
     "no ship", or it took another ship. Safe emails that it broke: "no ship" or another ship."""
@@ -237,7 +272,7 @@ def what_went_wrong(stream: list[dict], course) -> dict:
     safe = {"no_ship": 0, "other_ship": 0}
     for r in stream:
         rid = r["request_id"]
-        if fe.carbon_decides(course, rid) or r["choice"] == correct_of(course, rid):
+        if fe.rule_is_out(course, rid) or r["choice"] == correct_of(course, rid):
             continue
         if fe.is_delta(course, rid):
             kind = fe.rule_kind(course, rid)
@@ -288,16 +323,50 @@ def question_counts(questions: list[dict], rows: list[dict]) -> dict:
     return {"all": count(questions), "stream": count(stream)}
 
 
-def repeat_counts(repeats: list[dict]) -> dict:
-    """Repeat mistakes (the operator had to say a rule again) per week and per kind of rule."""
+REOPENED_SENTENCE = "reopened_port"  # fe.sentence_kind of "Port rule for Alexandria: the port has reopened."
+
+
+def first_reopenings(filings: list[dict]) -> set[tuple[str, str]]:
+    """(request id, card) of the first sentence per card that says a port has reopened, from the lines of
+    filing.jsonl in run order. Such a sentence is never a repeat mistake: nobody had said it before (the old
+    emails never say it either: the operator says it only to a wrong "no ship")."""
+    first: dict[str, str] = {}
+    for f in filings:
+        if fe.sentence_kind(f.get("sentence") or "") == REOPENED_SENTENCE:
+            first.setdefault(f.get("chosen") or "", f.get("request_id") or "")
+    return {(rid, card) for card, rid in first.items()}
+
+
+def repeat_counts(repeats: list[dict], filings: list[dict] | None = None) -> dict:
+    """Repeat mistakes (the operator had to say a rule again) per week and per kind of rule. `by_kind` lists every
+    kind of rule and the reopening (fe.REOPENED; the sentence kind "reopened_port"), 0 when there is none, so a
+    rule without a repeat is a 0 and not a gap. A repeat of the named-ship rule (fresh_eval.OUT_KINDS) is left
+    out, as everywhere, and only counted in `left_out`: a run with the config key operator.rules_out never hears
+    that rule, an older run may.
+
+    The reopening shares the port card with the closure. A run with weekly training (R3, R4, R5) marks that card
+    when it trains the closure, and the system counts a correction on a marked card as a repeat (D31). So it logs
+    even the first "the port has reopened" as a repeat. With `filings` (the lines of filing.jsonl) that first
+    sentence of each card is left out and counted in `first_reopening` instead."""
+    first = first_reopenings(filings or [])
     by_week: dict[str, int] = {}
-    by_kind: dict[str, int] = {}
+    by_kind: dict[str, int] = dict.fromkeys((*fe.RULE_KINDS, fe.REOPENED), 0)
+    left_out = first_reopening = 0
     for r in repeats:
+        kind = fe.sentence_kind(r.get("sentence") or "") or "other"
+        if kind in fe.OUT_KINDS:
+            left_out += 1
+            continue
+        if kind == REOPENED_SENTENCE:
+            if (r.get("request_id") or "", r.get("card") or "") in first:
+                first_reopening += 1
+                continue
+            kind = fe.REOPENED
         week = str(r.get("week"))
         by_week[week] = by_week.get(week, 0) + 1
-        kind = fe.sentence_kind(r.get("sentence") or "") or "other"
         by_kind[kind] = by_kind.get(kind, 0) + 1
-    return {"n": len(repeats), "by_week": dict(sorted(by_week.items())), "by_kind": by_kind}
+    return {"n": len(repeats) - left_out - first_reopening, "by_week": dict(sorted(by_week.items())),
+            "by_kind": by_kind, "left_out": left_out, "first_reopening": first_reopening}  # fmt: skip
 
 
 def works(stream: dict, bar: dict, finished: bool) -> dict:
@@ -310,12 +379,14 @@ def works(stream: dict, bar: dict, finished: bool) -> dict:
     return {**checks, "bar": dict(bar), "works": all(checks.values()) if finished else None}
 
 
-def grid_of(rows: list[dict], course) -> dict | None:
-    """The forgetting grid of a run, or None when the run asked no grid round."""
+def grid_of(rows: list[dict], course, settings: dict | None = None) -> dict | None:
+    """The forgetting grid of a run, or None when the run asked no grid round. `settings`: the "grid" of the
+    run's config.json; with "reopened": true the grid has the column "reopened" (fresh_eval.grid_table)."""
     if not any(r.get("split") == "grid" for r in decision_rows(rows)):
         return None
-    table = fe.grid_table(rows, course)
-    table["columns"] = {k: list(v) for k, v in fe.grid_columns(course).items()}
+    table = fe.grid_table(rows, course, settings)
+    reopened = bool((settings or {}).get("reopened"))
+    table["columns"] = {k: list(v) for k, v in fe.grid_columns(course, reopened).items()}
     return table
 
 
@@ -419,6 +490,8 @@ def score_run(run_dir: Path, bar: dict | None = None, course=None) -> dict:
         "filing_label": FILING_LABELS.get(info.get("filing"), ""),
         "adapter": info.get("adapter"),
         "thresholds": info.get("thresholds"),
+        "stream_docs": info.get("stream_docs", True),  # False: only the operator teaches in the 8 weeks
+        "history_notes": bool(info.get("history_notes")),  # the old emails' notes were on the cards from the start
         "emails_answered": len(decisions),
         "weeks_played": sum(1 for r in rows if r.get("kind") == "end_week"),
         "stream": counted,
@@ -426,12 +499,14 @@ def score_run(run_dir: Path, bar: dict | None = None, course=None) -> dict:
         "by_kind": {k: cell(v["right"], v["n"]) for k, v in counted["by_kind"].items()},
         "wrong": part("wrong", lambda: what_went_wrong(stream, course)),
         "before_after": part("before_after", lambda: before_after(rows, course)),
+        "let_go": part("let_go", lambda: let_go(decisions, course)),
         "operator_only": cell(sum(c["right"] for c in operator), sum(c["n"] for c in operator)),
         "exams": part("exams", exams),
         "questions": part("questions", lambda: question_counts(read_jsonl(run_dir / "questions.jsonl"), rows)),
-        "grid": part("grid", lambda: grid_of(rows, course)),
+        "grid": part("grid", lambda: grid_of(rows, course, cfg.get("grid"))),
         "filing_scores": part("filing_scores", lambda: filing_scores(run_dir, course)),
-        "repeats": part("repeats", lambda: repeat_counts(read_jsonl(run_dir / "repeats.jsonl"))),
+        "repeats": part("repeats", lambda: repeat_counts(read_jsonl(run_dir / "repeats.jsonl"),
+                                                         read_jsonl(run_dir / "filing.jsonl"))),  # fmt: skip
         "training": [{k: r.get(k) for k in ("week", "examples", "seconds", "new", "replay", "error") if k in r}
                      for r in rows if r.get("kind") == "train"],  # fmt: skip
         "works": works(counted, bar or works_bar(), finished),
@@ -482,14 +557,16 @@ def calculator_row(b3_dir: Path = CALCULATOR_RUN, per_kind: int = 15, config: Pa
                    "exams": {key: fe.counted(metrics.rows_of(decisions, key), course)
                              for key in metrics.split_keys(decisions) if key.split("@")[0] in ("weekly", "change")}}  # fmt: skip
             row["by_kind"] = {k: cell(v["right"], v["n"]) for k, v in row["stream"]["by_kind"].items()}
+            row["let_go"] = let_go(decisions, course)  # the calculator never holds a port closed
         except Exception as e:  # noqa: BLE001
             row = did_not_run(f"the calculator run {b3_dir} could not be read: {type(e).__name__}: {e}")
     course = course or look_course(config)
     row["grid"], row["grid_file"] = None, "not computed: the look world is not on this machine"
     if course is not None and "change" in getattr(course, "splits", []):
         try:
-            row["grid"] = fe.calculator_grid(course, per_kind)
-            row["grid_columns"] = {k: list(v) for k, v in fe.grid_columns(course).items()}
+            reopened = reopened_of(config)  # the column "reopened" as the config's runs have it
+            row["grid"] = fe.calculator_grid(course, per_kind, reopened)
+            row["grid_columns"] = {k: list(v) for k, v in fe.grid_columns(course, reopened).items()}
             row["grid_file"] = "computed from the ship tables (fresh_eval.calculator_grid), no run needed"
         except Exception as e:  # noqa: BLE001
             row["grid_file"] = f"not computed: {type(e).__name__}: {e}"
@@ -518,6 +595,14 @@ def per_kind_of(config: Path | None) -> int:
         return 15
 
 
+def reopened_of(config: Path | None) -> bool:
+    """The config key fresh.grid.reopened (False when the config cannot be read)."""
+    try:
+        return bool(((load_config(config).get("fresh") or {}).get("grid") or {}).get("reopened", False))
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def build(runs: Path, ids: list[str] | None = None, b3_dir: Path = CALCULATOR_RUN,
           config: Path | None = DEFAULT_CONFIG, write_run_files: bool = True, dry: bool | None = None) -> dict:  # fmt: skip
     """Every score of the night as one dict (the content of scores.json). `dry`: None reads FRESH_FAKE."""
@@ -543,7 +628,7 @@ def build(runs: Path, ids: list[str] | None = None, b3_dir: Path = CALCULATOR_RU
 
 
 def status_note(run_dir: Path, bar: dict | None = None) -> str:
-    """The main number of one learning run for NIGHT/STATUS.md: "delta 61/98, safe broken 4/231" (the night
+    """The main number of one learning run for NIGHT/STATUS.md: "delta 61/91, safe broken 4/231" (the night
     script can pass it to `fresh_nightlib.py status ... --note`). An empty line when the run has no numbers."""
     s = safe_score(run_dir, bar)
     if "stream" not in s:

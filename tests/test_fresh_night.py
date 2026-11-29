@@ -185,8 +185,9 @@ def run_redo_gates(base: Path, name: str) -> Night:
 
 def run_limited_restart(base: Path, name: str) -> Night:
     """Three practice rounds miss gate C (a gate loop that got through, mode limited). Then a new start: the
-    loop is over and must not run again. The deadline switch stops both starts after the loop."""
-    switches = {"FRESH_FAKE_GATES": "c,c,c", "FRESH_FAKE_DEADLINE": "fresh-r4-ext1-1"}
+    loop is over and must not run again. The deadline switch stops both starts after the loop (R1 is the first
+    learning run since 29 Nov)."""
+    switches = {"FRESH_FAKE_GATES": "c,c,c", "FRESH_FAKE_DEADLINE": "fresh-r1-ext1-1"}
     first = start(base, **switches)
     extra = {"first_code": first.returncode, "tsv": (base / "night" / "state.tsv").read_text(),
              "first_rows": nl.read_status(base / "night" / "STATUS.md")}  # fmt: skip
@@ -413,24 +414,22 @@ def test_1_plain_night_walks_every_step(nights):
     assert n.ran("fresh-practice-ext1-1") and n.state("fresh-practice-ext1-2").startswith("skipped (round 1 passed")
     c = n.chosen()
     assert (c["mode"], c["round"]) == ("full", 1) and c["adapter"].endswith("dry-fresh-practice-ext1-1/work/adapter")
-    for step in ("r4-ext1", "r1-ext1", "r4file-ext1", "r3-ext1", "r5-ext1", "r2-ext1", "s2practice-ext1",
-                 "s2gatec-ext1", "noteout-ext1", "wrongnote-ext1", "r4-seed2"):  # fmt: skip
+    # the learning runs of PLAN_CENTRAL.md section 6, change 6, in this order: R1, R2, R3, R5, then R4
+    learning = ["r1-ext1", "r2-ext1", "r3-ext1", "r5-ext1", "r4-ext1"]
+    for step in learning:
         assert n.state(f"fresh-{step}-1") == "done", step
         assert f"dry-fresh-{step}-1" in n.report()
+    assert [r["step"] for r in n.rows() if r["step"].startswith("dry-fresh-r")] == [f"dry-fresh-{s}-1" for s in learning]
+    for system, step in zip(("F-R1", "F-R2", "F-R3", "F-R5", "F-R4"), learning, strict=True):
+        cmd = n.command(f"fresh-{step}-1")
+        assert f"--system {system} " in cmd and "--config configs/fresh_look.yaml" in cmd, step
+    # R4file, solution 2, the bonus runs and the check-world run are not part of the night (PLAN_CENTRAL.md 9)
+    for step in ("r4file-ext1", "s2practice-ext1", "s2gatec-ext1", "noteout-ext1", "wrongnote-ext1", "r4-seed2"):
+        assert n.state(f"fresh-{step}-1") == "" and not (n.runs / f"dry-fresh-{step}-1").exists(), step
+    assert not (n.results / "gates" / "dry-fresh-s2gatec-ext1-1").exists()
     # the main number of a learning run in STATUS.md is delta right and safe broken
     r4 = [r for r in n.rows() if r["step"] == "dry-fresh-r4-ext1-1"][-1]
     assert r4["number"].startswith("delta ") and "safe broken" in r4["number"]
-    # the bonus runs use R4's last adapter and R4's last cards (the short tier has 2 weeks)
-    cmd = n.command("fresh-noteout-ext1-1")
-    assert "--system F-R1" in cmd and "configs/fresh_noteout.yaml" in cmd
-    assert f"fresh.adapter_override={n.runs}/dry-fresh-r4-ext1-1/weekly/week02/adapter" in cmd
-    assert f"fresh.cards.from_json={n.runs}/dry-fresh-r4-ext1-1/cards/week02/cards.json" in cmd
-    # solution 2: the frozen lines of gate B and the question-1 answers of the solution-1 gate C
-    cmd = n.command("fresh-s2gatec-ext1-1")
-    assert "--system F-S2" in cmd and "--thresholds-from dry-fresh-gateb-ext1-1" in cmd
-    assert f"fresh.solution2.q1_from={n.runs}/dry-fresh-gatec-ext1-1" in cmd
-    assert "configs/fresh_filing.yaml" in n.command("fresh-r4file-ext1-1")
-    assert "configs/fresh_check.yaml" in n.command("fresh-r4-seed2-1")
 
 
 def test_a_dry_night_cannot_load_a_model(nights):
@@ -455,7 +454,7 @@ def test_2_untrained_passes_no_practice(nights):
     assert list(n.runs.glob("dry-fresh-practice-*")) == []
     c = n.chosen()
     assert (c["adapter"], c["round"], c["mode"]) == (None, 0, "full")
-    assert n.ran("fresh-r3-ext1-1") and n.ran("fresh-s2gatec-ext1-1")
+    assert n.ran("fresh-r3-ext1-1") and n.ran("fresh-r4-ext1-1")
 
 
 def test_3_second_round_resumes_with_weak_shapes(nights):
@@ -476,11 +475,9 @@ def test_4_three_failed_rounds_give_limited_mode(nights):
     check(n)
     assert all(n.ran(f"fresh-practice-ext1-{r}") and n.ran(f"fresh-gatec-ext1-{r}") for r in (1, 2, 3))
     assert n.chosen()["mode"] == "limited"
-    assert n.ran("fresh-r4-ext1-1") and n.ran("fresh-r1-ext1-1")
-    for step in ("r4file-ext1", "r3-ext1", "r5-ext1", "r2-ext1", "s2practice-ext1", "s2gatec-ext1", "noteout-ext1",
-                 "wrongnote-ext1", "r4-seed2"):  # fmt: skip
-        assert n.state(f"fresh-{step}-1").startswith("skipped (limited mode"), step
-        assert not (n.runs / f"dry-fresh-{step}-1").exists()
+    # the bar was missed, and the five learning runs happen anyway (decision 14 of 28 Nov, PLAN_ABLATION.md 10)
+    for step in ("r1-ext1", "r2-ext1", "r3-ext1", "r5-ext1", "r4-ext1"):
+        assert n.state(f"fresh-{step}-1") == "done", step
     assert "bar missed" in n.report() and "limited" in n.report()
 
 
@@ -500,7 +497,7 @@ def test_6_a_step_over_its_time_limit_is_stopped(nights):
     check(n)
     assert (n.night / "dry-fresh-r3-ext1-1.timeout").exists()
     assert n.state("fresh-r3-ext1-1") == "timeout" and n.tries("fresh-r3-ext1-1") == ["exit 124"]  # no second try
-    assert n.ran("fresh-r5-ext1-1") and n.ran("fresh-r2-ext1-1") and n.ran("fresh-r4-seed2-1")
+    assert n.ran("fresh-r2-ext1-1") and n.ran("fresh-r5-ext1-1") and n.ran("fresh-r4-ext1-1")  # before and after it
     assert "`dry-fresh-r3-ext1-1`: timeout" in n.report()
 
 
@@ -528,7 +525,7 @@ def test_7b_guard_kill_of_a_learning_run(nights):
     assert n.state("fresh-r4-ext1-1b").startswith("done (changed second try")
     cmd = n.command("fresh-r4-ext1-1b")
     assert "--set fresh.weekly.max_cases=300 --set fresh.grid.per_kind=8" in cmd
-    assert "dry-fresh-r4-ext1-1b/weekly/week02/adapter" in n.command("fresh-noteout-ext1-1")  # the bonus uses the b run
+    assert all(n.ran(f"fresh-{s}-ext1-1") for s in ("r1", "r2", "r3", "r5"))  # R4 runs last: the others are done
 
 
 def test_7c_guard_kill_of_gate_b(nights):
@@ -553,15 +550,15 @@ def test_8_two_crashes_skip_the_step_and_the_night_goes_on(nights):
     check(n)
     assert n.tries("fresh-r5-ext1-1") == ["exit 1", "exit 1"]
     assert n.state("fresh-r5-ext1-1") == "failed" and (n.night / "dry-fresh-r5-ext1-1.failed").exists()
-    assert n.ran("fresh-r2-ext1-1") and n.ran("fresh-s2gatec-ext1-1") and n.ran("fresh-r4-seed2-1")
+    assert n.ran("fresh-r2-ext1-1") and n.ran("fresh-r4-ext1-1")  # R4 comes after R5: the night went on
     assert "`dry-fresh-r5-ext1-1`: failed" in n.report()
 
 
 def test_9_past_the_deadline_only_the_report_runs(nights):
     n = nights["deadline"]
     check(n)
-    assert n.ran("fresh-r4-ext1-1") and n.ran("fresh-r3-ext1-1")
-    for step in ("r5-ext1", "r2-ext1", "s2practice-ext1", "s2gatec-ext1", "noteout-ext1", "wrongnote-ext1", "r4-seed2"):
+    assert n.ran("fresh-r1-ext1-1") and n.ran("fresh-r2-ext1-1") and n.ran("fresh-r3-ext1-1")  # before R5
+    for step in ("r5-ext1", "r4-ext1"):
         assert n.state(f"fresh-{step}-1") == "skipped (time limit of the night)", step
         assert not (n.runs / f"dry-fresh-{step}-1").exists()
     assert n.state("report") == "done" and "skipped (time limit of the night)" in n.report()
@@ -575,7 +572,7 @@ def test_10_gate_budget_used_up_takes_the_best_round(nights):
     assert list(n.runs.glob("dry-fresh-practice-ext1-2*")) == []
     c = n.chosen()
     assert (c["mode"], c["round"]) == ("limited", 1)  # rounds 0 and 1 are equal at gate C: the later one
-    assert n.ran("fresh-r4-ext1-1") and n.state("fresh-r3-ext1-1").startswith("skipped (limited mode")
+    assert n.ran("fresh-r3-ext1-1") and n.ran("fresh-r4-ext1-1")  # limited mode: the runs happen anyway
 
 
 def test_11_a_stop_signal_still_gives_a_report(nights):
@@ -589,10 +586,11 @@ def test_11_a_stop_signal_still_gives_a_report(nights):
     assert len(stopped) == 1 and stopped[0]["state"].startswith("failed (the night got a stop signal")
     assert [r for r in x["rows"] if r["step"] == "report"][-1]["state"] == "done"
     assert not any(r["step"] == "dry-fresh-r3-ext1-1" for r in x["rows"])  # the night did not go on
-    # the new start: what was done is skipped, the stopped step runs from zero (its half folder is moved away)
+    # the new start: what was done is skipped, the stopped step runs from zero (its half folder is moved away).
+    # R1 is the first learning run, so no learning run was done before it: the four after it run in the new start
     check(n)
-    assert n.state("fresh-r4-ext1-1") == "skipped (done)" and n.state("fresh-r1-ext1-1") == "done"
-    assert n.state("fresh-r3-ext1-1") == "done" and n.state("choose") == "skipped (done)"
+    assert n.state("fresh-r1-ext1-1") == "done" and n.state("choose") == "skipped (done)"
+    assert n.state("fresh-r3-ext1-1") == "done" and n.state("fresh-r4-ext1-1") == "done"
 
 
 def test_11b_a_hard_kill_leaves_a_step_behind_and_the_new_start_stops_it(nights):
@@ -606,7 +604,7 @@ def test_11b_a_hard_kill_leaves_a_step_behind_and_the_new_start_stops_it(nights)
     states = [r["state"] for r in n.rows() if r["step"] == "dry-fresh-r1-ext1-1"]
     assert states == ["failed (the night was killed while this step ran)", "done"]
     assert n.tries("fresh-r1-ext1-1") == ["exit 0"]  # it ran once, from zero, in the new start
-    assert n.state("fresh-r4-ext1-1") == "skipped (done)" and n.state("fresh-r3-ext1-1") == "done"
+    assert n.state("fresh-r3-ext1-1") == "done" and n.state("fresh-r4-ext1-1") == "done"  # R1 is the first run
     assert not (n.night / "step.pid").exists()
     assert "was still running" in (n.night / "night.log").read_text()
 
@@ -670,7 +668,7 @@ def test_a_new_start_runs_a_gate_loop_again_that_was_cut_short(nights):
     assert x["open"]  # the first start wrote down that its loop was cut short
     first = {r["step"]: r["state"] for r in x["first_rows"]}
     assert first["dry-fresh-practice-ext1-1"] == "failed" and first["dry-fresh-r4-ext1-1"] == "done"
-    assert first["dry-fresh-r3-ext1-1"].startswith("skipped (limited mode")
+    assert first["dry-fresh-r3-ext1-1"] == "done"  # limited mode: the five runs happen anyway
     check(n)
     again = n.rows()[len(x["first_rows"]) :]
     states = {r["step"]: r["state"] for r in again}
@@ -681,11 +679,10 @@ def test_a_new_start_runs_a_gate_loop_again_that_was_cut_short(nights):
     c = n.chosen()
     assert (c["mode"], c["round"]) == ("full", 1) and c["adapter"].endswith("dry-fresh-practice-ext1-1/work/adapter")
     assert not (n.night / "gateloop.open").exists()
-    # R4 and R1 of the first start used the untrained model: they are in old/ and ran again with the new choice
-    for step in ("r4-ext1", "r1-ext1"):
+    # the five runs of the first start used the untrained model: they are in old/ and ran again with the new choice
+    for step in ("r1-ext1", "r2-ext1", "r3-ext1", "r5-ext1", "r4-ext1"):
         assert list((n.night / "old").glob(f"dry-fresh-{step}-1-*")), step
         assert states[f"dry-fresh-{step}-1"] == "done", step
-    assert states["dry-fresh-r3-ext1-1"] == "done" and states["dry-fresh-s2gatec-ext1-1"] == "done"
     assert "the choice changed since the earlier start" in (n.night / "night.log").read_text()
 
 
@@ -742,23 +739,24 @@ def test_a_macos_memory_kill_counts_like_a_guard_kill(nights):
 
 def test_the_plan_cuts_steps_when_the_night_is_too_short(nights):
     """Design 5.5: with measured speeds (a smoke.json) the steps that do not fit are cut, in the fixed order.
-    R4, R1 and the gate loop are never cut."""
+    Since 29 Nov (PLAN_CENTRAL.md section 6, change 6) only R4 may be cut: R1, R2, R3, R5 and the gate loop
+    never, so none of them is cut before R4."""
     n = nights["cut"]
     check(n)
     assert n.extra["first_code"] == 0
     plan = n.extra["first_plan"]
-    assert plan["measured"] is True and "dry-fresh-r3-ext1-1" in plan["cut"]
+    assert plan["measured"] is True and plan["cut"] == ["dry-fresh-r4-ext1-1"] and not plan["fits"]
     assert n.state("project") == "done"
-    assert n.ran("fresh-r4-ext1-1") and n.ran("fresh-r1-ext1-1") and n.ran("fresh-gatec-ext1-1")
+    assert all(n.ran(f"fresh-{s}-ext1-1") for s in ("r1", "r2", "r3", "r5")) and n.ran("fresh-gatec-ext1-1")
     for step in plan["cut"]:
         assert n.state(step).startswith("cut ("), step
         assert not (n.runs / step).exists()
     assert "cut (" in n.report()
-    # the second start: the gate loop, R4 and R1 are done, their minutes are taken off the plan
+    # the second start: the gate loop, R1, R2, R3 and R5 are done, their minutes are taken off the plan
     again = json.loads((n.night / "plan.json").read_text())
     assert again["used_min"] < 0 and again["available_min"] > plan["available_min"]
-    assert again["cut"] == plan["cut"]  # the rest is still too slow for 2 hours
-    assert n.state("fresh-r4-ext1-1") == "skipped (done)"
+    assert again["cut"] == plan["cut"]  # R4 alone is still too slow for 2 hours
+    assert n.state("fresh-r1-ext1-1") == "skipped (done)" and n.state("fresh-r4-ext1-1").startswith("cut (")
 
 
 def test_the_fallback_report_when_the_report_script_fails(nights):

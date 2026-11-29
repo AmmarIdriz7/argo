@@ -22,6 +22,17 @@ Rules kept here (docs/NIGHT_RUN.md B4.1, P1, version-1 fallback):
 The B4.1 column "EU carbon cost" is left out in version 1: its only source is `ets_cost_usd`, which is 0 before
 the ETS memo and so gives the change date away (B4.1, last check). The money columns do not depend on ETS
 (Paul's generate_course.py adds ETS only to the hidden `score`).
+
+The note of an old email (`history`, PLAN_ABLATION.md change 1): by default the label's own `operator_note` (the
+generator wrote one for some old emails only). With the config key `operator.history_reasons: true` (fresh
+configs only) every old email where the operator did not take the calculator's first ship gets the operator's
+reply to that ship instead: the world's own operator (operator_sim.py of its code folder), in the mode of
+`operator.explain`, so in the same words as in the test weeks (`calculator_reason`). An old email that a rule
+which is out decides (EU carbon, the named-ship rule: decision of 28 Nov) gets no note (`rule_is_out`).
+
+The two rules that are out (PLAN_ABLATION.md change 8): with the config key `operator.rules_out: true` (fresh
+configs only) the EU ETS memo of week 5 is in no public view (`is_out_memo`), and the harness gives no feedback on
+an email that EU carbon or the named-ship rule decides. Without the key every document is handed over, as before.
 """
 
 from __future__ import annotations
@@ -39,6 +50,7 @@ from argo.schemas import (
     NO_SHIP,
     Cargo,
     Day,
+    Decision,
     Document,
     Email,
     HistoryRecord,
@@ -99,6 +111,7 @@ QUOTE_FIELDS = (
 )  # fmt: skip
 """The only ship_evals fields that may leave this module. Never hidden_exclusion, score, econ_score, ets_cost_usd."""
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVW"  # 'X' is the no-ship line
+ETS_MEMO_KEY = "eua_usd"  # only the EU ETS memo has this in its hidden part: the price of one EU allowance
 CHANGE_ID_PREFIX = "CHG-"
 PUBLIC_CHANGE_PREFIX = "REQ-9"
 
@@ -141,11 +154,41 @@ def find_world(version: str) -> Path | None:
     return None
 
 
+def calculator_reason(operator, request: Request, chosen: str) -> str | None:
+    """What the operator says to an old email when the calculator's first ship is proposed: the message of
+    `operator` (an argo.sim.operator.OperatorDoor) for that ship. `chosen` is the operator's own choice.
+
+    None when the table is empty (no ship can do the job, so nothing is proposed) or when the operator took the
+    first ship (nothing to correct). So a note comes for every old email where the operator took another ship,
+    or no ship while the table had one. The reason code stays inside the operator's reply, here."""
+    if not request.table or chosen == request.table[0].vessel_id:
+        return None
+    first = Decision(request_id=request.request_id, system="calculator", ranking=[request.table[0].vessel_id])
+    reply = operator.feedback(first).feedback
+    if reply.accepted or reply.correct != chosen:
+        raise ValueError(f"{request.request_id}: the operator's reply does not fit the label ({reply.correct} "
+                         f"against {chosen})")  # fmt: skip
+    return reply.message
+
+
 class Course:
     def __init__(self, sim_dir: Path | str | None = None, max_rows: int = 8, verify: bool = True,
-                 handbook_at: str = "2026-03-31T00:00:00Z", data_dir: Path | str | None = None):  # fmt: skip
+                 handbook_at: str = "2026-03-31T00:00:00Z", data_dir: Path | str | None = None,
+                 history_reasons: bool | str | None = None, rules_out: bool = False):  # fmt: skip
         """`data_dir` is the world (default: `sim_dir`/data). `sim_dir` is its code folder (default: argo-sim/, or
-        sim-ext/ when only `data_dir` is given and its manifest says it is an extended world)."""
+        sim-ext/ when only `data_dir` is given and its manifest says it is an extended world).
+
+        `history_reasons` says where the note of an old email comes from (see `history`). None, the default: the
+        label's own operator note, as before. An operator mode (False, True or "plain", the values of the config
+        key operator.explain): the reply of this world's operator in that mode to the calculator's first ship.
+
+        `rules_out` (config key operator.rules_out, fresh configs only; default False, as before): the decision
+        of 28 Nov, EU carbon and the named-ship rule are out. Then the EU ETS memo is in no public view
+        (`is_out_memo`), and the harness gives no feedback on an email that one of the two rules decides
+        (argo.eval.harness, `rule_is_out`)."""
+        self.history_reasons = history_reasons
+        self.rules_out = bool(rules_out)
+        self._history_operator = None  # made on first use (`history_operator`)
         if data_dir is None:
             self.sim_dir = Path(sim_dir) if sim_dir is not None else SIM_DIR
             self.data = self.sim_dir / "data"
@@ -194,11 +237,17 @@ class Course:
     def from_config(cls, cfg: dict) -> Course:
         """data.sim_dir is the code folder (argo-sim or sim-ext); data.dir, if set, the world folder (default
         <sim_dir>/data). Both relative to the repo root. The world's version must equal data.version, and the code
-        folder must be the one that made the world (Paul's argo-sim/ or our sim-ext/)."""
+        folder must be the one that made the world (Paul's argo-sim/ or our sim-ext/).
+
+        operator.history_reasons: true (fresh configs only) gives the old emails the operator's reasons, in the
+        mode of operator.explain: the same kind of operator that scripts/run.py makes for the test weeks.
+        operator.rules_out: true (fresh configs only) takes EU carbon and the named-ship rule out (`rules_out`)."""
         d = cfg["data"]
         data_dir = REPO / d["dir"] if d.get("dir") else None
+        op = cfg.get("operator") or {}
+        reasons = op.get("explain", False) if op.get("history_reasons") else None
         course = cls(REPO / d["sim_dir"], cfg["table"]["max_rows"], d["verify_hashes"], cfg["table"]["handbook_at"],
-                     data_dir=data_dir)  # fmt: skip
+                     data_dir=data_dir, history_reasons=reasons, rules_out=bool(op.get("rules_out")))  # fmt: skip
         if d["version"] != course.manifest["version"]:
             raise ValueError(f"config data.version {d['version']!r} but manifest has "
                              f"{course.manifest['version']!r}")  # fmt: skip
@@ -322,18 +371,56 @@ class Course:
         return [self.request(rid) for rid in self._split_ids[split]]  # request() puts the public id
 
     def history(self, split: str = "train") -> list[HistoryRecord]:
-        """Training view: public view, the operator's final choice, and the operator note (history only)."""
+        """Training view: public view, the operator's final choice, and the operator note (history only).
+
+        The note is the label's own operator note, unless the course has `history_reasons`: then it is the
+        operator's reply to the calculator's first ship (`calculator_reason`), and None where there is nothing
+        to correct or where a rule that is out decides (`rule_is_out`)."""
         if split not in ("train", "dev"):
             raise ValueError("history is train or dev only")
         out = []
         for rid in self._split_ids[split]:
-            out.append(HistoryRecord(request=self.request(rid), chosen=self.truth(rid).correct,
-                                     operator_note=self._lab[rid].get("operator_note")))  # fmt: skip
+            request, chosen = self.request(rid), self.truth(rid).correct
+            if self.history_reasons is None:
+                note = self._lab[rid].get("operator_note")
+            elif self.rule_is_out(rid):
+                note = None
+            else:
+                note = calculator_reason(self.history_operator(), request, chosen)
+            out.append(HistoryRecord(request=request, chosen=chosen, operator_note=note))
         return out
 
+    def rule_is_out(self, rid: str) -> bool:
+        """Eval side. The decision of 28 Nov (PLAN_ABLATION.md, top box and change 8): the EU carbon cost and the
+        named-ship rule (Maghreb Milling and Elbe Trader) are out, so no note about them may reach a card. True
+        when one of them decides this email; `history` then gives the old email no note. (For the test weeks, the
+        harness gives such an email no feedback when the course has `rules_out`.) The answer comes from
+        argo.eval.fresh_eval.rule_is_out, the one place that knows the rule kinds."""
+        from argo.eval import fresh_eval  # here, not at the top: the data door does not need it otherwise
+
+        return fresh_eval.rule_is_out(self, rid)
+
+    def history_operator(self):
+        """The operator that gives the reasons of the old emails: this world's own (argo.sim.operator.OperatorDoor)
+        in the mode `history_reasons`, the same kind as the one the harness asks in the test weeks. Made once."""
+        if self._history_operator is None:
+            from argo.sim.operator import OperatorDoor  # here, not at the top: that module imports this one
+
+            self._history_operator = OperatorDoor.for_course(self, explain=self.history_reasons)
+        return self._history_operator
+
     def documents_at(self, at: datetime) -> list[Document]:
+        """The documents available at `at`. With `rules_out` the EU ETS memo is never among them, so it reaches no
+        system: not in `days`, `before_stream`, the handbook or the old month of the harness."""
         return [Document(doc_id=d["doc_id"], available_at=ts(d["available_at"]), kind=d["kind"], title=d["title"],
-                         text=d["text"]) for d in self._docs if ts(d["available_at"]) <= at]  # fmt: skip
+                         text=d["text"]) for d in self._docs
+                if ts(d["available_at"]) <= at and not self.is_out_memo(d)]  # fmt: skip
+
+    def is_out_memo(self, doc: dict) -> bool:
+        """Eval side. True for the EU ETS memo (week 5) when the course has `rules_out`: the EU carbon rule is out
+        (decision of 28 Nov), so the memo is handed to no system. Found by its hidden part, which gives the price
+        of one EU allowance (ETS_MEMO_KEY); its title and text are never read for this."""
+        return self.rules_out and ETS_MEMO_KEY in (doc.get("structured") or {})
 
     def news_at(self, at: datetime) -> list[NewsItem]:
         return [NewsItem(news_id=n["news_id"], available_at=ts(n["available_at"]), text=n["text"])

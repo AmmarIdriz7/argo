@@ -26,13 +26,14 @@ FRESH_KEYS = {"model", "adapter", "adapter_override", "chosen_file", "thresholds
               "practice", "gates"}  # fmt: skip
 SUB_KEYS = {
     "thresholds": {"q1", "q2"},
-    "cards": {"hand_notes", "hand_notes_drop", "hand_notes_always", "extra_notes", "from_json", "drop_sources"},
+    "cards": {"hand_notes", "hand_notes_drop", "hand_notes_always", "extra_notes", "from_json", "drop_sources",
+              "history_notes", "stream_docs"},
     "weekly": {"sure", "other_customers", "frames_per_card", "max_cases", "replay_per_new", "practice_per_new",
-               "epochs", "learning_rate", "weak_boost"},
-    "grid": {"per_kind"},
+               "epochs", "learning_rate", "weak_boost", "train_ended"},
+    "grid": {"per_kind", "reopened"},
     "solution2": {"adapter", "q1_from"},
     "practice": {"cases", "extra_cases", "replay_cases", "history_share", "filing_share", "s2_cases", "epochs",
-                 "paul_pairs"},
+                 "paul_pairs", "shapes_out"},
     "gates": {"a", "b", "c", "works"},
 }  # fmt: skip
 R4 = "runs/fresh-r4-ext1-1"
@@ -73,21 +74,25 @@ def test_the_look_config_has_the_numbers_of_the_design():
     assert f["thresholds"] == {"q1": 0.5, "q2": 0.5} and f["thresholds_override"] is None
     assert f["adapter"] is None and f["adapter_override"] is None and f["chosen_file"] == "chosen.json"
     assert (f["ask_all_ships"], f["log_prompts"], f["filing"], f["filing_min"]) == (False, False, "key", 0.5)
-    assert f["cards"] == {"hand_notes": "configs/notes/look_claude_a.yaml", "hand_notes_drop": ["eu-carbon-cost"],
+    assert f["cards"] == {"hand_notes": "configs/notes/look_claude_a.yaml",
+                          "hand_notes_drop": ["eu-carbon-cost", "maghreb-elbe-trader"],
                           "hand_notes_always": [], "extra_notes": None, "from_json": None,
-                          "drop_sources": []}  # fmt: skip
+                          "drop_sources": [], "history_notes": True, "stream_docs": False}  # fmt: skip
+    assert cfg("fresh_look")["operator"]["history_reasons"] is True
+    assert cfg("fresh_look")["operator"]["rules_out"] is True
     assert f["weekly"] == {"sure": 0.9, "other_customers": 2, "frames_per_card": 20, "max_cases": 600,
                            "replay_per_new": 1.0, "practice_per_new": 0.5, "epochs": 1, "learning_rate": 2.0e-5,
-                           "weak_boost": 2.0}  # fmt: skip
-    assert f["grid"] == {"per_kind": 15} and f["solution2"] == {"adapter": None, "q1_from": None}
+                           "weak_boost": 2.0, "train_ended": True}  # fmt: skip
+    assert f["grid"] == {"per_kind": 15, "reopened": True} and f["solution2"] == {"adapter": None, "q1_from": None}
     assert f["practice"] == {"cases": 6000, "extra_cases": 2000, "replay_cases": 1000, "history_share": 0.15,
-                             "filing_share": 0.2, "s2_cases": 3000, "epochs": 1, "paul_pairs": None}  # fmt: skip
+                             "filing_share": 0.2, "s2_cases": 3000, "epochs": 1, "paul_pairs": None,
+                             "shapes_out": ["named_ship"]}  # fmt: skip
     g = f["gates"]
     assert g["a"] == {"cases": 600, "catch": 0.9, "false_no": 0.03, "shape_min": 0.8, "seed_offset": 1000,
                       "filing_cases": 200, "filing_min": 0.9}  # fmt: skip
     assert g["b"] == {"safe_min": 0.97, "delta_min": 0.5, "grid": [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98]}
     assert g["c"] == {"delta_min": 59, "safe_broken_max": 6}
-    assert g["works"] == {"delta_min": 49, "safe_broken_max": 6, "operator_min": 22}
+    assert g["works"] == {"delta_min": 46, "safe_broken_max": 6, "operator_min": 19}  # half of 91, half of 37
 
 
 def test_the_hand_notes_named_in_the_configs_exist():
@@ -103,7 +108,85 @@ def test_the_check_config_points_at_ext_seed2_and_has_no_hand_notes():
     assert c["data"]["version"] == "argo-ext-1.0-seed20261202"
     assert c["data"] == load_config(CONFIGS / "ext_seed2.yaml")["data"]
     assert c["fresh"]["cards"]["hand_notes"] is None
-    assert c["fresh"]["cards"]["hand_notes_drop"] == ["eu-carbon-cost"]  # the rest is the look config
+    assert c["fresh"]["cards"]["hand_notes_drop"] == ["eu-carbon-cost", "maghreb-elbe-trader"]  # the look config's
+    assert c["operator"] == {"explain": True, "history_reasons": True, "rules_out": True}
+    assert c["fresh"]["cards"]["history_notes"] is True and c["fresh"]["practice"]["shapes_out"] == ["named_ship"]
+    assert own("fresh_check")["operator"]["rules_out"] is True  # said in the file itself too
+    assert own("fresh_check")["fresh"]["practice"] == {"shapes_out": ["named_ship"]}
+    assert own("fresh_check")["fresh"]["cards"]["stream_docs"] is False  # only the operator teaches, here too
+    assert own("fresh_check")["fresh"]["weekly"] == {"train_ended": True}
+    assert own("fresh_check")["fresh"]["grid"] == {"reopened": True}  # the column "Alexandria after it reopens"
+    assert c["fresh"]["grid"] == {"per_kind": 15, "reopened": True}
+
+
+@pytest.mark.parametrize("name", FRESH)
+def test_the_reopened_column_is_on_in_every_fresh_config(name, tmp_path, monkeypatch):
+    """PLAN_CENTRAL.md section 6, change 6: the grid has the column "Alexandria after it reopens". The system only
+    hands the switch to the harness (grid_reopened, like grid_per_kind)."""
+    from argo.fresh.system import fresh_config
+
+    monkeypatch.setenv("FRESH_RESULTS", str(tmp_path))  # never read the real chosen.json
+    c = cfg(name)
+    assert c["fresh"]["grid"]["reopened"] is True and fresh_config(c).grid_reopened is True
+
+
+@pytest.mark.parametrize("name", ["ext", "night", "ext_seed2", "exam", "ext_r", "seed2_r"])
+def test_the_reopened_column_is_off_in_the_old_configs(name, tmp_path, monkeypatch):
+    """Without the key the grid is as before: no column, and the harness writes no "grid" into config.json."""
+    from argo.fresh.system import fresh_config
+
+    monkeypatch.setenv("FRESH_RESULTS", str(tmp_path))  # never read the real chosen.json
+    c = cfg(name)
+    assert "reopened" not in ((c.get("fresh") or {}).get("grid") or {})
+    assert fresh_config(c).grid_reopened is False
+
+
+@pytest.mark.parametrize("name", FRESH)
+def test_the_two_rules_are_out_in_every_fresh_config(name):
+    """PLAN_ABLATION.md change 8 (decision of 28 Nov): no feedback and no memo of EU carbon and the named-ship
+    rule, no made-up named-ship case, no hand note of either rule."""
+    c = cfg(name)
+    assert c["operator"]["rules_out"] is True and c["fresh"]["practice"]["shapes_out"] == ["named_ship"]
+    assert {"eu-carbon-cost", "maghreb-elbe-trader"} <= set(c["fresh"]["cards"]["hand_notes_drop"])
+
+
+@pytest.mark.parametrize("name", FRESH)
+def test_only_the_operator_teaches_in_every_fresh_config(name, tmp_path, monkeypatch):
+    """PLAN_CENTRAL.md section 6, changes 3 and 5 (default 1 of section 8): the news and memos of the 8 weeks are
+    not filed, and weekly training also trains port cards and cards with a known end."""
+    from argo.fresh.system import fresh_config
+
+    monkeypatch.setenv("FRESH_RESULTS", str(tmp_path))  # never read the real chosen.json
+    c = cfg(name)
+    assert c["fresh"]["cards"]["stream_docs"] is False and c["fresh"]["weekly"]["train_ended"] is True
+    fc = fresh_config(c)
+    assert fc.stream_docs is False and fc.weekly.train_ended is True
+
+
+@pytest.mark.parametrize("name", ["ext", "night", "ext_seed2", "exam", "ext_r", "seed2_r"])
+def test_only_the_operator_teaches_is_off_in_the_old_configs(name, tmp_path, monkeypatch):
+    """Without the two keys the system files every day's news and memos and leaves out the cards with a known
+    end, as before."""
+    from argo.fresh.system import fresh_config
+
+    monkeypatch.setenv("FRESH_RESULTS", str(tmp_path))  # never read the real chosen.json
+    c = cfg(name)
+    assert "stream_docs" not in ((c.get("fresh") or {}).get("cards") or {})
+    assert "train_ended" not in ((c.get("fresh") or {}).get("weekly") or {})
+    fc = fresh_config(c)
+    assert fc.stream_docs is True and fc.weekly.train_ended is False
+
+
+@pytest.mark.parametrize("name", ["ext", "night", "ext_seed2", "exam", "ext_r", "seed2_r"])
+def test_the_old_notes_are_off_in_the_old_configs(name):
+    """PLAN_ABLATION.md changes 1, 2 and 8 are switched on only in the fresh configs: an old config gives the old
+    emails the label's own notes, no system files them at the start, every email gets feedback, every document is
+    handed over and practice makes every shape."""
+    c = cfg(name)
+    assert not (c.get("operator") or {}).get("history_reasons")
+    assert not ((c.get("fresh") or {}).get("cards") or {}).get("history_notes")
+    assert not (c.get("operator") or {}).get("rules_out")
+    assert not ((c.get("fresh") or {}).get("practice") or {}).get("shapes_out")
 
 
 def test_no_fresh_config_points_at_the_exam_world():

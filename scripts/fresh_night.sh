@@ -10,7 +10,8 @@
 #   tail -f runs/fresh-night/night.log     watch it       cat runs/fresh-night/STATUS.md     one line per step
 #
 # What the night does, in order (design 5.3): pre-flight, smoke step, the gate loop (untrained test, up to three
-# practice rounds with gates A, B, C), choose, the learning runs, solution 2, the bonus runs, the report.
+# practice rounds with gates A, B, C), choose, the learning runs R1, R2, R3, R5 and last R4 (PLAN_CENTRAL.md
+# section 6, change 6), the report.
 #
 # The night must give results when nobody is awake. So:
 #   - Only a failed pre-flight and a failed smoke step stop it (a person is still there then).
@@ -134,17 +135,6 @@ status() {
   log "status: $1: $2"
 }
 skip() { status "$1" "skipped ($2)"; }
-# skip_dep NAME WHY: a step that cannot run because an earlier step did not finish. When the step itself is cut
-# or the time of the night is over, that is the reason that is written.
-skip_dep() {
-  if [ "$(lib is-cut "$1" 2> /dev/null)" = "yes" ]; then
-    status "$1" "cut (the night is too short for it, see plan.json)"
-  elif past_deadline; then
-    skip "$1" "time limit of the night"
-  else
-    skip "$1" "$2"
-  fi
-}
 # cfg_get CONFIG KEY DEFAULT: one number of a config file, e.g. cfg_get configs/fresh_look.yaml fresh.practice.cases 6000
 cfg_get() {
   "$PY" -c '
@@ -229,7 +219,7 @@ report_step() {
   # An old report is put aside first, so a report that is there afterwards is from this start.
   [ -e "$R/REPORT.md" ] && mv -f "$R/REPORT.md" "$R/REPORT.prev.md"
   rpart scores "$PY" scripts/fresh_scores.py
-  for id in r4-ext1 r1-ext1 r4file-ext1 r3-ext1 r5-ext1 r2-ext1 noteout-ext1 wrongnote-ext1 r4-seed2; do
+  for id in r1-ext1 r2-ext1 r3-ext1 r5-ext1 r4-ext1; do # the learning runs of step 7
     run=$(finished_run "${PRE}fresh-$id-1")
     [ -n "$run" ] && rpart "funnel-$run" "$PY" scripts/fresh_funnel.py --run "$run"
   done
@@ -763,62 +753,17 @@ MODE=$(chosen mode)
 log "mode: $MODE ($(chosen why))"
 
 # ================================================================================== step 7: the learning runs
+# PLAN_CENTRAL.md section 6, change 6 (29 Nov): R1, R2, R3, R5, then R4. R4 runs last because it is "only if there
+# is time" (section 8); it is the only run the plan of the night may cut (fresh_nightlib.py CUT_ORDER). The five
+# run in both modes: when the gate C bar was missed (mode limited) they run anyway and the report says so
+# (decision 14 of 28 Nov, PLAN_ABLATION.md section 10). R4file, solution 2, the bonus runs (noteout, wrongnote)
+# and the run on the check world are not part of this night (PLAN_CENTRAL.md section 9); their code stays.
 ID="${PRE}fresh"
-run_one "$ID-r4-ext1-1" F-R4 "$CFG" 150
 run_one "$ID-r1-ext1-1" F-R1 "$CFG" 90
-if [ "$MODE" = "full" ]; then
-  run_one "$ID-r4file-ext1-1" F-R4 configs/fresh_filing.yaml 150
-  run_one "$ID-r3-ext1-1" F-R3 "$CFG" 150
-  run_one "$ID-r5-ext1-1" F-R5 "$CFG" 150
-  run_one "$ID-r2-ext1-1" F-R2 "$CFG" 90
-
-  # ================================================================================ step 8: solution 2
-  practice "$ID-s2practice-ext1-1" 90 "$PN" --solution 2 --round 1
-  if [ -n "$PRACTICE_ID" ]; then
-    ARGS=(--gate C --round 1 --system F-S2 --adapter "$RUNS/$PRACTICE_ID/work/adapter")
-    GB=$(chosen gate_b_run)
-    GC=$(chosen gate_c_run)
-    [ -n "$GB" ] && ARGS+=(--thresholds-from "$GB")
-    [ -n "$GC" ] && ARGS+=(--set "fresh.solution2.q1_from=$RUNS/$GC")
-    gate "$ID-s2gatec-ext1-1" 90 "${ARGS[@]}"
-  else
-    skip_dep "$ID-s2gatec-ext1-1" "the practice of solution 2 did not finish"
-  fi
-
-  # ================================================================================ step 9: the bonus runs
-  # Take the note away, and a wrong note in: R4's last adapter and R4's last cards (operator notes are taken out
-  # by the config, the trained-card marks stay). "Last" is read from R4's own run folder, so it also fits a
-  # short tier and a last week without training.
-  R4=$(finished_run "$ID-r4-ext1-1")
-  if [ -n "$R4" ]; then
-    CARDS=$(ls -d "$RUNS/$R4"/cards/week*/cards.json 2> /dev/null | sort | tail -1)
-    LAST=$("$PY" -c '
-import json, sys
-adapter = ""
-for line in open(sys.argv[1]):
-    if "\"kind\": \"train\"" in line:
-        adapter = json.loads(line).get("adapter") or adapter
-print(adapter)' "$RUNS/$R4/log.jsonl" 2> /dev/null)
-    [ -n "$LAST" ] && [ -d "$LAST" ] || LAST=$(chosen adapter) # R4 never trained: it ended with the chosen adapter
-    [ -n "$LAST" ] || LAST=none
-    if [ -n "$CARDS" ]; then
-      run_one "$ID-noteout-ext1-1" F-R1 configs/fresh_noteout.yaml 120 --set "fresh.adapter_override=$LAST" --set "fresh.cards.from_json=$CARDS"
-      run_one "$ID-wrongnote-ext1-1" F-R1 configs/fresh_wrongnote.yaml 120 --set "fresh.adapter_override=$LAST" --set "fresh.cards.from_json=$CARDS"
-    else
-      skip_dep "$ID-noteout-ext1-1" "R4 left no cards.json"
-      skip_dep "$ID-wrongnote-ext1-1" "R4 left no cards.json"
-    fi
-  else
-    skip_dep "$ID-noteout-ext1-1" "R4 did not finish"
-    skip_dep "$ID-wrongnote-ext1-1" "R4 did not finish"
-  fi
-  run_one "$ID-r4-seed2-1" F-R4 configs/fresh_check.yaml 120
-else
-  WHY="limited mode: the gate C bar was missed, so only R4 and R1 run"
-  for s in r4file-ext1 r3-ext1 r5-ext1 r2-ext1 s2practice-ext1 s2gatec-ext1 noteout-ext1 wrongnote-ext1 r4-seed2; do
-    skip "$ID-$s-1" "$WHY"
-  done
-fi
+run_one "$ID-r2-ext1-1" F-R2 "$CFG" 90
+run_one "$ID-r3-ext1-1" F-R3 "$CFG" 150
+run_one "$ID-r5-ext1-1" F-R5 "$CFG" 150
+run_one "$ID-r4-ext1-1" F-R4 "$CFG" 150
 
 # ================================================================================== step 10: the report
 # Never skipped for time. The trap runs the same function when the night ends early.

@@ -331,8 +331,9 @@ def part_train(s: Smoke) -> None:
     from argo.models.brain import LoraSettings, has_adapter
 
     fresh = s.cfg.get("fresh") or {}
-    share = float((fresh.get("practice") or {}).get("filing_share", 0.0))
-    s.cases = practice.make_cases(TRAIN_CASES, s.seed, filing_share=share)
+    p = fresh.get("practice") or {}
+    s.cases = practice.make_cases(TRAIN_CASES, s.seed, filing_share=float(p.get("filing_share", 0.0)),
+                                  shapes_out=tuple(p.get("shapes_out") or ()))  # as in the practice rounds
     if not s.cases:
         raise RuntimeError("no practice case was made")
     work = s.work / "train"

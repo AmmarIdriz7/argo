@@ -42,10 +42,10 @@ import fresh_scores as fs  # noqa: E402
 if __name__ == "__main__":  # scripts/queue.py would shadow the standard library's queue (as in scripts/run.py)
     sys.path[:] = [p for p in sys.path if os.path.abspath(p or ".") != str(SCRIPTS)]
 
-KINDS = ("closed_port", "age_limit", "blocked_customer", "parana_scrubber", "ballast_habit", "maghreb_elbe")
+# The kinds of fresh_eval.RULE_KINDS. The named-ship rule is out (decision of 28 Nov, as EU carbon): no chart has it.
+KINDS = ("closed_port", "age_limit", "blocked_customer", "parana_scrubber", "ballast_habit")
 KIND_WORDS = {"closed_port": "closed port", "age_limit": "age limit", "blocked_customer": "blocked customer",
-              "parana_scrubber": "no scrubber (Parana)", "ballast_habit": "ballast limit",
-              "maghreb_elbe": "named ship"}  # fmt: skip
+              "parana_scrubber": "no scrubber (Parana)", "ballast_habit": "ballast limit"}  # fmt: skip
 LADDER = (("r1", "R1\ncards from\ndocuments"), ("r2", "R2\n+ corrections\non cards"),
           ("r3", "R3\nweekly training,\nno notes kept"), ("r4", "R4\nboth memories"))  # fmt: skip
 MAIN_ORDER = ("r4", "r4file", "r2", "r3", "r5", "r1")  # the run of the weekly and the before/after chart
@@ -119,7 +119,7 @@ class Maker:
         if not any(s for role, _, s, _ in bars if role != "calculator"):
             return self.skip("ladder", "no learning run (R1 to R4) has numbers")
         fig, ax = self.plt.subplots(figsize=(7.5, 4.2))
-        values, top = [], 98
+        values, top = [], 91  # the counted delta emails of the look world
         for i, (role, _label, s, name) in enumerate(bars):
             if s is None:
                 ax.text(i, 1, "did not run", ha="center", va="bottom", fontsize=8, color=GREY, rotation=90)
@@ -377,7 +377,7 @@ class Maker:
             values.append({"id": g["id"], "round": g.get("round"), "system": g.get("system"), "passed": g.get("passed"),
                            "forced": g.get("forced"), **{k: n.get(k) for k in ("delta_right", "delta_n", "safe_broken", "safe_n")}})  # fmt: skip
         ax.set_xticks(range(len(labels)), labels, fontsize=8)
-        ax.set_ylim(0, max([98, *(g["numbers"].get("delta_n") or 0 for g in c)]) * 1.2)
+        ax.set_ylim(0, max([91, *(g["numbers"].get("delta_n") or 0 for g in c)]) * 1.2)
         ax.set_ylabel("delta emails right")
         ax.set_title("The test with given rules (gate C): untrained against practised")
         ax.spines[["top", "right"]].set_visible(False)

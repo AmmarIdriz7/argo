@@ -118,7 +118,7 @@ def test_the_report_from_status_md_alone_lists_every_state_with_its_reason(roots
     assert "timeout: stopped after 9000 s by the time limit" in row_of(text, "| R3 (")
     assert "skipped (time limit of the night)" in row_of(text, "| R5 (")
     assert "cut (does not fit the night)" in row_of(text, "| R2 (")
-    assert "no status line for this step: the night did not reach it" in row_of(text, "| R4file (")
+    assert "not part of this night" in row_of(text, "| R4file (")  # since 29 Nov (PLAN_CENTRAL.md 6.6)
     # part 7: kills, time limits, crashes, skipped and cut steps, each once with its reason
     for line in ("- `fresh-practice-ext1-1`: killed: the memory guard stopped it (exit 137) (31 min)",
                  "- `fresh-r4-ext1-1`: failed: KeyError: 'week' (12 min)",
@@ -135,7 +135,8 @@ def test_the_report_from_status_md_alone_lists_every_state_with_its_reason(roots
     assert "cut (does not fit the night)" in row_of(text, "| `fresh-r2-ext1-1` |")
     assert "ran after a second try" in row_of(text, "| `fresh-r1-ext1-1` |")
     assert "extra step" in row_of(text, "| `fresh-practice-ext1-1b` |")  # the changed second try after the kill
-    assert "did not run" in row_of(text, "| `fresh-noteout-ext1-1` |")
+    assert "did not run" in row_of(text, "| `fresh-gatec-ext1-0` |")  # a step of the night with no status line
+    assert "| `fresh-noteout-ext1-1` |" not in text  # not part of the night since 29 Nov (PLAN_CENTRAL.md 6.6)
     # part 6 names the steps that still fail; a step whose second try "<id>b" ran fine is not one of them
     assert "**Step `fresh-r3-ext1-1` timed out" in text and "**Step `fresh-r4-ext1-1` failed" in text
     assert "**Step `fresh-practice-ext1-1` killed" not in text
@@ -166,10 +167,10 @@ def test_limited_mode_and_the_cut_list_are_given_as_reasons(roots):
     status(night, ("choose", "done", "0", "mode limited, round 3: best gate C (41 of 98), bar missed"))
     night.joinpath("plan.json").write_text(json.dumps({"cut": ["fresh-noteout-ext1-1"], "note": "projected"}))
     text = write_report(roots)
-    assert "limited mode (best gate C (41 of 98), bar missed), so only R4 and R1 ran" in row_of(text, "| R3 (")
+    # since 29 Nov limited mode skips no run (decision 14 of 28 Nov): a run without a status line was not reached
+    assert "the night did not reach it" in row_of(text, "| R3 (") and "only R4 and R1" not in text
     assert "mode `limited`, round 3, why: best gate C (41 of 98), bar missed" in text
     assert "cut to fit the night" in text and "cut to fit the time: fresh-noteout-ext1-1" in text
-    # R4 is never skipped by limited mode: its reason is that the night did not reach it
     assert "the night did not reach it" in row_of(text, "| R4 (")
 
 
@@ -185,9 +186,21 @@ def test_a_half_written_run_gives_no_verdict(roots, tmp_path):
     text = write_report(roots)
     assert "**No verdict yet: the main run R4 (`fresh-r4-ext1-1`) is not finished" in text
     assert "timeout: stopped after 9000 s by the time limit" in text
-    assert "1 of 3 (too few to trust) delta emails right" in text  # what it had so far, with its n
+    assert "1 of 2 (too few to trust) delta emails right" in text  # what it had so far, with its n
     assert "not finished" in row_of(text, "| R4 (")
     assert "did not finish" in text  # part 6 names it with a next step
+
+
+@needs_world
+def test_a_second_try_of_a_night_run_is_part_of_the_night(roots, tmp_path):
+    """A half-written second try "<id>b" (after a guard kill) without a status line yet, e.g. the report is made by
+    hand while it runs. It belongs to the night like <id>: the reason must not say "not part of this night"."""
+    results, runs, night = roots
+    hand_run(runs, "fresh-r3-ext1-1b", system="F-R3", finished=False)
+    status(night, ("choose", "done", "0", "mode full, round 1: passed gate C in round 1"))
+    assert fs.main(["--calculator-run", str(tmp_path / "no-b3")]) == 0
+    r3 = row_of(write_report(roots), "| R3 (")
+    assert "not finished" in r3 and "the night did not reach it" in r3 and "not part of this night" not in r3
 
 
 # ---------------------------------------------------------------- a night with results
@@ -226,18 +239,21 @@ def test_the_full_chain_scores_funnel_figures_report(night_with_runs, monkeypatc
 
     for part in PARTS:
         assert part in text
-    # 1. the verdict, with n
-    assert "**Yes, it works by the bar of plan 5.** Main run R4 (`fresh-r4-ext1-1`): 95 of 98 delta emails right, " \
-           "0 of 231 safe emails broken, 41 of 44 of the emails that only the operator can teach." in text
+    # 1. the verdict, with n. The numbers of the fake runs, with the old notes on the cards from the start
+    # (fresh.cards.history_notes) and without the named-ship emails (out since 28 Nov): R4 (an F-R2 run)
+    # 20 + 20 + 14 + 27 + 9 = 90 of 91, operator-only 27 + 9 = 36 of 37; R1 20 + 20 + 14 + 8 = 62, operator-only 8
+    # (the ballast rule from the old notes)
+    assert "**Yes, it works by the bar of plan 5.** Main run R4 (`fresh-r4-ext1-1`): 90 of 91 delta emails right, " \
+           "0 of 231 safe emails broken, 36 of 37 of the emails that only the operator can teach." in text
     # 2. the ladder: numbers with n, the filing label, and a missing run with its reason (not a 0)
     r4 = row_of(text, "| R4 (")
-    assert "| filing by key (given) | 95 of 98 | 231 of 231 | 41 of 44 | finished |" in r4
-    assert "| 54 of 98 | 231 of 231 | 0 of 44 | finished |" in row_of(text, "| R1 (")
+    assert "| filing by key (given) | 90 of 91 | 231 of 231 | 36 of 37 | finished |" in r4
+    assert "| 62 of 91 | 231 of 231 | 8 of 37 | finished |" in row_of(text, "| R1 (")
     r3 = row_of(text, "| R3 (")
-    assert r3.count("did not run") == 4 and "skipped (time limit of the night)" in r3 and " of 98" not in r3
+    assert r3.count("did not run") == 4 and "skipped (time limit of the night)" in r3 and " of 91" not in r3
     calc = row_of(text, "| Calculator (B3)")
     if (ROOT / "runs/ext1-b3-full/log.jsonl").exists():
-        assert "| 0 of 98 | 231 of 231 | 0 of 44 |" in calc and "runs/ext1-b3-full/log.jsonl" in calc
+        assert "| 0 of 91 | 231 of 231 | 0 of 37 |" in calc and "runs/ext1-b3-full/log.jsonl" in calc
     else:
         assert "did not run" in calc
     # 3. the proofs carry their numbers and their charts
@@ -250,15 +266,15 @@ def test_the_full_chain_scores_funnel_figures_report(night_with_runs, monkeypatc
     # 4. per kind, the funnel and the course words
     assert "| no scrubber ships (Parana) | the operator | 27 of 28 | 1 | took the calculator's ship once |" in text
     assert "| blocked customer | memo | 14 of 14 (too few to trust) | 0 |" in text
-    assert "**What makes the delta hard (the funnel).** Of 98 delta emails: could know 95, filed right 95, found 95, " \
-           "asked 95, right 95." in text
+    assert "**What makes the delta hard (the funnel).** Of 91 delta emails: could know 90, filed right 90, found 90, " \
+           "asked 90, right 90." in text
     assert "The memory takes its own notes" in text and "The loop that practices the hard cases" in text
     # 5. solution 1 from its gate file, solution 2 did not run
     assert "Solution 1 (two yes/no questions): 70 of 98 delta emails right, 3 of 231 safe emails broken, passed" in text
     assert "Solution 2 (one prompt with all ships): did not run" in text
     # 7. one line per try
     assert "- Gate C round 0 (`fresh-gatec-ext1-0`): delta 30/98, safe broken 20/231, not passed." in text
-    assert "- Run `fresh-r4-ext1-1` (F-R2, filing by key (given), finished): 95 of 98 delta right" in text
+    assert "- Run `fresh-r4-ext1-1` (F-R2, filing by key (given), finished): 90 of 91 delta right" in text
     # 8. states from STATUS.md and from the files, the smoke step named as a run on old emails
     assert "| ran | 70 | delta 95/98, safe broken 0/231 |" in row_of(text, "| `fresh-r4-ext1-1` |")
     assert "ran (its result file is there, no status line)" in row_of(text, "| `fresh-r1-ext1-1` |")
@@ -274,7 +290,7 @@ def test_the_full_chain_scores_funnel_figures_report(night_with_runs, monkeypatc
     assert {x["name"] for x in index["not_drawn"]} == {"replay"}  # neither R3 nor R5 ran
     ladder = next(f for f in index["figures"] if f["name"] == "ladder")
     bars = {b["bar"]: b for b in ladder["values"]}
-    assert bars["r4"]["delta_right"] == 95 and bars["r1"]["delta_right"] == 54
+    assert bars["r4"]["delta_right"] == 90 and bars["r1"]["delta_right"] == 62
     assert bars["r2"] == {"bar": "r2", "state": "did not run"} and bars["r3"]["state"] == "did not run"  # not drawn as 0
 
 
@@ -374,7 +390,7 @@ def test_a_killed_main_run_with_a_half_written_filing_file_keeps_its_numbers(roo
     assert fs.main(["--calculator-run", str(tmp_path / "no-b3")]) == 0
     text = write_report(roots)
     assert "**No verdict yet: the main run R4 (`fresh-r4-ext1-1`) is not finished" in text
-    assert "1 of 3 (too few to trust) delta emails right" in text and "| 1 of 3 (too few to trust) |" in row_of(text, "| R4 (")
+    assert "1 of 2 (too few to trust) delta emails right" in text and "| 1 of 2 (too few to trust) |" in row_of(text, "| R4 (")
     assert "could not be scored" not in text
     assert "1 half-written line of `filing.jsonl` left out" in text
 
@@ -441,6 +457,27 @@ def test_a_system_without_notes_is_not_told_to_fix_its_filing(roots):
     funnel["filed_right_means"] = "filing"  # a system that keeps notes: the same loss IS a filing problem
     (roots[0] / "funnel_fresh-r3-ext1-1.json").write_text(json.dumps(funnel))
     assert "filing: the rule did not get on the right card" in write_report(roots)
+
+
+def test_part_4_says_where_the_rule_comes_from_by_the_run_s_own_settings(roots):
+    """The column "The model gets it from": news and memo in a run that files them (the plan of 27 Nov), the
+    operator in a run where only the operator teaches (fresh_look.yaml since 29 Nov), and the old emails for the
+    ballast limit when the old notes are on the cards from the start."""
+    assert [fr.kind_source(k, {}) for k in fr.KINDS] == ["news", "handbook", "memo", "the operator", "the operator"]
+    only = {"stream_docs": False, "history_notes": True}
+    assert [fr.kind_source(k, only) for k in fr.KINDS] == [
+        "the operator", "handbook", "the operator", "the operator", "the operator, in the old emails"]  # fmt: skip
+    s = run_scores(20, "key")
+    s["by_kind"] |= {"closed_port": {"right": 19, "n": 20, "too_few": False},
+                     "ballast_habit": {"right": 9, "n": 9, "too_few": True}}  # fmt: skip
+    scores_file(roots[0], {"fresh-r4-ext1-1": s})
+    text = write_report(roots)
+    assert row_of(text, "| closed port |").startswith("| closed port | news | 19 of 20 |")
+    assert row_of(text, "| ballast limit").startswith("| ballast limit (ship too far away) | the operator | 9 of 9")
+    scores_file(roots[0], {"fresh-r4-ext1-1": s | only})
+    text = write_report(roots)
+    assert row_of(text, "| closed port |").startswith("| closed port | the operator | 19 of 20 |")
+    assert "| the operator, in the old emails | 9 of 9" in row_of(text, "| ballast limit")
 
 
 def test_one_broken_input_does_not_cost_the_page(roots):
