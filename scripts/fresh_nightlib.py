@@ -127,7 +127,7 @@ def steps(prefix: str = "") -> list[dict]:
     p = prefix
     out = [
         step("preflight", "", 20, "checks before anything starts; a FAIL stops the night"),
-        step("smoke", "", 15, "every code path once with the real model; a failure stops the night"),
+        step("smoke", "", 20, "every code path and the night's scripts once with the real model; a failure stops the night"),
         step(f"{p}fresh-gateb-ext1-0", "gate_b", 45, "gate B, untrained model: picks the sure-enough lines"),
         step(f"{p}fresh-gatec-ext1-0", "gate_c", 60, "gate C, untrained model: the untrained test"),
     ]

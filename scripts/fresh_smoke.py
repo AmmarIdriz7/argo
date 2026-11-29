@@ -7,7 +7,7 @@
 It is the first step of the real night, while a person is still awake. It answers two questions: does every
 part work with the real model, and how fast is this laptop tonight? The night plans its time from the speeds.
 
-The five parts, in this order (a part that fails stops the smoke step):
+The eight parts, in this order (a part that fails stops the smoke step):
 
 1. tiny     10 old emails (history/dev) with operator feedback and one round of 6 exam emails without
             feedback, with F-R2, plain operator speech and filing by the model, on the untrained model.
@@ -17,6 +17,24 @@ The five parts, in this order (a part that fails stops the smoke step):
             one made-up correction, then the end of week 1: one weekly training, the new adapter is loaded and
             one question is asked with it.
 5. filing   the model files that correction once (file_by_model).
+
+Parts 1 to 5 call the library. Parts 6 to 8 run the night's own scripts, as separate programs, with the same
+flags as the night (only the run ids, the sizes and the tier are small), so their command-line glue (flags,
+config, folders, done files, chosen.json) has run with the real model before anybody leaves:
+
+6. practice `fresh_practice.py --round 1 --cases 20`: the wall, the token count, about 20 training steps.
+7. gates    `fresh_gate.py` gate A (12 made-up cases, 4 made-up corrections), gate B (`--config
+            configs/fresh_gateb.yaml --tier tiny`), gate C (`--system F-GIVEN --thresholds-from` that gate B,
+            `--tier tiny`), all with the adapter of part 6; then `fresh_nightlib.py choose`, which must name that
+            adapter in chosen.json. Whether a gate passes does not matter here (on 10 emails it says little).
+8. run      `run.py --system F-R4 --tier tiny --config configs/fresh_look.yaml --runs-dir ...`: a learning run
+            that reads chosen.json (adapter and lines) the way the night's runs do.
+
+They are not started through scripts/guard.py: the smoke step already runs inside the guard, and a guard inside
+a guard would wait for its own lock. Their folders are `scripts/runs/` and `scripts/results/` in the work folder
+(the env vars FRESH_RUNS and FRESH_RESULTS point there), their output is `scripts/<name>.out`. Each call has a time
+limit of SCRIPT_MAX_SEC; a call that runs over is stopped with everything it started. The tier "tiny" has no end
+of a week, so the weekly training is proven by part 4, not by part 8.
 
 Only old emails get feedback here (history/dev and one history request). No test-week email is spent (D29).
 
@@ -37,8 +55,8 @@ It writes one file, smoke.json:
                          also leaves a file that is not a pass.
 
 plus a few counts under "counts" and the details of each part under "details". The work files go into the
-folder `smoke/` next to smoke.json, not into runs/. At the start the step deletes only its own three folders
-there (tiny/, train/, weekly/). When the work folder holds anything else, the step stops with "setup: ..." and
+folder `smoke/` next to smoke.json, not into runs/. At the start the step deletes only its own four folders
+there (tiny/, train/, weekly/, scripts/). When the work folder holds anything else, the step stops with "setup: ..." and
 deletes nothing (so `--work` on a wrong folder cannot wipe a night).
 
 A real run loads a model and trains: start it through scripts/guard.py. `--fake` loads no model and starts no
@@ -61,6 +79,7 @@ import argparse  # noqa: E402
 import copy  # noqa: E402
 import json  # noqa: E402
 import shutil  # noqa: E402
+import subprocess  # noqa: E402
 import tempfile  # noqa: E402
 import time  # noqa: E402
 from dataclasses import dataclass, field  # noqa: E402
@@ -71,13 +90,22 @@ from argo.config import REPO, apply_sets, load_config  # noqa: E402
 
 DEFAULT_CONFIG = REPO / "configs" / "fresh_filing.yaml"  # plain operator, filing by the model
 FAKE_ENV = "ARGO_FRESH_FAKE"
-PARTS = ("tiny", "train", "adapter", "weekly", "filing")
+PARTS = ("tiny", "train", "adapter", "weekly", "filing", "practice", "gates", "run")
 TRAIN_CASES = 20  # part 2: 20 cases, one epoch = 20 training steps
 WEEKLY_MAX_CASES = 20  # part 4: fresh.weekly.max_cases
 ADAPTER_QUESTIONS = 3  # part 3
 NOT_FINISHED = "not finished: the smoke step was still running"  # in smoke.json until the last part is done
 SEED_OFFSET = 9100  # the made-up cases of the smoke step: seeds.global + 9100
-OWN_FOLDERS = ("tiny", "train", "weekly")  # what the step makes in its work folder, and all it may delete there
+OWN_FOLDERS = ("tiny", "train", "weekly", "scripts")  # what the step makes in its work folder, all it may delete
+# Parts 6 to 8: the night's scripts on a few emails (night: configs/fresh_look.yaml is $CFG).
+NIGHT_CONFIG = "configs/fresh_look.yaml"
+GATE_B_CONFIG = "configs/fresh_gateb.yaml"
+SCRIPT_TIER = "tiny"  # gates B and C and the learning run: 10 old emails with feedback, 6 exam emails without
+SCRIPT_CASES = 20  # part 6: --cases 20, one epoch = about 20 training steps
+GATE_A_CASES, GATE_A_FILING = 12, 4  # part 7: gate A on 12 made-up cases and 4 made-up corrections
+SCRIPT_MAX_SEC = 300  # one script call; the whole smoke step has 20 minutes in the night
+IDS = {"practice": "smoke-practice-1", "A": "smoke-gatea-1", "B": "smoke-gateb-1", "C": "smoke-gatec-1",
+       "run": "smoke-r4-1"}  # fmt: skip
 IGNORED = (".DS_Store",)  # the macOS Finder file: not ours, but no reason to stop
 
 
@@ -168,6 +196,17 @@ class Smoke:
     request: object = None  # the history request of part 4
     feedback: object = None  # the made-up correction of part 4
     proposed: str = ""  # what the system answered for that request
+    script_adapter: str | None = None  # the adapter that fresh_practice.py made in part 6
+
+    @property
+    def runs(self) -> Path:
+        """FRESH_RUNS of the scripts of parts 6 to 8."""
+        return self.work / "scripts" / "runs"
+
+    @property
+    def results(self) -> Path:
+        """FRESH_RESULTS of the scripts of parts 6 to 8."""
+        return self.work / "scripts" / "results"
 
     @property
     def seed(self) -> int:
@@ -406,6 +445,184 @@ def part_filing(s: Smoke) -> None:
                            "right": filings[0].card == want, "candidates": log[0]["candidates"] if log else []}  # fmt: skip
 
 
+# ---------------------------------------------------------------------------- parts 6 to 8: the night's scripts
+
+
+def script_env(s: Smoke) -> dict[str, str]:
+    """The environment of a script call: as the night's (PYTHONPATH=src, offline), with the run and result
+    roots in the work folder. The dry-run switches FRESH_FAKE_* are left out: they must not force a gate here."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("FRESH_FAKE_")}
+    env |= {"PYTHONPATH": "src", "HF_HUB_OFFLINE": "1", "FRESH_RUNS": str(s.runs), "FRESH_RESULTS": str(s.results)}
+    if is_fake():
+        env[FAKE_ENV] = "1"
+    else:
+        env.pop(FAKE_ENV, None)
+    return env
+
+
+def fake_flag() -> list[str]:
+    return ["--fake"] if is_fake() else []
+
+
+def practice_cmd(s: Smoke) -> list[str]:
+    """As the night's practice round 1, with 20 cases."""
+    return [sys.executable, "scripts/fresh_practice.py", *fake_flag(), "--run-id", IDS["practice"], "--round", "1",
+            "--cases", str(SCRIPT_CASES)]  # fmt: skip
+
+
+def gate_cmds(s: Smoke, adapter: str) -> list[tuple[str, list[str]]]:
+    """As the night's gates A, B and C of round 1, on a few cases and emails."""
+    gate = [sys.executable, "scripts/fresh_gate.py", *fake_flag()]
+    return [
+        ("A", [*gate, "--run-id", IDS["A"], "--gate", "A", "--round", "1", "--adapter", adapter,
+               "--set", f"fresh.gates.a.cases={GATE_A_CASES}", "--set", f"fresh.gates.a.filing_cases={GATE_A_FILING}"]),
+        ("B", [*gate, "--run-id", IDS["B"], "--gate", "B", "--round", "1", "--adapter", adapter,
+               "--config", GATE_B_CONFIG, "--tier", SCRIPT_TIER]),
+        ("C", [*gate, "--run-id", IDS["C"], "--gate", "C", "--round", "1", "--system", "F-GIVEN", "--adapter", adapter,
+               "--thresholds-from", IDS["B"], "--tier", SCRIPT_TIER]),
+    ]  # fmt: skip
+
+
+def choose_cmd(s: Smoke) -> list[str]:
+    """The night's choose step: it writes chosen.json from the gate results."""
+    return [sys.executable, "scripts/fresh_nightlib.py", "choose", "--config", NIGHT_CONFIG]
+
+
+def run_cmd(s: Smoke) -> list[str]:
+    """As the night's learning run R4, on the tier "tiny"."""
+    return [sys.executable, "scripts/run.py", "--system", "F-R4", "--tier", SCRIPT_TIER, "--run-id", IDS["run"],
+            "--config", NIGHT_CONFIG, "--runs-dir", str(s.runs), "--set", f"fresh.weekly.max_cases={WEEKLY_MAX_CASES}"]  # fmt: skip
+
+
+def stop_tree(pid: int) -> None:
+    """Stop a script and everything it started (the trainer is a child of the practice script)."""
+    import psutil
+
+    try:
+        root = psutil.Process(pid)
+        family = [*root.children(recursive=True), root]
+    except psutil.NoSuchProcess:
+        return
+    for p in family:
+        try:
+            p.kill()
+        except psutil.NoSuchProcess:
+            pass
+    psutil.wait_procs(family, timeout=10)
+
+
+def tail(path: Path, n: int = 6) -> str:
+    lines = path.read_text(errors="replace").splitlines() if path.is_file() else []
+    return " | ".join(line.strip() for line in lines[-n:] if line.strip())[-600:]
+
+
+def run_script(s: Smoke, name: str, cmd: list[str], max_sec: float | None = None) -> dict:
+    """Run one of the night's scripts from the repo folder. Not through the guard: the smoke step is inside it,
+    and the script stays in the smoke step's process group, so a guard kill stops it too. A non-zero exit or a
+    time-out fails the part, with the last lines of the script's output."""
+    max_sec = SCRIPT_MAX_SEC if max_sec is None else max_sec
+    (s.work / "scripts").mkdir(parents=True, exist_ok=True)
+    out = s.work / "scripts" / f"{name}.out"
+    shown = " ".join(c if c != sys.executable else "$PY" for c in cmd)
+    record = {"cmd": shown, "out": str(out), "exit": None, "seconds": None}
+    s.details.setdefault("scripts", {})[name] = record
+    t0 = time.time()
+    with out.open("w") as f:
+        f.write(f"$ {shown}\n")
+        f.flush()
+        proc = subprocess.Popen(cmd, cwd=REPO, env=script_env(s), stdout=f, stderr=subprocess.STDOUT)
+        try:
+            code = proc.wait(timeout=max_sec)
+        except subprocess.TimeoutExpired:
+            stop_tree(proc.pid)
+            proc.wait()
+            record["seconds"] = round(time.time() - t0, 1)
+            raise RuntimeError(f"{name} ran over its limit of {max_sec:g} s and was stopped; see {out}") from None
+    record |= {"exit": code, "seconds": round(time.time() - t0, 1)}
+    if code != 0:
+        raise RuntimeError(f"{name} ended with exit {code}: {tail(out)} (see {out})")
+    return record
+
+
+def read_done(path: Path, what: str) -> dict:
+    """A json file a script must have written; a missing or broken one fails the part."""
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError) as err:
+        raise RuntimeError(f"{what}: {path} is missing or not json ({err!r})") from None
+
+
+def same_path(a, b) -> bool:
+    return bool(a) and bool(b) and Path(str(a)).resolve() == Path(str(b)).resolve()
+
+
+def no_test_week_feedback(run_dir: Path, what: str) -> dict:
+    """The counts of a tiny run (tiny_counts), after the check that only old emails got feedback (D29)."""
+    c = tiny_counts(run_dir)
+    if c["feedback_not_old"]:
+        raise RuntimeError(f"{what}: feedback on emails that are not old emails: {c['feedback_not_old'][:3]}")
+    if not c["old_emails"]:
+        raise RuntimeError(f"{what}: no old email was asked")
+    return c
+
+
+def part_practice(s: Smoke) -> None:
+    """fresh_practice.py round 1 with 20 cases: the wall, the token count, the trainer, done.json."""
+    from argo.models.brain import has_adapter
+
+    run_script(s, "practice", practice_cmd(s))
+    done = read_done(s.runs / IDS["practice"] / "done.json", "practice")
+    adapter = done.get("adapter")
+    if not adapter or (not is_fake() and not has_adapter(adapter)):
+        raise RuntimeError(f"practice: done.json names no adapter that is there ({adapter!r})")
+    s.script_adapter = str(adapter)
+    s.details["practice"] = {k: done.get(k) for k in ("cases", "iters", "seconds", "history", "dropped_long", "adapter")}
+
+
+def part_gates(s: Smoke) -> None:
+    """Gates A, B and C with the adapter of part 6, then the night's choose step. A gate that is not passed is
+    fine here; a gate that crashes, or a chosen.json without that adapter, fails the part."""
+    if not s.script_adapter:
+        raise RuntimeError("no adapter from the practice part")
+    gates: dict[str, dict] = {}
+    for gate, cmd in gate_cmds(s, s.script_adapter):
+        run_script(s, f"gate{gate}", cmd)
+        folder = s.results / "gates" / IDS[gate]
+        read_done(folder / "done.json", f"gate {gate}")
+        r = read_done(folder / "result.json", f"gate {gate}")
+        if not same_path(r.get("adapter"), s.script_adapter):
+            raise RuntimeError(f"gate {gate} ran with the adapter {r.get('adapter')!r}, not {s.script_adapter!r}")
+        n = r.get("numbers") or {}
+        gates[gate] = {"passed": r.get("passed"), "tier": r.get("tier"), "seconds": r.get("seconds"),
+                       **{k: n[k] for k in ("catch", "false_no", "delta_right", "delta_n", "safe_broken") if k in n}}  # fmt: skip
+        if gate == "A":
+            gates[gate]["filing"] = {k: (r.get("filing") or {}).get(k) for k in ("n", "right")}
+        if gate == "B":
+            gates[gate]["thresholds"] = r.get("thresholds")
+        if gate in ("B", "C"):
+            gates[gate]["emails"] = no_test_week_feedback(s.runs / IDS[gate], f"gate {gate}")["emails"]
+    run_script(s, "choose", choose_cmd(s))
+    chosen = read_done(s.results / "chosen.json", "choose")
+    if not same_path(chosen.get("adapter"), s.script_adapter):
+        raise RuntimeError(f"chosen.json names the adapter {chosen.get('adapter')!r}, not the practice adapter")
+    s.details["gates"] = {**gates, "chosen": {k: chosen.get(k) for k in ("mode", "round", "thresholds", "why")}}
+
+
+def part_run(s: Smoke) -> None:
+    """run.py with F-R4 on the tier "tiny": it must read the adapter and the lines from chosen.json."""
+    run_script(s, "run", run_cmd(s))
+    run_dir = s.runs / IDS["run"]
+    read_done(run_dir / "done.json", "run")
+    used = read_done(run_dir / "fresh.json", "run")
+    if used.get("adapter_from") != "chosen" or not same_path(used.get("adapter"), s.script_adapter):
+        raise RuntimeError(f"the run did not take the adapter of chosen.json: {used.get('adapter')!r} "
+                           f"from {used.get('adapter_from')!r}")  # fmt: skip
+    c = no_test_week_feedback(run_dir, "run")
+    s.details["run"] = {"emails": c["emails"], "feedback": c["feedback"], "corrections": c["corrections"],
+                        "questions": c["questions"], "adapter_from": used.get("adapter_from"),
+                        "thresholds_from": used.get("thresholds_from")}  # fmt: skip
+
+
 # ---------------------------------------------------------------------------- the result file
 
 
@@ -426,7 +643,8 @@ def result(s: Smoke | None, parts: dict[str, float], failed: str | None, fake: b
         "failed": failed,
         "counts": {"questions": clock.questions, "model_loads": clock.loads},
         "details": dict(s.details) if s else {},
-        "emails": "old emails only (history/dev with feedback, 6 exam emails without, one history request)",
+        "emails": "old emails only (history/dev with feedback, 6 exam emails without, one history request; "
+                  "the scripts of parts 6 to 8 the same)",
         "fake": fake,
         "started": started,
         "finished": now_iso(),
@@ -498,7 +716,7 @@ def main(argv: list[str] | None = None) -> int:
               f"night, or the night skips the real smoke step.", file=sys.stderr, flush=True)  # fmt: skip
     started = now_iso()
     todo = [("tiny", part_tiny), ("train", part_train), ("adapter", part_adapter), ("weekly", part_weekly),
-            ("filing", part_filing)]  # fmt: skip
+            ("filing", part_filing), ("practice", part_practice), ("gates", part_gates), ("run", part_run)]  # fmt: skip
 
     parts: dict[str, float] = {}
     failed: str | None = None

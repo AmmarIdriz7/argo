@@ -234,12 +234,13 @@ def test_a_setup_error_gives_exit_1_and_a_full_file(tmp_path):
 
 
 @needs_world
-def test_fake_run_walks_all_five_parts_and_writes_every_key(tmp_path):
+def test_fake_run_walks_all_eight_parts_and_writes_every_key(tmp_path):
     code, d = run(tmp_path)
     assert code == 0
     assert all(k in d for k in KEYS)
     assert d["failed"] is None and d["fake"] is True
-    assert list(d["parts"]) == list(fs.PARTS) == ["tiny", "train", "adapter", "weekly", "filing"]
+    assert list(d["parts"]) == list(fs.PARTS) == ["tiny", "train", "adapter", "weekly", "filing", "practice",
+                                                  "gates", "run"]  # fmt: skip
     assert all(isinstance(d[k], (int, float)) and d[k] >= 0 for k in SPEEDS)
     assert d["questions_per_email"] > 0  # the fake model was really asked in part 1
     assert d["counts"]["questions"] > 0 and d["counts"]["model_loads"] >= 3
@@ -259,6 +260,16 @@ def test_fake_run_walks_all_five_parts_and_writes_every_key(tmp_path):
     assert d["details"]["train"]["load_taken_off"] >= 0 and "sec_per_step_whole" in d["details"]["train"]
     assert len(d["details"]["adapter"]["p_yes"]) == 3
     assert d["details"]["filing"]["chosen"] == d["details"]["filing"]["right_card"]
+    # parts 6 to 8: the night's scripts ran, and only into the work folder
+    scripts = work / "scripts"
+    assert d["details"]["practice"]["cases"] == 20 and d["details"]["practice"]["adapter"].startswith(str(scripts))
+    assert {g: d["details"]["gates"][g]["tier"] for g in "ABC"} == {"A": None, "B": "tiny", "C": "tiny"}
+    assert d["details"]["run"]["adapter_from"] == d["details"]["run"]["thresholds_from"] == "chosen"
+    assert d["details"]["run"]["feedback"] == 10
+    for name in ("practice", "gateA", "gateB", "gateC", "choose", "run"):
+        assert d["details"]["scripts"][name]["exit"] == 0 and (scripts / f"{name}.out").is_file()
+    for run_id in fs.IDS.values():
+        assert not (REPO / "runs" / run_id).exists() and not (REPO / "results" / "fresh" / "gates" / run_id).exists()
     # nothing went into the real folders or the roots of the runs
     assert not (tmp_path / "runs").exists() and not (tmp_path / "results").exists()
 
@@ -463,3 +474,58 @@ def test_the_night_library_reads_the_speeds(tmp_path):
     }
     speed, measured = lib.read_speed(real_like)
     assert measured is True and speed["sec_per_question"] == 0.3
+
+
+# ---------------------------------------------------------------------------- parts 6 to 8: the night's scripts
+
+
+def night_flags() -> dict[str, set[str]]:
+    """The flags the night passes to each script, read from scripts/fresh_night.sh (retry lines with a "b" id
+    left out: they only make a step smaller after a kill)."""
+    import re
+
+    text = (REPO / "scripts" / "fresh_night.sh").read_text().replace("\\\n", " ")
+    out: dict[str, set[str]] = {"practice": set(), "A": set(), "B": set(), "C": set(), "run": set()}
+    for line in (x.strip() for x in text.splitlines()):
+        if line.startswith("#") or '}b"' in line or "F-S2" in line:
+            continue
+        flags = set(re.findall(r"(?<![\w$-])--[a-z][a-z-]*", line))
+        gate = re.search(r"--gate ([ABC])\b", line)
+        if gate:
+            out[gate.group(1)] |= flags | {"--run-id"}  # the gate() helper adds --run-id
+        elif "scripts/fresh_practice.py" in line or line.startswith("ARGS=(--round"):
+            out["practice"] |= flags
+        elif "scripts/run.py" in line:
+            out["run"] |= flags
+    return out
+
+
+def test_the_scripts_get_the_flags_the_night_gives_them(tmp_path):
+    want = night_flags()
+    assert want["C"] >= {"--system", "--thresholds-from"} and "--config" in want["B"] and "--runs-dir" in want["run"]
+    s = fs.Smoke(cfg={}, cfg_path=Path("x"), course=None, work=tmp_path)
+    have = {"practice": set(fs.practice_cmd(s)), "run": set(fs.run_cmd(s))}
+    have |= {gate: set(cmd) for gate, cmd in fs.gate_cmds(s, "/a/work/adapter")}
+    for name, flags in want.items():
+        assert flags <= have[name], (name, flags - have[name])
+
+
+@needs_world
+@pytest.mark.parametrize("part, builder", [("practice", "practice_cmd"), ("gates", "gate_cmds"), ("run", "run_cmd")])
+def test_a_script_that_fails_fails_its_part(tmp_path, monkeypatch, part, builder):
+    real = getattr(fs, builder)
+    if builder == "gate_cmds":
+        monkeypatch.setattr(fs, builder, lambda s, a: [(g, [*c, "--no-such-flag"] if g == "C" else c) for g, c in real(s, a)])
+    else:
+        monkeypatch.setattr(fs, builder, lambda s: [*real(s), "--no-such-flag"])
+    code, d = run(tmp_path)
+    assert code == 1
+    assert d["failed"].startswith(f"{part}: ") and "exit 2" in d["failed"]
+    assert list(d["parts"])[-1] == part
+
+
+@needs_world
+def test_the_dry_switches_never_reach_the_scripts(tmp_path, monkeypatch):
+    monkeypatch.setenv("FRESH_FAKE_GATES", "a")  # would force gate A of round 1 to fail
+    code, d = run(tmp_path)
+    assert code == 0 and d["details"]["gates"]["A"]["passed"] is True

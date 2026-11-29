@@ -115,7 +115,7 @@ if [ "${1:-}" != "--inner" ]; then
   mkdir -p "$D"
   nohup "$BASH" scripts/fresh_night.sh --inner > /dev/null 2>&1 &
   echo "The night is started (pid $!). Watch it: tail -f $D/night.log   and: cat $D/STATUS.md"
-  echo "Stay until STATUS.md shows 'preflight | done' and 'smoke | done' (about 20 minutes)."
+  echo "Stay until STATUS.md shows 'preflight | done' and 'smoke | done' (about 25 minutes)."
   echo "Only these two steps can stop the night. After them it goes on alone."
   exit 0
 fi
@@ -598,13 +598,13 @@ speeds = {"sec_per_question": 0.01, "questions_per_email": 2.0, "sec_per_train_s
 open(sys.argv[1], "w").write(json.dumps(speeds))' "$D/smoke.json")
   fi
   NO_RETRY=1
-  job smoke "$D/smoke.json" 15 "${SMOKE_CMD[@]}"
+  job smoke "$D/smoke.json" 20 "${SMOKE_CMD[@]}"
   SMOKE_CODE=$?
   NO_RETRY=""
   if ! smoke_ok; then
     case "$SMOKE_CODE" in
       137) SMOKE_WHY="memory: the memory guard or macOS stopped it. Close Chrome and other apps, then start the night again (the smoke step is tried again). See $D/guard.log and $D/smoke.out" ;;
-      124) SMOKE_WHY="time: it ran into its time limit of 15 minutes. See $D/smoke.out. A new start tries it again" ;;
+      124) SMOKE_WHY="time: it ran into its time limit of 20 minutes. See $D/smoke.out. A new start tries it again" ;;
       *) SMOKE_WHY="it crashed, did not start, or one of its checks failed. See $D/smoke.out, $D/smoke.json and the smoke line in $D/STATUS.md. A new start tries it again" ;;
     esac
     log "!!! THE SMOKE STEP FAILED. The night stops here. Reason: $SMOKE_WHY."

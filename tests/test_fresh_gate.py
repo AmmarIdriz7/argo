@@ -549,3 +549,19 @@ def test_a_crash_gives_exit_1_and_no_done_file(tmp_path, capsys):
                     "--config", str(tmp_path / "no-such.yaml")]) == 1  # fmt: skip
     assert not (tmp_path / "results" / "gates" / "crash-2" / "done.json").exists()
     assert "Traceback" in capsys.readouterr().err
+
+
+@needs_world
+def test_gates_b_and_c_on_another_tier(tmp_path):
+    """--tier (the smoke step uses "tiny"); without it gate B plays "dev" and gate C "gate"."""
+    assert fg.main(["--fake", "--gate", "B", "--round", "1", "--run-id", "gb-t", "--tier", "tiny"]) == 0
+    assert fg.main(["--fake", "--gate", "C", "--round", "1", "--run-id", "gc-t", "--tier", "tiny",
+                    "--thresholds-from", "gb-t"]) == 0  # fmt: skip
+    for run_id in ("gb-t", "gc-t"):
+        r = result_of(tmp_path, run_id)
+        assert r["tier"] == "tiny" and r["numbers"]["delta_n"] + r["numbers"]["safe_n"] > 0  # old emails counted
+        assert json.loads((tmp_path / "runs" / run_id / "config.json").read_text())["tier"] == "tiny"
+    assert fg.main(["--fake", "--gate", "A", "--round", "1", "--run-id", "ga-t", "--tier", "tiny"]) == 0
+    assert result_of(tmp_path, "ga-t")["tier"] is None  # gate A plays no tier
+    with pytest.raises(SystemExit):
+        fg.main(["--fake", "--gate", "C", "--round", "1", "--run-id", "gc-bad", "--tier", "full"])

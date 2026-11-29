@@ -1412,7 +1412,9 @@ and `ruff check` is clean on its files.
 - Tests (only with `--fake`, never the real model): the script runs every part once in a temp folder and writes
   `smoke.json` with all keys; a part that raises gives exit 1 and `"failed": "<part>: <error>"` in `smoke.json`;
   the weekly part really calls the trainer once (the made-up correction gives at least one case); no test-week
-  email gets feedback (only `history/dev` and history requests are used).
+  email gets feedback (only `history/dev` and history requests are used); parts 6 to 8 run the night's scripts
+  with the night's flags (read from `scripts/fresh_night.sh`), write only into the work folder, and fail the smoke
+  step on a bad exit or a time-out.
 - Done: `PYTHONPATH=src HF_HUB_OFFLINE=1 .venv/bin/python -m pytest -q tests/test_fresh_smoke.py`
 
 ---
@@ -1506,7 +1508,7 @@ real `chosen.json`, never loads a model and never trains: the fake trainer is re
 | # | Step name | Command (inside `job`, after `$PY`) | Done file | MAX |
 |---|---|---|---|---|
 | 0 | preflight | `scripts/fresh_preflight.py --night-dir $D` (no job, no guard). FAIL -> stop. | none | 20 |
-| 1 | smoke | `scripts/fresh_smoke.py --out $D/smoke.json` (real night only). Fails -> stop. Then `fresh_nightlib.py project`. | `$D/smoke.json` | 15 |
+| 1 | smoke | `scripts/fresh_smoke.py --out $D/smoke.json` (real night only). Fails -> stop. Then `fresh_nightlib.py project`. | `$D/smoke.json` | 20 |
 | 2a | `<P>fresh-gateb-ext1-0` | `scripts/fresh_gate.py --gate B --round 0 --adapter none --config configs/fresh_gateb.yaml --run-id ...` | `R/gates/<id>/done.json` | 45 |
 | 2b | `<P>fresh-gatec-ext1-0` (the untrained test) | `scripts/fresh_gate.py --gate C --round 0 --system F-GIVEN --adapter none --thresholds-from <P>fresh-gateb-ext1-0 --run-id ...` | same pattern | 60 |
 | 3 | `<P>fresh-practice-ext1-r` | `scripts/fresh_practice.py --round r --run-id ... [--resume RUNS/<P>fresh-practice-ext1-(r-1)/work/adapter --weak R/gates/<last failed gate>/result.json]` | `RUNS/<id>/done.json` | 120 |
@@ -1668,8 +1670,8 @@ Decided 28 Nov. Each point names where it is built and tested.
   every step (step, state, minutes, main number). `$D/heartbeat.txt` is updated every 5 minutes with the step and
   its progress. Tests: `tests/test_fresh_report.py`, dry tests 11 and all others.
 - **H5 Smoke step with the real model** (`scripts/fresh_smoke.py`, WP11). The first step of the real night, under
-  the guard, at most 15 minutes. Not part of the dry run; the tests run it only with `--fake`. It walks every
-  code path once:
+  the guard, at most 20 minutes (15 until 28 Nov evening, raised for parts 6 to 8). Not part of the dry run; the
+  tests run it only with `--fake`. It walks every code path once:
   1. `tiny`: `harness.play(tier="tiny")` with F-R2, `configs/fresh_filing.yaml` (plain operator, filing by the
      model) and the base model: 10 emails of `history/dev` and one grid round of 6 emails -> seconds per question,
      questions per email, model load seconds.
@@ -1681,6 +1683,18 @@ Decided 28 Nov. Each point names where it is built and tested.
      <the second>.`); `end_week(1)` with `fresh.weekly.max_cases=20` -> one weekly training (open book, closed
      book, the trainer called directly), the new adapter loaded, one question asked with it.
   5. `filing`: one `file_by_model` call on that correction.
+  6. `practice`: the night's `scripts/fresh_practice.py --round 1`, with `--cases 20` (the wall, the real token
+     count, about 20 training steps, `done.json`).
+  7. `gates`: the night's `scripts/fresh_gate.py` gates A, B and C of round 1 with that adapter (gate A with
+     `--set fresh.gates.a.cases=12 --set fresh.gates.a.filing_cases=4`; gates B and C with `--tier tiny`, gate C
+     with `--thresholds-from` that gate B), then `scripts/fresh_nightlib.py choose`, whose `chosen.json` must
+     name that adapter. Pass or fail of a gate does not matter here; a crash does (D35).
+  8. `run`: the night's `scripts/run.py --system F-R4 --config configs/fresh_look.yaml --runs-dir ...` on
+     `--tier tiny`; its `fresh.json` must show the adapter and the lines taken from `chosen.json`.
+  Parts 6 to 8 run the scripts as separate programs with the night's flags, not through the guard (the smoke step
+  is already inside it), with `FRESH_RUNS` and `FRESH_RESULTS` in the smoke work folder (`smoke/scripts/`), each
+  with a limit of 5 minutes. The tier "tiny" has no end of a week, so the weekly training inside a run is proven
+  by part 4. Expected time with the real model: parts 1 to 5 about 3 to 6 minutes, parts 6 to 8 about 3 to 5.
   It uses only old emails (`history/dev`, history requests) for feedback, so no test-week email is spent. It writes
   `$D/smoke.json` `{"sec_per_question", "questions_per_email", "sec_per_train_step", "sec_model_load", "parts":
   {name: seconds}, "failed": null}`. Then `fresh_nightlib.py project` writes the projected time per step and the
@@ -1786,6 +1800,11 @@ Both questions that needed Ammar were **decided by Ammar on 28 Nov**:
   script the running step went on, and a new start ran the same step a second time into the same run folder. Now
   the new start stops the old step first (`step.pid`, `stop-orphan`) and runs it once from zero. Only a process
   that is still a step runner (`fresh_step.py`) is stopped, never another program with the same pid.
+- **D35. The smoke step runs the night's scripts** (28 Nov, evening). Parts 1 to 5 called the library, so the
+  command-line glue of `fresh_practice.py`, `fresh_gate.py` and `run.py` (flags, config, folders, done files,
+  `chosen.json`) had run only with `--fake` before the night. Now parts 6 to 8 run them on a few emails with the
+  real model, in the first 20 minutes. For this, `fresh_gate.py` got `--tier` (gates B and C; default B `dev`,
+  C `gate`); gate C on `dev` or `tiny` counts the old emails. The night itself never passes `--tier`.
 
 ### 6.3 Small defaults (plan against code, from the first design)
 

@@ -19,6 +19,10 @@
 * Gate C, rules given: the system plays the 8 test weeks without change exams (tier "gate"). It passes when
   at least 59 delta emails are right and at most 6 safe emails are broken (the numbers of `fresh.gates.c`).
 
+`--tier` (gates B and C only) plays another tier than the gate's own (B: "dev", C: "gate"). The smoke step uses
+"tiny" (10 old emails with feedback, then 6 exam emails without): the same commands, on a few emails. Gate C on
+"dev" or "tiny" counts the old emails (split "dev"), not the test weeks.
+
 The flags win over chosen.json: the script always sets the adapter (`--adapter`, "none" = the untrained
 model) and the thresholds (those of `--thresholds-from`, else the config's `fresh.thresholds`) as overrides.
 With `--system F-S2`, `--adapter` is the solution-2 adapter; question 1 keeps the adapter of chosen.json.
@@ -63,6 +67,8 @@ from argo.schemas import NO_SHIP, Cargo, Email, Feedback, Request, ShipQuote  # 
 DEFAULT_CONFIG = REPO / "configs" / "fresh_look.yaml"
 GATE_B_CONFIG = REPO / "configs" / "fresh_gateb.yaml"
 FAKE_ENV = "ARGO_FRESH_FAKE"
+OWN_TIER = {"B": "dev", "C": "gate"}  # the tier each gate plays when --tier is not given
+COUNTED_SPLIT = {"dev": "dev", "tiny": "dev", "gate": "stream"}  # the split of the emails a gate counts
 WEAK, VERY_WEAK = 2.0, 3.0  # the factor a weak shape gets in the next practice round (very weak: under half right)
 # Gates B and C: the kind of rule that was missed -> the practice shapes that teach it.
 KIND_SHAPES = {
@@ -501,8 +507,8 @@ def run_b(cfg: dict, a) -> dict:
     from argo.eval.fresh_eval import counted
 
     bars = cfg["fresh"]["gates"]["b"]
-    run_dir, course = play_gate(cfg, a.config, "F-GIVEN", "dev", a.run_id)
-    rows = decision_rows(run_dir, "dev")
+    run_dir, course = play_gate(cfg, a.config, "F-GIVEN", a.tier, a.run_id)
+    rows = decision_rows(run_dir, COUNTED_SPLIT[a.tier])
     questions = read_questions(run_dir / "questions.jsonl")
     out = pick_thresholds(rows, questions, [float(x) for x in bars["grid"]], lambda rs: counted(rs, course),
                           float(bars["safe_min"]), float(bars["delta_min"]),
@@ -517,8 +523,8 @@ def run_b(cfg: dict, a) -> dict:
 def run_c(cfg: dict, a) -> dict:
     from argo.eval.fresh_eval import counted
 
-    run_dir, course = play_gate(cfg, a.config, a.system, "gate", a.run_id)
-    return gate_c(counted(decision_rows(run_dir, "stream"), course), cfg["fresh"]["gates"]["c"])
+    run_dir, course = play_gate(cfg, a.config, a.system, a.tier, a.run_id)
+    return gate_c(counted(decision_rows(run_dir, COUNTED_SPLIT[a.tier]), course), cfg["fresh"]["gates"]["c"])
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -529,6 +535,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--system", default="F-GIVEN", choices=("F-GIVEN", "F-S2"), help="gate C only")
     ap.add_argument("--adapter", default="none", help='an adapter folder, or "none" for the untrained model')
     ap.add_argument("--thresholds-from", default=None, metavar="GATE_B_ID")
+    ap.add_argument("--tier", default=None, choices=sorted(COUNTED_SPLIT),
+                    help='gates B and C: the tier to play (default: B "dev", C "gate"; the smoke step: "tiny")')
     ap.add_argument("--config", default=None, help="default: configs/fresh_look.yaml (gate B: fresh_gateb.yaml)")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", dest="sets")
     ap.add_argument("--fake", action="store_true", help="dry run: no model")
@@ -539,6 +547,7 @@ def main(argv: list[str] | None = None) -> int:
     a.config = a.config or str(GATE_B_CONFIG if a.gate == "B" else DEFAULT_CONFIG)
     if a.gate != "C":
         a.system = "F-GIVEN"
+    a.tier = None if a.gate == "A" else (a.tier or OWN_TIER[a.gate])
     adapter = None if str(a.adapter).strip().lower() in ("", "none", "null") else a.adapter
 
     try:
@@ -555,7 +564,7 @@ def main(argv: list[str] | None = None) -> int:
             "gate": a.gate, "run_id": a.run_id, "round": a.round_,
             "passed": out["passed"] if force is None else force == "pass", "forced": force,
             "numbers": out["numbers"], "weak_shapes": out.get("weak_shapes", {}),
-            "adapter": adapter, "system": a.system, "at": now_iso(),
+            "adapter": adapter, "system": a.system, "tier": a.tier, "at": now_iso(),
             "passed_by_numbers": out["passed"], "thresholds_used": thresholds, "thresholds_from": th_from,
             "config": str(a.config), "sets": list(a.sets), "fake": fake, "seconds": round(time.time() - t0, 1),
         }  # fmt: skip
