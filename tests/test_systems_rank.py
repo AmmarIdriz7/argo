@@ -9,13 +9,12 @@ from datetime import timedelta
 import pytest
 
 from argo.eval.systems import make_system, prompt_rank, work_subdir
-from argo.models.prompt import money_ranks
 from argo.schemas import Document, Feedback, HistoryRecord
-from test_contracts import T, make_cargo, make_quote, make_request
+from test_contracts import T
 from test_system_notebook import HANDBOOK, rades_request
 
 RANK = "money rank (1 = best)"
-MODEL_SYSTEMS = ("V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move", "V3-filter", "V4a-filter")
+MODEL_SYSTEMS = ("V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move")
 
 
 class FakeRanker:
@@ -77,30 +76,6 @@ def test_retrain_examples_have_the_test_time_shape(name, on):
         assert s.pending[0].text == s.ranker.prompts[-1]  # the training text is exactly the decide prompt
         ex = s.example(r, "AB-07", [])  # move examples (prompt without the moved entry)
         assert (RANK in ex.text) is on
-
-
-def test_filter_relabels_and_ranks_the_kept_rows():
-    """V4a-filter: a 'no scrubber' rule removes row A; the kept rows are relabelled and ranked again from 1."""
-    s = started("V4a-filter", True)
-    q = [make_quote("A", "AB-01", 300_000.0),
-         make_quote("B", "AB-02", 200_000.0).model_copy(update={"scrubber": False, "name": "Young Star"}),
-         make_quote("C", "AB-03", 100_000.0).model_copy(update={"scrubber": False, "name": "Old Duke"})]  # fmt: skip
-
-    def req(rid):
-        return make_request(request_id=rid, customer="Zeta Grain", cargo=make_cargo(discharge_ports=["TNRAD"]),
-                            table=q)  # fmt: skip
-
-    first = req("REQ-09000")
-    s.decide(first)
-    s.learn(first, Feedback(request_id=first.request_id, accepted=False, correct="AB-02",
-                            message="Zeta Grain does not accept scrubber ships. Take Young Star."))  # fmt: skip
-    r = req("REQ-09001")
-    d = s.decide(r)
-    assert d.ranking[0] == "AB-02" and d.ranking[-1] == "AB-01"
-    rows = [line for line in s.ranker.prompts[-1].splitlines() if line[:3] in ("A |", "B |", "C |")]
-    assert [(x.split(" | ")[0], x.split(" | ")[1], x.rsplit(" | ", 1)[1]) for x in rows] == [
-        ("A", "Young Star", "1"), ("B", "Old Duke", "2")]  # fmt: skip
-    assert money_ranks(r) == {"AB-01": 1, "AB-02": 2, "AB-03": 3}
 
 
 def test_ext_r_configs_point_to_the_brain2_adapters():

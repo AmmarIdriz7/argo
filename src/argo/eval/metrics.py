@@ -250,15 +250,20 @@ def exam_round(r: dict) -> str:
     return r.get("round") or "own"
 
 
+ROUND_SPLITS = ("change", "grid")
+"""Splits that are asked in rounds. Each round is its own score group, so weeks are never mixed."""
+
+
 def split_keys(rows: list[dict]) -> list[str]:
-    """Score groups of the decision rows: the split name, except change exams, which are 'change@<round>'."""
-    return sorted({f"change@{exam_round(r)}" if r["split"] == "change" else r["split"] for r in rows})
+    """Score groups of the decision rows: the split name, except change exams and the grid (fresh start), which
+    are 'change@<round>' and 'grid@<round>'."""
+    return sorted({f"{r['split']}@{exam_round(r)}" if r["split"] in ROUND_SPLITS else r["split"] for r in rows})
 
 
 def rows_of(rows: list[dict], split_key: str) -> list[dict]:
-    if split_key.startswith("change@"):
-        rd = split_key.split("@", 1)[1]
-        return [r for r in rows if r["split"] == "change" and exam_round(r) == rd]
+    name, at, rd = split_key.partition("@")
+    if at and name in ROUND_SPLITS:
+        return [r for r in rows if r["split"] == name and exam_round(r) == rd]
     return [r for r in rows if r["split"] == split_key]
 
 

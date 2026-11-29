@@ -1,0 +1,44 @@
+{
+  "what": "Fresh start, 28 Nov 2026: the code solution was taken out of the branch fresh/model-first (docs/plans/fresh-start-27nov.md 12.3; docs/plans/fresh-build-design.md WP3, D3, D33). In the code solution plain code applied the notes and the model only ranked what was left. From now on the model must decide.",
+  "removed_system_names": ["V3-filter", "V4a-filter", "V3-hand-filter", "V4a-rules"],
+  "removed_files": [
+    {"file": "src/argo/models/system_rules.py", "was": "the system V4a-rules: the notebook learns rules, code applies them"},
+    {"file": "scripts/no_model_run.py", "was": "ran the code solution with the calculator instead of a model"},
+    {"file": "scripts/filter_stats.py", "was": "counted which code filter fired in a run"},
+    {"file": "scripts/control_test.py", "was": "the control test of wrong operator corrections; it was built on V4a-filter"},
+    {"file": "configs/ext_rules_r.yaml", "was": "config of V4a-rules with brain try 5"},
+    {"file": "configs/ext_rules_t8.yaml", "was": "config of V4a-rules with brain try 8"},
+    {"file": "configs/ext_handfilter_a_r.yaml", "was": "config of V3-hand-filter with brain try 5"},
+    {"file": "configs/ext_handfilter_a_t8.yaml", "was": "config of V3-hand-filter with brain try 8"},
+    {"file": "tests/test_hand_filter.py", "was": "tests of V3-hand-filter"},
+    {"file": "tests/test_control_test.py", "was": "tests of scripts/control_test.py"}
+  ],
+  "removed_parts": [
+    {"file": "src/argo/models/system_hand.py", "part": "the class HandFilterSystem (V3-hand-filter) and its import of the filter code. V3-hand and load_notes stay."},
+    {"file": "src/argo/eval/systems.py", "part": "the four names in SYSTEMS and their branches in make_system. FRESH_NAMES (F-R1 .. F-R5, F-GIVEN, F-S2) were added."},
+    {"file": "tests/test_systems_rank.py", "part": "the two filter names in MODEL_SYSTEMS and the test of the filter's relabelled rows"},
+    {"file": "tests/test_rule_learner.py", "part": "the tests of V4a-rules (the tests of the rule learner itself stay)"},
+    {"file": "tests/test_system_filter.py", "part": "the test that make_system knows the two filter names now checks that it does NOT know them"},
+    {"file": "scripts/night3.sh", "part": "step 9: the four runs of V4a-rules and V3-hand-filter"},
+    {"file": "configs/jobs.yaml", "part": "the jobs b4-full, b5-full, v4a-filter-full, v3-filter-full"},
+    {"file": "configs/jobs_ext.yaml", "part": "the jobs ext1-b4-full, ext1-b5-full, ext1-v4a-filter-r-full, ext1-v3-filter-r-full, seed2-b4-full, seed2-v4a-filter-r-full"}
+  ],
+  "left_on_purpose": [
+    {"file": "src/argo/models/system_filter.py", "why": "The funnel (src/argo/eval/funnel.py) imports find_filters from it, so taking it out breaks unrelated tests (the plan's own fallback, design D3). Its two classes still carry the old names as their `name`, but make_system does not know them, so no run can start them.", "tests": "tests/test_system_filter.py"},
+    {"file": "src/argo/context/rule_learner.py", "why": "The funnel imports its rule families (FAMILIES, families_for). No system uses it any more.", "tests": "tests/test_rule_learner.py"},
+    {"file": "src/argo/eval/systems.py: B4 and B5", "why": "The two baseline classes stay in the code: gate G1 (scripts/check_g1.py, tests/test_baselines.py) checks our data door with B4, and tests/test_harness.py checks the harness with B5. They are not run and not reported in anything fresh (EXCLUDED_SYSTEMS in src/argo/eval/fresh_eval.py), and they have no line in the jobs files."}
+  ],
+  "still_names_removed_systems": [
+    {"file": "src/argo/models/system_filter.py", "why": "kept file, see left_on_purpose"},
+    {"file": "scripts/error_analysis.py", "why": "old analysis script: reads the old run folders of V4a-filter"},
+    {"file": "scripts/extra_analyses.py", "why": "old analysis script: reads the old run folders and checks numbers of the old writeup"},
+    {"file": "scripts/paper_figures.py", "why": "old analysis script: draws the old figures from old run folders and from results/control_test.json"}
+  ],
+  "rule_for_new_files": "Do not write the four old names in a new file under src/, scripts/ or configs/. A config or a shell script that does makes tests/test_fresh_configs.py fail (it could start a removed system). Any other new file only gives a warning in the pytest summary; then add the file to still_names_removed_systems or take the name out.",
+  "old_scripts_that_read_old_run_folders_of_removed_systems": [
+    "scripts/funnel.py", "scripts/delta_look.py", "scripts/night3_report.py",
+    "scripts/error_analysis.py", "scripts/extra_analyses.py", "scripts/paper_figures.py"
+  ],
+  "old_results": "Old result files and run folders stay as they are (runs/*filter*, runs/*rules*, runs/*handfilter*, results/control_test.json, results/night3/). The new results go into results/fresh/.",
+  "baselines_b4_b5": "B4 (calculator plus written rules) and B5 (the right answer) are not run and not reported. The calculator row of every fresh table is B3."
+}

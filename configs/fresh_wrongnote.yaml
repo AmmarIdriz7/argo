@@ -1,0 +1,6 @@
+# Fresh start, proof 6 "a wrong note in": as fresh_noteout.yaml, plus one made-up false note
+# (configs/notes/fresh_wrong.yaml). "Out" is the noteout run. Does the model follow a note that is not true?
+extends: fresh_noteout.yaml
+fresh:
+  cards:
+    extra_notes: configs/notes/fresh_wrong.yaml

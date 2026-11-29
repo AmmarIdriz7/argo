@@ -38,3 +38,8 @@ data/expert/
 # raw deliveries (unpacked into argo-sim/)
 drive-download-*.zip
 .venv
+
+# dry runs of the fresh-start night (scripts/fresh_night.sh with the fake model): never results
+results/fresh-dry/
+runs/dry-*/
+runs/fresh-night-dry/

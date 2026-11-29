@@ -38,6 +38,7 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 from argo.eval import metrics  # noqa: E402
+from argo.eval.fresh_eval import EXCLUSION_CAUSE, cause, new_ship_ids  # noqa: E402, F401 (moved there; other scripts import them from here)
 from argo.schemas import NO_SHIP  # noqa: E402
 
 NIGHT = Path("/Users/ammaridriz/argo/runs")
@@ -58,33 +59,6 @@ SHORT = {"closed_port": "closed port", "blocked_customer": "blocked customer", "
          "ballast_habit": "ballast habit", "maghreb_elbe": "named-ship refusal", "parana_scrubber": "Parana rule",
          "ets": "EU carbon cost", "new_ships": "new ship", "pure_calculator": "pure calculator",
          "automatic": "automatic"}  # fmt: skip
-EXCLUSION_CAUSE = {"customer_max_age_15": "age_limit", "house_max_ballast": "ballast_habit",
-                   "customer_refuses_ship": "maghreb_elbe", "customer_no_scrubber": "parana_scrubber"}  # fmt: skip
-
-
-def new_ship_ids(course) -> set[str]:
-    start = course.stream_start.strftime("%Y-%m-%dT%H:%M:%SZ")
-    return {vid for vid, v in course.vessels.items() if v["owned_from"] >= start}
-
-
-def cause(lab: dict, correct: str, new_ships: set[str]) -> str:
-    """The one hidden rule that decided the right answer of one email (see the module docstring)."""
-    reason = lab.get("decline_reason")
-    if reason == "no_feasible_ship":
-        return "automatic"
-    if reason == "port_closed":
-        return "closed_port"
-    if reason == "charterer_blacklisted":
-        return "blocked_customer"
-    naive = lab.get("naive_best") or NO_SHIP
-    if correct != naive:
-        ex = {e["vessel_id"]: e.get("hidden_exclusion") for e in lab.get("ship_evals", [])}.get(naive)
-        if ex in EXCLUSION_CAUSE:
-            return EXCLUSION_CAUSE[ex]
-        if "ets_changes_winner" in lab.get("rules_applied", []):
-            return "ets"
-        return "other"
-    return "new_ships" if correct in new_ships else "pure_calculator"
 
 
 def action(choice: str, request) -> str:

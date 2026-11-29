@@ -1,4 +1,5 @@
-"""The rule learner (argo.context.rule_learner) and V4a-rules (argo.models.system_rules). No model is loaded."""
+"""The rule learner (argo.context.rule_learner). No model is loaded. The system that used it as a code solution is
+gone from this branch (results/fresh/removed.json); the file stays because the funnel reads its rule families."""
 
 from __future__ import annotations
 
@@ -9,10 +10,9 @@ import pytest
 from argo.context.rule_learner import RuleLearner, families_for, named_in
 from argo.models.prompt import set_layout
 from argo.models.system_notebook import NOTE_RULE
-from argo.models.system_rules import RulesSystem, handbook_rules
-from argo.schemas import NO_SHIP, Day, Feedback, HistoryRecord, NewsItem
+from argo.schemas import NO_SHIP
 from test_contracts import make_cargo, make_quote, make_request
-from test_system_notebook import NAMES, FakeRanker
+from test_system_notebook import NAMES
 
 AT = datetime(2026, 10, 15, 9, 0, tzinfo=UTC)
 HANDBOOK = ("Argo Bulk chartering handbook v1\nHow we choose a ship. Do not quote cargoes to or from a port listed as "
@@ -160,97 +160,3 @@ def test_an_age_rule_needs_refused_ships_older_than_every_ship_the_customer_took
     assert texts(learner) == ["Steel Co only takes ships of 17 years or younger (no ship built in 2008 or before)."]
     learner.observe(req(3, "Steel Co", [ship("A", "AB-40", "Old One", year=2008)]), "AB-40")
     assert learner.rules() == []
-
-
-# ---------------------------------------------------------------- V4a-rules
-
-
-def started(history=()):
-    s = RulesSystem(ranker=FakeRanker())
-    s.start(HANDBOOK, list(history), [], [])
-    s.notebook_events()
-    return s
-
-
-def answer(s, r, correct, message="No."):
-    d = s.decide(r)
-    s.learn(r, Feedback(request_id=r.request_id, accepted=d.ranking[0] == correct, correct=correct,
-                        message="OK, going with that." if d.ranking[0] == correct else message))  # fmt: skip
-    return d.ranking[0]
-
-
-def test_handbook_rules_keeps_only_sentences_code_can_check():
-    assert handbook_rules(HANDBOOK) == ["Customer rule: Anatolia Steel only accepts ships of 15 years or younger "
-                                        "(build year counts)."]  # fmt: skip
-    s = started()
-    old = [ship("A", "AB-40", "Old One", year=2008), ship("B", "AB-41", "New One", year=2015, money=1.0)]
-    assert s.decide(req(1, "Anatolia Steel", old)).ranking[0] == "AB-41"  # the handbook rule, from the first email
-    assert s.decide(req(2, "Nile Flour", old)).ranking[0] == "AB-40"
-
-
-def test_it_learns_a_rule_from_two_corrections_writes_it_as_a_note_and_code_applies_it():
-    s = started()
-    assert answer(s, req(1), "AB-22", "No. Take Vasa Trader.") == "AB-21"
-    assert answer(s, req(2), "AB-22", "No. Take Vasa Trader.") == "AB-21"
-    events = s.notebook_events()
-    ev = [e for e in events if e["entry"]["source"].startswith("learned")]
-    assert [(e["op"], e["entry"]["type"]) for e in ev] == [("add", "rule")]
-    assert ev[0]["entry"]["text"].startswith("Parana Grains takes no scrubber ships")
-    assert "REQ-00001, REQ-00002" in ev[0]["entry"]["text"]
-    # the examples of the two emails behind the rule are retired: the rule says it, and code applies it
-    assert [(e["entry"]["type"], e["entry"]["source"]) for e in events if e["op"] == "retire"] == [
-        ("example", "REQ-00001"), ("example", "REQ-00002")]  # fmt: skip
-    assert answer(s, req(3), "AB-22") == "AB-22"  # right now, and no new correction is needed
-    assert "scrubber ships" not in s.ranker.prompts[-1]  # a note code has applied is not shown to the model
-    assert answer(s, req(4, "Nile Flour"), "AB-21") == "AB-21"  # another customer keeps the scrubber ship
-    # ... and the model does not read Parana's rule on Nile Flour's email: code has checked that it does not apply
-    assert "scrubber ships" not in s.ranker.prompts[-1] and "Parana Grains takes" not in s.ranker.prompts[-1]
-    # the examples of the two emails behind the rule are retired: the rule says it, and code applies it
-    assert "we proposed Norrland Star" not in s.ranker.prompts[-1]
-
-
-def test_the_operator_taking_a_removed_ship_retires_the_learned_note():
-    s = started()
-    for n in (1, 2):
-        answer(s, req(n), "AB-22", "No. Take Vasa Trader.")
-    assert (
-        answer(s, req(3), "AB-21", "No. Take Norrland Star.") == "AB-22"
-    )  # the rule is over: he takes the scrubber ship
-    ops = [(e["op"], e["entry"]["source"]) for e in s.notebook_events() if e["entry"]["type"] == "rule"]
-    assert ops[-1] == ("retire", "learned-scrubber-Parana_Grains")
-    assert answer(s, req(4), "AB-21") == "AB-21"
-
-
-def test_a_written_note_the_operator_speaks_against_is_retired():
-    s = started()
-    closed = NewsItem(
-        news_id="NEWS-9001", available_at=AT - timedelta(hours=3), text="Rades: port closed after a strike."
-    )
-    s.begin_day(Day(date=AT.date(), week=1, news=[closed], documents=[], requests=[], probes=[]))
-    plain = [ship("A", *ELBE), ship("B", *VASA, money=90_000.0)]
-    assert answer(s, req(1, "Nile Flour", plain), "AB-01", "We can do this one with Elbe Trader.") == NO_SHIP
-    assert s.retired_by_operator == ["fact-NEWS-9001"]
-    assert answer(s, req(2, "Nile Flour", plain), "AB-01") == "AB-01"
-
-
-def test_history_is_evidence_at_the_start():
-    def record(n, far):
-        table = [ship("A", "AB-30", "Far One", ballast=far), ship("B", "AB-31", "Near One", ballast=900.0, money=1.0)]
-        r = req(n, f"Customer {n}", table, at=AT - timedelta(days=60))
-        return HistoryRecord(request=r, chosen="AB-31", operator_note="Too far to ballast, took the closer ship.")
-
-    s = started([record(1, 5025.0), record(2, 4520.0)])
-    assert [e.text for e in s.notebook.active() if e.source.startswith("learned")][0].startswith(
-        "We do not ballast a ship more than 4,519 nm"
-    )
-    far = [ship("A", "AB-32", "Third", ballast=4700.0), ship("B", *VASA, money=1.0)]
-    assert s.decide(req(9, "Nile Flour", far)).ranking[0] == "AB-22"
-
-
-def test_make_system_knows_v4a_rules():
-    from argo.config import REPO, load_config
-    from argo.eval.systems import SYSTEMS, make_system
-
-    assert "V4a-rules" in SYSTEMS
-    s = make_system("V4a-rules", None, load_config(REPO / "configs/ext_r.yaml"), ranker=FakeRanker())
-    assert isinstance(s, RulesSystem) and s.name == "V4a-rules" and s.hide_checked and s.need == 2

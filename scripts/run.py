@@ -13,6 +13,13 @@ A system with a model (V1) must be started through the guard (B1a):
 
     .venv/bin/python scripts/guard.py --name v1-smoke -- .venv/bin/python scripts/run.py --system V1 --tier smoke --run-id v1-smoke
 
+Fresh start (docs/plans/fresh-build-design.md): `--set KEY=VALUE` changes one config key for this run (may be given
+more than once, e.g. `--set fresh.weekly.max_cases=300`); `--runs-dir` is where the run folder goes (default: the
+env var FRESH_RUNS, else runs/). The config key `operator.explain` (false, true or plain) picks the operator's way
+of speaking. A --set value is read as YAML (300 and 2e-5 are numbers, true/on are booleans; put it in quotes to
+keep a string). A key that the config file does not have is made with a warning on stderr and listed in config.json
+under `sets_new_keys`: look there when a --set seems to do nothing.
+
 At the end: argo.eval.metrics writes scores.json if that module exists; then done.json with the quick top-1
 numbers (the queue skips a job once done.json or scores.json is there).
 """
@@ -29,8 +36,9 @@ import argparse  # noqa: E402
 import importlib  # noqa: E402
 import json  # noqa: E402
 import time  # noqa: E402
+from pathlib import Path  # noqa: E402
 
-from argo.config import DEFAULT_CONFIG, REPO, load_config  # noqa: E402
+from argo.config import DEFAULT_CONFIG, apply_sets, load_config, runs_root  # noqa: E402
 from argo.eval.harness import TIERS, now_iso, play, quick_scores  # noqa: E402
 from argo.eval.systems import SYSTEMS, make_system  # noqa: E402
 from argo.sim.course import FINAL_ENV, Course  # noqa: E402
@@ -54,7 +62,7 @@ def write_scores(run_dir) -> str:
     return "metrics has no write_scores/score_run"
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--system", required=True, choices=SYSTEMS)
     ap.add_argument("--tier", required=True, choices=sorted(TIERS))
@@ -63,17 +71,27 @@ def main() -> int:
     ap.add_argument("--config", default=str(DEFAULT_CONFIG))
     ap.add_argument("--final", action="store_true",
                     help="open a sealed world (the exam world): only for a final run, after its guess is committed")  # fmt: skip
-    a = ap.parse_args()
+    ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", dest="sets",
+                    help="change one config key for this run, e.g. fresh.weekly.max_cases=300 (repeatable). "
+                         "The value is read as YAML: 300 and 2e-5 are numbers, true/false/on/off are booleans, "
+                         "null is None; put it in quotes to keep a string ('\"1e5\"'). A key that is not in the "
+                         "config file is made with a warning and listed in config.json (sets_new_keys); a wrong "
+                         "top-level key is an error")  # fmt: skip
+    ap.add_argument("--runs-dir", default=None, help="folder for the run folder (default: env FRESH_RUNS, else runs/)")
+    a = ap.parse_args(argv)
     if a.final:
         os.environ[FINAL_ENV] = "1"
 
     t0 = time.time()  # wall clock (perf_counter stops while macOS suspends the process)
-    cfg = load_config(a.config)
+    cfg = apply_sets(load_config(a.config), a.sets)
+    cfg["_sets"] = list(a.sets)  # goes into config.json of the run
     course = Course.from_config(cfg)
+    # the operator first: a wrong operator.explain fails here, in the first second, not after the model loaded
+    operator = OperatorDoor.for_course(course, explain=(cfg.get("operator") or {}).get("explain", False))
     system = make_system(a.system, course, cfg, model=a.model)
     model = getattr(system, "model_desc", None) or getattr(system, "model", None)  # V3/V4a: model+adapter
-    run_dir = REPO / "runs" / a.run_id
-    play(system, course, OperatorDoor.for_course(course), run_dir, a.tier, a.run_id, model=model, cfg_path=a.config)
+    run_dir = (Path(a.runs_dir) if a.runs_dir else runs_root()) / a.run_id
+    play(system, course, operator, run_dir, a.tier, a.run_id, model=model, cfg_path=a.config, cfg=cfg)
     quick = quick_scores(run_dir, course)
     scores = write_scores(run_dir)
     seconds = round(time.time() - t0, 1)

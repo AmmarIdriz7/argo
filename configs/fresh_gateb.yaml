@@ -1,0 +1,9 @@
+# Fresh start, gate B (design decision D1): F-GIVEN on history/dev of the look world. Every ship is asked and the
+# prompts are logged, so the gate can pick the two thresholds. The three hand notes whose rule held all along are
+# shown on the dev emails too (their "from" date is after the dev emails, so without this they would be hidden).
+extends: fresh_look.yaml
+fresh:
+  ask_all_ships: true
+  log_prompts: true
+  cards:
+    hand_notes_always: [anatolia-age, maghreb-elbe-trader, ballast-limit]

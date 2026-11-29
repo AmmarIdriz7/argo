@@ -115,13 +115,8 @@ else log "skip ext1-v4b-delta-full: not built or not committed"; fi
 stream ext1-hand-c-n6b-full V3-hand configs/ext_hand_c_n6b.yaml
 stream ext1-hand-c-t8-full V3-hand configs/ext_hand_c_t8.yaml
 
-# ---- step 9 (added 27 Nov, after the night; order set 27 Nov 11:55): the model on top of rules in code. First
-# V4a-rules (the notebook learns the rules itself), then V3-hand-filter (hand notes (a)). Code applies the notes it
-# can check (closed port, blocked customer, scrubber, age, ballast limit, a named ship), the model ranks what is left.
-stream ext1-v4a-rules-r-full V4a-rules configs/ext_rules_r.yaml
-stream ext1-v4a-rules-t8-full V4a-rules configs/ext_rules_t8.yaml
-stream ext1-handfilter-a-r-full V3-hand-filter configs/ext_handfilter_a_r.yaml
-stream ext1-handfilter-a-t8-full V3-hand-filter configs/ext_handfilter_a_t8.yaml
+# ---- step 9 (the model on top of rules in code) was taken out on the fresh-start branch, 28 Nov: the code
+# solution is gone (docs/plans/fresh-start-27nov.md 12.3, results/fresh/removed.json). Its old run folders stay.
 
 # ---- the morning table (no model)
 $PY scripts/night3_report.py > "$D/report.txt" 2>&1; cat "$D/report.txt" | tee -a "$D/night.log"

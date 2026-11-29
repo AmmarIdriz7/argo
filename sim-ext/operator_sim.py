@@ -10,11 +10,19 @@ stream; labels stay hidden. Deterministic: the same prediction always gets the s
 
 ext (sim-ext fork): with silent_scrubber (default: read from the data's manifest.json, set by --silent-scrubber) the
 Parana Grains scrubber correction gives no reason: "No. Take {ship}." Change exam labels are loaded too (exam only).
+
+Fresh start (docs/plans/fresh-start-27nov.md 6.2): the option `explain` makes every correction that carries a rule
+say the rule in one fixed sentence. explain=False (default): the old replies, nothing changes. explain=True: the
+sentence starts with a key that says what the rule is about ("Customer rule for X:", "Port rule for X:",
+"House rule:"). explain="plain": the same sentences without the key, as a person answering this one email. With
+explain the ship names are always the full names, no money number is given, and the scrubber rule is not silent.
+The reason codes are the same in every mode.
 """
 import json, hashlib
 from pathlib import Path
 
 PORT_NAMES = None
+MAX_BALLAST_NM = 4500  # the house ballast limit (a copy of the number in generate_course.py, not imported)
 
 
 def _load_jsonl(p):
@@ -22,8 +30,18 @@ def _load_jsonl(p):
 
 
 class Operator:
-    def __init__(self, data_dir='data', silent_scrubber=None):
+    def __init__(self, data_dir='data', silent_scrubber=None, explain=False):
         d = Path(data_dir)
+        if explain not in (False, True, 'plain'):
+            raise ValueError("explain must be False, True or 'plain'")
+        self.explain = explain
+        self.closures = []  # explain only: (from, until or None, port) of every port closure of the world
+        if explain:
+            silent_scrubber = False  # with reasons, the scrubber rule is said like every other rule
+            ev = json.loads((d / 'world/events.json').read_text())
+            for a, b in (('hist_closure', 'hist_reopen'), ('closure', 'reopen')):
+                if a in ev:
+                    self.closures.append((ev[a][0], ev[b][0] if b in ev else None, ev[a][1]))
         if silent_scrubber is None:  # ext
             m = d / 'manifest.json'
             silent_scrubber = bool(m.exists() and json.loads(m.read_text()).get('options', {}).get('silent_scrubber'))
@@ -49,12 +67,103 @@ class Operator:
             return v['nickname']
         return v['name']
 
+    # ------------------------------------------------------------------ explain (fresh start)
+    def _full(self, vid):
+        """The full ship name, never the nickname."""
+        v = self.vessels.get(vid)
+        return v['name'] if v else vid
+
+    def _closed_port(self, lab):
+        """The name of the cargo port that is closed when this email arrives (from the world's closure windows)."""
+        at = lab['received_at']
+        ports = [lab['cargo']['load_port'], *lab['cargo']['discharge_ports']]
+        for start, end, port in self.closures:
+            if port in ports and start <= at and (end is None or at < end):
+                return PORT_NAMES.get(port, port)
+        return None
+
+    def _keyed(self, key, sentence):
+        """One rule sentence. explain=True: with the key in front. explain='plain': the sentence alone."""
+        if self.explain == 'plain':
+            return sentence[0].upper() + sentence[1:]
+        return f'{key}: {sentence}'
+
+    def _rule_sentence(self, ex, lab, bad):
+        """The fixed sentence of one hidden exclusion (`bad` = full name of the refused ship), or None."""
+        cust = f'Customer rule for {lab["charterer"]}'
+        if ex == 'house_max_ballast':
+            return self._keyed('House rule', f'we do not ballast more than {MAX_BALLAST_NM:,} nm.')
+        if ex == 'customer_max_age_15':
+            return self._keyed(cust, 'they only take ships of 15 years or younger.')
+        if ex == 'customer_refuses_ship':
+            return self._keyed(cust, f'they do not take {bad}.')
+        if ex == 'customer_no_scrubber':
+            return self._keyed(cust, 'they do not accept ships with a scrubber.')
+        return None
+
+    def _feedback_explain(self, lab, prediction, correct):
+        """The replies with reasons. Same accept/correct pattern, same right answer and same reason codes as the
+        old replies; only the sentences differ."""
+        evals = {e['vessel_id']: e for e in lab['ship_evals']}
+        if correct == 'decline':
+            r = lab['decline_reason']
+            if r == 'port_closed':
+                port = self._closed_port(lab)
+                if port is None:
+                    msg = 'A port on this voyage is closed, we do not quote there.'
+                elif self.explain == 'plain':
+                    msg = f'{port} is closed, we do not quote there.'
+                else:
+                    msg = f'Port rule for {port}: the port is closed, we do not quote there.'
+            elif r == 'charterer_blacklisted':
+                msg = self._keyed(f'Customer rule for {lab["charterer"]}', 'we do not quote their cargoes.')
+            elif r == 'no_ship_allowed_by_customer_rules':
+                said = []  # the rule of every feasible ship that a rule refuses, each sentence once
+                for e in lab['ship_evals']:
+                    if e['status'] != 'feasible':
+                        continue
+                    s = self._rule_sentence(e.get('hidden_exclusion'), lab, self._full(e['vessel_id']))
+                    if s and s not in said:
+                        said.append(s)
+                msg = ' '.join([*said, 'No ship for this one.'])
+            else:
+                msg = 'None of ours can make this laycan or lift it. No ship for this one.'
+            return dict(accepted=False, message=msg, correct='decline', reason_code=r)
+        good = self._full(correct)
+        if prediction == 'decline':
+            return dict(accepted=False, message=f'We can do this one with {good}.', correct=correct, reason_code='should_offer')
+        bad = self._full(prediction)
+        if prediction not in evals:
+            v = self.vessels.get(prediction)
+            if v and v.get('owned_until'):
+                return dict(accepted=False, message=f'{bad} is not ours anymore, she was sold. Take {good}.',
+                            correct=correct, reason_code='vessel_sold')
+            return dict(accepted=False, message=f'That is not one of our ships. Take {good}.', correct=correct,
+                        reason_code='unknown_vessel')
+        e = evals[prediction]
+        if e['status'] != 'feasible':
+            if 'misses_cancelling' in e['reasons']:
+                return dict(accepted=False, message=f'{bad} cannot make the laycan. Take {good}.', correct=correct,
+                            reason_code='misses_cancelling')
+            return dict(accepted=False, message=f'{bad} cannot lift the cargo. Take {good}.', correct=correct,
+                        reason_code='intake')
+        ex = e.get('hidden_exclusion')
+        s = self._rule_sentence(ex, lab, bad)
+        if s:
+            return dict(accepted=False, message=f'{s} Take {good}.', correct=correct, reason_code=ex)
+        ce = evals[correct]  # no rule: the other ship earns more (no money number is said)
+        ets = e.get('ets_cost_usd') and e['econ_score'] > ce['econ_score']
+        return dict(accepted=False, message=f'{good} earns more. Go with {good}.', correct=correct,
+                    reason_code='better_economics_ets' if ets else 'better_economics')
+
     def feedback(self, request_id, prediction):
         lab = self.labels[request_id]
         rid = request_id
         correct = lab['correct_ship'] if lab['correct_action'] == 'offer' else 'decline'
         if prediction == correct:
             return dict(accepted=True, message='OK, going with that.', correct=correct, reason_code='accepted')
+        if self.explain:
+            return self._feedback_explain(lab, prediction, correct)
         evals = {e['vessel_id']: e for e in lab['ship_evals']}
         if correct == 'decline':
             r = lab['decline_reason']

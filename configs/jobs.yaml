@@ -7,8 +7,6 @@ jobs:
   - {id: b1-full, system: B1, tier: full}
   - {id: b2-full, system: B2, tier: full}
   - {id: b3-full, system: B3, tier: full}
-  - {id: b4-full, system: B4, tier: full}
-  - {id: b5-full, system: B5, tier: full}
   - {id: b3-dev, system: B3, tier: dev}
   # B6 job 1: V1 on dev (prompt checks), then on the stream and exams
   - {id: v1-dev, system: V1, tier: dev, model: mlx-community/Qwen2.5-3B-Instruct-4bit}
@@ -32,6 +30,5 @@ jobs:
   - {id: v4c-move-full, system: V4c-move, tier: full}
   # B6 job 9 (stretch, lead 05:05): shuffled table rows. Dev: V2-shuffled always takes label A; calc-best only at chance (47.6%, n=166)
   - {id: v2-shuffled-full, system: V2-shuffled, tier: full}
-  # EXTRA (lead 06:35, built after seeing the results, not in the plan): notebook applied as a code filter, V2 adapter
-  - {id: v4a-filter-full, cmd: [scripts/run.py, --system, V4a-filter, --tier, full, --run-id, v4a-filter-full, --config, configs/night_nb_v2.yaml]}
-  - {id: v3-filter-full, cmd: [scripts/run.py, --system, V3-filter, --tier, full, --run-id, v3-filter-full, --config, configs/night_nb_v2.yaml]}
+  # Taken out on the fresh-start branch (28 Nov, results/fresh/removed.json): the two written-rules and right-answer
+  # baselines (not run, not reported) and the two jobs where plain code applied the notebook. Old run folders stay.

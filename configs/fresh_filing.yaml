@@ -1,0 +1,7 @@
+# Fresh start, filing by the model: the operator speaks plainly (no key word in front of the reason), and the
+# model decides on which card each sentence belongs. Everything else as fresh_look.yaml.
+extends: fresh_look.yaml
+operator:
+  explain: plain
+fresh:
+  filing: model

@@ -1,5 +1,0 @@
-# configs/ext_rules_r.yaml: V4a-rules (the notebook learns rules, code applies them, the model ranks what is left) with try 5, the V2-r brain, as the ranker. docs/plans/harness-27nov.md, decision H2.
-extends: ext_r.yaml
-brain:
-  notebook_adapter: runs/brain2/try5/best           # try 5 = the plain brain of V2-r (reads the table best)
-  work_subdir: ext-1-rules-r

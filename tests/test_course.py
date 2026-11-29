@@ -70,7 +70,7 @@ def test_wall_scanner_catches_leaks(tmp_path):
     assert wall_violations(good) == []
 
 
-@pytest.mark.parametrize("package", ["context", "models"])
+@pytest.mark.parametrize("package", ["context", "models", "fresh"])
 def test_the_wall(package):
     """Context and model code never see ground truth, not even by accident."""
     for path in (SRC / package).rglob("*.py"):

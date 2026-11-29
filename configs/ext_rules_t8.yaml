@@ -1,7 +1,0 @@
-# configs/ext_rules_t8.yaml: V4a-rules (the notebook learns rules, code applies them, the model ranks what is left) with try 8 as the ranker, set up as in configs/ext_t8.yaml. docs/plans/harness-27nov.md, decision H2.
-extends: ext_r.yaml
-brain:
-  notebook_adapter: runs/brain2/try8/best    # try 8: near misses, exceptions 3 times, note last, age column
-  note_rule: true                          # only notes about this email, as in configs/ext_t8.yaml
-  prompt_layout: {notebook_last: true, age: true}   # as try 8 was trained
-  work_subdir: ext-1-rules-t8

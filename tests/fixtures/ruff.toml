@@ -1,0 +1,6 @@
+# operator_sim_cfc143e.py is a frozen copy of sim-ext/operator_sim.py at commit cfc143e (the old replies).
+# It must stay as it was, so it gets the same lint settings as sim-ext/ruff.toml.
+extend = "../../pyproject.toml"
+
+[lint]
+ignore = ["E501", "E701", "E702", "E741", "E401", "E731", "I001", "B905", "UP017", "B007", "F841", "F541"]

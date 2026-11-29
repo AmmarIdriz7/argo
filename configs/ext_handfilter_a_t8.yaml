@@ -1,7 +1,0 @@
-# configs/ext_handfilter_a_t8.yaml: V3-hand-filter (hand notes shape (a); code applies the notes it can check, the model ranks the rest) with try 8, notebook last and age column as it was trained. docs/plans/delta-plan.md, step 2.
-extends: ext_r.yaml
-brain:
-  notebook_adapter: runs/brain2/try8/best           # try 8: near misses, exceptions 3 times, note last, age column
-  prompt_layout: {notebook_last: true, age: true}   # as try 8 was trained
-  hand_notes: configs/notes/look_claude_a.yaml   # the notes V3-hand shows (src/argo/models/system_hand.py)
-  work_subdir: ext-1-handfilter-a-t8

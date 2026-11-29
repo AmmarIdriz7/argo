@@ -25,8 +25,8 @@ sys.path.insert(1, str(REPO / "scripts"))
 
 from error_analysis import SHORT, cause, new_ship_ids  # noqa: E402
 
+from argo.eval import fresh_eval, metrics  # noqa: E402
 from argo.eval import funnel as F  # noqa: E402
-from argo.eval import metrics  # noqa: E402
 from argo.schemas import NO_SHIP  # noqa: E402
 
 GROUPS = {"stream": "all test emails (stream)", "change@own": "just after a change (change exams, round own)"}
@@ -48,14 +48,9 @@ def build(run_ids: list[str], prefix: str) -> dict:
         return k if k in RULE_KINDS or k == "other" else None
 
     def carbon_decides(fid: str) -> bool:
-        """The EU carbon cost picks the winner: the right ship is not the best-money ship among the ships no rule
-        removes. The cost per ship is not in the public table (argo.sim.course leaves the column out), so no system
-        can work this answer out from public data."""
-        lab = course._lab[fid]
-        ok = [e for e in lab["ship_evals"] if e["status"] == "feasible" and not e.get("hidden_exclusion")]
-        if lab["correct_action"] != "offer" or not ok:
-            return False
-        return max(ok, key=lambda e: e["econ_score"])["vessel_id"] != lab["correct_ship"]
+        """The EU carbon cost picks the winner (argo.eval.fresh_eval.carbon_decides): no system can work this
+        answer out from public data."""
+        return fresh_eval.carbon_decides(course, fid)
 
     first_rows = metrics.decisions(next(iter(loaded.values()))[1])
     groups = {g: metrics.rows_of(first_rows, g) for g in GROUPS}

@@ -139,10 +139,15 @@ def test_vague_port_correction_names_no_port():
     assert f.fired == []
 
 
-def test_make_system_knows_the_filter_versions():
+def test_make_system_no_longer_knows_the_filter_versions():
+    """Fresh start (docs/plans/fresh-start-27nov.md 12.3): the code solution has no system name any more. The
+    classes stay in this file's module, because the funnel uses its `find_filters`."""
+    import pytest
+
     from argo.eval.systems import SYSTEMS, make_system
 
     cfg = {"seeds": {"global": 1}, "brain": {}}
-    for name in ("V3-filter", "V4a-filter"):
-        assert name in SYSTEMS
-        assert make_system(name, None, cfg, ranker=FakeRanker()).name == name
+    for name in (V3FilterSystem.name, V4aFilterSystem.name):
+        assert name not in SYSTEMS
+        with pytest.raises(ValueError):
+            make_system(name, None, cfg, ranker=FakeRanker())

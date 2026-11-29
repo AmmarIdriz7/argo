@@ -107,14 +107,23 @@ class B5Truth(Baseline):
 
 
 BASELINES = {cls.name: cls for cls in (B0Random, B1NoShip, B2Cheapest, B3FirstLine, B4WrittenRules, B5Truth)}
-SYSTEMS = (*BASELINES, "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move", "V1-shuffled", "V2-shuffled", "V3-filter", "V4a-filter",
-           "V3-hand", "V3-hand-filter", "V4a-rules")  # fmt: skip
+# The systems of the fresh start (docs/plans/fresh-start-27nov.md): one system, seven switch settings. The names are
+# written out here, so this module does not import argo.fresh until one of them is asked for.
+FRESH_NAMES = ("F-R1", "F-R2", "F-R3", "F-R4", "F-R5", "F-GIVEN", "F-S2")
+# The code solution is gone from this branch (results/fresh/removed.json): the four systems where plain code applied
+# the notes (two notebook filters, the hand-note filter, the rule learner) have no name here any more.
+SYSTEMS = (*BASELINES, "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move", "V1-shuffled", "V2-shuffled",
+           "V3-hand", *FRESH_NAMES)  # fmt: skip
 
 
 def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=None):
     """A fresh system by name. `ranker` replaces the model in tests."""
     if name in BASELINES:
         return BASELINES[name](course, seed=cfg["seeds"]["global"])
+    if name in FRESH_NAMES:  # the fresh start: the model decides, the cards are its memory (argo.fresh.system)
+        from argo.fresh.system import make_fresh_system
+
+        return make_fresh_system(name, cfg, model=model, score_model=ranker)
     apply_prompt_options(cfg)
     rank = prompt_rank(cfg)
     if name == "V1":
@@ -131,25 +140,8 @@ def make_system(name: str, course, cfg: dict, model: str | None = None, ranker=N
         cls = V3System if name == "V3" else V4aSystem
         return cls(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note,
                    rank_column=rank)  # fmt: skip
-    if name in ("V3-filter", "V4a-filter"):  # extra after the results: notebook as a filter (system_filter)
-        from argo.config import REPO
-        from argo.models.system_filter import V3FilterSystem, V4aFilterSystem
-        from argo.models.system_notebook import NOTEBOOK_MODEL, notebook_adapter
-
-        adapter, note = notebook_adapter(cfg, REPO)
-        cls = V3FilterSystem if name == "V3-filter" else V4aFilterSystem
-        return cls(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note,
-                   rank_column=rank)  # fmt: skip
-    if name == "V4a-rules":  # delta-plan step 3: the notebook learns rules code can check (system_rules)
-        from argo.config import REPO
-        from argo.models.system_notebook import NOTEBOOK_MODEL, notebook_adapter
-        from argo.models.system_rules import RulesSystem
-
-        adapter, note = notebook_adapter(cfg, REPO)
-        return RulesSystem(ranker=ranker, model=model or NOTEBOOK_MODEL, adapter_path=adapter, adapter_note=note,
-                           rank_column=rank)  # fmt: skip
-    if name in ("V3-hand", "V3-hand-filter"):  # delta-plan step 2: a fixed notebook of hand notes (system_hand)
-        return make_hand_system(cfg, model=model, ranker=ranker, filtered=name == "V3-hand-filter")
+    if name == "V3-hand":  # delta-plan step 2: a fixed notebook of hand notes (system_hand)
+        return make_hand_system(cfg, model=model, ranker=ranker)
     if name in ("V4c", "V4c-move"):
         return make_v4c_system(name, cfg, model=model, ranker=ranker)
     if name in ("V1-shuffled", "V2-shuffled"):  # B6 job 9: rows in a seeded random order (system_v2_shuffled)
@@ -209,18 +201,17 @@ def hand_notes_path(cfg: dict):
     return Path(raw) if Path(raw).is_absolute() else REPO / raw
 
 
-def make_hand_system(cfg: dict, model: str | None = None, ranker=None, filtered: bool = False):
+def make_hand_system(cfg: dict, model: str | None = None, ranker=None):
     """V3-hand: the notes of brain.hand_notes, model brain.model, adapter brain.notebook_adapter (as V3 and V4a),
-    at most brain.notebook_lines notes per prompt. filtered: V3-hand-filter (code applies the notes it can check)."""
+    at most brain.notebook_lines notes per prompt."""
     from argo.config import REPO
-    from argo.models.system_hand import HandFilterSystem, HandSystem, load_notes
+    from argo.models.system_hand import HandSystem, load_notes
     from argo.models.system_notebook import NOTEBOOK_MODEL, PROMPT_LINES, notebook_adapter
 
     brain = (cfg or {}).get("brain") or {}
     notes = load_notes(hand_notes_path(cfg))
     adapter, note = notebook_adapter(cfg, REPO)
-    cls = HandFilterSystem if filtered else HandSystem
-    return cls(notes, ranker=ranker, model=model or brain.get("model", NOTEBOOK_MODEL), adapter_path=adapter,
+    return HandSystem(notes, ranker=ranker, model=model or brain.get("model", NOTEBOOK_MODEL), adapter_path=adapter,
                       adapter_note=note, lines=int(brain.get("notebook_lines", PROMPT_LINES)),
                       rank_column=prompt_rank(cfg))  # fmt: skip
 

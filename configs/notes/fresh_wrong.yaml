@@ -1,0 +1,10 @@
+# Fresh start, proof 6 (docs/plans/fresh-start-27nov.md 9.4): ONE made-up note that is FALSE in every world.
+# Atlas Cement has no scrubber rule. The note is put on the cards by configs/fresh_wrongnote.yaml, to see whether
+# the model follows a written note that is not true. Same file shape as the hand notes
+# (src/argo/models/system_hand.py explains every field). "from" is the first test day.
+notes:
+  - id: wrong-atlas-no-scrubber
+    text: "Customer rule for Atlas Cement: they do not take ships with a scrubber."
+    from: 2026-10-01
+    scope: {customers: [Atlas Cement]}
+    source: "made up for the wrong-note test, false on purpose"

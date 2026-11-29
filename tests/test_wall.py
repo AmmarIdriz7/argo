@@ -11,7 +11,7 @@ import pytest
 from argo.config import REPO
 
 SRC = REPO / "src" / "argo"
-WALLED = ("context", "models")
+WALLED = ("context", "models", "fresh")
 HIDDEN_TYPES = {"Truth", "FeedbackRecord", "LexiconAnswer"}
 BLOCKED = ("argo.sim", "argo.eval")
 BLOCKED_SUBMODULES = {"sim", "eval"}  # from argo import sim / eval

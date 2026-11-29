@@ -1,0 +1,10 @@
+# Fresh start, proof 5 "take the note away". Run with the system name F-R1: R4's last adapter, R4's cards with the
+# operator notes taken out and the marks kept. So each question shows the card's title only, and a right answer
+# has to come from the weights. chosen_file stays: the thresholds are the frozen gate-B ones, the same as in R4.
+# The night passes the two paths again with --set, so they also fit a dry run.
+extends: fresh_look.yaml
+fresh:
+  adapter_override: runs/fresh-r4-ext1-1/weekly/week08/adapter
+  cards:
+    from_json: runs/fresh-r4-ext1-1/cards/week08/cards.json
+    drop_sources: [operator]

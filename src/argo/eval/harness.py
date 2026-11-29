@@ -26,7 +26,19 @@ An email with no feasible ship is answered NO_SHIP by the harness, the system is
 there is no feedback. Exams (weekly, retention, change, dev) never get feedback and never reach learn(). The hidden reason code never leaves the
 operator wrapper: only accepted, final choice and message are logged and passed on.
 
+Fresh start (docs/plans/fresh-build-design.md 1.8):
+    tier "gate"  stream and weekly probes of the 8 weeks, no change exams and no retention (gate C).
+    tier "tiny"  the smoke step: history/dev in time order, WITH operator feedback (old emails, so no test-week
+                 email is spent), stopped after 10 emails that were really asked; then one grid round "smoke" on 6
+                 exam emails, without feedback.
+    grid round   full tier, world with change exams, system with grid_after_week = True: after every week the
+                 same small set of exam emails (argo.eval.fresh_eval.grid_set) is asked again, split "grid", round
+                 "after<week>", never with feedback. The log clock is put back after the round.
+
 Optional system hooks, read with getattr so that simple systems need nothing:
+    set_run_dir(run_dir)                 called once, right after the run folder is made, before start()
+    grid_after_week: bool                ask the grid after every week (full tier)
+    grid_per_kind: int                   emails per kind of rule in the grid (default 15)
     brain_changes: bool                  retention after weeks 4 and 8 too
     last_notebook_ids: list[str]         notebook entries the last decide used
     notebook_events() -> list[dict]      {"op": "add"|"retire", "entry": {...}} since the last call
@@ -42,7 +54,7 @@ from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from argo.config import DEFAULT_CONFIG, REPO, config_hash
+from argo.config import DEFAULT_CONFIG, REPO, config_hash, merged_hash
 from argo.schemas import NO_SHIP, Day, Decision, Document, NewsItem, Request
 from argo.sim.course import ts
 
@@ -50,6 +62,8 @@ TIERS = {
     "smoke": {"splits": ["stream", "weekly"], "weeks": 2},
     "dev": {"splits": ["dev"], "weeks": 0},
     "full": {"splits": ["stream", "weekly", "retention"], "weeks": 8},
+    "gate": {"splits": ["stream", "weekly"], "weeks": 8},  # gate C and the untrained test: no change exams
+    "tiny": {"splits": ["dev"], "weeks": 0, "max_emails": 10, "grid_max": 6},  # the smoke step
 }
 CHANGE_TIERS = ("full",)
 """Tiers that ask the change exams when the world has them (B4.7)."""
@@ -94,6 +108,12 @@ class Harness:
         self.course = course
         self.operator = operator
         self.log = log
+        self.feedback_splits: tuple[str, ...] = ("stream",)  # the splits whose emails get operator feedback
+        self.max_asked: int | None = None  # tier "tiny": stop after this many emails that were really asked
+        self.asked = 0  # feedback-split emails the system was asked so far (automatic ones do not count)
+
+    def full(self) -> bool:
+        return self.max_asked is not None and self.asked >= self.max_asked
 
     # ------------------------------------------------------------------ hooks
     def _drain(self) -> None:
@@ -134,10 +154,12 @@ class Harness:
         self._drain()
         return decision
 
-    def stream_email(self, request: Request) -> None:
-        decision = self.ask(request, "stream", request.week)
+    def stream_email(self, request: Request, split: str = "stream", week: int | None = None) -> None:
+        """Ask, save the answer, and only then let the operator reply (score before feedback)."""
+        decision = self.ask(request, split, request.week if split == "stream" else week)
         if request.automatic:
             return
+        self.asked += 1
         fb = self.operator.feedback(decision).feedback  # the reason code stays in the FeedbackRecord, here
         self.log.write({"kind": "feedback", "request_id": fb.request_id, "accepted": fb.accepted,
                         "final": fb.correct, "message": fb.message})  # fmt: skip
@@ -174,9 +196,11 @@ class Harness:
             self._drain()
 
         for at, _, _, q, split in emails:
+            if self.full():
+                break
             release(at)
-            if split == "stream":
-                self.stream_email(q)
+            if split in self.feedback_splits:
+                self.stream_email(q, split)
             elif split == "change":
                 self.ask(q, "change", day.week, "own")
             else:
@@ -228,9 +252,18 @@ def dev_days(course) -> list[Day]:
     return out
 
 
+def grid_round(h: Harness, grid: Sequence[Request], week: int, round_: str) -> None:
+    """Ask the grid emails once, without feedback, and put the log clock back (D13): the grid emails carry their
+    own dates, and what comes after the round must not be dated by them."""
+    saved = h.log.clock
+    h.exam(grid, "grid", week, round_)
+    h.log.clock = saved
+
+
 def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model: str | None = None,
-         cfg_path: Path = DEFAULT_CONFIG) -> dict:  # fmt: skip
-    """Play one tier with one system and write config.json and log.jsonl. Returns the config dict."""
+         cfg_path: Path = DEFAULT_CONFIG, cfg: dict | None = None) -> dict:  # fmt: skip
+    """Play one tier with one system and write config.json and log.jsonl. Returns the config dict.
+    `cfg` is the merged config the run really used (after `extends` and --set); its hash goes into config.json."""
     if tier not in TIERS:
         raise ValueError(f"tier must be one of {sorted(TIERS)}")
     spec = TIERS[tier]
@@ -239,11 +272,18 @@ def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model:
         splits.append("change")
     run_dir = Path(run_dir)
     run_dir.mkdir(parents=True, exist_ok=True)
+    hook = getattr(system, "set_run_dir", None)  # once, before any start(): the system may write its own files
+    if callable(hook):
+        hook(run_dir)
     config = {
         "run_id": run_id, "system": system.name, "tier": tier, "git_commit": git_commit(),
         "config_hash": config_hash(cfg_path), "model": model, "data_version": course.manifest["version"],
         "splits": splits, "started": now_iso(), "finished": None,
     }  # fmt: skip
+    if cfg is not None:  # config_hash sees only the last file; this one sees the whole merged config
+        config["config_merged_hash"] = merged_hash({k: v for k, v in cfg.items() if not k.startswith("_")})
+        config["sets"] = list(cfg.get("_sets") or [])
+        config["sets_new_keys"] = list(cfg.get("_new_keys") or [])  # keys a --set had to make: maybe a typo
     describe = getattr(course, "describe", None)
     if callable(describe):  # which world: argo.eval.metrics scores the run against this same world
         d = describe()
@@ -252,14 +292,25 @@ def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model:
     log = RunLog(run_dir / "log.jsonl")
     h = Harness(system, course, operator, log)
 
-    if tier == "dev":
+    has_changes = "change" in getattr(course, "splits", [])
+    want_grid = has_changes and bool(getattr(system, "grid_after_week", False))
+    if tier in ("dev", "tiny"):
         first = ts(course.manifest["periods"]["history_dev"][0])
         docs = [d for d in course.documents_at(first) if d.available_at < first]
         news = [n for n in course.news_at(first) if n.available_at < first]
         system.start(course.handbook, course.history("train"), docs, news)
         h._drain()
+        if tier == "tiny":  # old emails with feedback, then stop early
+            h.feedback_splits = ("stream", "dev")
+            h.max_asked = spec["max_emails"]
         for day in dev_days(course):
+            if h.full():
+                break
             h.play_day(day, stream_split="dev", probe_split=None)
+        if tier == "tiny" and want_grid:
+            from argo.eval.fresh_eval import grid_set
+
+            grid_round(h, grid_set(course, 1)[: spec["grid_max"]], 0, "smoke")
     else:
         docs, news = course.before_stream()
         system.start(course.handbook, course.history("train"), docs, news)
@@ -269,6 +320,11 @@ def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model:
             h.exam(retention, "retention", 0)
         days = [d for d in course.days() if d.week <= spec["weeks"]]
         changes, change_end = change_exam_plan(course, days) if "change" in splits else ({}, [])
+        grid: list[Request] = []
+        if tier in CHANGE_TIERS and want_grid:  # built once; the same emails after every week
+            from argo.eval.fresh_eval import grid_set
+
+            grid = grid_set(course, getattr(system, "grid_per_kind", 15))
         for i, day in enumerate(days):
             h.play_day(day, stream_split="stream", probe_split="weekly", changes=changes.get(day.date, []))
             last_of_week = i + 1 == len(days) or days[i + 1].week != day.week
@@ -276,6 +332,8 @@ def play(system, course, operator, run_dir: Path, tier: str, run_id: str, model:
                 system.end_week(day.week)
                 h._drain()
                 log.write({"kind": "end_week", "week": day.week, "at": log.clock.isoformat()})
+                if grid:
+                    grid_round(h, grid, day.week, f"after{day.week}")
                 if retention and day.week in RETENTION_AFTER and getattr(system, "brain_changes", False):
                     h.exam(retention, "retention", day.week)
         if change_end:
@@ -297,8 +355,8 @@ def quick_scores(run_dir: Path, course) -> dict:
         key = rec["split"]
         if key == "retention":
             key = f"retention@{rec['week']}"
-        elif key == "change":
-            key = f"change@{rec.get('round')}"
+        elif key in ("change", "grid"):
+            key = f"{key}@{rec.get('round')}"
         a = hits.setdefault(key, [0, 0])
         a[0] += rec["choice"] == course.truth(rec["request_id"]).correct
         a[1] += 1

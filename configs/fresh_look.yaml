@@ -1,0 +1,56 @@
+# Fresh start (docs/plans/fresh-start-27nov.md): look world ext-1, operator with reasons.
+# The keys are explained in docs/plans/fresh-build-design.md, section 3. The other fresh configs build on this one.
+# One file for the five memory settings: the setting is the system name (F-R1 .. F-R5, F-GIVEN, F-S2).
+extends: ext.yaml
+operator:
+  explain: true                 # false | true (with the key, plan 6.2) | plain (no key)
+fresh:
+  model: mlx-community/Qwen2.5-3B-Instruct-4bit
+  adapter: null                 # null = untrained base; used only when no override and no chosen file
+  adapter_override: null        # a path or "none": wins over the chosen file, for the adapter ONLY
+  chosen_file: chosen.json      # relative to the results root (env FRESH_RESULTS, default results/fresh)
+  thresholds: {q1: 0.5, q2: 0.5}   # P(no) needed to say no; the chosen file wins when it exists
+  thresholds_override: null     # {q1, q2}: wins over the chosen file (set by fresh_gate.py)
+  ask_all_ships: false
+  log_prompts: false
+  filing: key                   # key | model: who decides the card of a correction
+  filing_min: 0.5               # model filing: lowest P(yes) to put a sentence on a card
+  cards:
+    hand_notes: configs/notes/look_claude_a.yaml   # used only when the preset has hand_notes (F-GIVEN, F-S2)
+    hand_notes_drop: [eu-carbon-cost]
+    hand_notes_always: []       # gate B only (fresh_gateb.yaml)
+    extra_notes: null           # bonus "wrong note in": a notes file filed in ANY preset
+    from_json: null             # start from a cards.json (edited by hand, or R4's last week)
+    drop_sources: []            # e.g. [operator]: taken out after from_json is loaded; marks stay
+  weekly:                       # R3, R4, R5
+    sure: 0.9
+    other_customers: 2
+    frames_per_card: 20
+    max_cases: 600
+    replay_per_new: 1.0         # earlier weeks' closed-book cases per new case (R3, R4)
+    practice_per_new: 0.5       # practice cases per new case (R3, R4)
+    epochs: 1
+    learning_rate: 2.0e-5
+    weak_boost: 2.0             # frames factor for a card with a repeat mistake; 1.0 = off
+  grid:
+    per_kind: 15
+  solution2:
+    adapter: null               # the solution-2 adapter (set by the night with --set)
+    q1_from: null               # run folder of the solution-1 gate C: its Q1 answers are reused
+  practice:
+    cases: 6000                 # round 1, all kinds together
+    extra_cases: 2000           # rounds 2 and 3, weighted to the weak shapes
+    replay_cases: 1000          # rounds 2 and 3: earlier rounds' cases mixed in
+    history_share: 0.15         # share of history/train cases in round 1
+    filing_share: 0.2           # share of filing cases in every round
+    s2_cases: 3000              # solution 2: one case per made-up request
+    epochs: 1
+    paul_pairs: null            # a file of Paul's 35 pairs, when his branch is on the laptop
+  gates:
+    a: {cases: 600, catch: 0.9, false_no: 0.03, shape_min: 0.8, seed_offset: 1000,
+        filing_cases: 200, filing_min: 0.9}        # the filing part is reported, it does not fail gate A
+    b: {safe_min: 0.97, delta_min: 0.5, grid: [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98]}
+    c: {delta_min: 59, safe_broken_max: 6}
+    works: {delta_min: 49, safe_broken_max: 6, operator_min: 22}   # "it works" (plan 5)
+brain:                          # LoRA settings as in ext.yaml (rank 8, 8 layers, lr 2e-5, max_seq 1024)
+  notebook_adapter: null
