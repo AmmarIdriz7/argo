@@ -18,7 +18,7 @@ from argo.eval import systems
 from argo.models.system_hand import load_notes
 
 CONFIGS = REPO / "configs"
-FRESH = ("fresh_look", "fresh_check", "fresh_gateb", "fresh_filing", "fresh_noteout", "fresh_wrongnote")
+FRESH = ("fresh_look", "fresh_check", "fresh_gateb", "fresh_filing", "fresh_noteout", "fresh_wrongnote", "fresh_guess")
 REMOVED_NAMES = ("V3-filter", "V4a-filter", "V3-hand-filter", "V4a-rules")
 # The keys of design section 3, written out by hand (not read from the file under test).
 FRESH_KEYS = {"model", "adapter", "adapter_override", "chosen_file", "thresholds", "thresholds_override",
@@ -54,7 +54,7 @@ def own(name: str) -> dict:
 @pytest.mark.parametrize("name", FRESH)
 def test_every_fresh_config_loads_and_has_the_keys_of_section_3(name):
     c = cfg(name)
-    assert set(c["fresh"]) == FRESH_KEYS
+    assert set(c["fresh"]) == FRESH_KEYS | ({"guess"} if name == "fresh_guess" else set())
     for key, subs in SUB_KEYS.items():
         assert set(c["fresh"][key]) == subs, key
     assert c["operator"]["explain"] in (False, True, "plain")
@@ -213,6 +213,14 @@ def test_the_filing_config_has_plain_speech_and_filing_by_the_model():
                                    "fresh": {"filing": "model"}}  # fmt: skip
 
 
+def test_the_guess_config_is_the_look_config_plus_keep():
+    """F-R6 runs with everything of R2 (fresh_look.yaml); it only adds fresh.guess.keep."""
+    assert own("fresh_guess") == {"extends": "fresh_look.yaml", "fresh": {"guess": {"keep": 1}}}
+    c = cfg("fresh_guess")
+    c["fresh"].pop("guess")
+    assert c == cfg("fresh_look")
+
+
 @pytest.mark.parametrize("name", ["fresh_noteout", "fresh_wrongnote"])
 def test_the_bonus_configs_keep_the_chosen_file_and_set_only_the_adapter(name):
     """D32: the thresholds stay the frozen gate-B ones (from the chosen file), only the adapter is overridden."""
@@ -241,7 +249,7 @@ def test_wrongnote_is_noteout_plus_one_false_note():
 
 
 def test_the_fresh_names_are_in_the_registry_and_the_code_solution_is_not():
-    assert systems.FRESH_NAMES == ("F-R1", "F-R2", "F-R3", "F-R4", "F-R5", "F-GIVEN", "F-S2")
+    assert systems.FRESH_NAMES == ("F-R1", "F-R2", "F-R3", "F-R4", "F-R5", "F-GIVEN", "F-S2", "F-R6")
     assert set(systems.FRESH_NAMES) <= set(systems.SYSTEMS)
     assert not set(REMOVED_NAMES) & set(systems.SYSTEMS)
     assert len(set(systems.SYSTEMS)) == len(systems.SYSTEMS)

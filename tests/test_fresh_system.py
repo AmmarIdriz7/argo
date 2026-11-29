@@ -95,7 +95,7 @@ def lines(run_dir: Path, name: str = "questions.jsonl") -> list[dict]:
 
 
 def test_presets_and_names():
-    assert FRESH_SYSTEMS == ("F-R1", "F-R2", "F-R3", "F-R4", "F-R5", "F-GIVEN", "F-S2")
+    assert FRESH_SYSTEMS == ("F-R1", "F-R2", "F-R3", "F-R4", "F-R5", "F-GIVEN", "F-S2", "F-R6")
     assert PRESETS["F-R4"].corrections_on_cards and PRESETS["F-R4"].weekly_train and PRESETS["F-R4"].replay
     assert PRESETS["F-R5"].weekly_train and not PRESETS["F-R5"].replay and not PRESETS["F-R5"].corrections_on_cards
     assert PRESETS["F-S2"].solution == 2 and PRESETS["F-GIVEN"].hand_notes

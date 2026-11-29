@@ -1,0 +1,7 @@
+# F-R6, guessed notes (docs/plans/guess-notes-29nov.md, 29 Nov). Everything as the R2 run (fresh_look.yaml: the
+# same model, adapter from results/fresh/chosen.json, thresholds, world ext-1, old notes, grid, splits). Only the
+# new key: how many guessed notes F-R6 keeps per correction.
+extends: fresh_look.yaml
+fresh:
+  guess:
+    keep: 1                     # the best candidate (highest P(yes)) goes on its card

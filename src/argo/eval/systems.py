@@ -109,7 +109,7 @@ class B5Truth(Baseline):
 BASELINES = {cls.name: cls for cls in (B0Random, B1NoShip, B2Cheapest, B3FirstLine, B4WrittenRules, B5Truth)}
 # The systems of the fresh start (docs/plans/fresh-start-27nov.md): one system, seven switch settings. The names are
 # written out here, so this module does not import argo.fresh until one of them is asked for.
-FRESH_NAMES = ("F-R1", "F-R2", "F-R3", "F-R4", "F-R5", "F-GIVEN", "F-S2")
+FRESH_NAMES = ("F-R1", "F-R2", "F-R3", "F-R4", "F-R5", "F-GIVEN", "F-S2", "F-R6")
 # The code solution is gone from this branch (results/fresh/removed.json): the four systems where plain code applied
 # the notes (two notebook filters, the hand-note filter, the rule learner) have no name here any more.
 SYSTEMS = (*BASELINES, "V1", "V2", "V3", "V4a", "V4b-replay", "V4b-no-replay", "V4c", "V4c-move", "V1-shuffled", "V2-shuffled",

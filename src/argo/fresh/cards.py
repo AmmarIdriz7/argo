@@ -38,6 +38,7 @@ HOUSE = "house"
 HOUSE_DISPLAY = "House rules"
 OPERATOR = "operator"  # the source of a correction of the test weeks
 HISTORY = "history"  # the source of an old note: the operator's reason in an old email, filed at the start
+GUESS = "guess"  # the source of a guessed note (F-R6, argo.fresh.guess); the model reads it as "operator"
 TITLES = {"customer": "Customer card", "port": "Port card", "ship": "Ship card"}
 LONG_AGO = datetime.min.replace(tzinfo=UTC)  # start of a hand note that is shown at every date (gate B)
 
@@ -176,7 +177,7 @@ def render_card(view: CardView) -> str:
     if view.empty:
         return ""
     title = "House rules:" if view.kind == HOUSE else f"{TITLES[view.kind]}, {view.display}:"
-    lines = [f"- {n.start.day} {n.start:%b}, {n.source}: {n.text}" for n in view.notes]
+    lines = [f"- {n.start.day} {n.start:%b}, {OPERATOR if n.source == GUESS else n.source}: {n.text}" for n in view.notes]
     return "\n".join([title, *lines])
 
 

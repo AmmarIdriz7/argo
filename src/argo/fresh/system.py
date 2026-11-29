@@ -19,6 +19,8 @@ The switches say which memory is on:
     F-R5     like F-R3, without old cases mixed in
     F-GIVEN  the hand-written notes are on the cards, nothing is learned (gates B and C)
     F-S2     solution 2 (argo.fresh.solution2)
+    F-R6     like F-R2, but the note is GUESSED from what the operator sent, never read from his message
+             (argo.fresh.guess)
 
 The old notes (fresh.cards.history_notes, PLAN_ABLATION.md change 2): at the start, the operator's note of each
 old email is filed on its card the way learn() files a correction (the key way), dated at the old email. This
@@ -82,7 +84,9 @@ PRESETS: dict[str, Switches] = {
     "F-R5": Switches(False, True, False, False),
     "F-GIVEN": Switches(False, False, False, True),
     "F-S2": Switches(False, False, False, True, solution=2),
+    "F-R6": Switches(True, False, False, False),  # learn() is GuessSystem.learn (argo.fresh.guess)
 }
+GUESS_SYSTEMS = ("F-R6",)
 FRESH_SYSTEMS = tuple(PRESETS)
 
 
@@ -132,6 +136,7 @@ class FreshConfig:
     history_notes: bool = False  # fresh.cards.history_notes: file the notes of the old emails at the start
     stream_docs: bool = True  # fresh.cards.stream_docs: False = documents and news of the test weeks are not filed
     grid_reopened: bool = False  # fresh.grid.reopened: the harness adds a grid column (eval side only, never read here)
+    guess_keep: int = 1  # fresh.guess.keep: F-R6 keeps this many guessed notes per correction
 
 
 def _path(value) -> str | None:
@@ -228,6 +233,7 @@ def fresh_config(cfg: dict) -> FreshConfig:
         history_notes=bool(cards.get("history_notes", False)),
         stream_docs=bool(cards.get("stream_docs", True)),
         grid_reopened=bool((f.get("grid") or {}).get("reopened", False)),
+        guess_keep=int((f.get("guess") or {}).get("keep", 1)),
     )
 
 
@@ -646,4 +652,8 @@ def make_fresh_system(name: str, cfg: dict, model: str | None = None, score_mode
         from argo.fresh.solution2 import Solution2System
 
         return Solution2System(name, switches, fc, score_model=score_model, trainer=trainer)
+    if name in GUESS_SYSTEMS:
+        from argo.fresh.guess import GuessSystem
+
+        return GuessSystem(name, switches, fc, score_model=score_model, trainer=trainer)
     return FreshSystem(name, switches, fc, score_model=score_model, trainer=trainer)
