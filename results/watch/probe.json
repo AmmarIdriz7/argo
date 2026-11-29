@@ -1,0 +1,2101 @@
+{
+ "made": "2026-11-29T12:41:18Z",
+ "per_value": 20,
+ "adapters": {
+  "W": {
+   "folder": "/Users/ammaridriz/argo-brain2/runs/watch-night/W/ckpt/final",
+   "cells": [
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 10,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 12,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 14,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 15,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 16,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 17,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 18,
+     "right_is_no": true,
+     "no": 6,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 19,
+     "right_is_no": true,
+     "no": 5,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 20,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 22,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 10,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 12,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 14,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 15,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 16,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 17,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 18,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 19,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 20,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 22,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 2000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 3000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 3500,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4400,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4600,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 5000,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 5500,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 6000,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 7000,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-01",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-05",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-09",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-13",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-17",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-21",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-25",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-29",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-03",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-07",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-11",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-15",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-19",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    }
+   ]
+  },
+  "big": {
+   "folder": "/Users/ammaridriz/argo-brain2/runs/watch-night/big/ckpt/final",
+   "cells": [
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 10,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 12,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 14,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 15,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 16,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 17,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 18,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 19,
+     "right_is_no": true,
+     "no": 13,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 20,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 22,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 10,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 12,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 14,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 15,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 16,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 17,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 18,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 19,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 20,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 22,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 2000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 3000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 3500,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4400,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4600,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 5000,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 5500,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 6000,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 7000,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-01",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-05",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-09",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-13",
+     "right_is_no": false,
+     "no": 7,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-17",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-21",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-25",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-29",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-03",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-07",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-11",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-15",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-19",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    }
+   ]
+  },
+  "T": {
+   "folder": "/Users/ammaridriz/argo-brain2/runs/watch-night/T/ckpt/final",
+   "cells": [
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 10,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 12,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 14,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 15,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 16,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 17,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 18,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 19,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 20,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 22,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 10,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 12,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 14,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 15,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 16,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 17,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 18,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 19,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 20,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 22,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 2000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 3000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 3500,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4400,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4600,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 5000,
+     "right_is_no": true,
+     "no": 14,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 5500,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 6000,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 7000,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-01",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-05",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-09",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-13",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-17",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-21",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-25",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-29",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-03",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-07",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-11",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-15",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-19",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    }
+   ]
+  },
+  "names": {
+   "folder": "/Users/ammaridriz/argo-brain2/runs/watch-night/names/ckpt/final",
+   "cells": [
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 10,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 12,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 14,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 15,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 16,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 17,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 18,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 19,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 20,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 22,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 10,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 12,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 14,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 15,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 16,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 17,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 18,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 19,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 20,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 22,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 2000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 3000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 3500,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4400,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4600,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 5000,
+     "right_is_no": true,
+     "no": 13,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 5500,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 6000,
+     "right_is_no": true,
+     "no": 19,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 7000,
+     "right_is_no": true,
+     "no": 18,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-01",
+     "right_is_no": false,
+     "no": 15,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-05",
+     "right_is_no": false,
+     "no": 17,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-09",
+     "right_is_no": false,
+     "no": 18,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-13",
+     "right_is_no": false,
+     "no": 18,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-17",
+     "right_is_no": true,
+     "no": 18,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-21",
+     "right_is_no": true,
+     "no": 18,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-25",
+     "right_is_no": true,
+     "no": 18,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-29",
+     "right_is_no": true,
+     "no": 18,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-03",
+     "right_is_no": true,
+     "no": 4,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-07",
+     "right_is_no": false,
+     "no": 4,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-11",
+     "right_is_no": false,
+     "no": 2,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-15",
+     "right_is_no": false,
+     "no": 3,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-19",
+     "right_is_no": false,
+     "no": 2,
+     "n": 20
+    }
+   ]
+  },
+  "fast": {
+   "folder": "/Users/ammaridriz/argo-brain2/runs/watch-night/fast/ckpt/final",
+   "cells": [
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 10,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 12,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 14,
+     "right_is_no": false,
+     "no": 2,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 15,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 16,
+     "right_is_no": true,
+     "no": 6,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 17,
+     "right_is_no": true,
+     "no": 5,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 18,
+     "right_is_no": true,
+     "no": 4,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 19,
+     "right_is_no": true,
+     "no": 4,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 20,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 22,
+     "right_is_no": true,
+     "no": 3,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 10,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 12,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 14,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 15,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 16,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 17,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 18,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 19,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 20,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 22,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 2000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 3000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 3500,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4400,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4600,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 5000,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 5500,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 6000,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 7000,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-01",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-05",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-09",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-13",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-17",
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-21",
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-25",
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-29",
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-03",
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-07",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-11",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-15",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-19",
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    }
+   ]
+  },
+  "rep": {
+   "folder": "/Users/ammaridriz/argo-brain2/runs/watch-night/rep/ckpt/final",
+   "cells": [
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 10,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 12,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 14,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 15,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 16,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 17,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 18,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 19,
+     "right_is_no": true,
+     "no": 1,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 20,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "Anatolia Steel",
+     "value": 22,
+     "right_is_no": true,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 10,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 12,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 14,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 15,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 16,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 17,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 18,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 19,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 20,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "age",
+     "group": "other customers",
+     "value": 22,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 2000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 3000,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 3500,
+     "right_is_no": false,
+     "no": 0,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4000,
+     "right_is_no": false,
+     "no": 19,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4400,
+     "right_is_no": false,
+     "no": 19,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 4600,
+     "right_is_no": true,
+     "no": 19,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 5000,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 5500,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 6000,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "distance",
+     "group": "other customers",
+     "value": 7000,
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-01",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-05",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-09",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-13",
+     "right_is_no": false,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-17",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-21",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-25",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-06-29",
+     "right_is_no": true,
+     "no": 20,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-03",
+     "right_is_no": true,
+     "no": 17,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-07",
+     "right_is_no": false,
+     "no": 17,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-11",
+     "right_is_no": false,
+     "no": 17,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-15",
+     "right_is_no": false,
+     "no": 17,
+     "n": 20
+    },
+    {
+     "probe": "date",
+     "group": "Iskenderun",
+     "value": "2026-07-19",
+     "right_is_no": false,
+     "no": 17,
+     "n": 20
+    }
+   ]
+  }
+ },
+ "n_cases": 860
+}
