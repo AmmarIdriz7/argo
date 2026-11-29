@@ -20,9 +20,10 @@ from pathlib import Path
 
 from argo.config import REPO
 
-RUNS = ("W", "T", "yesno", "names", "fast")
+RUNS = ("W", "T", "yesno", "names", "fast", "big", "rep")
 NAMES = {"W": "W: watching", "T": "T: told", "yesno": "W-yesno: no reason word", "names": "W-names: names shown",
-         "fast": "W-fast: learning rate 1e-4", "F": "F: Parana after 8 Oct"}  # fmt: skip
+         "fast": "W-fast: learning rate 1e-4", "big": "W-big: 160 worlds, about 4 times the data",
+         "rep": "W-rep: W again with another shuffle (how much is noise)", "F": "F: Parana after 8 Oct"}  # fmt: skip
 REASONS = ("distance", "age", "closed")
 
 
@@ -163,11 +164,64 @@ def charts(data: dict, out: Path) -> list[str]:
     return made
 
 
+def by_ship(night: Path, data: dict) -> list[str]:
+    """The held-out ships one by one: their age cases caught per checkpoint, with the ship's age. In training,
+    the age rule refused only ships of the ages listed in the header (read from train_seq.jsonl)."""
+    seq = night / "cases" / "train_seq.jsonl"
+    seen_ages = sorted({json.loads(x)["age"] for x in seq.read_text().splitlines() if '"target": "age"' in x}) if seq.exists() else []
+    out = ["## The held-out ships one by one (age cases caught)", "",
+           f"In training, the age rule refused only ships aged {', '.join(map(str, seen_ages)) or '-'} years.", ""]  # fmt: skip
+    for run in RUNS:
+        rows = data.get(run, {}).get("heldout", [])
+        if not rows:
+            continue
+        out += [f"{NAMES[run]}:", "", "| Cases seen | " + " | ".join(SHIPS_AGE.values()) + " |", "|---|" + "---|" * len(SHIPS_AGE)]
+        for s in rows:
+            f = night / run / "eval" / s["checkpoint"] / "heldout.answers.jsonl"
+            if not f.exists():
+                continue
+            cells = {}
+            for r in (json.loads(x) for x in f.read_text().splitlines()):
+                if r["target"] == "age":
+                    k, n = cells.get(r["ship"], (0, 0))
+                    cells[r["ship"]] = (k + (r["p_yes"] < 0.5), n + 1)
+            out.append(f"| {s['seen']} | " + " | ".join(
+                f"{cells[n][0]} of {cells[n][1]}" if n in cells else "-" for n in SHIPS_AGE) + " |")  # fmt: skip
+        out.append("")
+    return out
+
+
+SHIPS_AGE = {"Alster Bay": "Alster Bay (16 years)", "Wilhelmsburg": "Wilhelmsburg (18 years)"}
+
+
+def probe_section(out: Path) -> list[str]:
+    """scripts/watch_probe.py: one fact changed at a time. Each cell: the share answered no, and whether no is right."""
+    f = out / "probe.json"
+    if not f.exists():
+        return []
+    p = json.loads(f.read_text())
+    lines = ["", "## What the weights learned: one fact changed at a time (`scripts/watch_probe.py`)", "",
+             f"Real test cases, copied, with one fact changed; {p['per_value']} cases per value. A cell is the share "
+             "answered no; **bold** where no is the right answer. A run that learned the rule jumps at the limit.", ""]  # fmt: skip
+    for name, data in p["adapters"].items():
+        for probe, group in (("age", "Anatolia Steel"), ("age", "other customers"), ("distance", "other customers"),
+                             ("date", "Iskenderun")):  # fmt: skip
+            cells = [c for c in data["cells"] if c["probe"] == probe and c["group"] == group]
+            if not cells:
+                continue
+            head = " | ".join(str(c["value"])[5:] if probe == "date" else str(c["value"]) for c in cells)
+            vals = " | ".join((f"**{100 * c['no'] / c['n']:.0f}%**" if c["right_is_no"] else f"{100 * c['no'] / c['n']:.0f}%")
+                              for c in cells)  # fmt: skip
+            lines += [f"{name}, {probe}, {group}:", "", f"| {head} |", "|" + "---|" * len(cells), f"| {vals} |", ""]
+    return lines
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--night", type=Path, default=REPO / "runs" / "watch-night")
     ap.add_argument("--out", type=Path, default=REPO / "results" / "watch")
     a = ap.parse_args(argv)
+    a.night, a.out = a.night.resolve(), a.out.resolve()
     a.out.mkdir(parents=True, exist_ok=True)
     data = read(a.night)
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=REPO).stdout.strip()
@@ -199,6 +253,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         held = {h["checkpoint"]: h for h in data.get(run, {}).get("heldout", [])}
         lines += [f"## {NAMES[run]}", ""] + table(rows, held) + [""]
+    lines += by_ship(a.night, data)
     f_rows = data.get("F", {}).get("f_test", [])
     lines += [f"## {NAMES['F']}", ""]
     if f_rows:
@@ -208,7 +263,10 @@ def main(argv: list[str] | None = None) -> int:
                          f"{pct(s['hard_refused'].get('scrubber_other'))} |")  # fmt: skip
     else:
         lines.append("Did not run.")
+    lines += probe_section(a.out)
     made = charts(data, a.out)
+    if (a.out / "probe.png").exists():
+        made.append("probe.png")
     lines += ["", "Charts: " + (", ".join(f"`{m}`" for m in made) if made else "none (matplotlib missing)"), ""]
     (a.out / "REPORT.md").write_text("\n".join(lines) + "\n")
     (a.out / "summary.json").write_text(json.dumps({"verdict": v, "why": why, "data": data}, indent=1) + "\n")

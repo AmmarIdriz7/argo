@@ -82,7 +82,7 @@ def mix_of(cases: list[W.Case], wanted: dict[str, int], seed: int) -> list[W.Cas
     return out
 
 
-def build_cases(train: list[int], test: list[int], out: Path) -> int:
+def build_cases(train: list[int], test: list[int], out: Path, n_max: int = N_MAX) -> int:
     out.mkdir(parents=True, exist_ok=True)
     skipped: Counter = Counter()
     hist_train, hist_dev, f_pool, test_pool, f_test_pool = [], [], [], [], []
@@ -101,7 +101,7 @@ def build_cases(train: list[int], test: list[int], out: Path) -> int:
             skipped += why
         f_test_pool += W.stream_cases(course, labels, f"watch-{s}")
 
-    train_seq = W.balanced(W.without_held_out(hist_train), N_MAX, seed=1)
+    train_seq = W.balanced(W.without_held_out(hist_train), n_max, seed=1)
     dev = mix_of(W.without_held_out(hist_dev), {"yes": 120, "distance": 60, "age": 60, "closed": 60}, seed=2)
     test_main = W.test_set(W.without_held_out(test_pool), seed=3)
     heldout = W.held_out_set(W.held_out(test_pool), seed=5)
@@ -136,6 +136,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--train", default="30001-30040")
     ap.add_argument("--test", default="30101-30110")
     ap.add_argument("--out", type=Path, default=REPO / "runs" / "watch-night" / "cases")
+    ap.add_argument("--n-max", type=int, default=N_MAX, help="at most this many training cases")
     a = ap.parse_args(argv)
     train, test = seeds(a.train), seeds(a.test)
     if set(train) & set(test):
@@ -143,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if a.what == "worlds":
         return make_worlds(train + test)
-    return build_cases(train, test, a.out)
+    return build_cases(train, test, a.out, a.n_max)
 
 
 if __name__ == "__main__":
