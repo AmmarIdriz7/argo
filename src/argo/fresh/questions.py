@@ -113,6 +113,13 @@ def p_yes(model: ScoreModel, prompt: str) -> float:
     return model.p_first(prompt, "", YES, NO)
 
 
+def softmax(values: Sequence[float]) -> list[float]:
+    top = max(values)
+    exps = [math.exp(v - top) for v in values]
+    total = sum(exps)
+    return [e / total for e in exps]
+
+
 def one_token_id(tokenizer, text: str, word: str) -> int:
     """The id of `word` when it is exactly one token right after `text`. Raises ValueError otherwise."""
     base = tokenizer.encode(text)
@@ -155,6 +162,14 @@ class MlxScoreModel:
         la, lb = logp[[ia, ib]].tolist()
         return 1.0 / (1.0 + math.exp(min(lb - la, 700.0)))
 
+    def p_words(self, prompt: str, cont: str, words: Sequence[str]) -> list[float]:
+        """The probability of each one-token word as the next token after the chat prompt + "Answer:" + cont,
+        normalised over these words only (the watching test reads its reason word this way)."""
+        text = self._chat(prompt) + cont
+        ids = [self._word_id(text, cont, w) for w in words]
+        logp = self.ranker._last_logits(self.ranker.tokenizer.encode(text))
+        return softmax(logp[ids].tolist())
+
     def count_tokens(self, prompt: str, answer: str = " yes") -> int:
         msgs = [{"role": "user", "content": prompt}, {"role": "assistant", "content": ANSWER_PREFIX + answer}]
         text = self.ranker.tokenizer.apply_chat_template(msgs, tokenize=False)
@@ -175,6 +190,11 @@ class FakeScoreModel:
     def p_first(self, prompt: str, cont: str, a: str, b: str) -> float:
         self.prompts.append(prompt)
         return self.default if self.fn is None else float(self.fn(prompt, cont))
+
+    def p_words(self, prompt: str, cont: str, words: Sequence[str]) -> list[float]:
+        """For tests: every word equally likely."""
+        self.prompts.append(prompt)
+        return [1.0 / len(words)] * len(words)
 
     def count_tokens(self, prompt: str, answer: str = " yes") -> int:
         return len(prompt) // 4
