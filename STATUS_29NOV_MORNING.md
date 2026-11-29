@@ -13,10 +13,11 @@ means mixing old cases into new training.
 1. Two nights ran with the real model (Qwen2.5-3B-Instruct, 4-bit, MLX, LoRA): the **watching night**
    (22:49 to 04:54) and the **main night** (05:00 to 06:46). No crash, no memory-guard kill.
 2. **Main night, "never the same mistake twice"** (`PLAN_CENTRAL.md`; only the operator teaches during the 8 weeks):
-   with notes, Argo gets **88 of 91** delta emails right and breaks **1 of 231** safe emails. That is the ceiling:
-   only the first email of each new rule stays wrong. The calculator gets 0 of 91 (`results/fresh/REPORT.md`).
+   with notes, Argo gets **88 of 91** delta emails right and breaks **1 of 231** safe emails. That is the ceiling
+   when only the operator teaches: only the first email of each change stays wrong. The calculator gets 0 of 91 (`results/fresh/REPORT.md`).
 3. **Weights learn part of it, and replay matters:** weekly training with replay gets 65 of 91 and breaks 6;
-   without replay 51 of 91, breaks **43**, and forgets the age rule (0 of 12 at the end).
+   without replay 51 of 91 and breaks **43**: from week 3 on it said no to every "May we take this request?" it
+   was asked (177 of 177, counted in `results/fresh/ANALYSIS.md`).
 4. **Watching night** (Ammar's idea: no reason, more data): the weights do learn the old rules from past choices
    alone, but they need thousands of cases, they learn the values they saw (no run refuses a 20-year-old ship),
    and 5 to 40 new cases do not teach a changed rule (`results/watch/ANALYSIS.md`).
@@ -43,15 +44,19 @@ One practice round before the weeks (6,000 made-up cases, 22 minutes). Source: `
 What else the files show (the grid: the same exam emails asked after every week, n of 12 to 15 per cell, too few to
 trust one by one):
 
-- **Forgetting:** without replay (R5) the age rule falls to 0 of 12 at the end (best earlier 7 of 12); with replay
-  (R3) it stays at 12 of 12.
-- **The weights over-generalize:** in R3 and R5, Parana's allowed ships are 0 of 15 right at the end (the weights
-  learned "Parana means no"); with notes (R2) 15 of 15.
+- **Without replay the first question breaks:** in R5 the age rule's exam emails fall to 0 of 12 at the end (best
+  earlier 7 of 12); with replay (R3) they stay at 12 of 12. The checked analysis shows why: from week 3 on R5 said
+  no to every first question (177 of 177), so the age was never even asked. So this is damage from training without
+  replay, but not proof that the age rule itself was forgotten.
+- **The weights learn one answer per card:** in R3 and R5, Parana's allowed ships are 0 of 15 right at the end;
+  with notes (R2) 15 of 15. R3 refused every Parana request at the first question from week 4 on (34 of 34): right
+  where no ship was allowed, wrong on the rest.
 - **The weights hurt an old rule:** the ballast rule is 5 of 15 in R3 and R5, 15 of 15 in R2.
 - **Before and after the first correction** (R2 and R4): closed port 0 of 1, then 19 of 19; Parana 0 of 1, then 27 of
   27. One repeat mistake in R4 (ballast, week 3).
 - **Letting go:** the one broken safe email of R2 and R4 is REQ-01811 (5 Nov, Alexandria to Onne), the first
-  Alexandria email after it reopened; the operator said so, and the note ended. R3 breaks 6 safe emails, among them
+  Alexandria email after it reopened. The operator said so; a second note ("the port has reopened") went on the
+  card next to the "closed" note, and the later Alexandria emails were right. R3 breaks 6 safe emails, among them
   two Alexandria emails after the reopening and one Parana email (counted from `runs/fresh-r*-ext1-1/log.jsonl`).
 
 The full analysis, checked by two adversarial agents: `results/fresh/ANALYSIS.md`. If that file is missing, the

@@ -6,7 +6,7 @@
 > **Results, 29 Nov 05:00 to 06:46 (the real model; all data synthetic).** Look world ext-1, 91 delta and 231 safe
 > emails, only the operator teaches. R1 frozen 28 of 91 delta right, 0 of 231 safe broken; **R2 notes 88 of 91,
 > 1 broken** (the ceiling of section 4: only the first email of each new rule is wrong); R3 weights with replay
-> 65 of 91, 6 broken; R5 without replay 51 of 91, 43 broken, and the age rule forgotten (0 of 12 at the end);
+> 65 of 91, 6 broken; R5 without replay 51 of 91, 43 broken (from week 3 it said no to every first question);
 > R4 both 88 of 91, 1 broken. Source: `~/argo-brain2/results/fresh/REPORT.md`; the checked analysis:
 > `~/argo-brain2/results/fresh/ANALYSIS.md`. The test of section 11 ran as the watching night:
 > `~/argo-brain2/results/watch/ANALYSIS.md`. The morning status: `STATUS_29NOV_MORNING.md`.
