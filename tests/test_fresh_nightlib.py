@@ -556,3 +556,50 @@ def test_fake_switch_moves_the_default_folders(monkeypatch):
     assert nl.night_dir() == ROOT / "runs" / "fresh-night-dry" and nl.results_dir() == ROOT / "results" / "fresh-dry"
     monkeypatch.setenv("FRESH_RESULTS", "/tmp/elsewhere")
     assert nl.results_dir() == Path("/tmp/elsewhere")
+
+
+# ------------------------------------------------------------------------- a step left running (stop-orphan)
+
+
+def test_stop_orphan_stops_a_step_runner_and_what_it_started(tmp_path):
+    """A step runner of an earlier start is still alive: it and its command are stopped, the step name comes back."""
+    import psutil
+
+    runner = subprocess.Popen([sys.executable, str(ROOT / "scripts" / "fresh_step.py"), "--name", "r1", "--max-sec",
+                               "300", "--", "sleep", "300"], cwd=ROOT)  # fmt: skip
+    try:
+        me = psutil.Process(runner.pid)
+        for _ in range(100):  # wait until the sleep is started
+            if me.children():
+                break
+            subprocess.run(["sleep", "0.1"], check=True)
+        child = me.children()[0]
+        (tmp_path / "step.pid").write_text(f"{runner.pid}\ndry-fresh-r1-ext1-1\n")
+        assert nl.stop_orphan(tmp_path) == "dry-fresh-r1-ext1-1"
+        runner.wait(timeout=10)
+        assert not child.is_running() or child.status() == psutil.STATUS_ZOMBIE
+        assert not (tmp_path / "step.pid").exists()
+    finally:
+        runner.kill()
+
+
+def test_stop_orphan_leaves_other_programs_alone(tmp_path):
+    """The pid in step.pid belongs to another program now (not a step runner): nothing is stopped."""
+    other = subprocess.Popen(["sleep", "30"])
+    try:
+        (tmp_path / "step.pid").write_text(f"{other.pid}\ndry-fresh-r1-ext1-1\n")
+        assert nl.stop_orphan(tmp_path) == ""
+        assert other.poll() is None  # still running
+        assert not (tmp_path / "step.pid").exists()
+    finally:
+        other.kill()
+
+
+def test_stop_orphan_without_a_file_or_with_a_dead_pid(tmp_path):
+    assert nl.stop_orphan(tmp_path) == ""
+    gone = subprocess.Popen(["true"])
+    gone.wait()
+    (tmp_path / "step.pid").write_text(f"{gone.pid}\nsome-step\n")
+    assert nl.stop_orphan(tmp_path) == ""
+    (tmp_path / "step.pid").write_text("not a number\n")
+    assert nl.stop_orphan(tmp_path) == ""

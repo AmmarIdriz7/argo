@@ -224,7 +224,35 @@ def run_smoke_kill(base: Path, name: str) -> Night:
     return Night(base, p.returncode, p.stdout + p.stderr, extra)
 
 
-RUNNERS = {**dict.fromkeys(SWITCHES, run_plain), "restart": run_restart, "cut": run_cut, "term": run_term,
+def run_hard_kill(base: Path, name: str) -> Night:
+    """H6: the night script is killed hard (kill -9) while a step runs. Its trap cannot run, so the step and the
+    heartbeat loop are left behind. Then the night is started again: it must stop the old step first."""
+    import psutil
+
+    step = "dry-fresh-r1-ext1-1"
+    env = night_env(base, FRESH_FAKE_SLOW="fresh-r1-ext1-1:300", FRESH_HEARTBEAT_SEC="1")
+    proc = subprocess.Popen([BASH, SCRIPT, "--inner"], cwd=ROOT, env=env, stdout=subprocess.DEVNULL,
+                            stderr=subprocess.DEVNULL)  # fmt: skip
+    pid_file = base / "night" / "step.pid"
+    end = time.time() + 600
+    while time.time() < end and proc.poll() is None and not (pid_file.exists() and step in pid_file.read_text()):
+        time.sleep(0.2)
+    time.sleep(1.0)  # the step runner has started the step by now
+    family = psutil.Process(proc.pid).children(recursive=True)
+    proc.kill()
+    proc.wait()
+    runner = int(pid_file.read_text().split()[0])
+    extra = {"family": len(family), "runner_alive_after_kill": psutil.pid_exists(runner),
+             "report_after_kill": (base / "results" / "REPORT.md").exists()}  # fmt: skip
+    p = start(base)  # a new start, without the slow switch
+    _, alive = psutil.wait_procs(family, timeout=10)  # the heartbeat loop ends by itself within a few seconds
+    extra["left"] = [" ".join(x.cmdline()) for x in alive if x.is_running()]
+    for x in alive:  # never leave a process behind, also when the test fails
+        x.kill()
+    return Night(base, p.returncode, p.stdout + p.stderr, extra)
+
+
+RUNNERS = {**dict.fromkeys(SWITCHES, run_plain), "hard_kill": run_hard_kill, "restart": run_restart, "cut": run_cut, "term": run_term,
            "fallback": run_fallback, "redo_gates": run_redo_gates, "limited_restart": run_limited_restart,
            "report_term": run_report_term, "smoke_kill": run_smoke_kill}  # fmt: skip
 
@@ -565,6 +593,51 @@ def test_11_a_stop_signal_still_gives_a_report(nights):
     check(n)
     assert n.state("fresh-r4-ext1-1") == "skipped (done)" and n.state("fresh-r1-ext1-1") == "done"
     assert n.state("fresh-r3-ext1-1") == "done" and n.state("choose") == "skipped (done)"
+
+
+def test_11b_a_hard_kill_leaves_a_step_behind_and_the_new_start_stops_it(nights):
+    n = nights["hard_kill"]
+    x = n.extra
+    assert x["family"] >= 2  # the step runner and the heartbeat loop were running
+    assert x["runner_alive_after_kill"]  # kill -9: no trap, the step lived on
+    assert not x["report_after_kill"]
+    assert x["left"] == []  # the new start stopped the old step; the heartbeat loop ended by itself
+    check(n)
+    states = [r["state"] for r in n.rows() if r["step"] == "dry-fresh-r1-ext1-1"]
+    assert states == ["failed (the night was killed while this step ran)", "done"]
+    assert n.tries("fresh-r1-ext1-1") == ["exit 0"]  # it ran once, from zero, in the new start
+    assert n.state("fresh-r4-ext1-1") == "skipped (done)" and n.state("fresh-r3-ext1-1") == "done"
+    assert not (n.night / "step.pid").exists()
+    assert "was still running" in (n.night / "night.log").read_text()
+
+
+def test_an_old_pid_file_of_another_program_does_not_block_a_start(tmp_path):
+    """running.pid names a living process that is not a night script (the pid was given to another program)."""
+    (tmp_path / "night").mkdir()
+    (tmp_path / "night" / "running.pid").write_text(f"{os.getpid()}\n")  # this test process: alive, not a night
+    p = start(tmp_path, FRESH_FAKE_DEADLINE="fresh-gateb-ext1-0")
+    assert p.returncode == 0, (p.stdout + p.stderr)[-2000:]
+    assert "running already" not in p.stdout + p.stderr
+    assert (tmp_path / "results" / "REPORT.md").exists()
+
+
+def test_a_failed_preflight_stops_the_night_at_once_with_a_report(tmp_path):
+    """H1: a FAIL in the pre-flight stops the night before any step. STATUS.md names the failed check, and a
+    report is still written (the fallback report: there is nothing to score)."""
+    p = start(tmp_path, FRESH_FAKE_PREFLIGHT="fail")
+    assert p.returncode == 2, (p.stdout + p.stderr)[-2000:]
+    rows = nl.read_status(tmp_path / "night" / "STATUS.md")
+    assert [r["step"] for r in rows] == ["preflight", "report"]  # no other step started
+    assert rows[0]["state"] == "failed" and "FAIL disk" in rows[0]["number"]
+    assert "PRE-FLIGHT FAILED" in (tmp_path / "night" / "night.log").read_text()
+    assert not list((tmp_path / "night").glob("dry-*.out")) and not (tmp_path / "results" / "chosen.json").exists()
+    report = (tmp_path / "results" / "REPORT.md").read_text()
+    assert "preflight" in report and "FAIL disk" in report
+    assert not (tmp_path / "night" / "running.pid").exists()
+    # a new start without the switch goes on as a normal night (stopped here by the deadline switch)
+    p = start(tmp_path, FRESH_FAKE_DEADLINE="fresh-gateb-ext1-0")
+    assert p.returncode == 0
+    assert [r["state"] for r in nl.read_status(tmp_path / "night" / "STATUS.md") if r["step"] == "preflight"][-1] == "done"
 
 
 def test_12_a_second_start_skips_what_is_done(nights):

@@ -1398,7 +1398,9 @@ and `ruff check` is clean on its files.
   refuses to run a fake night when a child could load a model (it exports `ARGO_FRESH_FAKE=1` itself and checks
   it); and **one test per branch of 5.6**, each asserting that the script ends with exit 0, that `REPORT.md`
   exists in the temp results root and names what ran and what was skipped and why, that `STATUS.md` has a line for
-  every step, and that nothing was written to `results/fresh/` or `runs/fresh-night/`.
+  every step, and that nothing was written to `results/fresh/` or `runs/fresh-night/`. Also: a hard kill
+  (`kill -9`) of the script with a new start (the step left running is stopped, dry test 13), a failed pre-flight
+  (dry test 14), and an old `running.pid` of another program.
 - Done: `PYTHONPATH=src HF_HUB_OFFLINE=1 .venv/bin/python -m pytest -q tests/test_fresh_night.py` and one full dry
   night by hand: `FRESH_FAKE=1 FRESH_HOURS=2 bash scripts/fresh_night.sh --inner` ends with
   `results/fresh-dry/REPORT.md`.
@@ -1605,6 +1607,7 @@ One dry run cannot walk every branch, so the dry run has switches. They work **o
 | `FRESH_FAKE_CRASH=<step name>[:n]` | `job` | that step ends with exit 1 the first n times (default 1) |
 | `FRESH_FAKE_DEADLINE=<step name>` | `job` | from that step on the night behaves as past the deadline |
 | `FRESH_FAKE_BUDGET=<round>` | the gate loop | the gate budget counts as used up after that round |
+| `FRESH_FAKE_PREFLIGHT=fail` | step 0 | the pre-flight really fails (its disk check asks for more space than any disk has) |
 
 Step names match by the name without the `dry-` prefix. The tests of WP10 (one per line; each must end with exit
 0 and a `REPORT.md` that names what ran, what was skipped and why):
@@ -1623,6 +1626,8 @@ Step names match by the name without the `dry-` prefix. The tests of WP10 (one p
 | 10 | `FRESH_FAKE_BUDGET=1 FRESH_FAKE_GATES=c,pass` | only one practice round; the best round so far is chosen, `mode: limited` |
 | 11 | a TERM signal sent to the script during a step | the trap wrote the report; `STATUS.md` has the line of the stopped step |
 | 12 | start again after test 1 | every step is `skipped (done)`, nothing runs twice, the report is written again |
+| 13 | `kill -9` of the script during a step, then a new start | the old step was still running; the new start stops it first (`stop-orphan`), writes its `STATUS.md` line, runs it once from zero; no process is left |
+| 14 | `FRESH_FAKE_PREFLIGHT=fail` | exit 2; `STATUS.md` has only `preflight` (failed, with the FAIL line) and `report`; a report is there; a new start goes on |
 
 ### 5.7 Harness hardening: a night that cannot end without results
 
@@ -1648,7 +1653,8 @@ Decided 28 Nov. Each point names where it is built and tested.
   11. `tests`: `.venv/bin/python -m pytest -q -x` is green.
   Exit code 0 only if every check passes. `--dry` prints `SKIP` for checks 1, 3, 4, 5, 6, 7 and 11 (used by the
   dry run and by the tests, which must not start pytest inside pytest). A failed pre-flight stops the night at
-  once, with the lines in `STATUS.md` (a person is still awake).
+  once, with the lines in `STATUS.md` (a person is still awake). Tests: `tests/test_fresh_preflight.py`, dry
+  test 14 (the whole night with a failed pre-flight).
 - **H2 Time limit per step** (`job` + `scripts/fresh_step.py`, WP10 + WP6). `job` takes `MAX_MIN`. The step runner
   is the watchdog: when the time is over it kills the step's whole process tree, writes `NAME.timeout`, and the
   night goes on. Tests: `tests/test_fresh_step.py`, dry test 6.
@@ -1685,8 +1691,13 @@ Decided 28 Nov. Each point names where it is built and tested.
   `.failed` markers of the earlier start are moved to `$D/old/` (those steps get one new try); `.killed` markers
   stay (never the same settings after a guard kill). An interrupted learning run **starts again from week 1**: the
   harness cannot continue a run in the middle cheaply (the log clock, the operator and the weekly state would all
-  have to be rebuilt), so its half-written folder is moved to `$D/half/` (decided by default, D21). Test: dry
-  test 12.
+  have to be rebuilt), so its half-written folder is moved to `$D/half/` (decided by default, D21). **A hard kill
+  of the script** (`kill -9`, a crash of the shell) runs no trap, so the step it was running lives on. For this
+  `job` writes the pid and the name of the running step runner to `$D/step.pid`, and a new start first calls
+  `fresh_nightlib.py stop-orphan`: when that pid is still a step runner it is stopped with everything it started,
+  and `STATUS.md` gets the line `failed (the night was killed while this step ran)` (D34). The heartbeat loop
+  ends by itself when the script is gone. A `running.pid` whose pid now belongs to another program does not
+  block a new start. Tests: dry tests 12 and 13.
 - **H7 A crashing step** (`job`, WP10). Exit not 0, not 137 and not a timeout: the step runs once more, then it is
   skipped. No single step may end the night: the script has no `set -e`, and every `job` result is handled. Test:
   dry test 8.
@@ -1771,6 +1782,10 @@ Both questions that needed Ammar were **decided by Ammar on 28 Nov**:
   `fresh.adapter_override`, so they run with the frozen gate-B thresholds, the same as R4.
 - **D33. B4 and B5** are left out of every fresh score and report (`EXCLUDED_SYSTEMS`) and their lines leave the
   jobs files. The calculator row is B3, from `runs/ext1-b3-full`, its grid cells from the first table ship.
+- **D34. A step left running by a hard kill** (found in the dry night of 28 Nov). After `kill -9` of the night
+  script the running step went on, and a new start ran the same step a second time into the same run folder. Now
+  the new start stops the old step first (`step.pid`, `stop-orphan`) and runs it once from zero. Only a process
+  that is still a step runner (`fresh_step.py`) is stopped, never another program with the same pid.
 
 ### 6.3 Small defaults (plan against code, from the first design)
 

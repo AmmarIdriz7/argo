@@ -273,7 +273,7 @@ def run_cmd(cmd: list[str], timeout: int) -> tuple[int, str]:
 
 
 def collect(night: Path, results: Path, runs: Path, dry: bool = False, need_gb: float = 5.0,
-            lock: Path | None = None, env: dict | None = None) -> list[Result]:  # fmt: skip
+            lock: Path | None = None, env: dict | None = None, need_disk_gb: float = NEED_DISK_GB) -> list[Result]:  # fmt: skip
     """Run the eleven checks in order with the real facts of this laptop. In a dry run the DRY_SKIPS are SKIP."""
     env = dict(os.environ) if env is None else env
     try:
@@ -296,7 +296,7 @@ def collect(night: Path, results: Path, runs: Path, dry: bool = False, need_gb: 
 
     checks: list[tuple[str, Callable[[], Result]]] = [
         ("power", power),
-        ("disk", lambda: check_disk(shutil.disk_usage(REPO).free)),
+        ("disk", lambda: check_disk(shutil.disk_usage(REPO).free, need_disk_gb)),
         ("memory", lambda: check_memory(psutil.virtual_memory().available / GB, need_gb)),
         ("model", lambda: check_model(hub_dir(env), model)),
         ("imports", imports),
@@ -339,6 +339,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dry", action="store_true", help="SKIP the checks of the real laptop state and of pytest")
     ap.add_argument("--lock", type=Path, default=None)
     ap.add_argument("--need-gb", type=float, default=float(os.environ.get("FRESH_NEED_GB") or 5.0))
+    ap.add_argument("--need-disk-gb", type=float, default=NEED_DISK_GB,
+                    help="free disk needed; the dry night gives a huge number to test a failed pre-flight")
     a = ap.parse_args(argv)
     # A dry run never touches the real folders, also when the env vars were forgotten (design 5.1).
     dry = a.dry or os.environ.get("FRESH_FAKE") == "1"
@@ -348,7 +350,8 @@ def main(argv: list[str] | None = None) -> int:
         results = Path(env["FRESH_RESULTS"])
     else:
         results = REPO / "results" / "fresh-dry" if dry else argo_config.results_root()
-    return report(collect(night, results, argo_config.runs_root(), dry, a.need_gb, a.lock), night)
+    checks = collect(night, results, argo_config.runs_root(), dry, a.need_gb, a.lock, need_disk_gb=a.need_disk_gb)
+    return report(checks, night)
 
 
 if __name__ == "__main__":

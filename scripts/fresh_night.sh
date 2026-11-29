@@ -20,6 +20,7 @@
 #     smaller settings. (Only the smoke step is tried again as it is at a new start: a person is there then.)
 #   - No step starts after the deadline (FRESH_HOURS minus 20 minutes). The last 20 minutes belong to the report.
 #   - The report is always written, also when the script gets a stop signal (trap).
+#   - A new start after a hard kill of this script (kill -9) first stops the step that was left running.
 #   - A step that is done is skipped, so the night can be started again. The gate loop runs again at a new start
 #     when the earlier start did not get through it (a crash, a time limit, a stop) and the mode is not full.
 #
@@ -32,6 +33,7 @@
 # step also runs through scripts/guard.py, with a lock in the night folder), FRESH_FAKE_KILL=<step>:247 (the kill
 # with the exit code of a macOS memory kill), FRESH_FAKE_SMOKE=1 (the smoke step runs, with a fake command that
 # writes a smoke.json; "smoke" can then be named in the other switches).
+# FRESH_FAKE_PREFLIGHT=fail (the pre-flight fails: the night must stop at once, with a report).
 #
 # Written for the bash 3.2 of macOS. No `set -e`: no single step may end the night.
 set -uo pipefail
@@ -96,7 +98,14 @@ if [ "${FRESH_PLAN_ONLY:-}" = "1" ]; then
   exit 0
 fi
 
-running_already() { [ -f "$D/running.pid" ] && kill -0 "$(cat "$D/running.pid" 2> /dev/null)" 2> /dev/null; }
+# running_already: the pid file names a living night script. A pid that now belongs to another program (after a
+# hard kill or a restart of the Mac) does not count, so an old pid file can never block a new start.
+running_already() {
+  local pid
+  [ -f "$D/running.pid" ] || return 1
+  pid=$(cat "$D/running.pid" 2> /dev/null)
+  [ -n "$pid" ] && kill -0 "$pid" 2> /dev/null && ps -p "$pid" -o command= 2> /dev/null | grep -q "fresh_night\.sh"
+}
 
 if [ "${1:-}" != "--inner" ]; then
   if running_already; then
@@ -152,6 +161,15 @@ if running_already; then
   exit 1
 fi
 echo $$ > "$D/running.pid"
+
+# H6, a new start after a hard kill of the night script (kill -9: the trap did not run): the step it was running
+# may live on. It is stopped first, so it cannot write into the run folder of this start or hold the model.
+ORPHAN=$(lib stop-orphan 2>> "$D/night.log")
+if [ -n "$ORPHAN" ]; then
+  echo "$(date '+%d %b %H:%M:%S') new start: $ORPHAN of the earlier start was still running (the night was killed hard). It is stopped." >> "$D/night.log"
+  lib status "$ORPHAN" "failed (the night was killed while this step ran)" 0 \
+    --note "it was still running at the new start and was stopped; this start runs it again" > /dev/null 2>> "$D/night.log"
+fi
 
 START=$(date +%s)
 HOURS=${FRESH_HOURS:-10}
@@ -238,6 +256,7 @@ finish() {
     status "$STEP_NAME" "failed (the night got a stop signal while this step ran)" $((($(date +%s) - STEP_T0) / 60)) \
       "stopped with the night; a new start of the night runs it again"
     STEP_PID=""
+    rm -f "$D/step.pid"
   fi
   [ "$code" -ne 0 ] && log "!!! the night ends early (exit code $code). Writing the report."
   report_step
@@ -266,7 +285,7 @@ fi
 (
   s=""
   trap 'kill "$s" 2> /dev/null; exit 0' TERM
-  while :; do
+  while kill -0 $$ 2> /dev/null; do # $$ is the night script: when it is gone (also by kill -9), the loop ends
     "$PY" scripts/fresh_nightlib.py heartbeat
     sleep "$HB_SEC" &
     s=$!
@@ -370,9 +389,11 @@ one_try() {
   "$PY" scripts/fresh_step.py --name "$name" --max-sec "$sec" --out "$D/$name.out" --timeout-file "$D/$name.timeout" \
     -- ${wrap[@]+"${wrap[@]}"} "${cmd[@]}" >> "$D/night.log" 2>&1 &
   STEP_PID=$!
+  printf '%s\n%s\n' "$STEP_PID" "$name" > "$D/step.pid" # for a new start after a hard kill (stop-orphan)
   wait "$STEP_PID"
   code=$?
   STEP_PID=""
+  rm -f "$D/step.pid"
   : > "$D/current_step"
   return "$code"
 }
@@ -540,7 +561,10 @@ run_one() {
 # ================================================================================== step 0: pre-flight (H1)
 T0=$(date +%s)
 if [ -n "$FAKE" ]; then
-  "$PY" scripts/fresh_preflight.py --dry --night-dir "$D" > "$D/preflight.out" 2>&1
+  PRE_ARGS=(--dry --night-dir "$D")
+  # FRESH_FAKE_PREFLIGHT=fail: the disk check asks for more space than any disk has, so the pre-flight really fails.
+  [ "${FRESH_FAKE_PREFLIGHT:-}" = "fail" ] && PRE_ARGS+=(--need-disk-gb 100000000)
+  "$PY" scripts/fresh_preflight.py "${PRE_ARGS[@]}" > "$D/preflight.out" 2>&1
 else
   "$PY" scripts/fresh_step.py --name preflight --max-sec 1200 --out "$D/preflight.out" \
     -- "$PY" scripts/fresh_preflight.py --night-dir "$D" --lock "$LOCK" --need-gb "$NEED_GB" >> "$D/night.log" 2>&1

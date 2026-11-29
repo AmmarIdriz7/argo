@@ -21,6 +21,8 @@ No model is loaded here. Everything is read from files, by the formats of sectio
         prints "yes" when NAME is in the cut list of NIGHT/plan.json, else "no"
     python scripts/fresh_nightlib.py fallback-report [--force]
         writes RESULTS/REPORT.md from NIGHT/STATUS.md alone, when the real report scripts all failed (H4)
+    python scripts/fresh_nightlib.py stop-orphan
+        a new start of the night: stops the step an earlier start left running (NIGHT/step.pid), prints its name
 
 Folders: NIGHT = env FRESH_NIGHT_DIR (default runs/fresh-night), RESULTS = env FRESH_RESULTS (default
 results/fresh), RUNS = env FRESH_RUNS (default runs). With FRESH_FAKE=1 the defaults are runs/fresh-night-dry and
@@ -613,6 +615,37 @@ def write_fallback_report(night: Path, results: Path, force: bool = False) -> Pa
     return path
 
 
+# ------------------------------------------------------------------------------- a step left running (H6)
+
+STEP_RUNNER = "fresh_step.py"  # the watchdog that runs every step; NIGHT/step.pid holds its pid
+
+
+def stop_orphan(night: Path, wait_sec: float = 20.0) -> str:
+    """A new start of the night. When the night script itself was killed hard (kill -9, a crash of the shell), its
+    trap did not run, so the step it was running lives on: it would write into the same run folder as the new
+    start and keep the model in memory. NIGHT/step.pid holds "pid" and "step name" of that step runner. When
+    that pid is still a step runner, it gets TERM (it then stops everything it started); after `wait_sec` it and
+    its children are killed. Returns the step name when something was stopped, else "". The file is removed."""
+    import psutil
+
+    path = night / "step.pid"
+    parts = [x.strip() for x in _lines(path) if x.strip()]
+    path.unlink(missing_ok=True)
+    try:
+        proc = psutil.Process(int(parts[0]))
+        if STEP_RUNNER not in " ".join(proc.cmdline()):
+            return ""  # the pid belongs to another program now
+        family = [*proc.children(recursive=True), proc]
+        proc.terminate()
+        _, alive = psutil.wait_procs(family, timeout=wait_sec)
+        for p in alive:
+            p.kill()
+        psutil.wait_procs(alive, timeout=3)
+    except (IndexError, ValueError, psutil.Error):
+        return ""  # no file, a bad file, or the process is gone
+    return parts[1] if len(parts) > 1 else "a step"
+
+
 # ---------------------------------------------------------------------------------------------------- main
 
 
@@ -659,6 +692,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("name")
     p = sub.add_parser("fallback-report")
     p.add_argument("--force", action="store_true")
+    sub.add_parser("stop-orphan")
     a = ap.parse_args(argv)
     night, results, runs = night_dir(), results_dir(), runs_dir()
     prefix = getattr(a, "prefix", None)
@@ -697,6 +731,10 @@ def main(argv: list[str] | None = None) -> int:
     elif a.cmd == "fallback-report":
         path = write_fallback_report(night, results, a.force)
         print(path if path else f"{results / 'REPORT.md'} is there already (not a fallback report): left as it is")
+    elif a.cmd == "stop-orphan":
+        name = stop_orphan(night)
+        if name:
+            print(name)
     return 0
 
 
