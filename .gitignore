@@ -43,3 +43,6 @@ drive-download-*.zip
 results/fresh-dry/
 runs/dry-*/
 runs/fresh-night-dry/
+
+# The watching night: worlds, cases and adapters (weights never go into git)
+runs/watch-night/
