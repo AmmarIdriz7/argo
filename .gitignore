@@ -46,3 +46,8 @@ runs/fresh-night-dry/
 
 # The watching night: worlds, cases and adapters (weights never go into git)
 runs/watch-night/
+
+# Paul context-study plumbing checks and failed local training workspace
+experiments/context_study/dry-run/
+experiments/context_study/dry-run.log
+runs/paul-context-practice/

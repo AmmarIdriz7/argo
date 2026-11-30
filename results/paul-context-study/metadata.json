@@ -1,0 +1,6 @@
+{
+  "model": "/private/tmp/argo-qwen-model",
+  "adapter": "../argo-repo/runs/paul-fresh-probe/train/adapter",
+  "fake": false,
+  "data_sha256": "0176228d2bede175b81d250ec0717b7f1fb71ef795ed04e6cb97d00f0bede99c"
+}

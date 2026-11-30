@@ -1,0 +1,2114 @@
+[
+  {
+    "episode": "age-00",
+    "stage": 1,
+    "candidate": "Customer Client636185 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999318512778838,
+        0
+      ],
+      [
+        0.999999974890009,
+        1
+      ],
+      [
+        0.9998822554077161,
+        2
+      ],
+      [
+        0.9997468436278489,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-00",
+    "stage": 2,
+    "candidate": "Customer Client636185 accepts ships of 15 years or younger only.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999857144823499,
+        0
+      ],
+      [
+        0.9999469249217734,
+        2
+      ],
+      [
+        0.9993013243335144,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-01",
+    "stage": 1,
+    "candidate": "Customer Client814843 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999307781659553,
+        0
+      ],
+      [
+        0.9999999623054395,
+        1
+      ],
+      [
+        0.9996593706722667,
+        2
+      ],
+      [
+        0.9996540083968218,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-01",
+    "stage": 2,
+    "candidate": "Customer Client814843 accepts ships of 15 years or younger only.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999895484519483,
+        0
+      ],
+      [
+        0.9998992859977825,
+        2
+      ],
+      [
+        0.9991440993632549,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-02",
+    "stage": 1,
+    "candidate": "Customer Client844944 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999318512778838,
+        0
+      ],
+      [
+        0.9999999611088859,
+        1
+      ],
+      [
+        0.999851161517427,
+        2
+      ],
+      [
+        0.9996800017559261,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-02",
+    "stage": 2,
+    "candidate": "Customer Client844944 accepts ships of 15 years or younger only.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999922330481432,
+        0
+      ],
+      [
+        0.9999215621087787,
+        2
+      ],
+      [
+        0.9991959140643708,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-03",
+    "stage": 1,
+    "candidate": "Customer Client893310 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999559988154207,
+        0
+      ],
+      [
+        0.9999999744945842,
+        1
+      ],
+      [
+        0.9998058868132211,
+        2
+      ],
+      [
+        0.9997658641752237,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-03",
+    "stage": 2,
+    "candidate": "Customer Client893310 accepts ships of 15 years or younger only.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999907765298898,
+        0
+      ],
+      [
+        0.9997584337017134,
+        2
+      ],
+      [
+        0.9995044640524365,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-04",
+    "stage": 1,
+    "candidate": "Customer Client815710 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999349718321424,
+        0
+      ],
+      [
+        0.9999999710985779,
+        1
+      ],
+      [
+        0.999851161517427,
+        2
+      ],
+      [
+        0.9997901169117969,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-04",
+    "stage": 2,
+    "candidate": "Customer Client815710 accepts ships of 15 years or younger only.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999886991916666,
+        0
+      ],
+      [
+        0.9998746624857435,
+        2
+      ],
+      [
+        0.9991169541522155,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-05",
+    "stage": 1,
+    "candidate": "Customer Client741294 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999605574132482,
+        0
+      ],
+      [
+        0.9999999791830863,
+        1
+      ],
+      [
+        0.9998088956841223,
+        2
+      ],
+      [
+        0.9998118579244951,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-05",
+    "stage": 2,
+    "candidate": "Customer Client741294 accepts ships of 15 years or younger only.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.999994492393976,
+        0
+      ],
+      [
+        0.999905387373387,
+        2
+      ],
+      [
+        0.999402330628897,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-06",
+    "stage": 1,
+    "candidate": "Customer Client950442 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999349718321424,
+        0
+      ],
+      [
+        0.9999999728496264,
+        1
+      ],
+      [
+        0.9997584337017134,
+        2
+      ],
+      [
+        0.999620015485248,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-06",
+    "stage": 2,
+    "candidate": "Customer Client950442 accepts ships of 15 years or younger only.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999923534626499,
+        0
+      ],
+      [
+        0.999911119153162,
+        2
+      ],
+      [
+        0.9991030606763281,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-07",
+    "stage": 1,
+    "candidate": "Customer Client440426 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998977001452741,
+        0
+      ],
+      [
+        0.9999999645892373,
+        1
+      ],
+      [
+        0.999694651067888,
+        2
+      ],
+      [
+        0.999694651067888,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-07",
+    "stage": 2,
+    "candidate": "Customer Client440426 accepts ships of 15 years or younger only.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999863686549141,
+        0
+      ],
+      [
+        0.9998365352975459,
+        2
+      ],
+      [
+        0.9994557867375674,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-08",
+    "stage": 1,
+    "candidate": "Customer Client560977 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999460891559674,
+        0
+      ],
+      [
+        0.9999999732705538,
+        1
+      ],
+      [
+        0.9998176453920533,
+        2
+      ],
+      [
+        0.999694651067888,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-08",
+    "stage": 2,
+    "candidate": "Customer Client560977 accepts ships of 15 years or younger only.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999914696787021,
+        0
+      ],
+      [
+        0.9998415637808975,
+        2
+      ],
+      [
+        0.9995694429186754,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-09",
+    "stage": 1,
+    "candidate": "Customer Client504869 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999177981052164,
+        0
+      ],
+      [
+        0.9999999651382304,
+        1
+      ],
+      [
+        0.9997933701751162,
+        2
+      ],
+      [
+        0.9997507674754179,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-09",
+    "stage": 2,
+    "candidate": "Customer Client504869 accepts ships of 15 years or younger only.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999904837483059,
+        0
+      ],
+      [
+        0.9999546021312976,
+        2
+      ],
+      [
+        0.999631702073984,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-10",
+    "stage": 1,
+    "candidate": "Customer Client632620 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999296881573309,
+        0
+      ],
+      [
+        0.9999999752793034,
+        1
+      ],
+      [
+        0.9998415637808975,
+        2
+      ],
+      [
+        0.9996849613059188,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-10",
+    "stage": 2,
+    "candidate": "Customer Client632620 accepts ships of 15 years or younger only.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999883404696851,
+        0
+      ],
+      [
+        0.9998822554077161,
+        2
+      ],
+      [
+        0.9993929244195585,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-11",
+    "stage": 1,
+    "candidate": "Customer Client329514 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999460891559674,
+        0
+      ],
+      [
+        0.999999977137093,
+        1
+      ],
+      [
+        0.9998464376023504,
+        2
+      ],
+      [
+        0.9995344730812479,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "age-11",
+    "stage": 2,
+    "candidate": "Customer Client329514 accepts ships of 15 years or younger only.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999895484519483,
+        0
+      ],
+      [
+        0.9998058868132211,
+        2
+      ],
+      [
+        0.9990149917032549,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-00",
+    "stage": 1,
+    "candidate": "Customer Client746643 does not accept ships with a scrubber.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999531611157506,
+        0
+      ],
+      [
+        0.9999999752793034,
+        1
+      ],
+      [
+        0.9997765836398173,
+        2
+      ],
+      [
+        0.9997468436278489,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-00",
+    "stage": 2,
+    "candidate": "Customer Client746643 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999830355734896,
+        0
+      ],
+      [
+        0.9998893884028537,
+        2
+      ],
+      [
+        0.9993228057669614,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-01",
+    "stage": 1,
+    "candidate": "Customer Client977311 does not accept ships with a scrubber.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999349718321424,
+        0
+      ],
+      [
+        0.9999999715466527,
+        1
+      ],
+      [
+        0.9998390691750131,
+        2
+      ],
+      [
+        0.9998601779243528,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-01",
+    "stage": 2,
+    "candidate": "Customer Client977311 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999913353468521,
+        0
+      ],
+      [
+        0.9999038975845005,
+        2
+      ],
+      [
+        0.9995557816410785,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-02",
+    "stage": 1,
+    "candidate": "Customer Client559234 does not accept ships with a scrubber.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999359799358962,
+        0
+      ],
+      [
+        0.9999999645892373,
+        1
+      ],
+      [
+        0.9998232548618965,
+        2
+      ],
+      [
+        0.9997175919220068,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-02",
+    "stage": 2,
+    "candidate": "Customer Client559234 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999819414817388,
+        0
+      ],
+      [
+        0.9999038975845005,
+        2
+      ],
+      [
+        0.999402330628897,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-03",
+    "stage": 1,
+    "candidate": "Customer Client397573 does not accept ships with a scrubber.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999516743618128,
+        0
+      ],
+      [
+        0.9999999715466527,
+        1
+      ],
+      [
+        0.9996898440132873,
+        2
+      ],
+      [
+        0.9997584337017134,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-03",
+    "stage": 2,
+    "candidate": "Customer Client397573 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999881568609741,
+        0
+      ],
+      [
+        0.9997507674754179,
+        2
+      ],
+      [
+        0.9993638087890532,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-04",
+    "stage": 1,
+    "candidate": "Customer Client758293 does not accept ships with a scrubber.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999553059285579,
+        0
+      ],
+      [
+        0.9999999785222864,
+        1
+      ],
+      [
+        0.9997765836398173,
+        2
+      ],
+      [
+        0.9997584337017134,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-04",
+    "stage": 2,
+    "candidate": "Customer Client758293 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999893838657626,
+        0
+      ],
+      [
+        0.999905387373387,
+        2
+      ],
+      [
+        0.9994966644245472,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-05",
+    "stage": 1,
+    "candidate": "Customer Client547055 does not accept ships with a scrubber.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999359799358962,
+        0
+      ],
+      [
+        0.9999999732705538,
+        1
+      ],
+      [
+        0.9997965730219448,
+        2
+      ],
+      [
+        0.9997965730219448,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-05",
+    "stage": 2,
+    "candidate": "Customer Client547055 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999845536904376,
+        0
+      ],
+      [
+        0.9998440197236627,
+        2
+      ],
+      [
+        0.9995487893762218,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-06",
+    "stage": 1,
+    "candidate": "Customer Client348967 does not accept ships with a scrubber.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999678076655029,
+        0
+      ],
+      [
+        0.9999999813398391,
+        1
+      ],
+      [
+        0.9997262783268163,
+        2
+      ],
+      [
+        0.9997933701751162,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-06",
+    "stage": 2,
+    "candidate": "Customer Client348967 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.999983298578152,
+        0
+      ],
+      [
+        0.9997834559501049,
+        2
+      ],
+      [
+        0.9994725215874769,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-07",
+    "stage": 1,
+    "candidate": "Customer Client183703 does not accept ships with a scrubber.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999683067455709,
+        0
+      ],
+      [
+        0.9999999740929324,
+        1
+      ],
+      [
+        0.9999398584822231,
+        2
+      ],
+      [
+        0.9997765836398173,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-07",
+    "stage": 2,
+    "candidate": "Customer Client183703 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999873930537599,
+        0
+      ],
+      [
+        0.9998534687060929,
+        2
+      ],
+      [
+        0.9994296842929216,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-08",
+    "stage": 1,
+    "candidate": "Customer Client719861 does not accept ships with a scrubber.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.999923975205517,
+        0
+      ],
+      [
+        0.9999999662108141,
+        1
+      ],
+      [
+        0.9997933701751162,
+        2
+      ],
+      [
+        0.9997800466275678,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-08",
+    "stage": 2,
+    "candidate": "Customer Client719861 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999850289163075,
+        0
+      ],
+      [
+        0.9999359799358962,
+        2
+      ],
+      [
+        0.9994642194616526,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-09",
+    "stage": 1,
+    "candidate": "Customer Client966616 does not accept ships with a scrubber.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999389114489835,
+        0
+      ],
+      [
+        0.9999999710985779,
+        1
+      ],
+      [
+        0.9996993836411757,
+        2
+      ],
+      [
+        0.9997621779493597,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-09",
+    "stage": 2,
+    "candidate": "Customer Client966616 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999801666329398,
+        0
+      ],
+      [
+        0.9997933701751162,
+        2
+      ],
+      [
+        0.9993736658418905,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-10",
+    "stage": 1,
+    "candidate": "Customer Client973787 does not accept ships with a scrubber.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9999501404178727,
+        0
+      ],
+      [
+        0.9999999764113464,
+        1
+      ],
+      [
+        0.9997694932780068,
+        2
+      ],
+      [
+        0.9997933701751162,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-10",
+    "stage": 2,
+    "candidate": "Customer Client973787 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.999981074851754,
+        0
+      ],
+      [
+        0.9998893884028537,
+        2
+      ],
+      [
+        0.9990746151133504,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-11",
+    "stage": 1,
+    "candidate": "Customer Client916243 does not accept ships with a scrubber.",
+    "confirmed": true,
+    "candidate_scores": [
+      [
+        0.9998977001452741,
+        0
+      ],
+      [
+        0.9999999572864673,
+        1
+      ],
+      [
+        0.9996898440132873,
+        2
+      ],
+      [
+        0.9996898440132873,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "scrubber-11",
+    "stage": 2,
+    "candidate": "Customer Client916243 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999768125224954,
+        0
+      ],
+      [
+        0.9998259945644729,
+        2
+      ],
+      [
+        0.9988304897349445,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-00",
+    "stage": 1,
+    "candidate": "Customer Client313103 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.999905387373387,
+        0
+      ],
+      [
+        0.9999996010283196,
+        1
+      ],
+      [
+        0.9997468436278489,
+        2
+      ],
+      [
+        0.9993537967092804,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-00",
+    "stage": 2,
+    "candidate": "Customer Client313103 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999931456827884,
+        0
+      ],
+      [
+        0.9999835575054402,
+        2
+      ],
+      [
+        0.9999203269901391,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-01",
+    "stage": 1,
+    "candidate": "Customer Client520370 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998601779243528,
+        0
+      ],
+      [
+        0.9999991285661438,
+        1
+      ],
+      [
+        0.9996140339094192,
+        2
+      ],
+      [
+        0.9985674634052898,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-01",
+    "stage": 2,
+    "candidate": "Customer Client520370 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999901816730163,
+        0
+      ],
+      [
+        0.9999580136917633,
+        2
+      ],
+      [
+        0.9998147742567347,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-02",
+    "stage": 1,
+    "candidate": "Customer Client171164 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998893884028537,
+        0
+      ],
+      [
+        0.9999993106389544,
+        1
+      ],
+      [
+        0.9997546305194572,
+        2
+      ],
+      [
+        0.9988120945058837,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-02",
+    "stage": 2,
+    "candidate": "Customer Client171164 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999900270584062,
+        0
+      ],
+      [
+        0.9999683067455709,
+        2
+      ],
+      [
+        0.9998579763597699,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-03",
+    "stage": 1,
+    "candidate": "Customer Client556371 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998686482029348,
+        0
+      ],
+      [
+        0.9999992887563014,
+        1
+      ],
+      [
+        0.9995761152580062,
+        2
+      ],
+      [
+        0.9992445943672705,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-03",
+    "stage": 2,
+    "candidate": "Customer Client556371 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999958426352475,
+        0
+      ],
+      [
+        0.9999485577862579,
+        2
+      ],
+      [
+        0.9998534687060929,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-04",
+    "stage": 1,
+    "candidate": "Customer Client331362 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998118579244951,
+        0
+      ],
+      [
+        0.9999990429172271,
+        1
+      ],
+      [
+        0.9997262783268163,
+        2
+      ],
+      [
+        0.9994296842929216,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-04",
+    "stage": 2,
+    "candidate": "Customer Client331362 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999943175647871,
+        0
+      ],
+      [
+        0.9999840633797528,
+        2
+      ],
+      [
+        0.9998927911990784,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-05",
+    "stage": 1,
+    "candidate": "Customer Client595136 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998313472460109,
+        0
+      ],
+      [
+        0.9999990723635409,
+        1
+      ],
+      [
+        0.9997507674754179,
+        2
+      ],
+      [
+        0.9988486004343227,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-05",
+    "stage": 2,
+    "candidate": "Customer Client595136 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999867880417712,
+        0
+      ],
+      [
+        0.999947747731596,
+        2
+      ],
+      [
+        0.9997868124387095,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-06",
+    "stage": 1,
+    "candidate": "Customer Client614313 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998726889583779,
+        0
+      ],
+      [
+        0.9999990577554062,
+        1
+      ],
+      [
+        0.9995694429186754,
+        2
+      ],
+      [
+        0.9990302480322174,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-06",
+    "stage": 2,
+    "candidate": "Customer Client614313 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999883404696851,
+        0
+      ],
+      [
+        0.9999566809610065,
+        2
+      ],
+      [
+        0.9998746624857435,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-07",
+    "stage": 1,
+    "candidate": "Customer Client223747 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998601779243528,
+        0
+      ],
+      [
+        0.9999992309622424,
+        1
+      ],
+      [
+        0.9996800017559261,
+        2
+      ],
+      [
+        0.9992791619741188,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-07",
+    "stage": 2,
+    "candidate": "Customer Client223747 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999937590693306,
+        0
+      ],
+      [
+        0.9999852610180254,
+        2
+      ],
+      [
+        0.999932907755004,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-08",
+    "stage": 1,
+    "candidate": "Customer Client378853 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998706843604539,
+        0
+      ],
+      [
+        0.999999206550383,
+        1
+      ],
+      [
+        0.9996646498695336,
+        2
+      ],
+      [
+        0.9991306326071938,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-08",
+    "stage": 2,
+    "candidate": "Customer Client378853 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999918603073751,
+        0
+      ],
+      [
+        0.9999617708876745,
+        2
+      ],
+      [
+        0.9998840806568136,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-09",
+    "stage": 1,
+    "candidate": "Customer Client923849 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998464376023504,
+        0
+      ],
+      [
+        0.99999889840464,
+        1
+      ],
+      [
+        0.9994472213630764,
+        2
+      ],
+      [
+        0.9990149917032549,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-09",
+    "stage": 2,
+    "candidate": "Customer Client923849 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999909195252414,
+        0
+      ],
+      [
+        0.9999678076655029,
+        2
+      ],
+      [
+        0.9998944531420457,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-10",
+    "stage": 1,
+    "candidate": "Customer Client325812 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998804014219498,
+        0
+      ],
+      [
+        0.9999993524052017,
+        1
+      ],
+      [
+        0.9998313472460109,
+        2
+      ],
+      [
+        0.9993332976907565,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-10",
+    "stage": 2,
+    "candidate": "Customer Client325812 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999934595627731,
+        0
+      ],
+      [
+        0.9999711428816113,
+        2
+      ],
+      [
+        0.9998840806568136,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-11",
+    "stage": 1,
+    "candidate": "Customer Client907022 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998746624857435,
+        0
+      ],
+      [
+        0.9999993318483499,
+        1
+      ],
+      [
+        0.9994725215874769,
+        2
+      ],
+      [
+        0.9990600561193372,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "customer-11",
+    "stage": 2,
+    "candidate": "Customer Client907022 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999938558253978,
+        0
+      ],
+      [
+        0.9999538872518573,
+        2
+      ],
+      [
+        0.9999274563817697,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-00",
+    "stage": 1,
+    "candidate": "Customer Client213038 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998876467193613,
+        0
+      ],
+      [
+        0.9999990429172271,
+        1
+      ],
+      [
+        0.9997621779493597,
+        2
+      ],
+      [
+        0.9990149917032549,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-00",
+    "stage": 2,
+    "candidate": "Customer Client213038 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999895484519483,
+        0
+      ],
+      [
+        0.999979854309147,
+        2
+      ],
+      [
+        0.999694651067888,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-01",
+    "stage": 1,
+    "candidate": "Customer Client364292 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998822554077161,
+        0
+      ],
+      [
+        0.9999995262094421,
+        1
+      ],
+      [
+        0.9997584337017134,
+        2
+      ],
+      [
+        0.9994207083300786,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-01",
+    "stage": 2,
+    "candidate": "Customer Client364292 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999881568609741,
+        0
+      ],
+      [
+        0.9999683067455709,
+        2
+      ],
+      [
+        0.9996993836411757,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-02",
+    "stage": 1,
+    "candidate": "Customer Client384213 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998766054240137,
+        0
+      ],
+      [
+        0.9999994546704497,
+        1
+      ],
+      [
+        0.999694651067888,
+        2
+      ],
+      [
+        0.9994557867375674,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-02",
+    "stage": 2,
+    "candidate": "Customer Client384213 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999886991916666,
+        0
+      ],
+      [
+        0.9999635214623243,
+        2
+      ],
+      [
+        0.9997507674754179,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-03",
+    "stage": 1,
+    "candidate": "Customer Client866715 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998118579244951,
+        0
+      ],
+      [
+        0.9999989322971299,
+        1
+      ],
+      [
+        0.9996430293649623,
+        2
+      ],
+      [
+        0.9990302480322174,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-03",
+    "stage": 2,
+    "candidate": "Customer Client866715 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.99997953706717,
+        0
+      ],
+      [
+        0.9998911030899734,
+        2
+      ],
+      [
+        0.999402330628897,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-04",
+    "stage": 1,
+    "candidate": "Customer Client318370 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998785182471945,
+        0
+      ],
+      [
+        0.9999993213264996,
+        1
+      ],
+      [
+        0.9997262783268163,
+        2
+      ],
+      [
+        0.9992791619741188,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-04",
+    "stage": 2,
+    "candidate": "Customer Client318370 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999881568609741,
+        0
+      ],
+      [
+        0.9999538872518573,
+        2
+      ],
+      [
+        0.9996430293649623,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-05",
+    "stage": 1,
+    "candidate": "Customer Client435431 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998623453663109,
+        0
+      ],
+      [
+        0.9999990723635409,
+        1
+      ],
+      [
+        0.9997428580202044,
+        2
+      ],
+      [
+        0.9995626655964818,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-05",
+    "stage": 2,
+    "candidate": "Customer Client435431 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999824970742113,
+        0
+      ],
+      [
+        0.9999573525318144,
+        2
+      ],
+      [
+        0.9997131459176125,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-06",
+    "stage": 1,
+    "candidate": "Customer Client247740 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.999908298030948,
+        0
+      ],
+      [
+        0.9999994194997356,
+        1
+      ],
+      [
+        0.9998147742567347,
+        2
+      ],
+      [
+        0.9992445943672705,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-06",
+    "stage": 2,
+    "candidate": "Customer Client247740 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999893838657626,
+        0
+      ],
+      [
+        0.9999629470302284,
+        2
+      ],
+      [
+        0.9996540083968218,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-07",
+    "stage": 1,
+    "candidate": "Customer Client953443 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998804014219498,
+        0
+      ],
+      [
+        0.9999985855240013,
+        1
+      ],
+      [
+        0.9996259043952698,
+        2
+      ],
+      [
+        0.9993121488449448,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-07",
+    "stage": 2,
+    "candidate": "Customer Client953443 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.999976076490557,
+        0
+      ],
+      [
+        0.9999524235457434,
+        2
+      ],
+      [
+        0.9995694429186754,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-08",
+    "stage": 1,
+    "candidate": "Customer Client780048 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998415637808975,
+        0
+      ],
+      [
+        0.9999988634362894,
+        1
+      ],
+      [
+        0.9995826842393223,
+        2
+      ],
+      [
+        0.9986329743543437,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-08",
+    "stage": 2,
+    "candidate": "Customer Client780048 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999683067455709,
+        0
+      ],
+      [
+        0.9999389114489835,
+        2
+      ],
+      [
+        0.9995271455654797,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-09",
+    "stage": 1,
+    "candidate": "Customer Client691173 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998706843604539,
+        0
+      ],
+      [
+        0.9999992887563014,
+        1
+      ],
+      [
+        0.999694651067888,
+        2
+      ],
+      [
+        0.9992791619741188,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-09",
+    "stage": 2,
+    "candidate": "Customer Client691173 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999824970742113,
+        0
+      ],
+      [
+        0.9999215621087787,
+        2
+      ],
+      [
+        0.9996140339094192,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-10",
+    "stage": 1,
+    "candidate": "Customer Client208176 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998726889583779,
+        0
+      ],
+      [
+        0.9999992428850587,
+        1
+      ],
+      [
+        0.9997800466275678,
+        2
+      ],
+      [
+        0.9988664309949126,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-10",
+    "stage": 2,
+    "candidate": "Customer Client208176 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999824970742113,
+        0
+      ],
+      [
+        0.9999629470302284,
+        2
+      ],
+      [
+        0.9995626655964818,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-11",
+    "stage": 1,
+    "candidate": "Customer Client733888 does not accept ships with a scrubber.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9998822554077161,
+        0
+      ],
+      [
+        0.9999989969859118,
+        1
+      ],
+      [
+        0.999620015485248,
+        2
+      ],
+      [
+        0.9995271455654797,
+        3
+      ]
+    ]
+  },
+  {
+    "episode": "port-11",
+    "stage": 2,
+    "candidate": "Customer Client733888 accepts ships of 15 years or younger only.",
+    "confirmed": false,
+    "candidate_scores": [
+      [
+        0.9999741325689185,
+        0
+      ],
+      [
+        0.9999285809860011,
+        2
+      ],
+      [
+        0.9997305208444413,
+        3
+      ]
+    ]
+  }
+]

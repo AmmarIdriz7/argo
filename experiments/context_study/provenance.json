@@ -1,0 +1,90 @@
+{
+  "base_commit": "b6eb029c882e2c2d5a4b3e8f966b7f4e351a914e",
+  "files": {
+    "adapter": {
+      "path": "../argo-repo/runs/paul-fresh-probe/train/adapter/adapters.safetensors",
+      "sha256": "55a207f34c0ddd875f2525154e460ec781b949cdc763ee5e648ee68dbe6844a9"
+    },
+    "adapter_config": {
+      "path": "../argo-repo/runs/paul-fresh-probe/train/adapter/adapter_config.json",
+      "sha256": "753837a0fb5a6ccae771d6a56e57d45b9162a6edd33eec98592668360c81d0bb"
+    },
+    "model_config": {
+      "path": "/private/tmp/argo-qwen-model/config.json",
+      "sha256": "ceb97c46fe17f523ac42c0f0254fd18d9589f8725f0bbbe0bef541f8ef84547a"
+    },
+    "data": {
+      "path": "experiments/context_study/data.json",
+      "sha256": "0176228d2bede175b81d250ec0717b7f1fb71ef795ed04e6cb97d00f0bede99c"
+    },
+    "study_script": {
+      "path": "scripts/paul_context_study.py",
+      "sha256": "ee82493ec8259aedc8a037822eaa579bb4eba395814e6d677a3a3ba1f765a5fc"
+    },
+    "base_weights": {
+      "path": "/private/tmp/argo-qwen-model/model.safetensors",
+      "sha256": "f212cf6fb9923281a09c135e05d43a052ee5ef7121f5b1dc0b0fb2de80f97cfd"
+    },
+    "tokenizer": {
+      "path": "/private/tmp/argo-qwen-model/tokenizer.json",
+      "sha256": "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf"
+    },
+    "tokenizer_config": {
+      "path": "/private/tmp/argo-qwen-model/tokenizer_config.json",
+      "sha256": "f7c61e32b7a17d19bf8e7037dcb74079a833e53ea9801f24008cac68458f03b7"
+    }
+  },
+  "training_reproduction": "Stopped by guard: critical macOS memory pressure; no reproduced adapter used",
+  "model": "Qwen2.5-3B-Instruct, MLX 4-bit",
+  "adapter_training": "336 synthetic cases in prior Paul probe; not Ammar original adapter",
+  "no_test_cases_used_for_training": true,
+  "original_scoring_script": {
+    "path": "experiments/context_study/study.py",
+    "sha256": "6c8751a6d2c77cf3e41ba84f9716bdfb5042837e35f85f07c9dbd37ce1ba2a9d"
+  },
+  "script_note": "Moved to scripts/ and formatted during scoring. No data, prompts, thresholds or condition definitions changed. Existing prefix cache enabled and checked against eight uncached calls; see cache_verification.json.",
+  "adapter_training_config": {
+    "adapter_path": "runs/paul-fresh-probe/train/adapter",
+    "batch_size": 1,
+    "clear_cache_threshold": 0,
+    "config": "runs/paul-fresh-probe/train/lora_config.yaml",
+    "data": "runs/paul-fresh-probe/train/data",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 1,
+    "grad_checkpoint": true,
+    "iters": 336,
+    "learning_rate": 2e-05,
+    "lora_parameters": {
+      "rank": 8,
+      "dropout": 0.0,
+      "scale": 20.0
+    },
+    "lr_schedule": null,
+    "mask_prompt": true,
+    "max_seq_length": 1024,
+    "model": "/private/tmp/argo-qwen-model",
+    "num_layers": 8,
+    "optimizer": "adam",
+    "optimizer_config": {
+      "adam": {},
+      "adamw": {},
+      "muon": {},
+      "sgd": {},
+      "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": null,
+    "save_every": 337,
+    "seed": 271129,
+    "steps_per_eval": 336,
+    "steps_per_report": 50,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "trust_remote_code": false,
+    "val_batches": 25
+  },
+  "adapter_training_data_sha256": "e7274a650fbeac8c033091eb1aa7a8d13730d7927ae8e07c445edab77a1f5f7f",
+  "adapter_training_cases": 336
+}
