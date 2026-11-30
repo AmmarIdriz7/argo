@@ -1,0 +1,17 @@
+{
+ "week": 4,
+ "examples": 390,
+ "seconds": 75.7,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/final-exam-r3-1/weekly/week04/adapter",
+ "new": 156,
+ "replay": 234,
+ "cards": [
+  "customer:delta fert",
+  "port:EGALY"
+ ],
+ "repeats": {
+  "port:EGALY": 4
+ },
+ "dropped_long": 0,
+ "ask_seconds": 13.3
+}

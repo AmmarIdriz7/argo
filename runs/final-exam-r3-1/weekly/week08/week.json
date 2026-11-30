@@ -1,0 +1,18 @@
+{
+ "week": 8,
+ "examples": 710,
+ "seconds": 138.3,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/final-exam-r3-1/weekly/week08/adapter",
+ "new": 284,
+ "replay": 426,
+ "cards": [
+  "customer:parana grains",
+  "port:EGALY"
+ ],
+ "repeats": {
+  "port:EGALY": 2,
+  "customer:parana grains": 2
+ },
+ "dropped_long": 0,
+ "ask_seconds": 28.2
+}

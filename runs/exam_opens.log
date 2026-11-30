@@ -5,3 +5,6 @@
 2026-11-30T22:20:02+00:00	argo-ext-1.0-seed20261203	scripts/run.py --final --system F-R1 --tier full --run-id final-exam-r1-1 --config configs/final_exam.yaml
 2026-11-30T22:28:08+00:00	argo-ext-1.0-seed20261203	scripts/run.py --final --system F-R1 --tier full --run-id final-exam-r1-1 --config configs/final_exam.yaml
 2026-11-30T22:28:10+00:00	argo-ext-1.0-seed20261203	scripts/fresh_scores.py --final --runs final-exam-r1-1
+2026-11-30T22:28:14+00:00	argo-ext-1.0-seed20261203	scripts/run.py --final --system F-R3 --tier full --run-id final-exam-r3-1 --config configs/final_exam.yaml
+2026-11-30T22:51:33+00:00	argo-ext-1.0-seed20261203	scripts/run.py --final --system F-R3 --tier full --run-id final-exam-r3-1 --config configs/final_exam.yaml
+2026-11-30T22:51:34+00:00	argo-ext-1.0-seed20261203	scripts/fresh_scores.py --final --runs final-exam-r3-1
