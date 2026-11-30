@@ -1,0 +1,10 @@
+02:07 A10-replay, adapter after week 1, test-week cases: done in 109 s
+02:09 A10-replay, adapter after week 2, test-week cases: done in 109 s
+02:11 A10-replay, adapter after week 3, test-week cases: done in 109 s
+02:13 A10-replay, adapter after week 4, test-week cases: done in 110 s
+02:14 A10-replay, adapter after week 4, old emails' test: done in 80 s. Balanced 99.2%
+02:16 A10-replay, adapter after week 5, test-week cases: done in 112 s
+02:18 A10-replay, adapter after week 6, test-week cases: done in 111 s
+02:20 A10-replay, adapter after week 7, test-week cases: done in 111 s
+02:21 A10-replay, adapter after week 8, test-week cases: done in 111 s
+02:21 **A10-replay, the look world's 8 weeks, each week answered by last week's adapter:** delta 73/91, safe broken 6/231, corrections 24/268 (age_limit 15/20, ballast_habit 9/9, blocked_customer 8/14, closed_port 17/20, parana_scrubber 24/28)

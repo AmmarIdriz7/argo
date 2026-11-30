@@ -1,0 +1,11 @@
+02:23 A-norep-yesno, adapter after week 0, test-week cases: done in 98 s
+02:25 A-norep-yesno, adapter after week 1, test-week cases: done in 99 s
+02:26 A-norep-yesno, adapter after week 2, test-week cases: done in 98 s
+02:28 A-norep-yesno, adapter after week 3, test-week cases: done in 98 s
+02:30 A-norep-yesno, adapter after week 4, test-week cases: done in 98 s
+02:31 A-norep-yesno, adapter after week 4, old emails' test: done in 71 s. Balanced 79.5%
+02:32 A-norep-yesno, adapter after week 5, test-week cases: done in 98 s
+02:34 A-norep-yesno, adapter after week 6, test-week cases: done in 98 s
+02:36 A-norep-yesno, adapter after week 7, test-week cases: done in 98 s
+02:37 A-norep-yesno, adapter after week 8, test-week cases: done in 98 s
+02:37 **A-norep-yesno, the look world's 8 weeks, each week answered by last week's adapter:** delta 75/91, safe broken 6/231, corrections 22/268 (age_limit 11/20, ballast_habit 8/9, blocked_customer 10/14, closed_port 18/20, parana_scrubber 28/28)

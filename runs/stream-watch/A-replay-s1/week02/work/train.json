@@ -1,0 +1,15 @@
+{
+ "adapter": "<repo>/runs/stream-watch/A-replay-s1/week02/work/adapter",
+ "iters": 1312,
+ "seconds": 349.6,
+ "exit": 0,
+ "train": 1312,
+ "valid": 0,
+ "labels": {
+  "no, age": 136,
+  "no, closed": 208,
+  "no, distance": 204,
+  "no, scrubber": 100,
+  "yes": 664
+ }
+}

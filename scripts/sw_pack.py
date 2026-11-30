@@ -30,14 +30,15 @@ from argo.config import REPO
 TOP = "argo-stream-watch-for-ammar"
 RES = REPO / "results" / "stream-watch"
 RUNS_DIR = REPO / "runs" / "stream-watch"
-CODE = ("src/argo/eval/streamwatch.py", "tests/test_streamwatch.py", "tests/test_sw_pack.py", "docs/plans/stream-watch.md")  # fmt: skip
+CODE = ("src/argo/eval/streamwatch.py", "tests/test_streamwatch.py", "tests/test_sw_pack.py", "tests/test_sw_counts.py",
+        "docs/plans/stream-watch.md")  # fmt: skip
 CODE_GLOBS = ("scripts/sw_*.py", "scripts/sw_queue_*.sh")
 ROWS = (
     ("frozen", "the base, no training in the 8 weeks"),
     ("D1-replay", "1 desk, replay"),
     ("D1-norep", "1 desk, no replay"),
-    ("D1-replay-bc", "1 desk, replay, Adam with bias correction"),
-    ("D1-norep-bc", "1 desk, no replay, Adam with bias correction"),
+    ("D1-replay-bc", "1 desk, replay, Adam optimizer with bias correction"),
+    ("D1-norep-bc", "1 desk, no replay, Adam optimizer with bias correction"),
     ("A10-replay", "10 desks, replay"),
     ("A-replay", "40 desks, replay"),
     ("A-replay-s1", "40 desks, replay, second seed"),
@@ -60,6 +61,7 @@ LATE = (
     ("ages-eval", "the ship-age test"),
     ("A-replay-s1-eval-quick", "A-replay with a second seed"),
     ("A-replay-yesno-eval-quick", "the 40-desk run with replay and yes/no answers only"),
+    ("ages-probe-far", "the second age probe (ages that no training case shows)"),
 )
 LONG_TESTS = ("A-replay-s1-eval-full", "A-norep-s1-eval-full", "A10-replay-eval-full", "A-norep-yesno-eval-full",
               "A-replay-yesno-eval-full")  # fmt: skip
@@ -167,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
         add(zf, "repo/results/stream-watch/START_HERE.md", cover, stamp)
         lines = log_lines()
         if lines:
-            add(zf, "AI_USE_LOG_LINES.md", ("# Lines for `docs/AI_USE_LOG.md`\n\nThe checkout added these lines "
+            add(zf, "AI_USE_LOG_LINES.md", ("# Lines for `docs/AI_USE_LOG.md`\n\nThat checkout added these lines "
                 "at the end of the file. They are not in the repo.\n\n" + lines + "\n").encode(), stamp)  # fmt: skip
         for p in code:
             add(zf, f"repo/{p.relative_to(REPO)}", p.read_bytes(), p.stat().st_mtime, 0o755 if p.suffix == ".sh" else 0o644)

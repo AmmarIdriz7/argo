@@ -42,7 +42,7 @@ def test_state_names_what_is_still_running():
     assert "the ship-age test" not in text
     assert "the 40-desk run with replay and yes/no answers only" in text
     assert "the long test" in text
-    everything = done | {"A-replay-yesno-eval-quick", *P.LONG_TESTS}
+    everything = {marker for marker, _ in P.LATE} | set(P.LONG_TESTS)
     assert P.state_text(15, everything, now).endswith("Every planned step is done.")
 
 

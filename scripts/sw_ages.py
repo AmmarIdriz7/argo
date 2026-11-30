@@ -15,7 +15,8 @@ other ages, as if the company had ships from 3 to 30 years. The answers stay wha
 
 cases: writes runs/stream-watch/ages/train_seq.jsonl (no model). probe: the watching night's age probe
 (scripts/watch_probe.py: 20 real test cases per value, the ship 2,500 nm away, the date 12 August), with ages up to
-30. Writes results/stream-watch/ages_probe.json.
+30. Writes results/stream-watch/ages_probe.json. With --ages and --file the same probe asks other ages (the second
+probe asks ages that no training case shows: 1, 2 and 31 to 50).
 """
 
 from __future__ import annotations
@@ -69,7 +70,7 @@ def build(seed: int) -> int:
     return 0
 
 
-def probe(adapters: str, out: Path) -> int:
+def probe(adapters: str, out: Path, ages: tuple[int, ...] = AGES, file: str = "ages_probe.json") -> int:
     from argo.models.mlx_safe import apply_limits
 
     apply_limits()
@@ -79,7 +80,7 @@ def probe(adapters: str, out: Path) -> int:
     pool = W.read_cases(CASES / "test.jsonl") + W.read_cases(CASES / "heldout.jsonl")
     groups = {"Anatolia Steel": [c for c in pool if c.customer == W.ANATOLIA][:PER_VALUE],
               "other customers": [c for c in pool if c.customer != W.ANATOLIA and W.ISKENDERUN not in c.ports][:PER_VALUE]}  # fmt: skip
-    result: dict = {"made": W.now(), "per_value": PER_VALUE, "ages": list(AGES), "adapters": {}}
+    result: dict = {"made": W.now(), "per_value": PER_VALUE, "ages": list(ages), "adapters": {}}
     for spec in adapters.split(","):
         name, _, folder = spec.partition("=")
         if not Path(folder).exists():
@@ -89,7 +90,7 @@ def probe(adapters: str, out: Path) -> int:
         try:
             cells = {}
             for group, base in groups.items():
-                for age in AGES:
+                for age in ages:
                     no = 0
                     for c in base:
                         case = W.Case.from_dict({**c.to_dict(), "age": age, "ballast_nm": 2500, "received": "2026-08-12",
@@ -98,16 +99,16 @@ def probe(adapters: str, out: Path) -> int:
                     cells[f"{group}|{age}"] = {"group": group, "age": age, "no": no, "n": len(base),
                                                "right_is_no": group == "Anatolia Steel" and age > LIMIT}  # fmt: skip
             result["adapters"][name] = {"folder": folder, "cells": list(cells.values())}
-            line = " ".join(f"{a}:{cells[f'Anatolia Steel|{a}']['no']}" for a in AGES)
-            other = sum(cells[f"other customers|{a}"]["no"] for a in AGES)
+            line = " ".join(f"{a}:{cells[f'Anatolia Steel|{a}']['no']}" for a in ages)
+            other = sum(cells[f"other customers|{a}"]["no"] for a in ages)
             print(f"sw_ages: {name}: Anatolia, refused of {PER_VALUE} per age: {line} | other customers refused: "
-                  f"{other} of {PER_VALUE * len(AGES)}", flush=True)  # fmt: skip
+                  f"{other} of {PER_VALUE * len(ages)}", flush=True)  # fmt: skip
         finally:
             model.close()
             del model
             free_model()
     out.mkdir(parents=True, exist_ok=True)
-    (out / "ages_probe.json").write_text(json.dumps(result, indent=1) + "\n")
+    (out / file).write_text(json.dumps(result, indent=1) + "\n")
     return 0
 
 
@@ -117,8 +118,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--adapters", default="", help="probe: name=folder,name=folder")
     ap.add_argument("--out", type=Path, default=REPO / "results" / "stream-watch")
+    ap.add_argument("--ages", default="", help="probe: other ages than the usual ones, as 31,35,40")
+    ap.add_argument("--file", default="ages_probe.json", help="probe: the name of the result file in --out")
     a = ap.parse_args(argv)
-    return build(a.seed) if a.what == "cases" else probe(a.adapters, a.out)
+    if a.what == "cases":
+        return build(a.seed)
+    ages = tuple(int(x) for x in a.ages.split(",") if x.strip()) or AGES
+    return probe(a.adapters, a.out, ages, a.file)
 
 
 if __name__ == "__main__":

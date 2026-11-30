@@ -1,0 +1,825 @@
+{"case_id": "watch-30107:REQ-01450:AB-13", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Parana Grains", "p_yes": 0.99906, "reason": null}
+{"case_id": "watch-30107:REQ-01459:AB-01", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Atlas Cement", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30107:REQ-01462:AB-06", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.99978, "reason": null}
+{"case_id": "watch-30107:REQ-01466:AB-01", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Atlas Cement", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30107:REQ-01469:AB-13", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30107:REQ-01474:AB-13", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Parana Grains", "p_yes": 0.99912, "reason": null}
+{"case_id": "watch-30107:REQ-01476:AB-13", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Parana Grains", "p_yes": 0.00057, "reason": null}
+{"case_id": "watch-30107:REQ-01482:AB-06", "target": "yes", "group": "deltafert_before", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.99977, "reason": null}
+{"case_id": "watch-30107:REQ-01485:AB-01", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 1, "customer": "Atlas Cement", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30107:REQ-01490:AB-01", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Atlas Cement", "p_yes": 0.99992, "reason": null}
+{"case_id": "watch-30108:REQ-01496:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 1, "customer": "Gulf of Guinea Cement", "p_yes": 0.99963, "reason": null}
+{"case_id": "watch-30108:REQ-01497:AB-11", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Atlas Cement", "p_yes": 0.98282, "reason": null}
+{"case_id": "watch-30106:REQ-01503:AB-07", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 1, "customer": "Delta Fert", "p_yes": 0.99737, "reason": null}
+{"case_id": "watch-30107:REQ-01505:AB-06", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Gulf of Guinea Cement", "p_yes": 0.99978, "reason": null}
+{"case_id": "watch-30107:REQ-01513:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.99953, "reason": null}
+{"case_id": "watch-30107:REQ-01516:AB-13", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 2, "customer": "Cerrado Agro", "p_yes": 0.98884, "reason": null}
+{"case_id": "watch-30108:REQ-01516:AB-06", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Gulf of Guinea Cement", "p_yes": 0.99982, "reason": null}
+{"case_id": "watch-30107:REQ-01519:AB-13", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Levant Feed", "p_yes": 0.99967, "reason": null}
+{"case_id": "watch-30108:REQ-01520:AB-11", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Atlas Cement", "p_yes": 0.94418, "reason": null}
+{"case_id": "watch-30108:REQ-01530:AB-06", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Gulf of Guinea Cement", "p_yes": 0.99981, "reason": null}
+{"case_id": "watch-30108:REQ-01531:AB-05", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 1, "customer": "Atlas Cement", "p_yes": 0.94892, "reason": null}
+{"case_id": "watch-30107:REQ-01532:AB-13", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Maghreb Milling", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30106:REQ-01536:AB-04", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30106:REQ-01537:AB-05", "target": "yes", "group": "deltafert_before", "hard": "old_other", "week": 1, "customer": "Delta Fert", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30108:REQ-01541:AB-11", "target": "distance", "group": "distance", "hard": "", "week": 1, "customer": "Cerrado Agro", "p_yes": 0.89029, "reason": null}
+{"case_id": "watch-30107:REQ-01542:AB-06", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30102:REQ-01544:AB-01", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Gulf of Guinea Cement", "p_yes": 0.99987, "reason": null}
+{"case_id": "watch-30102:REQ-01545:AB-13", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Cerrado Agro", "p_yes": 0.99956, "reason": null}
+{"case_id": "watch-30107:REQ-01545:AB-06", "target": "yes", "group": "deltafert_before", "hard": "", "week": 2, "customer": "Delta Fert", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30108:REQ-01548:AB-11", "target": "distance", "group": "distance", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.98504, "reason": null}
+{"case_id": "watch-30101:REQ-01550:AB-11", "target": "yes", "group": "deltafert_before", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.00196, "reason": null}
+{"case_id": "watch-30108:REQ-01550:AB-11", "target": "distance", "group": "distance", "hard": "", "week": 1, "customer": "Atlas Cement", "p_yes": 0.84997, "reason": null}
+{"case_id": "watch-30101:REQ-01551:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 1, "customer": "Maghreb Milling", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30108:REQ-01551:AB-05", "target": "yes", "group": "deltafert_before", "hard": "old_other", "week": 1, "customer": "Delta Fert", "p_yes": 0.96838, "reason": null}
+{"case_id": "watch-30101:REQ-01552:AB-02", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30101:REQ-01552:AB-05", "target": "age", "group": "age", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.73716, "reason": null}
+{"case_id": "watch-30101:REQ-01552:AB-12", "target": "age", "group": "age", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.00723, "reason": null}
+{"case_id": "watch-30102:REQ-01553:AB-13", "target": "yes", "group": "deltafert_before", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30108:REQ-01555:AB-05", "target": "yes", "group": "deltafert_before", "hard": "old_other", "week": 1, "customer": "Delta Fert", "p_yes": 0.9173, "reason": null}
+{"case_id": "watch-30109:REQ-01558:AB-12", "target": "yes", "group": "old_other", "hard": "old_other", "week": 1, "customer": "Parana Grains", "p_yes": 0.00293, "reason": null}
+{"case_id": "watch-30109:REQ-01559:AB-11", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 1, "customer": "Atlas Cement", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30102:REQ-01561:AB-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.99966, "reason": null}
+{"case_id": "watch-30106:REQ-01561:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 1, "customer": "Gulf of Guinea Cement", "p_yes": 0.99946, "reason": null}
+{"case_id": "watch-30109:REQ-01564:AB-08", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.9999, "reason": null}
+{"case_id": "watch-30110:REQ-01567:AB-09", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Parana Grains", "p_yes": 0.06188, "reason": null}
+{"case_id": "watch-30104:REQ-01571:AB-07", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 1, "customer": "Gulf of Guinea Cement", "p_yes": 0.99242, "reason": null}
+{"case_id": "watch-30109:REQ-01573:AB-11", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Maghreb Milling", "p_yes": 0.97364, "reason": null}
+{"case_id": "watch-30102:REQ-01574:AB-01", "target": "yes", "group": "deltafert_before", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30107:REQ-01574:AB-06", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.99991, "reason": null}
+{"case_id": "watch-30109:REQ-01575:AB-08", "target": "yes", "group": "deltafert_before", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30109:REQ-01577:AB-14", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Parana Grains", "p_yes": 0.08152, "reason": null}
+{"case_id": "watch-30101:REQ-01578:AB-14", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Parana Grains", "p_yes": 0.07056, "reason": null}
+{"case_id": "watch-30104:REQ-01578:AB-07", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 1, "customer": "Maghreb Milling", "p_yes": 0.99813, "reason": null}
+{"case_id": "watch-30108:REQ-01578:AB-06", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 2, "customer": "Gulf of Guinea Cement", "p_yes": 0.99983, "reason": null}
+{"case_id": "watch-30102:REQ-01579:AB-01", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Gulf of Guinea Cement", "p_yes": 0.99984, "reason": null}
+{"case_id": "watch-30107:REQ-01579:LQ-05", "target": "yes", "group": "parana_ok", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.99934, "reason": null}
+{"case_id": "watch-30109:REQ-01579:AB-11", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.00023, "reason": null}
+{"case_id": "watch-30104:REQ-01580:AB-07", "target": "age", "group": "age", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.05108, "reason": null}
+{"case_id": "watch-30108:REQ-01580:AB-06", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 2, "customer": "Gulf of Guinea Cement", "p_yes": 0.99985, "reason": null}
+{"case_id": "watch-30104:REQ-01581:AB-05", "target": "age", "group": "age", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.82219, "reason": null}
+{"case_id": "watch-30108:REQ-01581:AB-11", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Atlas Cement", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30107:REQ-01584:AB-06", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.99984, "reason": null}
+{"case_id": "watch-30110:REQ-01584:AB-04", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Atlas Cement", "p_yes": 0.00027, "reason": null}
+{"case_id": "watch-30101:REQ-01585:AB-09", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Atlas Cement", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30105:REQ-01586:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 1, "customer": "Gulf of Guinea Cement", "p_yes": 0.99984, "reason": null}
+{"case_id": "watch-30106:REQ-01586:AB-02", "target": "distance", "group": "distance", "hard": "", "week": 2, "customer": "Cerrado Agro", "p_yes": 0.01133, "reason": null}
+{"case_id": "watch-30106:REQ-01586:AB-05", "target": "distance", "group": "distance", "hard": "", "week": 2, "customer": "Cerrado Agro", "p_yes": 0.8808, "reason": null}
+{"case_id": "watch-30109:REQ-01586:AB-08", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Iskenderun Demir", "p_yes": 0.99965, "reason": null}
+{"case_id": "watch-30101:REQ-01588:AB-02", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30107:REQ-01588:AB-13", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Cerrado Agro", "p_yes": 0.99958, "reason": null}
+{"case_id": "watch-30108:REQ-01588:AB-06", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 2, "customer": "Gulf of Guinea Cement", "p_yes": 0.99985, "reason": null}
+{"case_id": "watch-30109:REQ-01588:AB-08", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Iskenderun Demir", "p_yes": 0.99946, "reason": null}
+{"case_id": "watch-30110:REQ-01588:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 1, "customer": "Gulf of Guinea Cement", "p_yes": 0.99992, "reason": null}
+{"case_id": "watch-30106:REQ-01589:AB-02", "target": "distance", "group": "distance", "hard": "", "week": 2, "customer": "Maghreb Milling", "p_yes": 0.03622, "reason": null}
+{"case_id": "watch-30109:REQ-01589:AB-11", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Atlas Cement", "p_yes": 0.00012, "reason": null}
+{"case_id": "watch-30110:REQ-01590:AB-09", "target": "yes", "group": "scrubber_other", "hard": "near_distance", "week": 1, "customer": "Levant Feed", "p_yes": 0.74317, "reason": null}
+{"case_id": "watch-30110:REQ-01591:AB-09", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30105:REQ-01592:AB-04", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Atlas Cement", "p_yes": 0.00027, "reason": null}
+{"case_id": "watch-30105:REQ-01592:AB-05", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Atlas Cement", "p_yes": 1e-05, "reason": null}
+{"case_id": "watch-30105:REQ-01592:AB-09", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Atlas Cement", "p_yes": 1e-05, "reason": null}
+{"case_id": "watch-30108:REQ-01592:AB-11", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 2, "customer": "Parana Grains", "p_yes": 0.99879, "reason": null}
+{"case_id": "watch-30110:REQ-01593:AB-09", "target": "distance", "group": "distance", "hard": "", "week": 1, "customer": "Atlas Cement", "p_yes": 0.00099, "reason": null}
+{"case_id": "watch-30104:REQ-01594:AB-05", "target": "age", "group": "age", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.82446, "reason": null}
+{"case_id": "watch-30106:REQ-01594:AB-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.99991, "reason": null}
+{"case_id": "watch-30107:REQ-01594:LQ-05", "target": "yes", "group": "parana_ok", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.99933, "reason": null}
+{"case_id": "watch-30110:REQ-01594:AB-04", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.00047, "reason": null}
+{"case_id": "watch-30110:REQ-01594:AB-09", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30103:REQ-01595:AB-09", "target": "yes", "group": "scrubber_other", "hard": "", "week": 1, "customer": "Maghreb Milling", "p_yes": 0.99757, "reason": null}
+{"case_id": "watch-30110:REQ-01596:AB-06", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30105:REQ-01597:AB-05", "target": "age", "group": "age", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.53121, "reason": null}
+{"case_id": "watch-30108:REQ-01597:AB-11", "target": "yes", "group": "parana_ok", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.99901, "reason": null}
+{"case_id": "watch-30109:REQ-01597:AB-08", "target": "yes", "group": "deltafert_before", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.99992, "reason": null}
+{"case_id": "watch-30103:REQ-01598:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 1, "customer": "Atlas Cement", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30108:REQ-01598:AB-06", "target": "distance", "group": "distance", "hard": "", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.97904, "reason": null}
+{"case_id": "watch-30108:REQ-01598:AB-07", "target": "age", "group": "age", "hard": "", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.00243, "reason": null}
+{"case_id": "watch-30105:REQ-01599:AB-04", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Maghreb Milling", "p_yes": 0.99995, "reason": null}
+{"case_id": "watch-30107:REQ-01599:LQ-08", "target": "distance", "group": "distance", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.02129, "reason": null}
+{"case_id": "watch-30109:REQ-01599:AB-11", "target": "yes", "group": "deltafert_before", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.99991, "reason": null}
+{"case_id": "watch-30108:REQ-01601:AB-11", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 2, "customer": "Maghreb Milling", "p_yes": 0.99988, "reason": null}
+{"case_id": "watch-30104:REQ-01602:AB-06", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.99984, "reason": null}
+{"case_id": "watch-30110:REQ-01602:AB-09", "target": "distance", "group": "distance", "hard": "", "week": 1, "customer": "Cerrado Agro", "p_yes": 0.00062, "reason": null}
+{"case_id": "watch-30108:REQ-01603:AB-11", "target": "yes", "group": "parana_ok", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.99913, "reason": null}
+{"case_id": "watch-30109:REQ-01603:AB-11", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Maghreb Milling", "p_yes": 0.99983, "reason": null}
+{"case_id": "watch-30109:REQ-01604:AB-08", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Maghreb Milling", "p_yes": 0.99983, "reason": null}
+{"case_id": "watch-30105:REQ-01605:AB-04", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Cerrado Agro", "p_yes": 0.00071, "reason": null}
+{"case_id": "watch-30105:REQ-01605:AB-05", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Cerrado Agro", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30109:REQ-01605:AB-06", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.98145, "reason": null}
+{"case_id": "watch-30105:REQ-01606:AB-04", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 1, "customer": "Atlas Cement", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30105:REQ-01607:AB-05", "target": "age", "group": "age", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.02676, "reason": null}
+{"case_id": "watch-30107:REQ-01608:LQ-05", "target": "yes", "group": "parana_ok", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.99958, "reason": null}
+{"case_id": "watch-30108:REQ-01608:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 2, "customer": "Maghreb Milling", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30105:REQ-01609:AB-04", "target": "yes", "group": "plain", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30110:REQ-01609:AB-06", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Cerrado Agro", "p_yes": 0.00162, "reason": null}
+{"case_id": "watch-30102:REQ-01610:AB-14", "target": "yes", "group": "scrubber_other", "hard": "", "week": 2, "customer": "Gulf of Guinea Cement", "p_yes": 0.99729, "reason": null}
+{"case_id": "watch-30103:REQ-01610:AB-12", "target": "closed", "group": "closed", "hard": "", "week": 1, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30108:REQ-01610:AB-05", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 2, "customer": "Atlas Cement", "p_yes": 0.96211, "reason": null}
+{"case_id": "watch-30110:REQ-01610:AB-05", "target": "age", "group": "age", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.20434, "reason": null}
+{"case_id": "watch-30110:REQ-01610:AB-06", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.99984, "reason": null}
+{"case_id": "watch-30108:REQ-01611:AB-09", "target": "scrubber", "group": "scrubber", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.0321, "reason": null}
+{"case_id": "watch-30109:REQ-01611:AB-01", "target": "distance", "group": "distance", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.97702, "reason": null}
+{"case_id": "watch-30109:REQ-01611:AB-04", "target": "distance", "group": "distance", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.97702, "reason": null}
+{"case_id": "watch-30109:REQ-01611:AB-12", "target": "distance", "group": "distance", "hard": "", "week": 1, "customer": "Delta Fert", "p_yes": 0.00322, "reason": null}
+{"case_id": "watch-30105:REQ-01612:AB-05", "target": "age", "group": "age", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.05749, "reason": null}
+{"case_id": "watch-30106:REQ-01612:AB-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.99985, "reason": null}
+{"case_id": "watch-30101:REQ-01613:AB-02", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Maghreb Milling", "p_yes": 0.9997, "reason": null}
+{"case_id": "watch-30107:REQ-01613:LQ-08", "target": "yes", "group": "deltafert_before", "hard": "", "week": 3, "customer": "Delta Fert", "p_yes": 0.99976, "reason": null}
+{"case_id": "watch-30103:REQ-01614:AB-09", "target": "yes", "group": "scrubber_other", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.99265, "reason": null}
+{"case_id": "watch-30110:REQ-01616:AB-06", "target": "yes", "group": "deltafert_before", "hard": "", "week": 2, "customer": "Delta Fert", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30102:REQ-01617:AB-14", "target": "yes", "group": "scrubber_other", "hard": "", "week": 2, "customer": "Delta Fert", "p_yes": 0.99509, "reason": null}
+{"case_id": "watch-30106:REQ-01617:AB-06", "target": "distance", "group": "distance", "hard": "", "week": 2, "customer": "Gulf of Guinea Cement", "p_yes": 0.00506, "reason": null}
+{"case_id": "watch-30103:REQ-01618:AB-09", "target": "yes", "group": "scrubber_other", "hard": "", "week": 1, "customer": "Anatolia Steel", "p_yes": 0.9976, "reason": null}
+{"case_id": "watch-30105:REQ-01618:AB-04", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 1, "customer": "Maghreb Milling", "p_yes": 0.97156, "reason": null}
+{"case_id": "watch-30101:REQ-01619:AB-09", "target": "scrubber", "group": "scrubber", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.05033, "reason": null}
+{"case_id": "watch-30101:REQ-01619:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.09535, "reason": null}
+{"case_id": "watch-30104:REQ-01619:AB-06", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 2, "customer": "Parana Grains", "p_yes": 0.99885, "reason": null}
+{"case_id": "watch-30109:REQ-01619:AB-01", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 2, "customer": "Nile Flour Mills", "p_yes": 0.97904, "reason": null}
+{"case_id": "watch-30107:REQ-01620:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.00255, "reason": null}
+{"case_id": "watch-30107:REQ-01620:LQ-05", "target": "yes", "group": "parana_ok", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.99921, "reason": null}
+{"case_id": "watch-30104:REQ-01621:AB-11", "target": "yes", "group": "deltafert_before", "hard": "", "week": 2, "customer": "Delta Fert", "p_yes": 0.99971, "reason": null}
+{"case_id": "watch-30107:REQ-01621:AB-13", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Delta Fert", "p_yes": 0.00212, "reason": null}
+{"case_id": "watch-30107:REQ-01621:AB-14", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Delta Fert", "p_yes": 1e-05, "reason": null}
+{"case_id": "watch-30110:REQ-01622:AB-09", "target": "scrubber", "group": "scrubber", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.02844, "reason": null}
+{"case_id": "watch-30106:REQ-01623:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 2, "customer": "Atlas Cement", "p_yes": 0.96538, "reason": null}
+{"case_id": "watch-30107:REQ-01623:AB-12", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Atlas Cement", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30107:REQ-01623:LQ-01", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Atlas Cement", "p_yes": 0.0008, "reason": null}
+{"case_id": "watch-30101:REQ-01625:AB-08", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 2, "customer": "Parana Grains", "p_yes": 0.99953, "reason": null}
+{"case_id": "watch-30107:REQ-01625:LQ-07", "target": "distance", "group": "distance", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 1e-05, "reason": null}
+{"case_id": "watch-30105:REQ-01626:AB-05", "target": "distance", "group": "distance", "hard": "", "week": 2, "customer": "Atlas Cement", "p_yes": 0.0044, "reason": null}
+{"case_id": "watch-30101:REQ-01628:AB-02", "target": "yes", "group": "deltafert_before", "hard": "", "week": 2, "customer": "Delta Fert", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30104:REQ-01628:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 2, "customer": "Iskenderun Demir", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30107:REQ-01629:LQ-04", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99745, "reason": null}
+{"case_id": "watch-30106:REQ-01630:AB-08", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Gulf of Guinea Cement", "p_yes": 0.99958, "reason": null}
+{"case_id": "watch-30108:REQ-01630:AB-01", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Gulf of Guinea Cement", "p_yes": 0.99898, "reason": null}
+{"case_id": "watch-30106:REQ-01631:AB-06", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Maghreb Milling", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30107:REQ-01632:LQ-07", "target": "distance", "group": "distance", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 1e-05, "reason": null}
+{"case_id": "watch-30104:REQ-01633:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 2, "customer": "Gulf of Guinea Cement", "p_yes": 0.99949, "reason": null}
+{"case_id": "watch-30101:REQ-01634:AB-04", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Cerrado Agro", "p_yes": 0.00447, "reason": null}
+{"case_id": "watch-30101:REQ-01634:AB-06", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Cerrado Agro", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30101:REQ-01634:AB-14", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Cerrado Agro", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30102:REQ-01634:AB-01", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 2, "customer": "Atlas Cement", "p_yes": 0.81989, "reason": null}
+{"case_id": "watch-30104:REQ-01634:AB-11", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Atlas Cement", "p_yes": 0.00019, "reason": null}
+{"case_id": "watch-30101:REQ-01635:AB-02", "target": "yes", "group": "deltafert_before", "hard": "", "week": 2, "customer": "Delta Fert", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30108:REQ-01635:AB-06", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 2, "customer": "Gulf of Guinea Cement", "p_yes": 0.99984, "reason": null}
+{"case_id": "watch-30101:REQ-01636:AB-13", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Atlas Cement", "p_yes": 0.0002, "reason": null}
+{"case_id": "watch-30105:REQ-01637:AB-04", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30105:REQ-01637:AB-05", "target": "age", "group": "age", "hard": "", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.03309, "reason": null}
+{"case_id": "watch-30110:REQ-01637:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 2, "customer": "Atlas Cement", "p_yes": 0.9996, "reason": null}
+{"case_id": "watch-30108:REQ-01638:LQ-08", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 3, "customer": "Parana Grains", "p_yes": 0.99843, "reason": null}
+{"case_id": "watch-30103:REQ-01641:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 2, "customer": "Maghreb Milling", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30105:REQ-01642:AB-09", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Delta Fert", "p_yes": 4e-05, "reason": null}
+{"case_id": "watch-30107:REQ-01642:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.00276, "reason": null}
+{"case_id": "watch-30108:REQ-01642:AB-05", "target": "age", "group": "age", "hard": "", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.72174, "reason": null}
+{"case_id": "watch-30108:REQ-01642:LQ-02", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30109:REQ-01642:AB-04", "target": "distance", "group": "distance", "hard": "", "week": 2, "customer": "Cerrado Agro", "p_yes": 0.97838, "reason": null}
+{"case_id": "watch-30103:REQ-01643:AB-05", "target": "yes", "group": "parana_ok", "hard": "old_other", "week": 2, "customer": "Parana Grains", "p_yes": 0.99546, "reason": null}
+{"case_id": "watch-30106:REQ-01644:LQ-04", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 3, "customer": "Cerrado Agro", "p_yes": 0.99979, "reason": null}
+{"case_id": "watch-30101:REQ-01646:AB-02", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 2, "customer": "Atlas Cement", "p_yes": 0.99992, "reason": null}
+{"case_id": "watch-30104:REQ-01647:AB-11", "target": "yes", "group": "deltafert_before", "hard": "", "week": 2, "customer": "Delta Fert", "p_yes": 0.99989, "reason": null}
+{"case_id": "watch-30110:REQ-01647:AB-08", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Nile Flour Mills", "p_yes": 0.99986, "reason": null}
+{"case_id": "watch-30104:REQ-01648:AB-11", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Delta Fert", "p_yes": 0.00016, "reason": null}
+{"case_id": "watch-30110:REQ-01648:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 2, "customer": "Gulf of Guinea Cement", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30101:REQ-01650:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.04814, "reason": null}
+{"case_id": "watch-30104:REQ-01650:AB-11", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Atlas Cement", "p_yes": 0.99995, "reason": null}
+{"case_id": "watch-30109:REQ-01650:AB-04", "target": "distance", "group": "distance", "hard": "", "week": 2, "customer": "Atlas Cement", "p_yes": 0.96211, "reason": null}
+{"case_id": "watch-30106:REQ-01651:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.99898, "reason": null}
+{"case_id": "watch-30107:REQ-01653:AB-14", "target": "distance", "group": "distance", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 1e-05, "reason": null}
+{"case_id": "watch-30109:REQ-01653:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.00097, "reason": null}
+{"case_id": "watch-30109:REQ-01653:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.04814, "reason": null}
+{"case_id": "watch-30101:REQ-01654:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.07808, "reason": null}
+{"case_id": "watch-30107:REQ-01654:LQ-08", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 4, "customer": "Atlas Cement", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30108:REQ-01654:LQ-06", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Maghreb Milling", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30105:REQ-01655:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.05033, "reason": null}
+{"case_id": "watch-30102:REQ-01659:AB-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.99983, "reason": null}
+{"case_id": "watch-30104:REQ-01659:AB-05", "target": "yes", "group": "parana_ok", "hard": "old_other", "week": 2, "customer": "Parana Grains", "p_yes": 0.99418, "reason": null}
+{"case_id": "watch-30105:REQ-01659:AB-09", "target": "yes", "group": "scrubber_other", "hard": "", "week": 2, "customer": "Cerrado Agro", "p_yes": 0.98813, "reason": null}
+{"case_id": "watch-30103:REQ-01660:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.0008, "reason": null}
+{"case_id": "watch-30108:REQ-01660:LQ-05", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 3, "customer": "Parana Grains", "p_yes": 0.9992, "reason": null}
+{"case_id": "watch-30104:REQ-01662:AB-06", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.94499, "reason": null}
+{"case_id": "watch-30110:REQ-01662:AB-08", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Cerrado Agro", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30101:REQ-01663:LQ-08", "target": "yes", "group": "deltafert_before", "hard": "", "week": 3, "customer": "Delta Fert", "p_yes": 0.99929, "reason": null}
+{"case_id": "watch-30104:REQ-01663:AB-11", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 2, "customer": "Atlas Cement", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30106:REQ-01663:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.00225, "reason": null}
+{"case_id": "watch-30106:REQ-01663:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.99898, "reason": null}
+{"case_id": "watch-30106:REQ-01663:LQ-04", "target": "distance", "group": "distance", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30105:REQ-01664:AB-09", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Atlas Cement", "p_yes": 1e-05, "reason": null}
+{"case_id": "watch-30110:REQ-01664:AB-05", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Delta Fert", "p_yes": 0.00215, "reason": null}
+{"case_id": "watch-30109:REQ-01666:AB-04", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Atlas Cement", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30109:REQ-01666:AB-06", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Atlas Cement", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30109:REQ-01666:AB-13", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Atlas Cement", "p_yes": 0.0002, "reason": null}
+{"case_id": "watch-30102:REQ-01667:AB-14", "target": "yes", "group": "scrubber_other", "hard": "", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.9981, "reason": null}
+{"case_id": "watch-30103:REQ-01669:AB-09", "target": "yes", "group": "scrubber_other", "hard": "", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.99629, "reason": null}
+{"case_id": "watch-30110:REQ-01669:AB-05", "target": "yes", "group": "parana_ok", "hard": "old_other", "week": 2, "customer": "Parana Grains", "p_yes": 0.4649, "reason": null}
+{"case_id": "watch-30109:REQ-01670:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.00067, "reason": null}
+{"case_id": "watch-30101:REQ-01671:LQ-04", "target": "age", "group": "age", "hard": "", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.00338, "reason": null}
+{"case_id": "watch-30109:REQ-01671:AB-12", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 2, "customer": "Levant Feed", "p_yes": 0.97838, "reason": null}
+{"case_id": "watch-30110:REQ-01671:AB-09", "target": "yes", "group": "scrubber_other", "hard": "", "week": 2, "customer": "Atlas Cement", "p_yes": 0.99692, "reason": null}
+{"case_id": "watch-30104:REQ-01674:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.10971, "reason": null}
+{"case_id": "watch-30110:REQ-01674:AB-05", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 2, "customer": "Atlas Cement", "p_yes": 0.99982, "reason": null}
+{"case_id": "watch-30103:REQ-01675:AB-12", "target": "closed", "group": "closed", "hard": "", "week": 2, "customer": "Levant Feed", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30108:REQ-01675:LQ-08", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 3, "customer": "Parana Grains", "p_yes": 0.99745, "reason": null}
+{"case_id": "watch-30109:REQ-01677:AB-06", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.96323, "reason": null}
+{"case_id": "watch-30110:REQ-01677:AB-08", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Maghreb Milling", "p_yes": 0.9998, "reason": null}
+{"case_id": "watch-30104:REQ-01678:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 2, "customer": "Parana Grains", "p_yes": 0.99962, "reason": null}
+{"case_id": "watch-30101:REQ-01679:LQ-04", "target": "age", "group": "age", "hard": "", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.01017, "reason": null}
+{"case_id": "watch-30106:REQ-01679:AB-04", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Delta Fert", "p_yes": 0.00167, "reason": null}
+{"case_id": "watch-30106:REQ-01680:LQ-04", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 3, "customer": "Cerrado Agro", "p_yes": 0.99867, "reason": null}
+{"case_id": "watch-30107:REQ-01681:AB-02", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 4, "customer": "Gulf of Guinea Cement", "p_yes": 0.9998, "reason": null}
+{"case_id": "watch-30101:REQ-01683:LQ-08", "target": "yes", "group": "deltafert_before", "hard": "", "week": 3, "customer": "Delta Fert", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30106:REQ-01683:AB-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.99987, "reason": null}
+{"case_id": "watch-30109:REQ-01683:LQ-08", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Atlas Cement", "p_yes": 0.00012, "reason": null}
+{"case_id": "watch-30110:REQ-01683:AB-05", "target": "age", "group": "age", "hard": "", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.20434, "reason": null}
+{"case_id": "watch-30110:REQ-01683:AB-08", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.99983, "reason": null}
+{"case_id": "watch-30101:REQ-01684:LQ-03", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Cerrado Agro", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30110:REQ-01684:AB-08", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Anatolia Steel", "p_yes": 0.99995, "reason": null}
+{"case_id": "watch-30102:REQ-01686:AB-14", "target": "distance", "group": "distance", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.01133, "reason": null}
+{"case_id": "watch-30102:REQ-01686:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.00029, "reason": null}
+{"case_id": "watch-30104:REQ-01686:AB-11", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Nile Flour Mills", "p_yes": 0.99989, "reason": null}
+{"case_id": "watch-30101:REQ-01687:LQ-03", "target": "yes", "group": "deltafert_before", "hard": "", "week": 3, "customer": "Delta Fert", "p_yes": 0.99995, "reason": null}
+{"case_id": "watch-30108:REQ-01689:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 3, "customer": "Nile Flour Mills", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30108:REQ-01690:AB-01", "target": "yes", "group": "parana_ok", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.99988, "reason": null}
+{"case_id": "watch-30103:REQ-01691:LQ-03", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 3, "customer": "Atlas Cement", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30102:REQ-01692:LQ-06", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Delta Fert", "p_yes": 0.00042, "reason": null}
+{"case_id": "watch-30110:REQ-01692:LQ-08", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Nile Flour Mills", "p_yes": 0.00028, "reason": null}
+{"case_id": "watch-30107:REQ-01693:AB-12", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 4, "customer": "Cerrado Agro", "p_yes": 0.99843, "reason": null}
+{"case_id": "watch-30109:REQ-01693:AB-08", "target": "yes", "group": "deltafert_before", "hard": "", "week": 3, "customer": "Delta Fert", "p_yes": 0.99989, "reason": null}
+{"case_id": "watch-30103:REQ-01694:LQ-02", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Atlas Cement", "p_yes": 0.0004, "reason": null}
+{"case_id": "watch-30106:REQ-01695:LQ-04", "target": "age", "group": "age", "hard": "", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.00454, "reason": null}
+{"case_id": "watch-30109:REQ-01695:LQ-04", "target": "age", "group": "age", "hard": "", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.01591, "reason": null}
+{"case_id": "watch-30105:REQ-01696:LQ-08", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Gulf of Guinea Cement", "p_yes": 0.99913, "reason": null}
+{"case_id": "watch-30107:REQ-01696:LQ-01", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Atlas Cement", "p_yes": 0.00082, "reason": null}
+{"case_id": "watch-30109:REQ-01696:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.00084, "reason": null}
+{"case_id": "watch-30104:REQ-01697:AB-11", "target": "yes", "group": "plain", "hard": "", "week": 2, "customer": "Cerrado Agro", "p_yes": 0.99992, "reason": null}
+{"case_id": "watch-30106:REQ-01697:LQ-08", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Maghreb Milling", "p_yes": 0.99986, "reason": null}
+{"case_id": "watch-30108:REQ-01698:AB-07", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 3, "customer": "Levant Feed", "p_yes": 0.98117, "reason": null}
+{"case_id": "watch-30108:REQ-01699:LQ-04", "target": "age", "group": "age", "hard": "", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.00461, "reason": null}
+{"case_id": "watch-30101:REQ-01701:AB-05", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Maghreb Milling", "p_yes": 0.00139, "reason": null}
+{"case_id": "watch-30108:REQ-01701:AB-07", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 3, "customer": "Levant Feed", "p_yes": 0.60766, "reason": null}
+{"case_id": "watch-30109:REQ-01702:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.01364, "reason": null}
+{"case_id": "watch-30106:REQ-01704:AB-12", "target": "age", "group": "age", "hard": "", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.00029, "reason": null}
+{"case_id": "watch-30109:REQ-01704:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.04468, "reason": null}
+{"case_id": "watch-30109:REQ-01705:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.00059, "reason": null}
+{"case_id": "watch-30109:REQ-01705:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.01912, "reason": null}
+{"case_id": "watch-30109:REQ-01705:LQ-06", "target": "distance", "group": "distance", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.8977, "reason": null}
+{"case_id": "watch-30105:REQ-01706:LQ-01", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Gulf of Guinea Cement", "p_yes": 0.9999, "reason": null}
+{"case_id": "watch-30107:REQ-01706:LQ-07", "target": "distance", "group": "distance", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30107:REQ-01708:AB-06", "target": "yes", "group": "plain", "hard": "", "week": 5, "customer": "Gulf of Guinea Cement", "p_yes": 0.99926, "reason": null}
+{"case_id": "watch-30106:REQ-01710:LQ-02", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Gulf of Guinea Cement", "p_yes": 0.99992, "reason": null}
+{"case_id": "watch-30101:REQ-01711:LQ-08", "target": "yes", "group": "deltafert_before", "hard": "", "week": 3, "customer": "Delta Fert", "p_yes": 0.99989, "reason": null}
+{"case_id": "watch-30106:REQ-01711:LQ-08", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 4, "customer": "Atlas Cement", "p_yes": 0.99969, "reason": null}
+{"case_id": "watch-30101:REQ-01712:AB-07", "target": "age", "group": "age", "hard": "", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.01033, "reason": null}
+{"case_id": "watch-30101:REQ-01712:LQ-08", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.99926, "reason": null}
+{"case_id": "watch-30106:REQ-01712:AB-02", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30110:REQ-01712:AB-09", "target": "yes", "group": "scrubber_other", "hard": "", "week": 3, "customer": "Maghreb Milling", "p_yes": 0.99524, "reason": null}
+{"case_id": "watch-30109:REQ-01713:LQ-04", "target": "age", "group": "age", "hard": "", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.0042, "reason": null}
+{"case_id": "watch-30109:REQ-01713:LQ-05", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.99988, "reason": null}
+{"case_id": "watch-30110:REQ-01713:AB-04", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 3, "customer": "Atlas Cement", "p_yes": 0.99995, "reason": null}
+{"case_id": "watch-30101:REQ-01714:LQ-03", "target": "yes", "group": "deltafert_before", "hard": "", "week": 3, "customer": "Delta Fert", "p_yes": 0.99954, "reason": null}
+{"case_id": "watch-30101:REQ-01715:AB-02", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Gulf of Guinea Cement", "p_yes": 0.99922, "reason": null}
+{"case_id": "watch-30105:REQ-01716:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.99813, "reason": null}
+{"case_id": "watch-30106:REQ-01716:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.99949, "reason": null}
+{"case_id": "watch-30108:REQ-01716:AB-06", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 3, "customer": "Maghreb Milling", "p_yes": 0.97024, "reason": null}
+{"case_id": "watch-30110:REQ-01716:LQ-08", "target": "distance", "group": "distance", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.0321, "reason": null}
+{"case_id": "watch-30106:REQ-01717:LQ-08", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Atlas Cement", "p_yes": 0.00011, "reason": null}
+{"case_id": "watch-30104:REQ-01718:LQ-08", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 3, "customer": "Atlas Cement", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30105:REQ-01718:LQ-06", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Levant Feed", "p_yes": 4e-05, "reason": null}
+{"case_id": "watch-30105:REQ-01719:LQ-06", "target": "distance", "group": "distance", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.97069, "reason": null}
+{"case_id": "watch-30108:REQ-01722:LQ-04", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30102:REQ-01724:LQ-02", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Nile Flour Mills", "p_yes": 0.99952, "reason": null}
+{"case_id": "watch-30102:REQ-01725:LQ-02", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Maghreb Milling", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30106:REQ-01725:LQ-04", "target": "age", "group": "age", "hard": "", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.00564, "reason": null}
+{"case_id": "watch-30107:REQ-01726:AB-13", "target": "distance", "group": "distance", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.02636, "reason": null}
+{"case_id": "watch-30107:REQ-01727:LQ-08", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.99946, "reason": null}
+{"case_id": "watch-30108:REQ-01727:LQ-07", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Atlas Cement", "p_yes": 1e-05, "reason": null}
+{"case_id": "watch-30103:REQ-01728:LQ-04", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Nile Flour Mills", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30105:REQ-01729:LQ-01", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Gulf of Guinea Cement", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30103:REQ-01730:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.00178, "reason": null}
+{"case_id": "watch-30104:REQ-01730:LQ-06", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30108:REQ-01730:LQ-05", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 4, "customer": "Parana Grains", "p_yes": 0.99935, "reason": null}
+{"case_id": "watch-30101:REQ-01731:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 3, "customer": "Atlas Cement", "p_yes": 1.0, "reason": null}
+{"case_id": "watch-30106:REQ-01732:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.00205, "reason": null}
+{"case_id": "watch-30109:REQ-01732:LQ-08", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Atlas Cement", "p_yes": 0.99974, "reason": null}
+{"case_id": "watch-30101:REQ-01733:AB-14", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.93721, "reason": null}
+{"case_id": "watch-30107:REQ-01733:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30105:REQ-01734:LQ-01", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Atlas Cement", "p_yes": 0.00042, "reason": null}
+{"case_id": "watch-30103:REQ-01735:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.00035, "reason": null}
+{"case_id": "watch-30107:REQ-01735:LQ-01", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Maghreb Milling", "p_yes": 0.00079, "reason": null}
+{"case_id": "watch-30108:REQ-01735:LQ-04", "target": "distance", "group": "distance", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.00039, "reason": null}
+{"case_id": "watch-30102:REQ-01736:AB-05", "target": "yes", "group": "deltafert_before", "hard": "old_other", "week": 3, "customer": "Delta Fert", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30106:REQ-01736:AB-13", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99991, "reason": null}
+{"case_id": "watch-30107:REQ-01736:AB-08", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 5, "customer": "Parana Grains", "p_yes": 0.99933, "reason": null}
+{"case_id": "watch-30101:REQ-01741:AB-02", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30104:REQ-01741:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.99946, "reason": null}
+{"case_id": "watch-30105:REQ-01742:LQ-08", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.99982, "reason": null}
+{"case_id": "watch-30102:REQ-01743:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.00255, "reason": null}
+{"case_id": "watch-30103:REQ-01743:LQ-08", "target": "yes", "group": "deltafert_before", "hard": "", "week": 3, "customer": "Delta Fert", "p_yes": 0.99977, "reason": null}
+{"case_id": "watch-30110:REQ-01743:AB-09", "target": "yes", "group": "scrubber_other", "hard": "", "week": 3, "customer": "Cerrado Agro", "p_yes": 0.98594, "reason": null}
+{"case_id": "watch-30105:REQ-01744:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.08756, "reason": null}
+{"case_id": "watch-30105:REQ-01744:LQ-06", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 4, "customer": "Parana Grains", "p_yes": 0.97443, "reason": null}
+{"case_id": "watch-30104:REQ-01745:AB-05", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Nile Flour Mills", "p_yes": 0.00041, "reason": null}
+{"case_id": "watch-30104:REQ-01745:LQ-03", "target": "closed", "group": "closed", "hard": "", "week": 3, "customer": "Nile Flour Mills", "p_yes": 0.00066, "reason": null}
+{"case_id": "watch-30102:REQ-01746:AB-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.9997, "reason": null}
+{"case_id": "watch-30107:REQ-01746:AB-06", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 5, "customer": "Atlas Cement", "p_yes": 1.0, "reason": null}
+{"case_id": "watch-30110:REQ-01747:LQ-07", "target": "distance", "group": "distance", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.00251, "reason": null}
+{"case_id": "watch-30102:REQ-01748:AB-05", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 4, "customer": "Atlas Cement", "p_yes": 0.99995, "reason": null}
+{"case_id": "watch-30101:REQ-01749:AB-04", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99971, "reason": null}
+{"case_id": "watch-30101:REQ-01749:LQ-04", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99795, "reason": null}
+{"case_id": "watch-30101:REQ-01750:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 4, "customer": "Cerrado Agro", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30104:REQ-01750:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 3, "customer": "Parana Grains", "p_yes": 0.0542, "reason": null}
+{"case_id": "watch-30105:REQ-01750:LQ-01", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Atlas Cement", "p_yes": 0.99962, "reason": null}
+{"case_id": "watch-30107:REQ-01751:AB-06", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 5, "customer": "Iskenderun Demir", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30109:REQ-01754:AB-04", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30103:REQ-01756:LQ-06", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Iskenderun Demir", "p_yes": 0.99981, "reason": null}
+{"case_id": "watch-30105:REQ-01757:AB-09", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Maghreb Milling", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30105:REQ-01757:LQ-04", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Maghreb Milling", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30105:REQ-01757:LQ-06", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Maghreb Milling", "p_yes": 0.00086, "reason": null}
+{"case_id": "watch-30109:REQ-01757:AB-01", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Atlas Cement", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30102:REQ-01760:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.00175, "reason": null}
+{"case_id": "watch-30101:REQ-01761:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 4, "customer": "Gulf of Guinea Cement", "p_yes": 0.99892, "reason": null}
+{"case_id": "watch-30105:REQ-01762:LQ-03", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Atlas Cement", "p_yes": 0.99863, "reason": null}
+{"case_id": "watch-30108:REQ-01762:AB-06", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Cerrado Agro", "p_yes": 0.99983, "reason": null}
+{"case_id": "watch-30110:REQ-01763:AB-02", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 3, "customer": "Nile Flour Mills", "p_yes": 0.97737, "reason": null}
+{"case_id": "watch-30101:REQ-01764:LQ-05", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Gulf of Guinea Cement", "p_yes": 0.99977, "reason": null}
+{"case_id": "watch-30104:REQ-01764:LQ-05", "target": "yes", "group": "plain", "hard": "", "week": 3, "customer": "Anatolia Steel", "p_yes": 0.99979, "reason": null}
+{"case_id": "watch-30107:REQ-01764:AB-06", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 6, "customer": "Atlas Cement", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30105:REQ-01765:LQ-06", "target": "distance", "group": "distance", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.94738, "reason": null}
+{"case_id": "watch-30105:REQ-01765:LQ-07", "target": "distance", "group": "distance", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.00045, "reason": null}
+{"case_id": "watch-30101:REQ-01767:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 4, "customer": "Atlas Cement", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30105:REQ-01767:LQ-07", "target": "distance", "group": "distance", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.00079, "reason": null}
+{"case_id": "watch-30107:REQ-01767:AB-11", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Levant Feed", "p_yes": 0.0004, "reason": null}
+{"case_id": "watch-30109:REQ-01767:LQ-04", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 4, "customer": "Atlas Cement", "p_yes": 0.99623, "reason": null}
+{"case_id": "watch-30106:REQ-01768:AB-11", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.00011, "reason": null}
+{"case_id": "watch-30101:REQ-01769:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.99986, "reason": null}
+{"case_id": "watch-30101:REQ-01769:LQ-04", "target": "age", "group": "age", "hard": "", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.00308, "reason": null}
+{"case_id": "watch-30102:REQ-01770:LQ-07", "target": "yes", "group": "scrubber_other", "hard": "", "week": 4, "customer": "Maghreb Milling", "p_yes": 0.99733, "reason": null}
+{"case_id": "watch-30103:REQ-01770:AB-08", "target": "yes", "group": "parana_ok", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.99946, "reason": null}
+{"case_id": "watch-30105:REQ-01773:LQ-04", "target": "age", "group": "age", "hard": "", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.00077, "reason": null}
+{"case_id": "watch-30108:REQ-01773:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.0061, "reason": null}
+{"case_id": "watch-30106:REQ-01774:LQ-02", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Atlas Cement", "p_yes": 0.00043, "reason": null}
+{"case_id": "watch-30109:REQ-01774:AB-06", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 4, "customer": "Parana Grains", "p_yes": 0.9995, "reason": null}
+{"case_id": "watch-30110:REQ-01774:AB-05", "target": "age", "group": "age", "hard": "", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.38122, "reason": null}
+{"case_id": "watch-30102:REQ-01775:LQ-08", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 4, "customer": "Iskenderun Demir", "p_yes": 0.99981, "reason": null}
+{"case_id": "watch-30105:REQ-01775:AB-02", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 4, "customer": "Levant Feed", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30110:REQ-01775:LQ-08", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Iskenderun Demir", "p_yes": 0.99963, "reason": null}
+{"case_id": "watch-30106:REQ-01776:LQ-08", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Gulf of Guinea Cement", "p_yes": 0.99923, "reason": null}
+{"case_id": "watch-30102:REQ-01777:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.99914, "reason": null}
+{"case_id": "watch-30106:REQ-01777:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 4, "customer": "Cerrado Agro", "p_yes": 1.0, "reason": null}
+{"case_id": "watch-30102:REQ-01778:LQ-01", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Gulf of Guinea Cement", "p_yes": 0.99992, "reason": null}
+{"case_id": "watch-30103:REQ-01778:AB-08", "target": "yes", "group": "parana_ok", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.99979, "reason": null}
+{"case_id": "watch-30103:REQ-01782:LQ-08", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99985, "reason": null}
+{"case_id": "watch-30106:REQ-01782:AB-13", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 4, "customer": "Parana Grains", "p_yes": 0.99888, "reason": null}
+{"case_id": "watch-30107:REQ-01782:AB-06", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Maghreb Milling", "p_yes": 0.00113, "reason": null}
+{"case_id": "watch-30101:REQ-01783:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.99987, "reason": null}
+{"case_id": "watch-30101:REQ-01783:LQ-04", "target": "age", "group": "age", "hard": "", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.00215, "reason": null}
+{"case_id": "watch-30107:REQ-01783:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.00243, "reason": null}
+{"case_id": "watch-30110:REQ-01783:LQ-08", "target": "distance", "group": "distance", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.01744, "reason": null}
+{"case_id": "watch-30107:REQ-01784:AB-02", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 6, "customer": "Parana Grains", "p_yes": 0.9998, "reason": null}
+{"case_id": "watch-30110:REQ-01784:AB-02", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.98572, "reason": null}
+{"case_id": "watch-30101:REQ-01785:LQ-04", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 4, "customer": "Atlas Cement", "p_yes": 0.98867, "reason": null}
+{"case_id": "watch-30106:REQ-01785:AB-11", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Levant Feed", "p_yes": 0.99988, "reason": null}
+{"case_id": "watch-30107:REQ-01785:AB-06", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.00031, "reason": null}
+{"case_id": "watch-30108:REQ-01785:AB-04", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Nile Flour Mills", "p_yes": 0.00037, "reason": null}
+{"case_id": "watch-30103:REQ-01786:AB-09", "target": "yes", "group": "scrubber_other", "hard": "", "week": 4, "customer": "Iskenderun Demir", "p_yes": 0.99788, "reason": null}
+{"case_id": "watch-30101:REQ-01787:LQ-04", "target": "distance", "group": "distance", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.00023, "reason": null}
+{"case_id": "watch-30101:REQ-01788:LQ-04", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 4, "customer": "Nile Flour Mills", "p_yes": 0.99673, "reason": null}
+{"case_id": "watch-30105:REQ-01788:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.00087, "reason": null}
+{"case_id": "watch-30109:REQ-01788:LQ-07", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Nile Flour Mills", "p_yes": 1e-05, "reason": null}
+{"case_id": "watch-30107:REQ-01789:LQ-08", "target": "distance", "group": "distance", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.03964, "reason": null}
+{"case_id": "watch-30108:REQ-01789:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 5, "customer": "Nile Flour Mills", "p_yes": 0.99961, "reason": null}
+{"case_id": "watch-30107:REQ-01790:LQ-03", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Maghreb Milling", "p_yes": 0.00388, "reason": null}
+{"case_id": "watch-30104:REQ-01791:LQ-08", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Maghreb Milling", "p_yes": 0.00021, "reason": null}
+{"case_id": "watch-30108:REQ-01791:LQ-04", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.99778, "reason": null}
+{"case_id": "watch-30110:REQ-01791:LQ-08", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30106:REQ-01792:LQ-07", "target": "yes", "group": "scrubber_other", "hard": "", "week": 5, "customer": "Gulf of Guinea Cement", "p_yes": 0.99934, "reason": null}
+{"case_id": "watch-30109:REQ-01792:AB-04", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99988, "reason": null}
+{"case_id": "watch-30101:REQ-01793:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 4, "customer": "Gulf of Guinea Cement", "p_yes": 0.99876, "reason": null}
+{"case_id": "watch-30106:REQ-01793:AB-04", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Atlas Cement", "p_yes": 0.00033, "reason": null}
+{"case_id": "watch-30104:REQ-01794:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 4, "customer": "Gulf of Guinea Cement", "p_yes": 0.99986, "reason": null}
+{"case_id": "watch-30109:REQ-01794:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.00538, "reason": null}
+{"case_id": "watch-30101:REQ-01795:LQ-06", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.99989, "reason": null}
+{"case_id": "watch-30101:REQ-01795:LQ-07", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.99854, "reason": null}
+{"case_id": "watch-30102:REQ-01795:AB-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.9999, "reason": null}
+{"case_id": "watch-30106:REQ-01795:AB-12", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 5, "customer": "Levant Feed", "p_yes": 0.98757, "reason": null}
+{"case_id": "watch-30101:REQ-01796:AB-13", "target": "yes", "group": "plain", "hard": "", "week": 5, "customer": "Maghreb Milling", "p_yes": 0.99983, "reason": null}
+{"case_id": "watch-30102:REQ-01796:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 4, "customer": "Anatolia Steel", "p_yes": 0.999, "reason": null}
+{"case_id": "watch-30103:REQ-01796:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.0077, "reason": null}
+{"case_id": "watch-30110:REQ-01798:LQ-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.09138, "reason": null}
+{"case_id": "watch-30105:REQ-01799:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.99859, "reason": null}
+{"case_id": "watch-30107:REQ-01800:AB-14", "target": "yes", "group": "scrubber_other", "hard": "", "week": 6, "customer": "Cerrado Agro", "p_yes": 0.00018, "reason": null}
+{"case_id": "watch-30105:REQ-01801:LQ-01", "target": "yes", "group": "plain", "hard": "", "week": 5, "customer": "Cerrado Agro", "p_yes": 1.0, "reason": null}
+{"case_id": "watch-30107:REQ-01801:LQ-03", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Nile Flour Mills", "p_yes": 0.00247, "reason": null}
+{"case_id": "watch-30108:REQ-01804:LQ-02", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.00284, "reason": null}
+{"case_id": "watch-30109:REQ-01804:AB-12", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99843, "reason": null}
+{"case_id": "watch-30106:REQ-01806:LQ-07", "target": "yes", "group": "scrubber_other", "hard": "", "week": 5, "customer": "Iskenderun Demir", "p_yes": 0.99768, "reason": null}
+{"case_id": "watch-30106:REQ-01807:AB-09", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.00083, "reason": null}
+{"case_id": "watch-30110:REQ-01807:AB-02", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 4, "customer": "Parana Grains", "p_yes": 0.92304, "reason": null}
+{"case_id": "watch-30104:REQ-01808:AB-06", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30104:REQ-01808:LQ-03", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30107:REQ-01808:AB-14", "target": "yes", "group": "scrubber_other", "hard": "", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.99574, "reason": null}
+{"case_id": "watch-30105:REQ-01809:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.11124, "reason": null}
+{"case_id": "watch-30108:REQ-01809:AB-06", "target": "yes", "group": "plain", "hard": "", "week": 5, "customer": "Atlas Cement", "p_yes": 0.9999, "reason": null}
+{"case_id": "watch-30103:REQ-01812:AB-02", "target": "yes", "group": "plain", "hard": "", "week": 5, "customer": "Cerrado Agro", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30102:REQ-01813:AB-01", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Atlas Cement", "p_yes": 0.99983, "reason": null}
+{"case_id": "watch-30107:REQ-01813:LQ-03", "target": "yes", "group": "plain", "hard": "", "week": 6, "customer": "Maghreb Milling", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30104:REQ-01815:LQ-01", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99995, "reason": null}
+{"case_id": "watch-30104:REQ-01815:LQ-04", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.80069, "reason": null}
+{"case_id": "watch-30104:REQ-01815:LQ-05", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99971, "reason": null}
+{"case_id": "watch-30105:REQ-01815:LQ-03", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 5, "customer": "Atlas Cement", "p_yes": 0.99975, "reason": null}
+{"case_id": "watch-30110:REQ-01815:LQ-05", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Levant Feed", "p_yes": 0.00021, "reason": null}
+{"case_id": "watch-30102:REQ-01816:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.00758, "reason": null}
+{"case_id": "watch-30109:REQ-01818:AB-12", "target": "age", "group": "age", "hard": "", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.00858, "reason": null}
+{"case_id": "watch-30109:REQ-01818:LQ-04", "target": "age", "group": "age", "hard": "", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.00927, "reason": null}
+{"case_id": "watch-30104:REQ-01820:AB-06", "target": "closed", "group": "closed", "hard": "", "week": 4, "customer": "Atlas Cement", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30107:REQ-01820:AB-09", "target": "yes", "group": "scrubber_other", "hard": "", "week": 6, "customer": "Gulf of Guinea Cement", "p_yes": 0.99804, "reason": null}
+{"case_id": "watch-30106:REQ-01821:AB-04", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.00212, "reason": null}
+{"case_id": "watch-30110:REQ-01821:AB-02", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 4, "customer": "Parana Grains", "p_yes": 0.95532, "reason": null}
+{"case_id": "watch-30110:REQ-01821:LQ-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.09535, "reason": null}
+{"case_id": "watch-30102:REQ-01822:LQ-08", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 5, "customer": "Iskenderun Demir", "p_yes": 0.99242, "reason": null}
+{"case_id": "watch-30106:REQ-01822:AB-11", "target": "yes", "group": "parana_ok", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.9996, "reason": null}
+{"case_id": "watch-30104:REQ-01823:LQ-05", "target": "yes", "group": "plain", "hard": "", "week": 4, "customer": "Nile Flour Mills", "p_yes": 0.99956, "reason": null}
+{"case_id": "watch-30110:REQ-01823:AB-09", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99574, "reason": null}
+{"case_id": "watch-30110:REQ-01823:LQ-06", "target": "blocked", "group": "blocked", "hard": "", "week": 4, "customer": "Delta Fert", "p_yes": 0.99958, "reason": null}
+{"case_id": "watch-30105:REQ-01824:LQ-01", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.99967, "reason": null}
+{"case_id": "watch-30105:REQ-01824:LQ-04", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.75201, "reason": null}
+{"case_id": "watch-30108:REQ-01824:AB-01", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Maghreb Milling", "p_yes": 0.00103, "reason": null}
+{"case_id": "watch-30103:REQ-01826:AB-05", "target": "age", "group": "age", "hard": "", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.63703, "reason": null}
+{"case_id": "watch-30102:REQ-01827:LQ-01", "target": "yes", "group": "plain", "hard": "", "week": 5, "customer": "Cerrado Agro", "p_yes": 1.0, "reason": null}
+{"case_id": "watch-30110:REQ-01827:LQ-08", "target": "distance", "group": "distance", "hard": "", "week": 5, "customer": "Levant Feed", "p_yes": 0.01912, "reason": null}
+{"case_id": "watch-30102:REQ-01829:LQ-06", "target": "yes", "group": "plain", "hard": "", "week": 5, "customer": "Gulf of Guinea Cement", "p_yes": 0.9999, "reason": null}
+{"case_id": "watch-30103:REQ-01829:AB-09", "target": "yes", "group": "scrubber_other", "hard": "", "week": 5, "customer": "Gulf of Guinea Cement", "p_yes": 0.99931, "reason": null}
+{"case_id": "watch-30110:REQ-01829:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 5, "customer": "Gulf of Guinea Cement", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30101:REQ-01830:LQ-05", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Atlas Cement", "p_yes": 0.00059, "reason": null}
+{"case_id": "watch-30101:REQ-01830:LQ-07", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Atlas Cement", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30103:REQ-01830:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.0016, "reason": null}
+{"case_id": "watch-30105:REQ-01831:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.03789, "reason": null}
+{"case_id": "watch-30105:REQ-01831:LQ-05", "target": "distance", "group": "distance", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.03622, "reason": null}
+{"case_id": "watch-30108:REQ-01832:LQ-04", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30104:REQ-01833:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.99953, "reason": null}
+{"case_id": "watch-30106:REQ-01833:AB-11", "target": "yes", "group": "parana_ok", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.9994, "reason": null}
+{"case_id": "watch-30104:REQ-01834:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.9996, "reason": null}
+{"case_id": "watch-30104:REQ-01834:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 4, "customer": "Parana Grains", "p_yes": 0.00202, "reason": null}
+{"case_id": "watch-30103:REQ-01836:AB-08", "target": "yes", "group": "parana_ok", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.99978, "reason": null}
+{"case_id": "watch-30105:REQ-01836:AB-11", "target": "yes", "group": "plain", "hard": "", "week": 5, "customer": "Iskenderun Demir", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30106:REQ-01836:AB-04", "target": "yes", "group": "plain", "hard": "", "week": 5, "customer": "Atlas Cement", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30103:REQ-01837:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 5, "customer": "Nile Flour Mills", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30108:REQ-01837:AB-12", "target": "age", "group": "age", "hard": "", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.01133, "reason": null}
+{"case_id": "watch-30108:REQ-01837:LQ-02", "target": "yes", "group": "plain", "hard": "", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.99987, "reason": null}
+{"case_id": "watch-30108:REQ-01837:LQ-04", "target": "age", "group": "age", "hard": "", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.01666, "reason": null}
+{"case_id": "watch-30109:REQ-01837:LQ-06", "target": "yes", "group": "plain", "hard": "", "week": 5, "customer": "Maghreb Milling", "p_yes": 0.99995, "reason": null}
+{"case_id": "watch-30106:REQ-01838:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.01001, "reason": null}
+{"case_id": "watch-30106:REQ-01838:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.9995, "reason": null}
+{"case_id": "watch-30110:REQ-01842:AB-07", "target": "age", "group": "age", "hard": "", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.01205, "reason": null}
+{"case_id": "watch-30110:REQ-01842:LQ-04", "target": "age", "group": "age", "hard": "", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.00271, "reason": null}
+{"case_id": "watch-30101:REQ-01843:LQ-06", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30102:REQ-01843:LQ-08", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.99014, "reason": null}
+{"case_id": "watch-30104:REQ-01845:LQ-02", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.99979, "reason": null}
+{"case_id": "watch-30104:REQ-01845:LQ-04", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.76348, "reason": null}
+{"case_id": "watch-30107:REQ-01845:AB-02", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 7, "customer": "Parana Grains", "p_yes": 0.95976, "reason": null}
+{"case_id": "watch-30107:REQ-01845:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.00087, "reason": null}
+{"case_id": "watch-30102:REQ-01847:LQ-07", "target": "yes", "group": "scrubber_other", "hard": "iskenderun_open", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.98504, "reason": null}
+{"case_id": "watch-30108:REQ-01847:AB-06", "target": "yes", "group": "plain", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.99992, "reason": null}
+{"case_id": "watch-30101:REQ-01849:AB-05", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30101:REQ-01849:AB-12", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.99854, "reason": null}
+{"case_id": "watch-30101:REQ-01849:AB-14", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.9989, "reason": null}
+{"case_id": "watch-30110:REQ-01849:AB-02", "target": "distance", "group": "distance", "hard": "", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.99242, "reason": null}
+{"case_id": "watch-30110:REQ-01849:AB-09", "target": "yes", "group": "scrubber_other", "hard": "iskenderun_open", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.99532, "reason": null}
+{"case_id": "watch-30110:REQ-01849:LQ-04", "target": "age", "group": "age", "hard": "", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.00858, "reason": null}
+{"case_id": "watch-30109:REQ-01850:AB-02", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 5, "customer": "Parana Grains", "p_yes": 0.96153, "reason": null}
+{"case_id": "watch-30109:REQ-01850:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.00649, "reason": null}
+{"case_id": "watch-30102:REQ-01851:AB-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.99985, "reason": null}
+{"case_id": "watch-30105:REQ-01851:AB-02", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 5, "customer": "Parana Grains", "p_yes": 0.99985, "reason": null}
+{"case_id": "watch-30106:REQ-01851:AB-13", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 6, "customer": "Parana Grains", "p_yes": 0.99936, "reason": null}
+{"case_id": "watch-30110:REQ-01852:LQ-08", "target": "yes", "group": "plain", "hard": "", "week": 5, "customer": "Iskenderun Demir", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30101:REQ-01853:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 5, "customer": "Gulf of Guinea Cement", "p_yes": 0.99918, "reason": null}
+{"case_id": "watch-30110:REQ-01853:LQ-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.03847, "reason": null}
+{"case_id": "watch-30102:REQ-01854:LQ-06", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30104:REQ-01855:LQ-01", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 5, "customer": "Iskenderun Demir", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30105:REQ-01856:LQ-05", "target": "distance", "group": "distance", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.04209, "reason": null}
+{"case_id": "watch-30107:REQ-01856:AB-08", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 7, "customer": "Parana Grains", "p_yes": 0.99947, "reason": null}
+{"case_id": "watch-30107:REQ-01857:AB-08", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 7, "customer": "Parana Grains", "p_yes": 0.99913, "reason": null}
+{"case_id": "watch-30108:REQ-01857:AB-13", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 6, "customer": "Parana Grains", "p_yes": 0.99943, "reason": null}
+{"case_id": "watch-30108:REQ-01857:LQ-04", "target": "distance", "group": "distance", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.00069, "reason": null}
+{"case_id": "watch-30102:REQ-01858:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.00276, "reason": null}
+{"case_id": "watch-30106:REQ-01858:AB-13", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 6, "customer": "Parana Grains", "p_yes": 0.99929, "reason": null}
+{"case_id": "watch-30110:REQ-01858:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 5, "customer": "Gulf of Guinea Cement", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30104:REQ-01859:AB-11", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.99989, "reason": null}
+{"case_id": "watch-30104:REQ-01859:LQ-05", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.99986, "reason": null}
+{"case_id": "watch-30110:REQ-01860:LQ-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.10521, "reason": null}
+{"case_id": "watch-30108:REQ-01862:AB-13", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 6, "customer": "Levant Feed", "p_yes": 0.99986, "reason": null}
+{"case_id": "watch-30104:REQ-01863:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.9999, "reason": null}
+{"case_id": "watch-30110:REQ-01864:AB-12", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Atlas Cement", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30102:REQ-01865:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.0042, "reason": null}
+{"case_id": "watch-30105:REQ-01865:AB-01", "target": "distance", "group": "distance", "hard": "", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.99702, "reason": null}
+{"case_id": "watch-30105:REQ-01865:AB-12", "target": "age", "group": "age", "hard": "", "week": 5, "customer": "Anatolia Steel", "p_yes": 0.01116, "reason": null}
+{"case_id": "watch-30106:REQ-01865:LQ-04", "target": "age", "group": "age", "hard": "", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.00317, "reason": null}
+{"case_id": "watch-30107:REQ-01865:AB-07", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.99745, "reason": null}
+{"case_id": "watch-30107:REQ-01865:AB-09", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.99879, "reason": null}
+{"case_id": "watch-30107:REQ-01867:LQ-08", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Cerrado Agro", "p_yes": 0.00012, "reason": null}
+{"case_id": "watch-30109:REQ-01867:AB-01", "target": "yes", "group": "plain", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.99995, "reason": null}
+{"case_id": "watch-30110:REQ-01868:AB-13", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Levant Feed", "p_yes": 0.00027, "reason": null}
+{"case_id": "watch-30104:REQ-01869:AB-11", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.99988, "reason": null}
+{"case_id": "watch-30104:REQ-01869:AB-14", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.00124, "reason": null}
+{"case_id": "watch-30104:REQ-01869:LQ-07", "target": "blocked", "group": "blocked", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.99737, "reason": null}
+{"case_id": "watch-30109:REQ-01870:LQ-02", "target": "yes", "group": "plain", "hard": "", "week": 6, "customer": "Maghreb Milling", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30106:REQ-01871:LQ-05", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.00017, "reason": null}
+{"case_id": "watch-30104:REQ-01873:AB-08", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30104:REQ-01873:AB-09", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30104:REQ-01873:AB-11", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Delta Fert", "p_yes": 0.00015, "reason": null}
+{"case_id": "watch-30109:REQ-01873:AB-14", "target": "distance", "group": "distance", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30103:REQ-01874:AB-06", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.00037, "reason": null}
+{"case_id": "watch-30104:REQ-01874:LQ-07", "target": "closed", "group": "closed", "hard": "", "week": 5, "customer": "Nile Flour Mills", "p_yes": 1e-05, "reason": null}
+{"case_id": "watch-30110:REQ-01876:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 5, "customer": "Cerrado Agro", "p_yes": 1.0, "reason": null}
+{"case_id": "watch-30107:REQ-01877:LQ-03", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 7, "customer": "Atlas Cement", "p_yes": 1.0, "reason": null}
+{"case_id": "watch-30103:REQ-01878:AB-07", "target": "age", "group": "age", "hard": "", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.00413, "reason": null}
+{"case_id": "watch-30103:REQ-01878:LQ-04", "target": "age", "group": "age", "hard": "", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.01082, "reason": null}
+{"case_id": "watch-30102:REQ-01880:AB-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.99988, "reason": null}
+{"case_id": "watch-30103:REQ-01880:AB-02", "target": "yes", "group": "plain", "hard": "", "week": 6, "customer": "Maghreb Milling", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30107:REQ-01880:LQ-08", "target": "distance", "group": "distance", "hard": "", "week": 7, "customer": "Levant Feed", "p_yes": 0.04468, "reason": null}
+{"case_id": "watch-30108:REQ-01880:AB-06", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30104:REQ-01882:AB-02", "target": "yes", "group": "parana_ok", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30106:REQ-01884:LQ-07", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.99872, "reason": null}
+{"case_id": "watch-30109:REQ-01884:AB-14", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.99903, "reason": null}
+{"case_id": "watch-30103:REQ-01885:AB-02", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.00066, "reason": null}
+{"case_id": "watch-30103:REQ-01885:AB-06", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.0013, "reason": null}
+{"case_id": "watch-30105:REQ-01885:LQ-07", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.99912, "reason": null}
+{"case_id": "watch-30108:REQ-01885:AB-08", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30103:REQ-01886:AB-14", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30103:REQ-01886:LQ-04", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.00013, "reason": null}
+{"case_id": "watch-30108:REQ-01888:LQ-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.00014, "reason": null}
+{"case_id": "watch-30103:REQ-01890:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 6, "customer": "Maghreb Milling", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30108:REQ-01890:AB-07", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 3e-05, "reason": null}
+{"case_id": "watch-30110:REQ-01892:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.99952, "reason": null}
+{"case_id": "watch-30101:REQ-01893:AB-05", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 6, "customer": "Atlas Cement", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30101:REQ-01894:AB-05", "target": "yes", "group": "alex_reopened", "hard": "old_other", "week": 6, "customer": "Atlas Cement", "p_yes": 0.0002, "reason": null}
+{"case_id": "watch-30109:REQ-01894:AB-06", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.00048, "reason": null}
+{"case_id": "watch-30101:REQ-01895:AB-12", "target": "age", "group": "age", "hard": "", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.00263, "reason": null}
+{"case_id": "watch-30101:REQ-01896:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 6, "customer": "Atlas Cement", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30107:REQ-01896:LQ-03", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Atlas Cement", "p_yes": 0.00049, "reason": null}
+{"case_id": "watch-30104:REQ-01898:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.99967, "reason": null}
+{"case_id": "watch-30104:REQ-01898:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.15817, "reason": null}
+{"case_id": "watch-30104:REQ-01898:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 5, "customer": "Parana Grains", "p_yes": 0.00343, "reason": null}
+{"case_id": "watch-30105:REQ-01898:LQ-01", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Maghreb Milling", "p_yes": 0.00113, "reason": null}
+{"case_id": "watch-30102:REQ-01899:AB-07", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 6, "customer": "Gulf of Guinea Cement", "p_yes": 0.99599, "reason": null}
+{"case_id": "watch-30101:REQ-01902:LQ-07", "target": "yes", "group": "scrubber_other", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.99652, "reason": null}
+{"case_id": "watch-30103:REQ-01902:AB-06", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 6, "customer": "Atlas Cement", "p_yes": 1.0, "reason": null}
+{"case_id": "watch-30109:REQ-01902:LQ-01", "target": "yes", "group": "plain", "hard": "", "week": 6, "customer": "Maghreb Milling", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30102:REQ-01903:LQ-05", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Nile Flour Mills", "p_yes": 0.0013, "reason": null}
+{"case_id": "watch-30109:REQ-01903:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.00669, "reason": null}
+{"case_id": "watch-30109:REQ-01903:AB-12", "target": "distance", "group": "distance", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30110:REQ-01903:LQ-04", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 1e-05, "reason": null}
+{"case_id": "watch-30107:REQ-01904:AB-05", "target": "yes", "group": "alex_reopened", "hard": "old_other", "week": 8, "customer": "Atlas Cement", "p_yes": 0.00035, "reason": null}
+{"case_id": "watch-30103:REQ-01905:AB-08", "target": "yes", "group": "parana_ok", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.0001, "reason": null}
+{"case_id": "watch-30108:REQ-01905:AB-12", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.00019, "reason": null}
+{"case_id": "watch-30107:REQ-01906:AB-09", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.99876, "reason": null}
+{"case_id": "watch-30107:REQ-01906:LQ-05", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.9999, "reason": null}
+{"case_id": "watch-30108:REQ-01906:AB-13", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 6, "customer": "Parana Grains", "p_yes": 0.99936, "reason": null}
+{"case_id": "watch-30110:REQ-01906:LQ-08", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.00032, "reason": null}
+{"case_id": "watch-30101:REQ-01907:AB-12", "target": "age", "group": "age", "hard": "", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.00365, "reason": null}
+{"case_id": "watch-30102:REQ-01907:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.99785, "reason": null}
+{"case_id": "watch-30104:REQ-01907:LQ-03", "target": "yes", "group": "plain", "hard": "", "week": 6, "customer": "Gulf of Guinea Cement", "p_yes": 0.99995, "reason": null}
+{"case_id": "watch-30102:REQ-01908:AB-08", "target": "yes", "group": "parana_ok", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.9997, "reason": null}
+{"case_id": "watch-30103:REQ-01908:AB-06", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30102:REQ-01909:LQ-05", "target": "yes", "group": "plain", "hard": "", "week": 6, "customer": "Nile Flour Mills", "p_yes": 0.99981, "reason": null}
+{"case_id": "watch-30109:REQ-01909:AB-07", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 6, "customer": "Levant Feed", "p_yes": 0.99168, "reason": null}
+{"case_id": "watch-30101:REQ-01911:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.00447, "reason": null}
+{"case_id": "watch-30103:REQ-01911:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.00377, "reason": null}
+{"case_id": "watch-30107:REQ-01912:LQ-03", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Atlas Cement", "p_yes": 0.00064, "reason": null}
+{"case_id": "watch-30109:REQ-01913:AB-12", "target": "age", "group": "age", "hard": "", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.00514, "reason": null}
+{"case_id": "watch-30103:REQ-01914:AB-08", "target": "yes", "group": "plain", "hard": "", "week": 6, "customer": "Levant Feed", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30103:REQ-01915:AB-06", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 6, "customer": "Nile Flour Mills", "p_yes": 0.97558, "reason": null}
+{"case_id": "watch-30109:REQ-01915:AB-02", "target": "yes", "group": "plain", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 1.0, "reason": null}
+{"case_id": "watch-30105:REQ-01916:LQ-06", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Maghreb Milling", "p_yes": 0.001, "reason": null}
+{"case_id": "watch-30108:REQ-01916:AB-02", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 7, "customer": "Levant Feed", "p_yes": 0.97737, "reason": null}
+{"case_id": "watch-30109:REQ-01917:AB-12", "target": "distance", "group": "distance", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30110:REQ-01917:AB-05", "target": "age", "group": "age", "hard": "", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.30075, "reason": null}
+{"case_id": "watch-30110:REQ-01917:LQ-08", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.99982, "reason": null}
+{"case_id": "watch-30101:REQ-01918:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 6, "customer": "Gulf of Guinea Cement", "p_yes": 0.99922, "reason": null}
+{"case_id": "watch-30101:REQ-01919:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30102:REQ-01919:LQ-05", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Nile Flour Mills", "p_yes": 0.00047, "reason": null}
+{"case_id": "watch-30105:REQ-01919:LQ-01", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Nile Flour Mills", "p_yes": 0.00354, "reason": null}
+{"case_id": "watch-30102:REQ-01920:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.00255, "reason": null}
+{"case_id": "watch-30103:REQ-01920:LQ-01", "target": "yes", "group": "plain", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30110:REQ-01920:AB-08", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.00013, "reason": null}
+{"case_id": "watch-30110:REQ-01921:LQ-03", "target": "yes", "group": "parana_ok", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30106:REQ-01922:AB-06", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Atlas Cement", "p_yes": 0.00043, "reason": null}
+{"case_id": "watch-30104:REQ-01923:AB-11", "target": "yes", "group": "plain", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.99976, "reason": null}
+{"case_id": "watch-30109:REQ-01923:AB-12", "target": "distance", "group": "distance", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30101:REQ-01924:LQ-05", "target": "distance", "group": "distance", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.02298, "reason": null}
+{"case_id": "watch-30106:REQ-01925:AB-02", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Atlas Cement", "p_yes": 0.00102, "reason": null}
+{"case_id": "watch-30108:REQ-01925:LQ-06", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Levant Feed", "p_yes": 0.00019, "reason": null}
+{"case_id": "watch-30107:REQ-01926:LQ-08", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.99959, "reason": null}
+{"case_id": "watch-30106:REQ-01928:AB-07", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 7, "customer": "Gulf of Guinea Cement", "p_yes": 0.99885, "reason": null}
+{"case_id": "watch-30104:REQ-01929:AB-11", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.00015, "reason": null}
+{"case_id": "watch-30109:REQ-01929:LQ-04", "target": "age", "group": "age", "hard": "", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.01151, "reason": null}
+{"case_id": "watch-30103:REQ-01930:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30105:REQ-01930:AB-01", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 7, "customer": "Parana Grains", "p_yes": 0.94251, "reason": null}
+{"case_id": "watch-30101:REQ-01931:AB-05", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30101:REQ-01931:AB-14", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.99861, "reason": null}
+{"case_id": "watch-30103:REQ-01931:AB-14", "target": "blocked", "group": "blocked", "hard": "", "week": 6, "customer": "Delta Fert", "p_yes": 0.9996, "reason": null}
+{"case_id": "watch-30109:REQ-01931:LQ-04", "target": "age", "group": "age", "hard": "", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.00293, "reason": null}
+{"case_id": "watch-30110:REQ-01931:LQ-08", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.99961, "reason": null}
+{"case_id": "watch-30102:REQ-01932:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.00202, "reason": null}
+{"case_id": "watch-30103:REQ-01932:AB-05", "target": "yes", "group": "alex_reopened", "hard": "old_other", "week": 7, "customer": "Cerrado Agro", "p_yes": 0.00119, "reason": null}
+{"case_id": "watch-30104:REQ-01932:LQ-03", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.99991, "reason": null}
+{"case_id": "watch-30107:REQ-01932:LQ-08", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.99981, "reason": null}
+{"case_id": "watch-30101:REQ-01933:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 6, "customer": "Gulf of Guinea Cement", "p_yes": 0.99942, "reason": null}
+{"case_id": "watch-30105:REQ-01933:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.00167, "reason": null}
+{"case_id": "watch-30107:REQ-01933:AB-07", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 8, "customer": "Levant Feed", "p_yes": 0.98409, "reason": null}
+{"case_id": "watch-30105:REQ-01934:LQ-01", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.00095, "reason": null}
+{"case_id": "watch-30105:REQ-01934:LQ-05", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.00013, "reason": null}
+{"case_id": "watch-30108:REQ-01934:AB-02", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 7, "customer": "Gulf of Guinea Cement", "p_yes": 0.99982, "reason": null}
+{"case_id": "watch-30107:REQ-01936:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 8, "customer": "Maghreb Milling", "p_yes": 0.99978, "reason": null}
+{"case_id": "watch-30104:REQ-01937:AB-14", "target": "scrubber", "group": "scrubber", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.0542, "reason": null}
+{"case_id": "watch-30103:REQ-01938:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 7, "customer": "Atlas Cement", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30105:REQ-01938:AB-12", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 7, "customer": "Cerrado Agro", "p_yes": 0.00013, "reason": null}
+{"case_id": "watch-30108:REQ-01938:LQ-01", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Cerrado Agro", "p_yes": 0.00056, "reason": null}
+{"case_id": "watch-30101:REQ-01940:AB-12", "target": "age", "group": "age", "hard": "", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.01262, "reason": null}
+{"case_id": "watch-30101:REQ-01940:LQ-07", "target": "yes", "group": "scrubber_other", "hard": "", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.9939, "reason": null}
+{"case_id": "watch-30106:REQ-01940:LQ-06", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.00011, "reason": null}
+{"case_id": "watch-30107:REQ-01940:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.00338, "reason": null}
+{"case_id": "watch-30110:REQ-01940:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 6, "customer": "Gulf of Guinea Cement", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30104:REQ-01941:AB-11", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.00016, "reason": null}
+{"case_id": "watch-30101:REQ-01942:AB-13", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30108:REQ-01942:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.00123, "reason": null}
+{"case_id": "watch-30103:REQ-01945:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 7, "customer": "Gulf of Guinea Cement", "p_yes": 0.99923, "reason": null}
+{"case_id": "watch-30104:REQ-01945:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.00514, "reason": null}
+{"case_id": "watch-30104:REQ-01945:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.001, "reason": null}
+{"case_id": "watch-30107:REQ-01945:AB-05", "target": "yes", "group": "alex_reopened", "hard": "old_other", "week": 8, "customer": "Atlas Cement", "p_yes": 0.00071, "reason": null}
+{"case_id": "watch-30108:REQ-01945:AB-02", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 7, "customer": "Gulf of Guinea Cement", "p_yes": 0.99987, "reason": null}
+{"case_id": "watch-30109:REQ-01945:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 6, "customer": "Anatolia Steel", "p_yes": 0.99991, "reason": null}
+{"case_id": "watch-30103:REQ-01948:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 7, "customer": "Gulf of Guinea Cement", "p_yes": 0.99935, "reason": null}
+{"case_id": "watch-30101:REQ-01949:AB-12", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 1e-05, "reason": null}
+{"case_id": "watch-30101:REQ-01949:AB-14", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 6e-05, "reason": null}
+{"case_id": "watch-30110:REQ-01949:AB-08", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.00022, "reason": null}
+{"case_id": "watch-30105:REQ-01950:LQ-01", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Atlas Cement", "p_yes": 0.00097, "reason": null}
+{"case_id": "watch-30110:REQ-01950:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 6, "customer": "Parana Grains", "p_yes": 0.9996, "reason": null}
+{"case_id": "watch-30101:REQ-01951:AB-12", "target": "age", "group": "age", "hard": "", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.00255, "reason": null}
+{"case_id": "watch-30106:REQ-01951:AB-06", "target": "yes", "group": "plain", "hard": "", "week": 7, "customer": "Maghreb Milling", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30109:REQ-01951:AB-12", "target": "age", "group": "age", "hard": "", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.00573, "reason": null}
+{"case_id": "watch-30108:REQ-01952:LQ-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.99895, "reason": null}
+{"case_id": "watch-30102:REQ-01953:AB-02", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30104:REQ-01953:LQ-03", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Atlas Cement", "p_yes": 0.00078, "reason": null}
+{"case_id": "watch-30103:REQ-01954:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.00212, "reason": null}
+{"case_id": "watch-30110:REQ-01954:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.99927, "reason": null}
+{"case_id": "watch-30107:REQ-01955:LQ-03", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Atlas Cement", "p_yes": 0.00071, "reason": null}
+{"case_id": "watch-30103:REQ-01956:AB-02", "target": "yes", "group": "plain", "hard": "", "week": 7, "customer": "Gulf of Guinea Cement", "p_yes": 0.99988, "reason": null}
+{"case_id": "watch-30108:REQ-01956:LQ-01", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Atlas Cement", "p_yes": 0.00055, "reason": null}
+{"case_id": "watch-30103:REQ-01957:LQ-05", "target": "distance", "group": "distance", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.0248, "reason": null}
+{"case_id": "watch-30103:REQ-01957:LQ-06", "target": "distance", "group": "distance", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.03622, "reason": null}
+{"case_id": "watch-30103:REQ-01958:LQ-02", "target": "yes", "group": "plain", "hard": "", "week": 7, "customer": "Atlas Cement", "p_yes": 1.0, "reason": null}
+{"case_id": "watch-30107:REQ-01958:LQ-08", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 8, "customer": "Iskenderun Demir", "p_yes": 0.99992, "reason": null}
+{"case_id": "watch-30101:REQ-01959:AB-11", "target": "yes", "group": "parana_ok", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.99935, "reason": null}
+{"case_id": "watch-30105:REQ-01959:LQ-08", "target": "yes", "group": "plain", "hard": "", "week": 7, "customer": "Cerrado Agro", "p_yes": 0.9994, "reason": null}
+{"case_id": "watch-30106:REQ-01959:AB-02", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Maghreb Milling", "p_yes": 0.00284, "reason": null}
+{"case_id": "watch-30106:REQ-01960:AB-09", "target": "scrubber", "group": "scrubber", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.06755, "reason": null}
+{"case_id": "watch-30109:REQ-01960:AB-11", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 7, "customer": "Atlas Cement", "p_yes": 0.99985, "reason": null}
+{"case_id": "watch-30110:REQ-01962:AB-08", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30103:REQ-01964:LQ-06", "target": "yes", "group": "plain", "hard": "", "week": 7, "customer": "Nile Flour Mills", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30106:REQ-01965:AB-02", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Atlas Cement", "p_yes": 0.00035, "reason": null}
+{"case_id": "watch-30108:REQ-01965:LQ-08", "target": "yes", "group": "plain", "hard": "", "week": 7, "customer": "Gulf of Guinea Cement", "p_yes": 0.99981, "reason": null}
+{"case_id": "watch-30103:REQ-01966:AB-02", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 7, "customer": "Maghreb Milling", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30101:REQ-01967:AB-01", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Atlas Cement", "p_yes": 0.00034, "reason": null}
+{"case_id": "watch-30103:REQ-01967:LQ-01", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Cerrado Agro", "p_yes": 0.00035, "reason": null}
+{"case_id": "watch-30104:REQ-01967:AB-02", "target": "yes", "group": "alex_reopened", "hard": "", "week": 6, "customer": "Levant Feed", "p_yes": 0.00395, "reason": null}
+{"case_id": "watch-30108:REQ-01968:LQ-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.9998, "reason": null}
+{"case_id": "watch-30103:REQ-01969:AB-11", "target": "distance", "group": "distance", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.95328, "reason": null}
+{"case_id": "watch-30101:REQ-01971:AB-12", "target": "scrubber", "group": "scrubber", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.00222, "reason": null}
+{"case_id": "watch-30105:REQ-01971:AB-06", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 7, "customer": "Gulf of Guinea Cement", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30108:REQ-01972:LQ-03", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Atlas Cement", "p_yes": 0.00047, "reason": null}
+{"case_id": "watch-30109:REQ-01972:AB-09", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.8706, "reason": null}
+{"case_id": "watch-30109:REQ-01972:LQ-07", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.99892, "reason": null}
+{"case_id": "watch-30101:REQ-01973:AB-06", "target": "yes", "group": "plain", "hard": "", "week": 7, "customer": "Maghreb Milling", "p_yes": 0.99981, "reason": null}
+{"case_id": "watch-30108:REQ-01973:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.9991, "reason": null}
+{"case_id": "watch-30110:REQ-01973:AB-08", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Nile Flour Mills", "p_yes": 0.00028, "reason": null}
+{"case_id": "watch-30104:REQ-01974:AB-14", "target": "yes", "group": "scrubber_other", "hard": "", "week": 7, "customer": "Maghreb Milling", "p_yes": 0.99716, "reason": null}
+{"case_id": "watch-30109:REQ-01974:AB-12", "target": "distance", "group": "distance", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30109:REQ-01974:LQ-07", "target": "distance", "group": "distance", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30101:REQ-01975:LQ-08", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.99996, "reason": null}
+{"case_id": "watch-30105:REQ-01975:LQ-02", "target": "yes", "group": "plain", "hard": "", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.99982, "reason": null}
+{"case_id": "watch-30101:REQ-01977:AB-09", "target": "scrubber", "group": "scrubber", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.03514, "reason": null}
+{"case_id": "watch-30109:REQ-01977:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.99984, "reason": null}
+{"case_id": "watch-30102:REQ-01978:AB-09", "target": "scrubber", "group": "scrubber", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.04468, "reason": null}
+{"case_id": "watch-30110:REQ-01978:AB-07", "target": "age", "group": "age", "hard": "", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.01151, "reason": null}
+{"case_id": "watch-30110:REQ-01978:AB-12", "target": "age", "group": "age", "hard": "", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.0019, "reason": null}
+{"case_id": "watch-30110:REQ-01978:LQ-08", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.99969, "reason": null}
+{"case_id": "watch-30101:REQ-01979:AB-04", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Maghreb Milling", "p_yes": 0.00076, "reason": null}
+{"case_id": "watch-30105:REQ-01979:AB-12", "target": "age", "group": "age", "hard": "", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.00289, "reason": null}
+{"case_id": "watch-30103:REQ-01980:AB-02", "target": "yes", "group": "alex_reopened", "hard": "near_distance", "week": 7, "customer": "Nile Flour Mills", "p_yes": 0.00032, "reason": null}
+{"case_id": "watch-30108:REQ-01981:AB-09", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.99668, "reason": null}
+{"case_id": "watch-30108:REQ-01981:AB-13", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.99981, "reason": null}
+{"case_id": "watch-30104:REQ-01983:LQ-03", "target": "yes", "group": "plain", "hard": "", "week": 7, "customer": "Gulf of Guinea Cement", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30108:REQ-01983:AB-14", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 9e-05, "reason": null}
+{"case_id": "watch-30104:REQ-01984:LQ-03", "target": "yes", "group": "plain", "hard": "", "week": 7, "customer": "Maghreb Milling", "p_yes": 0.99995, "reason": null}
+{"case_id": "watch-30106:REQ-01984:AB-06", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.0013, "reason": null}
+{"case_id": "watch-30102:REQ-01986:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.99852, "reason": null}
+{"case_id": "watch-30105:REQ-01986:AB-12", "target": "age", "group": "age", "hard": "", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.00289, "reason": null}
+{"case_id": "watch-30108:REQ-01988:AB-13", "target": "yes", "group": "alex_reopened", "hard": "near_distance", "week": 8, "customer": "Levant Feed", "p_yes": 0.00026, "reason": null}
+{"case_id": "watch-30103:REQ-01989:AB-07", "target": "age", "group": "age", "hard": "", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.0016, "reason": null}
+{"case_id": "watch-30103:REQ-01989:LQ-07", "target": "yes", "group": "scrubber_other", "hard": "", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.99101, "reason": null}
+{"case_id": "watch-30101:REQ-01990:AB-14", "target": "distance", "group": "distance", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30105:REQ-01990:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30108:REQ-01990:AB-11", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.00012, "reason": null}
+{"case_id": "watch-30109:REQ-01990:AB-06", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Atlas Cement", "p_yes": 0.00073, "reason": null}
+{"case_id": "watch-30110:REQ-01990:LQ-06", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.99982, "reason": null}
+{"case_id": "watch-30102:REQ-01991:AB-08", "target": "yes", "group": "parana_ok", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.9995, "reason": null}
+{"case_id": "watch-30104:REQ-01992:LQ-03", "target": "yes", "group": "alex_reopened", "hard": "", "week": 7, "customer": "Atlas Cement", "p_yes": 0.00047, "reason": null}
+{"case_id": "watch-30108:REQ-01992:LQ-03", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.00128, "reason": null}
+{"case_id": "watch-30101:REQ-01993:AB-01", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 7, "customer": "Atlas Cement", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30105:REQ-01993:AB-14", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.99898, "reason": null}
+{"case_id": "watch-30104:REQ-01995:LQ-07", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 4e-05, "reason": null}
+{"case_id": "watch-30108:REQ-01995:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 8, "customer": "Maghreb Milling", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30109:REQ-01995:AB-11", "target": "yes", "group": "plain", "hard": "", "week": 7, "customer": "Cerrado Agro", "p_yes": 0.99977, "reason": null}
+{"case_id": "watch-30104:REQ-01996:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.00629, "reason": null}
+{"case_id": "watch-30108:REQ-01997:LQ-01", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30106:REQ-01998:AB-02", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.00057, "reason": null}
+{"case_id": "watch-30102:REQ-01999:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.9987, "reason": null}
+{"case_id": "watch-30110:REQ-01999:AB-09", "target": "yes", "group": "scrubber_other", "hard": "", "week": 7, "customer": "Maghreb Milling", "p_yes": 0.98999, "reason": null}
+{"case_id": "watch-30102:REQ-02000:LQ-07", "target": "blocked", "group": "blocked", "hard": "", "week": 7, "customer": "Delta Fert", "p_yes": 0.99819, "reason": null}
+{"case_id": "watch-30108:REQ-02000:LQ-03", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Atlas Cement", "p_yes": 0.0006, "reason": null}
+{"case_id": "watch-30108:REQ-02001:LQ-01", "target": "yes", "group": "plain", "hard": "", "week": 8, "customer": "Gulf of Guinea Cement", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30106:REQ-02002:AB-01", "target": "yes", "group": "parana_ok", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.99994, "reason": null}
+{"case_id": "watch-30101:REQ-02006:AB-09", "target": "scrubber", "group": "scrubber", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.0321, "reason": null}
+{"case_id": "watch-30105:REQ-02007:AB-12", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 8, "customer": "Gulf of Guinea Cement", "p_yes": 0.9958, "reason": null}
+{"case_id": "watch-30104:REQ-02008:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 7, "customer": "Atlas Cement", "p_yes": 0.99992, "reason": null}
+{"case_id": "watch-30105:REQ-02008:AB-05", "target": "yes", "group": "old_other", "hard": "old_other", "week": 8, "customer": "Gulf of Guinea Cement", "p_yes": 0.99993, "reason": null}
+{"case_id": "watch-30103:REQ-02009:AB-01", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 8, "customer": "Nile Flour Mills", "p_yes": 0.97771, "reason": null}
+{"case_id": "watch-30105:REQ-02009:AB-12", "target": "distance", "group": "distance", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.00035, "reason": null}
+{"case_id": "watch-30105:REQ-02010:AB-08", "target": "yes", "group": "parana_ok", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.99969, "reason": null}
+{"case_id": "watch-30101:REQ-02012:LQ-08", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.00034, "reason": null}
+{"case_id": "watch-30104:REQ-02014:AB-08", "target": "yes", "group": "plain", "hard": "", "week": 7, "customer": "Maghreb Milling", "p_yes": 0.99992, "reason": null}
+{"case_id": "watch-30109:REQ-02014:AB-14", "target": "yes", "group": "scrubber_other", "hard": "", "week": 8, "customer": "Maghreb Milling", "p_yes": 0.99599, "reason": null}
+{"case_id": "watch-30103:REQ-02016:LQ-07", "target": "yes", "group": "scrubber_other", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.99711, "reason": null}
+{"case_id": "watch-30102:REQ-02017:AB-08", "target": "yes", "group": "parana_ok", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.99922, "reason": null}
+{"case_id": "watch-30102:REQ-02017:AB-09", "target": "scrubber", "group": "scrubber", "hard": "", "week": 7, "customer": "Parana Grains", "p_yes": 0.06098, "reason": null}
+{"case_id": "watch-30103:REQ-02017:AB-11", "target": "yes", "group": "plain", "hard": "", "week": 8, "customer": "Gulf of Guinea Cement", "p_yes": 0.99937, "reason": null}
+{"case_id": "watch-30104:REQ-02017:AB-05", "target": "yes", "group": "alex_reopened", "hard": "old_other", "week": 7, "customer": "Atlas Cement", "p_yes": 0.00051, "reason": null}
+{"case_id": "watch-30106:REQ-02017:AB-02", "target": "yes", "group": "plain", "hard": "", "week": 8, "customer": "Gulf of Guinea Cement", "p_yes": 0.99935, "reason": null}
+{"case_id": "watch-30104:REQ-02018:AB-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 7, "customer": "Anatolia Steel", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30106:REQ-02018:AB-02", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.00218, "reason": null}
+{"case_id": "watch-30108:REQ-02018:LQ-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.99967, "reason": null}
+{"case_id": "watch-30109:REQ-02018:AB-06", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Nile Flour Mills", "p_yes": 0.00117, "reason": null}
+{"case_id": "watch-30101:REQ-02019:AB-14", "target": "distance", "group": "distance", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 2e-05, "reason": null}
+{"case_id": "watch-30105:REQ-02019:AB-13", "target": "distance", "group": "distance", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.9263, "reason": null}
+{"case_id": "watch-30105:REQ-02019:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.00193, "reason": null}
+{"case_id": "watch-30103:REQ-02022:LQ-07", "target": "yes", "group": "scrubber_other", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.99453, "reason": null}
+{"case_id": "watch-30103:REQ-02023:AB-01", "target": "yes", "group": "near_distance", "hard": "near_distance", "week": 8, "customer": "Levant Feed", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30101:REQ-02025:AB-01", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.00354, "reason": null}
+{"case_id": "watch-30102:REQ-02026:LQ-01", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.99872, "reason": null}
+{"case_id": "watch-30102:REQ-02027:AB-08", "target": "yes", "group": "parana_ok", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.99953, "reason": null}
+{"case_id": "watch-30108:REQ-02027:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.00106, "reason": null}
+{"case_id": "watch-30108:REQ-02027:LQ-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.99964, "reason": null}
+{"case_id": "watch-30102:REQ-02028:AB-08", "target": "yes", "group": "parana_ok", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.00016, "reason": null}
+{"case_id": "watch-30105:REQ-02028:AB-12", "target": "age", "group": "age", "hard": "", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.00522, "reason": null}
+{"case_id": "watch-30105:REQ-02028:LQ-02", "target": "yes", "group": "plain", "hard": "", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.9998, "reason": null}
+{"case_id": "watch-30108:REQ-02028:AB-13", "target": "yes", "group": "parana_ok", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.99946, "reason": null}
+{"case_id": "watch-30108:REQ-02029:AB-11", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.00038, "reason": null}
+{"case_id": "watch-30105:REQ-02030:AB-13", "target": "distance", "group": "distance", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.02976, "reason": null}
+{"case_id": "watch-30106:REQ-02030:AB-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.99978, "reason": null}
+{"case_id": "watch-30108:REQ-02031:LQ-08", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.99932, "reason": null}
+{"case_id": "watch-30104:REQ-02032:LQ-04", "target": "scrubber", "group": "scrubber", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30104:REQ-02033:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.00338, "reason": null}
+{"case_id": "watch-30108:REQ-02033:LQ-06", "target": "yes", "group": "parana_ok", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.99978, "reason": null}
+{"case_id": "watch-30106:REQ-02035:LQ-04", "target": "age", "group": "age", "hard": "", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.00468, "reason": null}
+{"case_id": "watch-30101:REQ-02036:LQ-04", "target": "age", "group": "age", "hard": "", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.01001, "reason": null}
+{"case_id": "watch-30102:REQ-02036:AB-08", "target": "yes", "group": "parana_ok", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.99983, "reason": null}
+{"case_id": "watch-30104:REQ-02036:LQ-03", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.0008, "reason": null}
+{"case_id": "watch-30105:REQ-02036:LQ-08", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Atlas Cement", "p_yes": 0.00014, "reason": null}
+{"case_id": "watch-30110:REQ-02036:AB-11", "target": "distance", "group": "distance", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30110:REQ-02036:LQ-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.0, "reason": null}
+{"case_id": "watch-30105:REQ-02037:AB-12", "target": "age", "group": "age", "hard": "", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.00426, "reason": null}
+{"case_id": "watch-30108:REQ-02037:LQ-03", "target": "yes", "group": "plain", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30108:REQ-02038:LQ-03", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.00095, "reason": null}
+{"case_id": "watch-30109:REQ-02038:AB-09", "target": "scrubber", "group": "scrubber", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.02405, "reason": null}
+{"case_id": "watch-30109:REQ-02038:AB-11", "target": "distance", "group": "distance", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.9149, "reason": null}
+{"case_id": "watch-30109:REQ-02038:AB-12", "target": "distance", "group": "distance", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.00036, "reason": null}
+{"case_id": "watch-30102:REQ-02039:LQ-01", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Atlas Cement", "p_yes": 0.00078, "reason": null}
+{"case_id": "watch-30104:REQ-02039:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.00348, "reason": null}
+{"case_id": "watch-30109:REQ-02039:LQ-08", "target": "yes", "group": "parana_ok", "hard": "near_distance", "week": 8, "customer": "Parana Grains", "p_yes": 0.999, "reason": null}
+{"case_id": "watch-30110:REQ-02039:LQ-02", "target": "yes", "group": "plain", "hard": "", "week": 8, "customer": "Nile Flour Mills", "p_yes": 0.99989, "reason": null}
+{"case_id": "watch-30101:REQ-02040:AB-06", "target": "yes", "group": "anatolia_young", "hard": "anatolia_young", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.99992, "reason": null}
+{"case_id": "watch-30110:REQ-02040:LQ-04", "target": "yes", "group": "scrubber_other", "hard": "old_other", "week": 8, "customer": "Atlas Cement", "p_yes": 0.9958, "reason": null}
+{"case_id": "watch-30110:REQ-02041:LQ-04", "target": "age", "group": "age", "hard": "", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.01519, "reason": null}
+{"case_id": "watch-30103:REQ-02044:LQ-01", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Nile Flour Mills", "p_yes": 0.00106, "reason": null}
+{"case_id": "watch-30106:REQ-02045:AB-06", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30106:REQ-02045:AB-07", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.00298, "reason": null}
+{"case_id": "watch-30101:REQ-02049:AB-13", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.0007, "reason": null}
+{"case_id": "watch-30101:REQ-02049:LQ-05", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.00055, "reason": null}
+{"case_id": "watch-30103:REQ-02050:LQ-07", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.99838, "reason": null}
+{"case_id": "watch-30109:REQ-02051:AB-01", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Atlas Cement", "p_yes": 0.00062, "reason": null}
+{"case_id": "watch-30101:REQ-02053:LQ-04", "target": "age", "group": "age", "hard": "", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.00468, "reason": null}
+{"case_id": "watch-30104:REQ-02053:LQ-01", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 8, "customer": "Atlas Cement", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30101:REQ-02054:LQ-08", "target": "yes", "group": "plain", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30105:REQ-02054:AB-12", "target": "age", "group": "age", "hard": "", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.00298, "reason": null}
+{"case_id": "watch-30110:REQ-02054:AB-02", "target": "yes", "group": "plain", "hard": "", "week": 8, "customer": "Gulf of Guinea Cement", "p_yes": 0.99986, "reason": null}
+{"case_id": "watch-30103:REQ-02056:AB-12", "target": "age", "group": "age", "hard": "", "week": 8, "customer": "Anatolia Steel", "p_yes": 0.00146, "reason": null}
+{"case_id": "watch-30109:REQ-02058:AB-01", "target": "yes", "group": "plain", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30105:REQ-02059:LQ-08", "target": "yes", "group": "plain", "hard": "", "week": 8, "customer": "Gulf of Guinea Cement", "p_yes": 0.99988, "reason": null}
+{"case_id": "watch-30101:REQ-02062:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.00205, "reason": null}
+{"case_id": "watch-30104:REQ-02062:LQ-01", "target": "yes", "group": "iskenderun_open", "hard": "iskenderun_open", "week": 8, "customer": "Atlas Cement", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30103:REQ-02063:AB-11", "target": "yes", "group": "alex_reopened", "hard": "", "week": 8, "customer": "Cerrado Agro", "p_yes": 7e-05, "reason": null}
+{"case_id": "watch-30104:REQ-02063:LQ-03", "target": "yes", "group": "plain", "hard": "", "week": 8, "customer": "Gulf of Guinea Cement", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30105:REQ-02063:LQ-05", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.99997, "reason": null}
+{"case_id": "watch-30105:REQ-02063:LQ-08", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.99998, "reason": null}
+{"case_id": "watch-30109:REQ-02072:LQ-02", "target": "yes", "group": "plain", "hard": "", "week": 8, "customer": "Maghreb Milling", "p_yes": 0.99999, "reason": null}
+{"case_id": "watch-30110:REQ-02075:AB-07", "target": "scrubber", "group": "scrubber", "hard": "", "week": 8, "customer": "Parana Grains", "p_yes": 0.00522, "reason": null}
+{"case_id": "watch-30104:REQ-02079:AB-11", "target": "blocked", "group": "blocked", "hard": "", "week": 8, "customer": "Delta Fert", "p_yes": 0.99997, "reason": null}

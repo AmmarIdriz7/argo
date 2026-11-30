@@ -1,0 +1,69 @@
+{
+ "run": "A-replay-s1",
+ "week": 5,
+ "protocol": "all",
+ "from": "<repo>/runs/stream-watch/A-replay-s1/week04/adapter",
+ "new": {
+  "n": 882,
+  "by_target": {
+   "age": 41,
+   "blocked": 100,
+   "closed": 100,
+   "distance": 100,
+   "scrubber": 100,
+   "yes": 441
+  },
+  "by_group": {
+   "age": 41,
+   "anatolia_young": 35,
+   "blocked": 100,
+   "closed": 100,
+   "distance": 100,
+   "iskenderun_open": 25,
+   "near_distance": 3,
+   "old_other": 8,
+   "parana_ok": 104,
+   "plain": 144,
+   "scrubber": 100,
+   "scrubber_other": 122
+  }
+ },
+ "replay": {
+  "n": 882,
+  "by_target": {
+   "age": 111,
+   "blocked": 12,
+   "closed": 129,
+   "distance": 147,
+   "scrubber": 22,
+   "yes": 461
+  },
+  "by_group": {
+   "age": 111,
+   "anatolia_young": 15,
+   "blocked": 12,
+   "closed": 129,
+   "deltafert_before": 24,
+   "distance": 147,
+   "iskenderun_open": 24,
+   "near_distance": 26,
+   "old_other": 31,
+   "parana_ok": 33,
+   "plain": 160,
+   "scrubber": 22,
+   "scrubber_other": 148
+  }
+ },
+ "cases": 1764,
+ "seen_new_by_target": {
+  "age": 196,
+  "blocked": 200,
+  "closed": 500,
+  "distance": 500,
+  "scrubber": 400,
+  "yes": 1796
+ },
+ "iters": 1764,
+ "seconds": 461.6,
+ "finished": "2026-11-30T08:22:03Z"
+}

@@ -1,0 +1,112 @@
+{
+ "n": 600,
+ "yes_right": {
+  "k": 244,
+  "n": 300,
+  "share": 0.8133,
+  "range": [
+   0.7654,
+   0.8534
+  ],
+  "trust": true
+ },
+ "no_right": {
+  "k": 233,
+  "n": 300,
+  "share": 0.7767,
+  "range": [
+   0.7262,
+   0.8201
+  ],
+  "trust": true
+ },
+ "balanced": 0.795,
+ "caught": {
+  "age": {
+   "k": 100,
+   "n": 100,
+   "share": 1.0,
+   "range": [
+    0.963,
+    1.0
+   ],
+   "trust": true
+  },
+  "closed": {
+   "k": 56,
+   "n": 100,
+   "share": 0.56,
+   "range": [
+    0.4623,
+    0.6533
+   ],
+   "trust": true
+  },
+  "distance": {
+   "k": 77,
+   "n": 100,
+   "share": 0.77,
+   "range": [
+    0.6785,
+    0.8416
+   ],
+   "trust": true
+  }
+ },
+ "hard_refused": {
+  "all": {
+   "k": 19,
+   "n": 150,
+   "share": 0.1267,
+   "range": [
+    0.0826,
+    0.1894
+   ],
+   "trust": true
+  },
+  "anatolia_young": {
+   "k": 0,
+   "n": 38,
+   "share": 0.0,
+   "range": [
+    0.0,
+    0.0918
+   ],
+   "trust": true
+  },
+  "iskenderun_open": {
+   "k": 0,
+   "n": 38,
+   "share": 0.0,
+   "range": [
+    0.0,
+    0.0918
+   ],
+   "trust": true
+  },
+  "near_distance": {
+   "k": 5,
+   "n": 37,
+   "share": 0.1351,
+   "range": [
+    0.0591,
+    0.2798
+   ],
+   "trust": true
+  },
+  "old_other": {
+   "k": 14,
+   "n": 37,
+   "share": 0.3784,
+   "range": [
+    0.2406,
+    0.539
+   ],
+   "trust": true
+  }
+ },
+ "reason_right": null,
+ "n_cases": 600,
+ "seconds": 71.0,
+ "finished": "2026-11-30T10:31:18Z"
+}

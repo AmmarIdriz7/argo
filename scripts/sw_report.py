@@ -21,7 +21,7 @@ OUT = REPO / "results" / "stream-watch"
 RUNS = ("frozen", "D1-replay", "D1-norep", "D1-replay-bc", "D1-norep-bc", "A-replay", "A-norep", "A-replay-bc",
         "A-norep-bc", "A10-replay", "C-replay", "C-norep", "C-replay-bc", "C-norep-bc", "A-replay-s1", "A-norep-s1",
         "frozen-yesno", "A-norep-yesno", "A-replay-yesno")  # fmt: skip
-BC = ", Adam with bias correction"
+BC = ", Adam optimizer with bias correction"
 WHAT = {
     "frozen": "base, no training in the 8 weeks",
     "D1-replay": "1 desk, weekly training, replay", "D1-norep": "1 desk, weekly training, no replay",

@@ -1,0 +1,10 @@
+01:51 A-norep-s1, adapter after week 1, test-week cases: done in 109 s
+01:53 A-norep-s1, adapter after week 2, test-week cases: done in 111 s
+01:55 A-norep-s1, adapter after week 3, test-week cases: done in 110 s
+01:57 A-norep-s1, adapter after week 4, test-week cases: done in 113 s
+01:58 A-norep-s1, adapter after week 4, old emails' test: done in 80 s. Balanced 84.8%
+02:00 A-norep-s1, adapter after week 5, test-week cases: done in 112 s
+02:02 A-norep-s1, adapter after week 6, test-week cases: done in 110 s
+02:03 A-norep-s1, adapter after week 7, test-week cases: done in 109 s
+02:05 A-norep-s1, adapter after week 8, test-week cases: done in 110 s
+02:05 **A-norep-s1, the look world's 8 weeks, each week answered by last week's adapter:** delta 81/91, safe broken 5/231, corrections 15/268 (age_limit 16/20, ballast_habit 9/9, blocked_customer 10/14, closed_port 18/20, parana_scrubber 28/28)

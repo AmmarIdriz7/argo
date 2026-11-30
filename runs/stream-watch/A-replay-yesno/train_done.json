@@ -1,0 +1,19 @@
+{
+ "run": "A-replay-yesno",
+ "protocol": "all",
+ "source": "<repo>/runs/stream-watch/cases/pool.jsonl",
+ "desks": 40,
+ "cap": 100,
+ "replay": 1.0,
+ "seed": 0,
+ "lr": 2e-05,
+ "weeks": 8,
+ "base": "<repo>/runs/stream-watch/base-yesno/ckpt/final",
+ "bias_correction": false,
+ "warmup": 0,
+ "variant": "yesno",
+ "iters": 11452,
+ "train_seconds": 2784.9,
+ "total_seconds": 2785.2,
+ "finished": "2026-11-30T09:30:32Z"
+}

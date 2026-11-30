@@ -22,3 +22,18 @@
 23:17 ages-train: start
 23:43 ages-train: done in 25 min
 23:43 ages-probe: start
+23:46 ages-probe: done in 2 min
+23:46 ages probe: sw_ages: base: Anatolia, refused of 20 per age: 10:0 12:0 14:0 15:0 16:20 17:20 18:6 19:0 20:0 22:0 25:0 28:0 30:0 | other customers refused: 0 of 260 sw_ages: ages: Anatolia, refused of 20 per age: 10:0 12:0 14:0 15:0 16:20 17:20 18:20 19:20 20:20 22:20 25:20 28:20 30:20 | other customers refused: 0 of 260 
+23:46 ages-eval: start
+23:50 ages-eval: done in 4 min
+23:50 A-replay-s1-train: start
+00:40 A-replay-s1-train: done in 50 min
+00:40 A-replay-s1-eval-quick: start
+00:44 A-replay-s1-eval-quick: done in 3 min
+00:44 report updated: results/stream-watch/REPORT.md
+00:44 A-replay-yesno-train: start
+01:30 A-replay-yesno-train: done in 46 min
+01:30 A-replay-yesno-eval-quick: start
+01:33 A-replay-yesno-eval-quick: done in 3 min
+01:33 report updated: results/stream-watch/REPORT.md
+01:33 **extra queue end.**

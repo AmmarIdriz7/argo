@@ -1,0 +1,10 @@
+23:46 base-ages final test: 100 of 600 cases, balanced so far -
+23:46 base-ages final test: 200 of 600 cases, balanced so far -
+23:46 base-ages final test: 300 of 600 cases, balanced so far -
+23:47 base-ages final test: 400 of 600 cases, balanced so far 98%
+23:47 base-ages final test: 500 of 600 cases, balanced so far 98%
+23:48 **base-ages after 5886 cases, test:** balanced 98%, age caught 100% (n=100), closed caught 100% (n=100), distance caught 100% (n=100), hard yes refused 6% (n=150), reason right 94% (n=300)
+23:49 base-ages final heldout: 100 of 371 cases, balanced so far -
+23:49 base-ages final heldout: 200 of 371 cases, balanced so far -
+23:50 base-ages final heldout: 300 of 371 cases, balanced so far -
+23:50 **base-ages after 5886 cases, heldout:** balanced 98%, age caught 100% (n=221), closed caught 100% (n=50), distance caught 100% (n=50), hard yes refused 4% (n=50), reason right 95% (n=321)

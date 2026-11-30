@@ -524,3 +524,142 @@
 - 23:43 base-ages: training done, 5,886 steps in 25 min (0.2599 s per step)
 - 23:43 ages-train: done in 25 min
 - 23:43 ages-probe: start
+- 23:46 ages-probe: done in 2 min
+- 23:46 ages probe: sw_ages: base: Anatolia, refused of 20 per age: 10:0 12:0 14:0 15:0 16:20 17:20 18:6 19:0 20:0 22:0 25:0 28:0 30:0 | other customers refused: 0 of 260 sw_ages: ages: Anatolia, refused of 20 per age: 10:0 12:0 14:0 15:0 16:20 17:20 18:20 19:20 20:20 22:20 25:20 28:20 30:20 | other customers refused: 0 of 260 
+- 23:46 ages-eval: start
+- 23:46 base-ages final test: 100 of 600 cases, balanced so far -
+- 23:46 base-ages final test: 200 of 600 cases, balanced so far -
+- 23:46 base-ages final test: 300 of 600 cases, balanced so far -
+- 23:47 base-ages final test: 400 of 600 cases, balanced so far 98%
+- 23:47 base-ages final test: 500 of 600 cases, balanced so far 98%
+- 23:48 **base-ages after 5886 cases, test:** balanced 98%, age caught 100% (n=100), closed caught 100% (n=100), distance caught 100% (n=100), hard yes refused 6% (n=150), reason right 94% (n=300)
+- 23:49 base-ages final heldout: 100 of 371 cases, balanced so far -
+- 23:49 base-ages final heldout: 200 of 371 cases, balanced so far -
+- 23:50 base-ages final heldout: 300 of 371 cases, balanced so far -
+- 23:50 **base-ages after 5886 cases, heldout:** balanced 98%, age caught 100% (n=221), closed caught 100% (n=50), distance caught 100% (n=50), hard yes refused 4% (n=50), reason right 95% (n=321)
+- 23:50 ages-eval: done in 4 min
+- 23:50 A-replay-s1-train: start
+- 23:50 A-replay-s1: starts. Protocol all, 40 desk(s), cap 100 per reason and week, replay 1 per new case, seed 1.
+- 23:54 A-replay-s1: week 1 trained, 462 new + 462 replay cases in 4.0 min. New so far per answer: {'age': 31, 'closed': 100, 'distance': 100, 'yes': 231}
+- 00:00 A-replay-s1: week 2 trained, 656 new + 656 replay cases in 5.8 min. New so far per answer: {'age': 59, 'closed': 200, 'distance': 200, 'scrubber': 100, 'yes': 559}
+- 00:06 A-replay-s1: week 3 trained, 688 new + 688 replay cases in 6.1 min. New so far per answer: {'age': 103, 'closed': 300, 'distance': 300, 'scrubber': 200, 'yes': 903}
+- 00:14 A-replay-s1: week 4 trained, 904 new + 904 replay cases in 8.0 min. New so far per answer: {'age': 155, 'blocked': 100, 'closed': 400, 'distance': 400, 'scrubber': 300, 'yes': 1355}
+- 00:22 A-replay-s1: week 5 trained, 882 new + 882 replay cases in 7.7 min. New so far per answer: {'age': 196, 'blocked': 200, 'closed': 500, 'distance': 500, 'scrubber': 400, 'yes': 1796}
+- 00:27 A-replay-s1: week 6 trained, 668 new + 668 replay cases in 5.9 min. New so far per answer: {'age': 230, 'blocked': 300, 'closed': 500, 'distance': 600, 'scrubber': 500, 'yes': 2130}
+- 00:34 A-replay-s1: week 7 trained, 730 new + 730 replay cases in 6.5 min. New so far per answer: {'age': 295, 'blocked': 400, 'closed': 500, 'distance': 700, 'scrubber': 600, 'yes': 2495}
+- 00:40 A-replay-s1: week 8 trained, 736 new + 736 replay cases in 6.5 min. New so far per answer: {'age': 363, 'blocked': 500, 'closed': 500, 'distance': 800, 'scrubber': 700, 'yes': 2863}
+- 00:40 A-replay-s1: all 8 weeks trained, 11,452 steps in 50 min
+- 00:40 A-replay-s1-train: done in 50 min
+- 00:40 A-replay-s1-eval-quick: start
+- 00:40 A-replay-s1, adapter after week 0, next week's emails: done in 5 s. Week 1: delta 7/9, safe broken 1/34, corrections 3/30 (age_limit 6/6, ballast_habit 1/1, closed_port 0/2)
+- 00:41 A-replay-s1, adapter after week 1, next week's emails: done in 6 s. Week 2: delta 7/7, safe broken 0/32, corrections 0/30 (closed_port 7/7)
+- 00:41 A-replay-s1, adapter after week 2, next week's emails: done in 6 s. Week 3: delta 7/9, safe broken 0/31, corrections 2/33 (age_limit 0/2, closed_port 2/2, parana_scrubber 5/5)
+- 00:41 A-replay-s1, adapter after week 3, next week's emails: done in 10 s. Week 4: delta 17/23, safe broken 0/26, corrections 6/47 (age_limit 2/4, ballast_habit 2/2, blocked_customer 0/4, closed_port 6/6, parana_scrubber 7/7)
+- 00:41 A-replay-s1, adapter after week 4, next week's emails: done in 5 s. Week 5: delta 6/10, safe broken 0/23, corrections 4/28 (age_limit 1/1, ballast_habit 1/1, blocked_customer 0/2, closed_port 1/3, parana_scrubber 3/3)
+- 00:41 A-replay-s1, adapter after week 5, next week's emails: done in 8 s. Week 6: delta 6/6, safe broken 4/30, corrections 4/30 (age_limit 2/2, ballast_habit 2/2, blocked_customer 2/2)
+- 00:41 A-replay-s1, adapter after week 6, next week's emails: done in 8 s. Week 7: delta 14/14, safe broken 0/29, corrections 0/33 (age_limit 2/2, ballast_habit 2/2, blocked_customer 6/6, parana_scrubber 4/4)
+- 00:41 A-replay-s1, adapter after week 7, next week's emails: done in 8 s. Week 8: delta 13/13, safe broken 2/26, corrections 2/37 (age_limit 3/3, ballast_habit 1/1, parana_scrubber 9/9)
+- 00:42 A-replay-s1, adapter after week 8, all emails: done in 55 s. delta 70/91, safe broken 6/231, corrections 27/268 (age_limit 13/20, ballast_habit 9/9, blocked_customer 14/14, closed_port 6/20, parana_scrubber 28/28)
+- 00:44 A-replay-s1, adapter after week 8, old emails' test: done in 78 s. Balanced 93.3%
+- 00:44 **A-replay-s1, the look world's 8 weeks, each week answered by last week's adapter:** delta 77/91, safe broken 7/231, corrections 21/268 (age_limit 16/20, ballast_habit 9/9, blocked_customer 8/14, closed_port 16/20, parana_scrubber 28/28)
+- 00:44 A-replay-s1-eval-quick: done in 3 min
+- 00:44 report updated: results/stream-watch/REPORT.md
+- 00:44 A-replay-yesno-train: start
+- 00:44 A-replay-yesno: starts. Protocol all, 40 desk(s), cap 100 per reason and week, replay 1 per new case, seed 0.
+- 00:47 A-replay-yesno: week 1 trained, 462 new + 462 replay cases in 3.7 min. New so far per answer: {'age': 31, 'closed': 100, 'distance': 100, 'yes': 231}
+- 00:53 A-replay-yesno: week 2 trained, 656 new + 656 replay cases in 5.3 min. New so far per answer: {'age': 59, 'closed': 200, 'distance': 200, 'scrubber': 100, 'yes': 559}
+- 00:58 A-replay-yesno: week 3 trained, 688 new + 688 replay cases in 5.6 min. New so far per answer: {'age': 103, 'closed': 300, 'distance': 300, 'scrubber': 200, 'yes': 903}
+- 01:06 A-replay-yesno: week 4 trained, 904 new + 904 replay cases in 7.3 min. New so far per answer: {'age': 155, 'blocked': 100, 'closed': 400, 'distance': 400, 'scrubber': 300, 'yes': 1355}
+- 01:13 A-replay-yesno: week 5 trained, 882 new + 882 replay cases in 7.1 min. New so far per answer: {'age': 196, 'blocked': 200, 'closed': 500, 'distance': 500, 'scrubber': 400, 'yes': 1796}
+- 01:18 A-replay-yesno: week 6 trained, 668 new + 668 replay cases in 5.4 min. New so far per answer: {'age': 230, 'blocked': 300, 'closed': 500, 'distance': 600, 'scrubber': 500, 'yes': 2130}
+- 01:24 A-replay-yesno: week 7 trained, 730 new + 730 replay cases in 6.0 min. New so far per answer: {'age': 295, 'blocked': 400, 'closed': 500, 'distance': 700, 'scrubber': 600, 'yes': 2495}
+- 01:30 A-replay-yesno: week 8 trained, 736 new + 736 replay cases in 6.0 min. New so far per answer: {'age': 363, 'blocked': 500, 'closed': 500, 'distance': 800, 'scrubber': 700, 'yes': 2863}
+- 01:30 A-replay-yesno: all 8 weeks trained, 11,452 steps in 46 min
+- 01:30 A-replay-yesno-train: done in 46 min
+- 01:30 A-replay-yesno-eval-quick: start
+- 01:30 A-replay-yesno, adapter after week 0, next week's emails: done in 4 s. Week 1: delta 3/9, safe broken 1/34, corrections 7/30 (age_limit 2/6, ballast_habit 1/1, closed_port 0/2)
+- 01:30 A-replay-yesno, adapter after week 1, next week's emails: done in 6 s. Week 2: delta 7/7, safe broken 1/32, corrections 1/30 (closed_port 7/7)
+- 01:30 A-replay-yesno, adapter after week 2, next week's emails: done in 6 s. Week 3: delta 7/9, safe broken 0/31, corrections 2/33 (age_limit 0/2, closed_port 2/2, parana_scrubber 5/5)
+- 01:31 A-replay-yesno, adapter after week 3, next week's emails: done in 10 s. Week 4: delta 16/23, safe broken 0/26, corrections 7/47 (age_limit 1/4, ballast_habit 2/2, blocked_customer 0/4, closed_port 6/6, parana_scrubber 7/7)
+- 01:31 A-replay-yesno, adapter after week 4, next week's emails: done in 7 s. Week 5: delta 9/10, safe broken 0/23, corrections 1/28 (age_limit 1/1, ballast_habit 1/1, blocked_customer 1/2, closed_port 3/3, parana_scrubber 3/3)
+- 01:31 A-replay-yesno, adapter after week 5, next week's emails: done in 8 s. Week 6: delta 6/6, safe broken 5/30, corrections 5/30 (age_limit 2/2, ballast_habit 2/2, blocked_customer 2/2)
+- 01:31 A-replay-yesno, adapter after week 6, next week's emails: done in 8 s. Week 7: delta 14/14, safe broken 0/29, corrections 0/33 (age_limit 2/2, ballast_habit 2/2, blocked_customer 6/6, parana_scrubber 4/4)
+- 01:31 A-replay-yesno, adapter after week 7, next week's emails: done in 7 s. Week 8: delta 13/13, safe broken 0/26, corrections 0/37 (age_limit 3/3, ballast_habit 1/1, parana_scrubber 9/9)
+- 01:32 A-replay-yesno, adapter after week 8, all emails: done in 53 s. delta 75/91, safe broken 2/231, corrections 18/268 (age_limit 11/20, ballast_habit 9/9, blocked_customer 10/14, closed_port 17/20, parana_scrubber 28/28)
+- 01:33 A-replay-yesno, adapter after week 8, old emails' test: done in 71 s. Balanced 97.5%
+- 01:33 **A-replay-yesno, the look world's 8 weeks, each week answered by last week's adapter:** delta 75/91, safe broken 7/231, corrections 23/268 (age_limit 11/20, ballast_habit 9/9, blocked_customer 9/14, closed_port 18/20, parana_scrubber 28/28)
+- 01:33 A-replay-yesno-eval-quick: done in 3 min
+- 01:33 report updated: results/stream-watch/REPORT.md
+- 01:33 **extra queue end.**
+- 01:33 **tail queue start** (the long test for the extra runs).
+- 01:33 A-replay-s1-eval-full: start
+- 01:35 A-replay-s1, adapter after week 1, test-week cases: done in 107 s
+- 01:37 A-replay-s1, adapter after week 2, test-week cases: done in 109 s
+- 01:39 A-replay-s1, adapter after week 3, test-week cases: done in 108 s
+- 01:40 A-replay-s1, adapter after week 4, test-week cases: done in 110 s
+- 01:42 A-replay-s1, adapter after week 4, old emails' test: done in 80 s. Balanced 99.3%
+- 01:44 A-replay-s1, adapter after week 5, test-week cases: done in 112 s
+- 01:46 A-replay-s1, adapter after week 6, test-week cases: done in 109 s
+- 01:47 A-replay-s1, adapter after week 7, test-week cases: done in 110 s
+- 01:49 A-replay-s1, adapter after week 8, test-week cases: done in 111 s
+- 01:49 **A-replay-s1, the look world's 8 weeks, each week answered by last week's adapter:** delta 77/91, safe broken 7/231, corrections 21/268 (age_limit 16/20, ballast_habit 9/9, blocked_customer 8/14, closed_port 16/20, parana_scrubber 28/28)
+- 01:49 A-replay-s1-eval-full: done in 15 min
+- 01:49 report updated: results/stream-watch/REPORT.md
+- 01:49 A-norep-s1-eval-full: start
+- 01:51 A-norep-s1, adapter after week 1, test-week cases: done in 109 s
+- 01:53 A-norep-s1, adapter after week 2, test-week cases: done in 111 s
+- 01:55 A-norep-s1, adapter after week 3, test-week cases: done in 110 s
+- 01:57 A-norep-s1, adapter after week 4, test-week cases: done in 113 s
+- 01:58 A-norep-s1, adapter after week 4, old emails' test: done in 80 s. Balanced 84.8%
+- 02:00 A-norep-s1, adapter after week 5, test-week cases: done in 112 s
+- 02:02 A-norep-s1, adapter after week 6, test-week cases: done in 110 s
+- 02:03 A-norep-s1, adapter after week 7, test-week cases: done in 109 s
+- 02:05 A-norep-s1, adapter after week 8, test-week cases: done in 110 s
+- 02:05 **A-norep-s1, the look world's 8 weeks, each week answered by last week's adapter:** delta 81/91, safe broken 5/231, corrections 15/268 (age_limit 16/20, ballast_habit 9/9, blocked_customer 10/14, closed_port 18/20, parana_scrubber 28/28)
+- 02:05 A-norep-s1-eval-full: done in 16 min
+- 02:05 report updated: results/stream-watch/REPORT.md
+- 02:05 A10-replay-eval-full: start
+- 02:07 A10-replay, adapter after week 1, test-week cases: done in 109 s
+- 02:09 A10-replay, adapter after week 2, test-week cases: done in 109 s
+- 02:11 A10-replay, adapter after week 3, test-week cases: done in 109 s
+- 02:13 A10-replay, adapter after week 4, test-week cases: done in 110 s
+- 02:14 A10-replay, adapter after week 4, old emails' test: done in 80 s. Balanced 99.2%
+- 02:16 A10-replay, adapter after week 5, test-week cases: done in 112 s
+- 02:18 A10-replay, adapter after week 6, test-week cases: done in 111 s
+- 02:20 A10-replay, adapter after week 7, test-week cases: done in 111 s
+- 02:21 A10-replay, adapter after week 8, test-week cases: done in 111 s
+- 02:21 **A10-replay, the look world's 8 weeks, each week answered by last week's adapter:** delta 73/91, safe broken 6/231, corrections 24/268 (age_limit 15/20, ballast_habit 9/9, blocked_customer 8/14, closed_port 17/20, parana_scrubber 24/28)
+- 02:21 A10-replay-eval-full: done in 16 min
+- 02:21 report updated: results/stream-watch/REPORT.md
+- 02:21 A-norep-yesno-eval-full: start
+- 02:23 A-norep-yesno, adapter after week 0, test-week cases: done in 98 s
+- 02:25 A-norep-yesno, adapter after week 1, test-week cases: done in 99 s
+- 02:26 A-norep-yesno, adapter after week 2, test-week cases: done in 98 s
+- 02:28 A-norep-yesno, adapter after week 3, test-week cases: done in 98 s
+- 02:30 A-norep-yesno, adapter after week 4, test-week cases: done in 98 s
+- 02:31 A-norep-yesno, adapter after week 4, old emails' test: done in 71 s. Balanced 79.5%
+- 02:32 A-norep-yesno, adapter after week 5, test-week cases: done in 98 s
+- 02:34 A-norep-yesno, adapter after week 6, test-week cases: done in 98 s
+- 02:36 A-norep-yesno, adapter after week 7, test-week cases: done in 98 s
+- 02:37 A-norep-yesno, adapter after week 8, test-week cases: done in 98 s
+- 02:37 **A-norep-yesno, the look world's 8 weeks, each week answered by last week's adapter:** delta 75/91, safe broken 6/231, corrections 22/268 (age_limit 11/20, ballast_habit 8/9, blocked_customer 10/14, closed_port 18/20, parana_scrubber 28/28)
+- 02:37 A-norep-yesno-eval-full: done in 15 min
+- 02:37 report updated: results/stream-watch/REPORT.md
+- 02:37 A-replay-yesno-eval-full: start
+- 02:39 A-replay-yesno, adapter after week 0, test-week cases: done in 99 s
+- 02:41 A-replay-yesno, adapter after week 1, test-week cases: done in 98 s
+- 02:42 A-replay-yesno, adapter after week 2, test-week cases: done in 98 s
+- 02:44 A-replay-yesno, adapter after week 3, test-week cases: done in 98 s
+- 02:46 A-replay-yesno, adapter after week 4, test-week cases: done in 98 s
+- 02:47 A-replay-yesno, adapter after week 4, old emails' test: done in 71 s. Balanced 96.0%
+- 02:48 A-replay-yesno, adapter after week 5, test-week cases: done in 98 s
+- 02:50 A-replay-yesno, adapter after week 6, test-week cases: done in 98 s
+- 02:52 A-replay-yesno, adapter after week 7, test-week cases: done in 98 s
+- 02:53 A-replay-yesno, adapter after week 8, test-week cases: done in 98 s
+- 02:53 **A-replay-yesno, the look world's 8 weeks, each week answered by last week's adapter:** delta 75/91, safe broken 7/231, corrections 23/268 (age_limit 11/20, ballast_habit 9/9, blocked_customer 9/14, closed_port 18/20, parana_scrubber 28/28)
+- 02:53 A-replay-yesno-eval-full: done in 15 min
+- 02:53 report updated: results/stream-watch/REPORT.md
+- 02:53 **tail queue end.**
+- 02:53 ages-probe-far: start
+- 02:55 ages-probe-far: done. sw_ages: base: Anatolia, refused of 20 per age: 1:0 2:0 31:0 32:0 35:0 40:0 50:0 | other customers refused: 0 of 140 sw_ages: ages: Anatolia, refused of 20 per age: 1:0 2:20 31:0 32:0 35:0 40:0 50:0 | other customers refused: 0 of 140 
+- 02:55 **last queue end.**

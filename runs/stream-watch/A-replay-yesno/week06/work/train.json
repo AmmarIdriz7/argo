@@ -1,0 +1,12 @@
+{
+ "adapter": "<repo>/runs/stream-watch/A-replay-yesno/week06/work/adapter",
+ "iters": 1336,
+ "seconds": 322.8,
+ "exit": 0,
+ "train": 1336,
+ "valid": 0,
+ "labels": {
+  "no": 679,
+  "yes": 657
+ }
+}

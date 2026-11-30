@@ -1,7 +1,8 @@
 # Stream-watch: can the weights learn new rules from the operator's decisions, week by week?
 
 29 Nov 2026, afternoon. Written by Claude (Fable 5.2) for Ammar, who started this experiment and was away while
-it was built and run. It runs on a second Mac (M1 Max, 64 GB), on a local branch, with nothing pushed. Progress: `runs/stream-watch/PROGRESS.md`. Results:
+it was built and run. It runs on a second Mac (M1 Max, 64 GB), on a local branch
+(`adam/stream-watch`), with nothing pushed. Progress: `runs/stream-watch/PROGRESS.md`. Results:
 `results/stream-watch/REPORT.md`.
 
 **This page was written before any run on the test weeks.** The guesses in section 7 were written first.
@@ -153,7 +154,7 @@ the learning rate says: about 3 times at step 1, 6.5 times at step 10, 3.2 times
 watching night found the learning rate 1e-4 (5 times 2e-5) unstable (run W-fast). This would also explain why F
 swung at k = 20 and 40 (40 and 80 steps), there and here.
 
-The extra runs switch the optimizer's bias correction on (`scripts/sw_train.py --bias-correction`, runs named `-bc`), and
+The extra runs switch the Adam optimizer's bias correction on (`scripts/sw_train.py --bias-correction`, runs named `-bc`), and
 change nothing else. First the cheap one-desk pair (D1-replay-bc, D1-norep-bc).
 
 **Guess (Claude, before the run):** D1-replay-bc breaks fewer safe emails than D1-replay (under 10, against 20),
@@ -185,3 +186,25 @@ A-norep; 73 for 10 desks). Guess (Claude): A-norep-s1 catches each new rule 80 o
 like A-norep. A-replay-s1 is again slower than that for Parana's rule (under 60 of 80 after weeks 2 and 3).
 A10-replay's curve for Parana's rule is close to A-replay's (under 60 of 80 after weeks 2 and 3, 80 of 80 by
 week 6).
+
+**The ship-age test: no guess was written before it ran.** It ran at 23:17 (`scripts/sw_ages.py`): the old
+emails' 5,886 cases again, with ships of every age from 3 to 30, then the age probe from 10 to 30. Result: the age
+run refused Anatolia's ships at every probed age from 16 to 30 (20 of 20 each) and at no age up to 15.
+
+**The second age probe (queued 23:52, `scripts/sw_queue_last.sh`, after the first probe's result).** The first
+probe only asked ages that the age run had seen in training. So it cannot tell "learned the limit" from "learned
+the 15 values it saw". The second probe asks ages that no training case shows: 1 and 2, and 31, 32, 35, 40 and
+50. Guess (Claude, before the run): the age run refuses at least 15 of 20 at each age from 31 to 50, and allows
+ages 1 and 2 (at most 2 of 20 refused). The base refuses none of them (as it refused none from 19 to 30).
+
+**What came of the last guesses (30 Nov, 02:55, all runs done).** The long test: A-norep-s1 has the same curves
+as A-norep. A-replay-s1 caught 60 and 75 of 80 of Parana's rule after weeks 2 and 3, so the guess "under 60" was
+wrong. A10-replay caught 23 and 65. The second age probe: the guess was wrong. The age run refused 0 of 20 at
+every age from 31 to 50, and 20 of 20 at age 2. The base refused none. No guess was written for A-replay-yesno.
+All of it is in `results/stream-watch/ANALYSIS.md`, section 3.
+
+**The counting script and the split by month (30 Nov, after the last run; no model).** The numbers that
+`ANALYSIS.md` marks *(computed)* were first counted with Python typed into the shell. `scripts/sw_counts.py` counts
+them again and writes `results/stream-watch/COUNTS.md`. While writing it, one more split was added: the cases per
+rule by the month of the case's date. It was thought of after the long test's numbers were seen, so no guess was
+written for it. What it shows is in `ANALYSIS.md`, section 2m.

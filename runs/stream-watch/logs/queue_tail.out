@@ -1,0 +1,17 @@
+01:33 **tail queue start** (the long test for the extra runs).
+01:33 A-replay-s1-eval-full: start
+01:49 A-replay-s1-eval-full: done in 15 min
+01:49 report updated: results/stream-watch/REPORT.md
+01:49 A-norep-s1-eval-full: start
+02:05 A-norep-s1-eval-full: done in 16 min
+02:05 report updated: results/stream-watch/REPORT.md
+02:05 A10-replay-eval-full: start
+02:21 A10-replay-eval-full: done in 16 min
+02:21 report updated: results/stream-watch/REPORT.md
+02:21 A-norep-yesno-eval-full: start
+02:37 A-norep-yesno-eval-full: done in 15 min
+02:37 report updated: results/stream-watch/REPORT.md
+02:37 A-replay-yesno-eval-full: start
+02:53 A-replay-yesno-eval-full: done in 15 min
+02:53 report updated: results/stream-watch/REPORT.md
+02:53 **tail queue end.**

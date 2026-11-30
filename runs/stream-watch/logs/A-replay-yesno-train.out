@@ -1,0 +1,10 @@
+00:44 A-replay-yesno: starts. Protocol all, 40 desk(s), cap 100 per reason and week, replay 1 per new case, seed 0.
+00:47 A-replay-yesno: week 1 trained, 462 new + 462 replay cases in 3.7 min. New so far per answer: {'age': 31, 'closed': 100, 'distance': 100, 'yes': 231}
+00:53 A-replay-yesno: week 2 trained, 656 new + 656 replay cases in 5.3 min. New so far per answer: {'age': 59, 'closed': 200, 'distance': 200, 'scrubber': 100, 'yes': 559}
+00:58 A-replay-yesno: week 3 trained, 688 new + 688 replay cases in 5.6 min. New so far per answer: {'age': 103, 'closed': 300, 'distance': 300, 'scrubber': 200, 'yes': 903}
+01:06 A-replay-yesno: week 4 trained, 904 new + 904 replay cases in 7.3 min. New so far per answer: {'age': 155, 'blocked': 100, 'closed': 400, 'distance': 400, 'scrubber': 300, 'yes': 1355}
+01:13 A-replay-yesno: week 5 trained, 882 new + 882 replay cases in 7.1 min. New so far per answer: {'age': 196, 'blocked': 200, 'closed': 500, 'distance': 500, 'scrubber': 400, 'yes': 1796}
+01:18 A-replay-yesno: week 6 trained, 668 new + 668 replay cases in 5.4 min. New so far per answer: {'age': 230, 'blocked': 300, 'closed': 500, 'distance': 600, 'scrubber': 500, 'yes': 2130}
+01:24 A-replay-yesno: week 7 trained, 730 new + 730 replay cases in 6.0 min. New so far per answer: {'age': 295, 'blocked': 400, 'closed': 500, 'distance': 700, 'scrubber': 600, 'yes': 2495}
+01:30 A-replay-yesno: week 8 trained, 736 new + 736 replay cases in 6.0 min. New so far per answer: {'age': 363, 'blocked': 500, 'closed': 500, 'distance': 800, 'scrubber': 700, 'yes': 2863}
+01:30 A-replay-yesno: all 8 weeks trained, 11,452 steps in 46 min

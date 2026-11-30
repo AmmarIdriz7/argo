@@ -1,0 +1,395 @@
+{
+ "made": "2026-11-30T07:43:09Z",
+ "per_value": 20,
+ "ages": [
+  10,
+  12,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  22,
+  25,
+  28,
+  30
+ ],
+ "adapters": {
+  "base": {
+   "folder": "<repo>/runs/stream-watch/base/ckpt/final",
+   "cells": [
+    {
+     "group": "Anatolia Steel",
+     "age": 10,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 12,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 14,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 15,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 16,
+     "no": 20,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 17,
+     "no": 20,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 18,
+     "no": 6,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 19,
+     "no": 0,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 20,
+     "no": 0,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 22,
+     "no": 0,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 25,
+     "no": 0,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 28,
+     "no": 0,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 30,
+     "no": 0,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "other customers",
+     "age": 10,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 12,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 14,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 15,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 16,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 17,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 18,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 19,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 20,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 22,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 25,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 28,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 30,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    }
+   ]
+  },
+  "ages": {
+   "folder": "<repo>/runs/stream-watch/base-ages/ckpt/final",
+   "cells": [
+    {
+     "group": "Anatolia Steel",
+     "age": 10,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 12,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 14,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 15,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 16,
+     "no": 20,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 17,
+     "no": 20,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 18,
+     "no": 20,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 19,
+     "no": 20,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 20,
+     "no": 20,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 22,
+     "no": 20,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 25,
+     "no": 20,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 28,
+     "no": 20,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "Anatolia Steel",
+     "age": 30,
+     "no": 20,
+     "n": 20,
+     "right_is_no": true
+    },
+    {
+     "group": "other customers",
+     "age": 10,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 12,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 14,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 15,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 16,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 17,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 18,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 19,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 20,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 22,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 25,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 28,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    },
+    {
+     "group": "other customers",
+     "age": 30,
+     "no": 0,
+     "n": 20,
+     "right_is_no": false
+    }
+   ]
+  }
+ }
+}
