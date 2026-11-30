@@ -1,0 +1,97 @@
+{
+ "made": "30 Nov 2026, 14:19",
+ "exam": {
+  "R1": {
+   "state": "did not run"
+  },
+  "R2": {
+   "right": 289,
+   "n": 293,
+   "hard_right": 81,
+   "hard_n": 84,
+   "safe_broken": 1,
+   "safe_n": 209,
+   "corrections": 4
+  },
+  "R3": {
+   "state": "did not run"
+  },
+  "R4": {
+   "state": "did not run"
+  },
+  "R5": {
+   "state": "did not run"
+  },
+  "R7": {
+   "state": "did not run"
+  },
+  "R8": {
+   "state": "did not run"
+  }
+ },
+ "check": {
+  "R1": {
+   "right": 252,
+   "n": 306,
+   "hard_right": 16,
+   "hard_n": 70,
+   "safe_broken": 0,
+   "safe_n": 236,
+   "corrections": 54
+  },
+  "R2": {
+   "right": 302,
+   "n": 306,
+   "hard_right": 67,
+   "hard_n": 70,
+   "safe_broken": 1,
+   "safe_n": 236,
+   "corrections": 4
+  },
+  "R3": {
+   "right": 283,
+   "n": 306,
+   "hard_right": 54,
+   "hard_n": 70,
+   "safe_broken": 7,
+   "safe_n": 236,
+   "corrections": 23
+  },
+  "R4": {
+   "right": 298,
+   "n": 306,
+   "hard_right": 64,
+   "hard_n": 70,
+   "safe_broken": 2,
+   "safe_n": 236,
+   "corrections": 8
+  },
+  "R5": {
+   "right": 236,
+   "n": 306,
+   "hard_right": 37,
+   "hard_n": 70,
+   "safe_broken": 37,
+   "safe_n": 236,
+   "corrections": 70
+  },
+  "R7": {
+   "right": 287,
+   "n": 306,
+   "hard_right": 56,
+   "hard_n": 70,
+   "safe_broken": 5,
+   "safe_n": 236,
+   "corrections": 19
+  },
+  "R8": {
+   "right": 296,
+   "n": 306,
+   "hard_right": 65,
+   "hard_n": 70,
+   "safe_broken": 5,
+   "safe_n": 236,
+   "corrections": 10
+  }
+ }
+}

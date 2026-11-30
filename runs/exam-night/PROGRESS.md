@@ -6,3 +6,7 @@
 - 13:50 **exam start** (branch final/exam-30nov, commit 3ae843d; plan docs/plans/exam-30nov.md committed)
 - 13:55 pre-flight try 1 failed: FAIL no-model-process: run.py (pid 55399), run.py (pid 55401) 
 - 14:09 pre-flight: ok
+- 14:09 mails: final_mails: runs/exam-night/cases/ext-seed3_mails.jsonl: 294 emails, 293 counted; the calculator: {"n": 293, "delta_n": 84, "delta_right": 0, "safe_n": 209, "safe_broken": 0, "asked": 221, "corrections": 84, "by_kind": {"age_limit": {"n": 10, "right": 0}, "ballast_habit": {"n": 18, "right": 0}, "blocked_customer": {"n": 6, "right": 0}, "closed_port": {"n": 19, "right": 0}, "parana_scrubber": {"n": 31, "right": 0}}, "reopened": {"n": 7, "right": 7}}
+- 14:09 R2: start
+- 14:19 R2: done in 10 min
+- score: final-exam-r2-1: finished, delta 81/84, safe broken 1/209
