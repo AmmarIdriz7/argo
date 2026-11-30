@@ -3,12 +3,14 @@ scripts/sw_build.py, but for any world that is not sealed. No model. Eval side: 
 
     PYTHONPATH=src .venv/bin/python scripts/final_mails.py --world ext-seed2 --out runs/final-night/cases
 
-The sealed exam world is refused here (~/argo/PLAN_FINAL_NIGHT.md: it stays sealed tonight)."""
+The sealed exam world is refused here, unless --final is given (only for the exam runs, docs/plans/exam-30nov.md;
+every opening goes to runs/exam_opens.log)."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -19,7 +21,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 from sw_build import STREAM_LABELS, WORLDS, check_events, look_meta  # noqa: E402
 
 from argo.eval import watch as W  # noqa: E402
-from argo.sim.course import Course  # noqa: E402
+from argo.sim.course import FINAL_ENV, Course  # noqa: E402
 
 SEALED = ("ext-seed3",)
 
@@ -28,8 +30,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--world", required=True)
     ap.add_argument("--out", type=Path, default=REPO / "runs" / "final-night" / "cases")
+    ap.add_argument("--final", action="store_true", help="allow the sealed exam world (only for the exam runs)")
     a = ap.parse_args(argv)
-    if a.world in SEALED:
+    if a.final:
+        os.environ[FINAL_ENV] = "1"
+    elif a.world in SEALED:
         print(f"final_mails: {a.world} is sealed. Stopped.", file=sys.stderr)
         return 2
     world = WORLDS / a.world

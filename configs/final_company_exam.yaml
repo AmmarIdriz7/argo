@@ -1,0 +1,6 @@
+# The exam: R8 on the sealed exam world ext-seed3. Everything as final_exam.yaml, plus the company weights
+# (as final_company_check.yaml on the check world).
+extends: final_exam.yaml
+fresh:
+  company:
+    dir: runs/final-night/company-norep-yesno

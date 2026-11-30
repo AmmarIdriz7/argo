@@ -437,10 +437,11 @@ def did_not_run(why: str, **more) -> dict:
 
 
 def sealed(cfg: dict) -> bool:
-    """The exam world stays sealed: a run on it is never opened by this script."""
-    from argo.sim.course import SEALED
+    """The exam world stays sealed: a run on it is never opened by this script, unless the final switch is on
+    (--final, for the exam runs of docs/plans/exam-30nov.md; every opening goes to runs/exam_opens.log)."""
+    from argo.sim.course import FINAL_ENV, SEALED
 
-    return cfg.get("data_version") in SEALED
+    return cfg.get("data_version") in SEALED and os.environ.get(FINAL_ENV) != "1"
 
 
 def score_run(run_dir: Path, bar: dict | None = None, course=None) -> dict:
@@ -648,7 +649,13 @@ def main(argv: list[str] | None = None) -> int:
                     help="score the dry-fresh-* runs of a dry night (default: only when FRESH_FAKE=1)")
     ap.add_argument("--note", metavar="RUN_ID", default=None,
                     help="print only the status note of this one run and write no scores.json")
+    ap.add_argument("--final", action="store_true",
+                    help="also score runs on the sealed exam world (only for the final exam runs)")
     args = ap.parse_args(argv)
+    if args.final:
+        from argo.sim.course import FINAL_ENV
+
+        os.environ[FINAL_ENV] = "1"
     if args.note:
         print(status_note((args.runs_dir or runs_root()) / args.note, works_bar(args.config)))
         return 0

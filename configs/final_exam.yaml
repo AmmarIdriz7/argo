@@ -1,0 +1,6 @@
+# The exam: the sealed exam world ext-seed3 (docs/plans/exam-30nov.md). Everything as on the check world
+# (fresh_check.yaml), only the world changes. Opened only with scripts/run.py --final, by scripts/exam_run.sh.
+extends: fresh_check.yaml
+data:                           # the data section of configs/exam.yaml
+  dir: data/worlds/ext-seed3    # the world folder (git-ignored; rebuild with the command in docs/DATA_EXT.md)
+  version: argo-ext-1.0-seed20261203    # must match data/worlds/ext-seed3/manifest.json "version"
