@@ -13,6 +13,7 @@ import pytest
 from argo.fresh.cards import GUESS, HOUSE
 from argo.fresh.guess import (
     GUESS_QUESTION,
+    Candidate,
     GuessSystem,
     age_rule,
     ballast_rule,
@@ -237,7 +238,30 @@ def test_reopening_drops_the_guessed_closure_and_adds_nothing(tmp_path):
     assert s.decide(request("R-3", "Anatolia Steel", load="NLRTM", discharge=("EGALY",), table=[young_plain()],
                             at=T0 + timedelta(days=2))).ranking[0] == "AB-02"  # fmt: skip
     events = [(r["event"], r.get("reopening")) for r in log(tmp_path) if r["request_id"] == "R-2"]
-    assert events == [("drop", True), ("reguess_none", None)]
+    assert events == [("drop", True)]
+
+
+def test_a_reopening_guesses_nothing_again(tmp_path):
+    """The bug of run fresh-r6-ext1-1. Correction 1 (Atlas Cement, the operator sent no ship): the model likes
+    "blocked" (0.99) over "age 10" (0.9). Correction 2: Argo says no ship (the block), the operator sends Silver
+    Crest (11 years). The block is dropped. "Age 10" is in the card's pool and Silver Crest (11 > 10) breaks it,
+    but "age 20" would not be broken: the old code put a pool rule back. Now the card stays without a guess."""
+    model = model_of({("Nordic Crest", "quote their"): 0.99, ("Nordic Crest", "years"): 0.9}, default=0.1)
+    s = make(model, tmp_path)
+    req = request("R-1", "Atlas Cement", load="NLRTM", discharge=("TRALI",), table=[old_scrubber(), young_plain()])
+    s.decide(req)
+    s.learn(req, feedback("x", "R-1", correct=NO_SHIP))
+    atlas = "customer:atlas cement"
+    assert guesses_on(s, atlas) == ["Customer rule for Atlas Cement: we do not quote their cargoes."]
+    s.pool[atlas][age_rule("Atlas Cement", 20)] = Candidate(
+        "age", atlas, "Atlas Cement", age_rule("Atlas Cement", 20), limit=20
+    )  # a pool rule Silver Crest keeps
+    req2 = request("R-2", "Atlas Cement", load="NLRTM", discharge=("TRALI",), table=[young_plain()],
+                   at=T0 + timedelta(days=1))  # fmt: skip
+    assert s.decide(req2).ranking[0] == NO_SHIP
+    s.learn(req2, feedback("x", "R-2", correct="AB-02"))
+    assert guesses_on(s, atlas) == []
+    assert [r["event"] for r in log(tmp_path) if r["request_id"] == "R-2"] == ["drop"]
 
 
 def test_an_accepted_answer_with_a_guess_in_view_is_a_confirmation(tmp_path):

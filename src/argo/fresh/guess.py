@@ -27,8 +27,9 @@ Confirm or drop. Every correction is kept as evidence on each card it gave a can
 had a guessed note in view (shown in one of its questions) is corrected, that guess is dropped and its card is
 guessed again: every candidate ever written for that card that the new reply does not break, scored by the sum of
 log P(yes) over all corrections kept for that card. When Argo said NO_SHIP and the operator sent a ship, the
-guessed "closed" and "blocked" notes on this request's customer and ports are dropped (a reopening), and nothing
-new is guessed. An accepted answer leaves every guess as it is; it is logged as a confirmation.
+guessed "closed" and "blocked" notes on this request's customer and ports are dropped (a reopening), together
+with the guesses in view, and nothing new is guessed and no card is guessed again (fixed after run fresh-r6-ext1-1,
+which guessed the card again here, against the design). An accepted answer leaves every guess as it is; it is logged as a confirmation.
 
 Everything is written to guesses.jsonl in the run folder. Behind the wall: public types only.
 """
@@ -319,8 +320,8 @@ class GuessSystem(FreshSystem):
             self.cards.remove([note.note_id])
             self._log(GUESS_LOG, {"event": "drop", "request_id": c.request_id, "week": week, "card": note.card,
                                   "note_id": note.note_id, "sentence": note.text, "reopening": reopening})  # fmt: skip
-        for note in drop:
-            if note.card not in reguessed:
+        for note in drop:  # a reopening adds nothing (Argo said no ship: there is no ship fact to guess from)
+            if note.card not in reguessed and not reopening:
                 self._reguess(note.card, c, week, note.text)
                 reguessed.add(note.card)
 
