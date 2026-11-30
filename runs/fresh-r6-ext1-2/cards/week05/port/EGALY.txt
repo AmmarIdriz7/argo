@@ -1,0 +1,2 @@
+# port card: Alexandria
+2026-10-20 | guess | REQ-01644 | Port rule for Alexandria: the port is closed, we do not quote there.

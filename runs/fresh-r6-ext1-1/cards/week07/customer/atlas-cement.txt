@@ -1,0 +1,2 @@
+# customer card: Atlas Cement
+2026-11-05 | guess | REQ-01811 | Customer rule for Atlas Cement: they only take ships of 17 years or younger.

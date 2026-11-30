@@ -1,0 +1,2 @@
+# customer card: Cerrado Agro
+2026-10-19 | guess | REQ-01638 | Customer rule for Cerrado Agro: we do not quote their cargoes.

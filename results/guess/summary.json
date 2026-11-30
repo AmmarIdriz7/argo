@@ -1,0 +1,961 @@
+{
+ "files": {
+  "scores": "/Users/ammaridriz/argo-brain2/results/guess/scores.json",
+  "other_runs": "/Users/ammaridriz/argo-brain2/results/fresh/scores.json"
+ },
+ "main_run": "fresh-r6-ext1-2",
+ "others": {
+  "F-R1": {
+   "right": 259,
+   "n": 322,
+   "pct": 80.4
+  },
+  "F-R2": {
+   "right": 318,
+   "n": 322,
+   "pct": 98.8
+  },
+  "F-R3": {
+   "right": 290,
+   "n": 322,
+   "pct": 90.1
+  },
+  "calculator": {
+   "right": 231,
+   "n": 322,
+   "pct": 71.7
+  }
+ },
+ "others_weeks": {
+  "F-R1": {
+   "1": {
+    "right": 41,
+    "n": 43,
+    "pct": 95.3
+   },
+   "2": {
+    "right": 32,
+    "n": 39,
+    "pct": 82.1
+   },
+   "3": {
+    "right": 33,
+    "n": 40,
+    "pct": 82.5
+   },
+   "4": {
+    "right": 32,
+    "n": 49,
+    "pct": 65.3
+   },
+   "5": {
+    "right": 25,
+    "n": 33,
+    "pct": 75.8
+   },
+   "6": {
+    "right": 34,
+    "n": 36,
+    "pct": 94.4
+   },
+   "7": {
+    "right": 33,
+    "n": 43,
+    "pct": 76.7
+   },
+   "8": {
+    "right": 29,
+    "n": 39,
+    "pct": 74.4
+   }
+  },
+  "F-R2": {
+   "1": {
+    "right": 42,
+    "n": 43,
+    "pct": 97.7
+   },
+   "2": {
+    "right": 39,
+    "n": 39,
+    "pct": 100.0
+   },
+   "3": {
+    "right": 39,
+    "n": 40,
+    "pct": 97.5
+   },
+   "4": {
+    "right": 48,
+    "n": 49,
+    "pct": 98.0
+   },
+   "5": {
+    "right": 33,
+    "n": 33,
+    "pct": 100.0
+   },
+   "6": {
+    "right": 35,
+    "n": 36,
+    "pct": 97.2
+   },
+   "7": {
+    "right": 43,
+    "n": 43,
+    "pct": 100.0
+   },
+   "8": {
+    "right": 39,
+    "n": 39,
+    "pct": 100.0
+   }
+  },
+  "F-R3": {
+   "1": {
+    "right": 41,
+    "n": 43,
+    "pct": 95.3
+   },
+   "2": {
+    "right": 39,
+    "n": 39,
+    "pct": 100.0
+   },
+   "3": {
+    "right": 35,
+    "n": 40,
+    "pct": 87.5
+   },
+   "4": {
+    "right": 38,
+    "n": 49,
+    "pct": 77.6
+   },
+   "5": {
+    "right": 28,
+    "n": 33,
+    "pct": 84.8
+   },
+   "6": {
+    "right": 32,
+    "n": 36,
+    "pct": 88.9
+   },
+   "7": {
+    "right": 39,
+    "n": 43,
+    "pct": 90.7
+   },
+   "8": {
+    "right": 38,
+    "n": 39,
+    "pct": 97.4
+   }
+  },
+  "calculator": {
+   "1": {
+    "right": 34,
+    "n": 43,
+    "pct": 79.1
+   },
+   "2": {
+    "right": 32,
+    "n": 39,
+    "pct": 82.1
+   },
+   "3": {
+    "right": 31,
+    "n": 40,
+    "pct": 77.5
+   },
+   "4": {
+    "right": 26,
+    "n": 49,
+    "pct": 53.1
+   },
+   "5": {
+    "right": 23,
+    "n": 33,
+    "pct": 69.7
+   },
+   "6": {
+    "right": 30,
+    "n": 36,
+    "pct": 83.3
+   },
+   "7": {
+    "right": 29,
+    "n": 43,
+    "pct": 67.4
+   },
+   "8": {
+    "right": 26,
+    "n": 39,
+    "pct": 66.7
+   }
+  }
+ },
+ "others_corrections": {
+  "F-R1": 63,
+  "F-R2": 4,
+  "F-R3": 32
+ },
+ "runs": {
+  "fresh-r6-ext1-1": {
+   "files": {
+    "guesses": "/Users/ammaridriz/argo-brain2/runs/fresh-r6-ext1-1/guesses.jsonl",
+    "log": "/Users/ammaridriz/argo-brain2/runs/fresh-r6-ext1-1/log.jsonl",
+    "final_cards": "/Users/ammaridriz/argo-brain2/runs/fresh-r6-ext1-1/cards/week08/cards.json"
+   },
+   "minutes": 10.1,
+   "overall": {
+    "right": 308,
+    "n": 322,
+    "pct": 95.7
+   },
+   "stream": {
+    "n": 322,
+    "delta_n": 91,
+    "delta_right": 83,
+    "safe_n": 231,
+    "safe_broken": 6
+   },
+   "by_kind": {
+    "closed_port": {
+     "right": 15,
+     "n": 20,
+     "too_few": false
+    },
+    "age_limit": {
+     "right": 20,
+     "n": 20,
+     "too_few": false
+    },
+    "blocked_customer": {
+     "right": 13,
+     "n": 14,
+     "too_few": true
+    },
+    "parana_scrubber": {
+     "right": 26,
+     "n": 28,
+     "too_few": false
+    },
+    "ballast_habit": {
+     "right": 9,
+     "n": 9,
+     "too_few": true
+    }
+   },
+   "wrong": {
+    "delta": {
+     "closed_port": {
+      "calculator_ship": 5,
+      "no_ship": 0,
+      "other_ship": 0
+     },
+     "parana_scrubber": {
+      "calculator_ship": 1,
+      "no_ship": 1,
+      "other_ship": 0
+     },
+     "blocked_customer": {
+      "calculator_ship": 1,
+      "no_ship": 0,
+      "other_ship": 0
+     }
+    },
+    "safe": {
+     "no_ship": 6,
+     "other_ship": 0
+    }
+   },
+   "before_after": {
+    "closed_port": {
+     "first_correction": "REQ-01531",
+     "week": 1,
+     "before": {
+      "right": 0,
+      "n": 1,
+      "too_few": true
+     },
+     "after": {
+      "right": 15,
+      "n": 19,
+      "too_few": true
+     }
+    },
+    "age_limit": {
+     "first_correction": null,
+     "week": null,
+     "before": {
+      "right": 20,
+      "n": 20,
+      "too_few": false
+     },
+     "after": {
+      "right": 0,
+      "n": 0,
+      "too_few": true
+     }
+    },
+    "blocked_customer": {
+     "first_correction": "REQ-01685",
+     "week": 4,
+     "before": {
+      "right": 0,
+      "n": 1,
+      "too_few": true
+     },
+     "after": {
+      "right": 13,
+      "n": 13,
+      "too_few": true
+     }
+    },
+    "parana_scrubber": {
+     "first_correction": "REQ-01609",
+     "week": 3,
+     "before": {
+      "right": 0,
+      "n": 1,
+      "too_few": true
+     },
+     "after": {
+      "right": 26,
+      "n": 27,
+      "too_few": false
+     }
+    },
+    "ballast_habit": {
+     "first_correction": null,
+     "week": null,
+     "before": {
+      "right": 9,
+      "n": 9,
+      "too_few": true
+     },
+     "after": {
+      "right": 0,
+      "n": 0,
+      "too_few": true
+     }
+    },
+    "reopened": {
+     "first_correction": "REQ-01811",
+     "week": 6,
+     "before": {
+      "right": 0,
+      "n": 1,
+      "too_few": true
+     },
+     "after": {
+      "right": 8,
+      "n": 8,
+      "too_few": true
+     }
+    }
+   },
+   "let_go": {
+    "stream": {
+     "right": 8,
+     "n": 9,
+     "too_few": true
+    },
+    "change@own": {
+     "right": 61,
+     "n": 67,
+     "too_few": false
+    },
+    "change@end": {
+     "right": 64,
+     "n": 67,
+     "too_few": false
+    }
+   },
+   "weeks": {
+    "1": {
+     "right": 40,
+     "n": 43,
+     "pct": 93.0,
+     "delta_right": 7,
+     "delta_n": 9,
+     "safe_broken": 1,
+     "safe_n": 34
+    },
+    "2": {
+     "right": 32,
+     "n": 39,
+     "pct": 82.1,
+     "delta_right": 4,
+     "delta_n": 7,
+     "safe_broken": 4,
+     "safe_n": 32
+    },
+    "3": {
+     "right": 38,
+     "n": 40,
+     "pct": 95.0,
+     "delta_right": 7,
+     "delta_n": 9,
+     "safe_broken": 0,
+     "safe_n": 31
+    },
+    "4": {
+     "right": 48,
+     "n": 49,
+     "pct": 98.0,
+     "delta_right": 22,
+     "delta_n": 23,
+     "safe_broken": 0,
+     "safe_n": 26
+    },
+    "5": {
+     "right": 33,
+     "n": 33,
+     "pct": 100.0,
+     "delta_right": 10,
+     "delta_n": 10,
+     "safe_broken": 0,
+     "safe_n": 23
+    },
+    "6": {
+     "right": 35,
+     "n": 36,
+     "pct": 97.2,
+     "delta_right": 6,
+     "delta_n": 6,
+     "safe_broken": 1,
+     "safe_n": 30
+    },
+    "7": {
+     "right": 43,
+     "n": 43,
+     "pct": 100.0,
+     "delta_right": 14,
+     "delta_n": 14,
+     "safe_broken": 0,
+     "safe_n": 29
+    },
+    "8": {
+     "right": 39,
+     "n": 39,
+     "pct": 100.0,
+     "delta_right": 13,
+     "delta_n": 13,
+     "safe_broken": 0,
+     "safe_n": 26
+    }
+   },
+   "corrections": 14,
+   "events": {
+    "candidate": 37,
+    "guess": 7,
+    "drop": 9,
+    "reguess_none": 4,
+    "reguess": 5,
+    "confirm": 91
+   },
+   "guesses_made": 12,
+   "guesses_already_on_card": 0,
+   "guesses_right": 4,
+   "first_guesses": 7,
+   "first_guesses_right_for_their_email": 2,
+   "guesses_by_kind": {
+    "age wrong": 3,
+    "blocked wrong": 5,
+    "blocked right": 2,
+    "closed right": 1,
+    "scrubber right": 1
+   },
+   "dropped": 9,
+   "reguessed": 5,
+   "reguessed_same_again": 1,
+   "final_guessed_notes": [
+    {
+     "card": "customer:atlas cement",
+     "sentence": "Customer rule for Atlas Cement: they only take ships of 17 years or younger.",
+     "from": "REQ-01811",
+     "right": false
+    },
+    {
+     "card": "customer:delta fert",
+     "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.",
+     "from": "REQ-01685",
+     "right": true
+    },
+    {
+     "card": "customer:parana grains",
+     "sentence": "Customer rule for Parana Grains: they do not accept ships with a scrubber.",
+     "from": "REQ-01616",
+     "right": true
+    }
+   ],
+   "trace": {
+    "customer:parana grains": [
+     {
+      "event": "guess",
+      "request_id": "REQ-01609",
+      "week": 3,
+      "sentence": "Customer rule for Parana Grains: we do not quote their cargoes.",
+      "p_yes": 1.0
+     },
+     {
+      "event": "drop",
+      "request_id": "REQ-01616",
+      "week": 3,
+      "sentence": "Customer rule for Parana Grains: we do not quote their cargoes.",
+      "reopening": true
+     },
+     {
+      "event": "reguess",
+      "request_id": "REQ-01616",
+      "week": 3,
+      "sentence": "Customer rule for Parana Grains: they do not accept ships with a scrubber.",
+      "same_again": false
+     }
+    ],
+    "port:EGALY": [
+     {
+      "event": "guess",
+      "request_id": "REQ-01573",
+      "week": 2,
+      "sentence": "Port rule for Alexandria: the port is closed, we do not quote there.",
+      "p_yes": 0.999949
+     },
+     {
+      "event": "drop",
+      "request_id": "REQ-01811",
+      "week": 6,
+      "sentence": "Port rule for Alexandria: the port is closed, we do not quote there.",
+      "reopening": true
+     },
+     {
+      "event": "reguess_none",
+      "request_id": "REQ-01811",
+      "week": 6
+     }
+    ],
+    "customer:delta fert": [
+     {
+      "event": "guess",
+      "request_id": "REQ-01536",
+      "week": 1,
+      "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.",
+      "p_yes": 1.0
+     },
+     {
+      "event": "drop",
+      "request_id": "REQ-01554",
+      "week": 2,
+      "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.",
+      "reopening": true
+     },
+     {
+      "event": "reguess_none",
+      "request_id": "REQ-01554",
+      "week": 2
+     },
+     {
+      "event": "guess",
+      "request_id": "REQ-01685",
+      "week": 4,
+      "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.",
+      "p_yes": 1.0
+     }
+    ]
+   }
+  },
+  "fresh-r6-ext1-2": {
+   "files": {
+    "guesses": "/Users/ammaridriz/argo-brain2/runs/fresh-r6-ext1-2/guesses.jsonl",
+    "log": "/Users/ammaridriz/argo-brain2/runs/fresh-r6-ext1-2/log.jsonl",
+    "final_cards": "/Users/ammaridriz/argo-brain2/runs/fresh-r6-ext1-2/cards/week08/cards.json"
+   },
+   "minutes": 9.8,
+   "overall": {
+    "right": 298,
+    "n": 322,
+    "pct": 92.5
+   },
+   "stream": {
+    "n": 322,
+    "delta_n": 91,
+    "delta_right": 76,
+    "safe_n": 231,
+    "safe_broken": 9
+   },
+   "by_kind": {
+    "closed_port": {
+     "right": 10,
+     "n": 20,
+     "too_few": false
+    },
+    "age_limit": {
+     "right": 20,
+     "n": 20,
+     "too_few": false
+    },
+    "blocked_customer": {
+     "right": 14,
+     "n": 14,
+     "too_few": true
+    },
+    "parana_scrubber": {
+     "right": 24,
+     "n": 28,
+     "too_few": false
+    },
+    "ballast_habit": {
+     "right": 8,
+     "n": 9,
+     "too_few": true
+    }
+   },
+   "wrong": {
+    "delta": {
+     "closed_port": {
+      "calculator_ship": 9,
+      "no_ship": 0,
+      "other_ship": 1
+     },
+     "parana_scrubber": {
+      "calculator_ship": 3,
+      "no_ship": 1,
+      "other_ship": 0
+     },
+     "ballast_habit": {
+      "calculator_ship": 0,
+      "no_ship": 1,
+      "other_ship": 0
+     }
+    },
+    "safe": {
+     "no_ship": 9,
+     "other_ship": 0
+    }
+   },
+   "before_after": {
+    "closed_port": {
+     "first_correction": "REQ-01531",
+     "week": 1,
+     "before": {
+      "right": 0,
+      "n": 1,
+      "too_few": true
+     },
+     "after": {
+      "right": 10,
+      "n": 19,
+      "too_few": true
+     }
+    },
+    "age_limit": {
+     "first_correction": null,
+     "week": null,
+     "before": {
+      "right": 20,
+      "n": 20,
+      "too_few": false
+     },
+     "after": {
+      "right": 0,
+      "n": 0,
+      "too_few": true
+     }
+    },
+    "blocked_customer": {
+     "first_correction": null,
+     "week": null,
+     "before": {
+      "right": 14,
+      "n": 14,
+      "too_few": true
+     },
+     "after": {
+      "right": 0,
+      "n": 0,
+      "too_few": true
+     }
+    },
+    "parana_scrubber": {
+     "first_correction": "REQ-01609",
+     "week": 3,
+     "before": {
+      "right": 0,
+      "n": 1,
+      "too_few": true
+     },
+     "after": {
+      "right": 24,
+      "n": 27,
+      "too_few": false
+     }
+    },
+    "ballast_habit": {
+     "first_correction": "REQ-01722",
+     "week": 4,
+     "before": {
+      "right": 2,
+      "n": 3,
+      "too_few": true
+     },
+     "after": {
+      "right": 6,
+      "n": 6,
+      "too_few": true
+     }
+    },
+    "reopened": {
+     "first_correction": "REQ-01811",
+     "week": 6,
+     "before": {
+      "right": 0,
+      "n": 1,
+      "too_few": true
+     },
+     "after": {
+      "right": 8,
+      "n": 8,
+      "too_few": true
+     }
+    }
+   },
+   "let_go": {
+    "stream": {
+     "right": 8,
+     "n": 9,
+     "too_few": true
+    },
+    "change@own": {
+     "right": 64,
+     "n": 67,
+     "too_few": false
+    },
+    "change@end": {
+     "right": 67,
+     "n": 67,
+     "too_few": false
+    }
+   },
+   "weeks": {
+    "1": {
+     "right": 40,
+     "n": 43,
+     "pct": 93.0,
+     "delta_right": 7,
+     "delta_n": 9,
+     "safe_broken": 1,
+     "safe_n": 34
+    },
+    "2": {
+     "right": 28,
+     "n": 39,
+     "pct": 71.8,
+     "delta_right": 1,
+     "delta_n": 7,
+     "safe_broken": 5,
+     "safe_n": 32
+    },
+    "3": {
+     "right": 33,
+     "n": 40,
+     "pct": 82.5,
+     "delta_right": 4,
+     "delta_n": 9,
+     "safe_broken": 2,
+     "safe_n": 31
+    },
+    "4": {
+     "right": 47,
+     "n": 49,
+     "pct": 95.9,
+     "delta_right": 21,
+     "delta_n": 23,
+     "safe_broken": 0,
+     "safe_n": 26
+    },
+    "5": {
+     "right": 33,
+     "n": 33,
+     "pct": 100.0,
+     "delta_right": 10,
+     "delta_n": 10,
+     "safe_broken": 0,
+     "safe_n": 23
+    },
+    "6": {
+     "right": 35,
+     "n": 36,
+     "pct": 97.2,
+     "delta_right": 6,
+     "delta_n": 6,
+     "safe_broken": 1,
+     "safe_n": 30
+    },
+    "7": {
+     "right": 43,
+     "n": 43,
+     "pct": 100.0,
+     "delta_right": 14,
+     "delta_n": 14,
+     "safe_broken": 0,
+     "safe_n": 29
+    },
+    "8": {
+     "right": 39,
+     "n": 39,
+     "pct": 100.0,
+     "delta_right": 13,
+     "delta_n": 13,
+     "safe_broken": 0,
+     "safe_n": 26
+    }
+   },
+   "corrections": 24,
+   "events": {
+    "candidate": 62,
+    "guess": 13,
+    "drop": 12,
+    "confirm": 57,
+    "reguess": 1
+   },
+   "guesses_made": 14,
+   "guesses_already_on_card": 0,
+   "guesses_right": 5,
+   "first_guesses": 13,
+   "first_guesses_right_for_their_email": 3,
+   "guesses_by_kind": {
+    "blocked wrong": 9,
+    "blocked right": 2,
+    "closed right": 1,
+    "scrubber right": 2
+   },
+   "dropped": 12,
+   "reguessed": 1,
+   "reguessed_same_again": 0,
+   "final_guessed_notes": [
+    {
+     "card": "customer:delta fert",
+     "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.",
+     "from": "REQ-01579",
+     "right": true
+    },
+    {
+     "card": "customer:parana grains",
+     "sentence": "Customer rule for Parana Grains: they do not accept ships with a scrubber.",
+     "from": "REQ-01677",
+     "right": true
+    }
+   ],
+   "trace": {
+    "customer:parana grains": [
+     {
+      "event": "guess",
+      "request_id": "REQ-01609",
+      "week": 3,
+      "sentence": "Customer rule for Parana Grains: we do not quote their cargoes.",
+      "p_yes": 1.0
+     },
+     {
+      "event": "drop",
+      "request_id": "REQ-01616",
+      "week": 3,
+      "sentence": "Customer rule for Parana Grains: we do not quote their cargoes.",
+      "reopening": true
+     },
+     {
+      "event": "guess",
+      "request_id": "REQ-01630",
+      "week": 3,
+      "sentence": "Customer rule for Parana Grains: they do not accept ships with a scrubber.",
+      "p_yes": 1.0
+     },
+     {
+      "event": "drop",
+      "request_id": "REQ-01644",
+      "week": 3,
+      "sentence": "Customer rule for Parana Grains: they do not accept ships with a scrubber.",
+      "reopening": false
+     },
+     {
+      "event": "reguess",
+      "request_id": "REQ-01644",
+      "week": 3,
+      "sentence": "Customer rule for Parana Grains: we do not quote their cargoes.",
+      "same_again": false
+     },
+     {
+      "event": "drop",
+      "request_id": "REQ-01668",
+      "week": 3,
+      "sentence": "Customer rule for Parana Grains: we do not quote their cargoes.",
+      "reopening": true
+     },
+     {
+      "event": "guess",
+      "request_id": "REQ-01677",
+      "week": 4,
+      "sentence": "Customer rule for Parana Grains: they do not accept ships with a scrubber.",
+      "p_yes": 1.0
+     }
+    ],
+    "port:EGALY": [
+     {
+      "event": "guess",
+      "request_id": "REQ-01644",
+      "week": 3,
+      "sentence": "Port rule for Alexandria: the port is closed, we do not quote there.",
+      "p_yes": 0.999834
+     },
+     {
+      "event": "drop",
+      "request_id": "REQ-01811",
+      "week": 6,
+      "sentence": "Port rule for Alexandria: the port is closed, we do not quote there.",
+      "reopening": true
+     }
+    ],
+    "customer:delta fert": [
+     {
+      "event": "guess",
+      "request_id": "REQ-01536",
+      "week": 1,
+      "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.",
+      "p_yes": 1.0
+     },
+     {
+      "event": "drop",
+      "request_id": "REQ-01554",
+      "week": 2,
+      "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.",
+      "reopening": true
+     },
+     {
+      "event": "guess",
+      "request_id": "REQ-01579",
+      "week": 2,
+      "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.",
+      "p_yes": 0.999999
+     }
+    ]
+   }
+  }
+ },
+ "operator_rules": {
+  "port:EGALY": [
+   "Port rule for Alexandria: the port is closed, we do not quote there.",
+   "Port rule for Alexandria: the port has reopened."
+  ],
+  "customer:parana grains": [
+   "Customer rule for Parana Grains: they do not accept ships with a scrubber."
+  ],
+  "house": [
+   "House rule: we do not ballast more than 4,500 nm."
+  ],
+  "customer:delta fert": [
+   "Customer rule for Delta Fert: we do not quote their cargoes."
+  ]
+ }
+}

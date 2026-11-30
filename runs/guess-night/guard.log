@@ -1,0 +1,4 @@
+{"time": "2026-11-29T15:46:09", "event": "start", "name": "fresh-r6-ext1-1", "cmd": ["env", "PYTHONPATH=src", "HF_HUB_OFFLINE=1", ".venv/bin/python", "scripts/run.py", "--system", "F-R6", "--tier", "full", "--run-id", "fresh-r6-ext1-1", "--config", "configs/fresh_guess.yaml", "--runs-dir", "runs"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-29T15:56:17", "event": "end", "name": "fresh-r6-ext1-1", "reason": null, "exit": 0, "peak_gb": 3.5}
+{"time": "2026-11-29T16:02:37", "event": "start", "name": "fresh-r6-ext1-2", "cmd": ["env", "PYTHONPATH=src", "HF_HUB_OFFLINE=1", ".venv/bin/python", "scripts/run.py", "--system", "F-R6", "--tier", "full", "--run-id", "fresh-r6-ext1-2", "--config", "configs/fresh_guess.yaml", "--runs-dir", "runs"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-29T16:12:28", "event": "end", "name": "fresh-r6-ext1-2", "reason": null, "exit": 0, "peak_gb": 3.57}

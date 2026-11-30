@@ -1,0 +1,2 @@
+# customer card: Atlas Cement
+2026-10-14 | guess | REQ-01597 | Customer rule for Atlas Cement: we do not quote their cargoes.

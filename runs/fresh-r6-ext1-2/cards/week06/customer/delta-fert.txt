@@ -1,0 +1,2 @@
+# customer card: Delta Fert
+2026-10-13 | guess | REQ-01579 | Customer rule for Delta Fert: we do not quote their cargoes.
