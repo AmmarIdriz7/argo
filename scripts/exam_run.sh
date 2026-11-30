@@ -25,10 +25,25 @@ mkdir -p "$D/logs" "$D/done" "$D/failed" "$D/cases" results/exam
 # shellcheck source=scripts/exam_lib.sh
 . scripts/exam_lib.sh
 
+export ARGO_MIN_BATTERY=${ARGO_MIN_BATTERY:-40} # the pre-flight passes on battery from this level (30 Nov)
+STOP_BATTERY=${STOP_BATTERY:-20}                  # below this, on battery, no new job starts
+
+battery_low() { # true when on battery and below STOP_BATTERY
+  local t level
+  t=$(pmset -g batt)
+  echo "$t" | grep -q "AC Power" && return 1
+  level=$(echo "$t" | grep -oE '[0-9]+%' | head -1 | tr -d '%')
+  [ -n "$level" ] && [ "$level" -lt "$STOP_BATTERY" ]
+}
+
 job() { # NAME CMD...: one guarded job, once
   local name=$1
   shift
   [ -e "$D/done/$name" ] && return 0
+  if battery_low; then
+    log "**$name: not started, battery below $STOP_BATTERY%**. Start the script again on the charger to go on."
+    return 1
+  fi
   if [ -e "$D/failed/$name" ]; then
     log "$name: failed before, not started again (once per system)"
     return 1

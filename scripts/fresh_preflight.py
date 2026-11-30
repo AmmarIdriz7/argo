@@ -21,6 +21,7 @@ import argparse
 import fcntl
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -61,10 +62,22 @@ def ok(good: bool, name: str, detail: str) -> Result:
 # ---------------------------------------------------------------------------------------------- the checks
 
 
-def check_power(batt_text: str) -> Result:
-    """1. `pmset -g batt` must say "AC Power"."""
+def battery_percent(batt_text: str) -> int | None:
+    """The battery level in `pmset -g batt`, e.g. 59 for '59%; discharging'. None when there is none."""
+    m = re.search(r"(\d+)%", batt_text)
+    return int(m.group(1)) if m else None
+
+
+def check_power(batt_text: str, min_battery: int | None = None) -> Result:
+    """1. `pmset -g batt` must say "AC Power". With `min_battery` (env ARGO_MIN_BATTERY, set by the exam run of
+    30 Nov when the laptop is away from the charger), a battery at or above that level passes too."""
     first = (batt_text.strip().splitlines() or ["no answer from pmset"])[0].strip()
-    return ok("AC Power" in batt_text, "power", first if "AC Power" in batt_text else f"not on the charger: {first}")
+    if "AC Power" in batt_text:
+        return ok(True, "power", first)
+    level = battery_percent(batt_text)
+    if min_battery is not None and level is not None and level >= min_battery:
+        return ok(True, "power", f"on battery, {level}% (allowed from {min_battery}%)")
+    return ok(False, "power", f"not on the charger: {first}")
 
 
 def check_disk(free_bytes: int, need_gb: float = NEED_DISK_GB) -> Result:
@@ -285,7 +298,8 @@ def collect(night: Path, results: Path, runs: Path, dry: bool = False, need_gb: 
     own = own_pids()
 
     def power() -> Result:
-        return check_power(run_cmd(["pmset", "-g", "batt"], 20)[1])
+        low = os.environ.get("ARGO_MIN_BATTERY")
+        return check_power(run_cmd(["pmset", "-g", "batt"], 20)[1], int(low) if low else None)
 
     def imports() -> Result:
         return check_imports(*run_cmd([str(PY), "-c", "import mlx.core, mlx_lm"], 120))

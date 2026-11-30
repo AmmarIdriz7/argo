@@ -27,6 +27,14 @@ def test_power():
     assert pf.check_power("")[0] == "FAIL"
 
 
+def test_power_on_battery_with_a_minimum():
+    off = "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=1)\t59%; discharging; 7:15 remaining\n"
+    assert pf.battery_percent(off) == 59
+    assert pf.check_power(off, 40) == ("PASS", "power", "on battery, 59% (allowed from 40%)")
+    assert pf.check_power(off, 60)[0] == "FAIL"
+    assert pf.check_power(off)[0] == "FAIL"
+
+
 def test_disk_and_memory():
     assert pf.check_disk(20 * GB) == ("PASS", "disk", "20.0 GB free, need 20")
     assert pf.check_disk(19 * GB) == ("FAIL", "disk", "19.0 GB free, need 20")

@@ -1,0 +1,5 @@
+- 12:49 **exam start** (branch final/exam-30nov, commit b04fe21; plan docs/plans/exam-30nov.md committed)
+- 12:54 pre-flight try 1 failed: FAIL power: not on the charger: Now drawing from 'Battery Power' 
+- 13:09 pre-flight try 2 failed: FAIL power: not on the charger: Now drawing from 'Battery Power' 
+- 13:23 pre-flight try 3 failed: FAIL power: not on the charger: Now drawing from 'Battery Power' 
+- 13:38 pre-flight try 4 failed: FAIL power: not on the charger: Now drawing from 'Battery Power' 

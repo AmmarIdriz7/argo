@@ -64,7 +64,9 @@ Where to look from a phone: the branch `final/exam-30nov` on GitHub,
 
 ## 5. How to start it
 
-The laptop must be plugged in, with the lid open. Close Chrome and other big apps (the pre-flight needs 5 GB free).
+The laptop should be plugged in, with the lid open. Added at 13:45, before the exam world was opened: the laptop
+was away from the charger, so the pre-flight now also passes on battery from 40% (env `ARGO_MIN_BATTERY`), and no
+new system starts below 20% on battery (the script logs it, pushes, and can be started again on the charger). Close Chrome and other big apps (the pre-flight needs 5 GB free).
 
     cd ~/argo-brain2 && mkdir -p runs/exam-night
     caffeinate -dimsu scripts/exam_run.sh > runs/exam-night/queue.out 2>&1 &
