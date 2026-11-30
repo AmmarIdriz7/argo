@@ -1,0 +1,5 @@
+17:20 F-k800: training starts, 1,600 cases (variant W, learning rate 2e-05, from <repo>/runs/stream-watch/base/ckpt/final)
+17:22 F-k800: training step 500, training loss 0.006, 0.25 s per step
+17:24 F-k800: training step 1,000, training loss 0.010, 0.25 s per step
+17:26 F-k800: training step 1,500, training loss 0.008, 0.25 s per step
+17:26 F-k800: training done, 1,600 steps in 7 min (0.2542 s per step)

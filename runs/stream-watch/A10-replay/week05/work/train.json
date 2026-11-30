@@ -1,0 +1,16 @@
+{
+ "adapter": "<repo>/runs/stream-watch/A10-replay/week05/work/adapter",
+ "iters": 1042,
+ "seconds": 267.6,
+ "exit": 0,
+ "train": 1042,
+ "valid": 0,
+ "labels": {
+  "no, age": 82,
+  "no, blocked": 107,
+  "no, closed": 213,
+  "no, distance": 154,
+  "no, scrubber": 50,
+  "yes": 436
+ }
+}

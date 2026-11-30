@@ -1,0 +1,12 @@
+{
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/final-look-r3-s1/weekly/week06/adapter",
+ "iters": 382,
+ "seconds": 78.1,
+ "exit": 0,
+ "train": 382,
+ "valid": 0,
+ "labels": {
+  "no": 94,
+  "yes": 288
+ }
+}

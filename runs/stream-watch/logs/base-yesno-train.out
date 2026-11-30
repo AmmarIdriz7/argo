@@ -1,0 +1,13 @@
+21:26 base-yesno: training starts, 5,886 cases (variant yesno, learning rate 2e-05)
+21:28 base-yesno: training step 500, training loss 0.124, 0.24 s per step
+21:30 base-yesno: training step 1,000, training loss 0.098, 0.24 s per step
+21:32 base-yesno: training step 1,500, training loss 0.051, 0.24 s per step
+21:34 base-yesno: training step 2,000, training loss 0.076, 0.24 s per step
+21:36 base-yesno: training step 2,500, training loss 0.058, 0.24 s per step
+21:38 base-yesno: training step 3,000, training loss 0.058, 0.24 s per step
+21:40 base-yesno: training step 3,500, training loss 0.036, 0.24 s per step
+21:42 base-yesno: training step 4,000, training loss 0.017, 0.24 s per step
+21:44 base-yesno: training step 4,500, training loss 0.007, 0.24 s per step
+21:45 base-yesno: training step 5,000, training loss 0.024, 0.24 s per step
+21:47 base-yesno: training step 5,500, training loss 0.013, 0.24 s per step
+21:49 base-yesno: training done, 5,886 steps in 23 min (0.2366 s per step)

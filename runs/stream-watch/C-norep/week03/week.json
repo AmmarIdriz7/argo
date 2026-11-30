@@ -1,0 +1,54 @@
+{
+ "run": "C-norep",
+ "week": 3,
+ "protocol": "corrections",
+ "from": "<repo>/runs/stream-watch/C-norep/week02/adapter",
+ "answered": {
+  "emails": 820,
+  "asked": 667,
+  "corrections": 70,
+  "by_miss": {
+   "refused an allowed ship": 64,
+   "took a refused ship: age": 1,
+   "took a refused ship: other": 2,
+   "took a refused ship: scrubber": 3
+  },
+  "seconds": 148.8
+ },
+ "new": {
+  "n": 122,
+  "by_target": {
+   "age": 3,
+   "closed": 35,
+   "distance": 8,
+   "scrubber": 15,
+   "yes": 61
+  },
+  "by_group": {
+   "age": 3,
+   "closed": 35,
+   "distance": 8,
+   "near_distance": 1,
+   "parana_ok": 2,
+   "plain": 1,
+   "scrubber": 15,
+   "scrubber_other": 57
+  }
+ },
+ "replay": {
+  "n": 0,
+  "by_target": {},
+  "by_group": {}
+ },
+ "cases": 122,
+ "seen_new_by_target": {
+  "age": 16,
+  "closed": 142,
+  "distance": 54,
+  "scrubber": 68,
+  "yes": 280
+ },
+ "iters": 122,
+ "seconds": 32.4,
+ "finished": "2026-11-30T04:14:49Z"
+}

@@ -1,0 +1,69 @@
+{
+ "run": "A10-replay",
+ "week": 8,
+ "protocol": "all",
+ "from": "<repo>/runs/stream-watch/A10-replay/week07/adapter",
+ "new": {
+  "n": 546,
+  "by_target": {
+   "age": 15,
+   "blocked": 100,
+   "distance": 96,
+   "scrubber": 100,
+   "yes": 235
+  },
+  "by_group": {
+   "age": 15,
+   "alex_reopened": 14,
+   "anatolia_young": 16,
+   "blocked": 100,
+   "distance": 96,
+   "iskenderun_open": 13,
+   "near_distance": 2,
+   "old_other": 1,
+   "parana_ok": 37,
+   "plain": 74,
+   "scrubber": 100,
+   "scrubber_other": 78
+  }
+ },
+ "replay": {
+  "n": 546,
+  "by_target": {
+   "age": 68,
+   "blocked": 23,
+   "closed": 93,
+   "distance": 92,
+   "scrubber": 26,
+   "yes": 244
+  },
+  "by_group": {
+   "age": 68,
+   "alex_reopened": 2,
+   "anatolia_young": 9,
+   "blocked": 23,
+   "closed": 93,
+   "deltafert_before": 5,
+   "distance": 92,
+   "iskenderun_open": 8,
+   "near_distance": 9,
+   "old_other": 10,
+   "parana_ok": 9,
+   "plain": 110,
+   "scrubber": 26,
+   "scrubber_other": 82
+  }
+ },
+ "cases": 1092,
+ "seen_new_by_target": {
+  "age": 69,
+  "blocked": 468,
+  "closed": 467,
+  "distance": 486,
+  "scrubber": 423,
+  "yes": 1572
+ },
+ "iters": 1092,
+ "seconds": 280.2,
+ "finished": "2026-11-30T07:14:21Z"
+}

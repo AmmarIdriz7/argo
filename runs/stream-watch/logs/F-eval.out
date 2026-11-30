@@ -1,0 +1,56 @@
+17:27 F k0 f_test: 100 of 150 cases, balanced so far 52%
+17:27 **F after 0 cases, f_test:** balanced 52%, scrubber caught 4% (n=50), hard yes refused 1% (n=70)
+17:27 F k0 test: 100 of 600 cases, balanced so far -
+17:27 F k0 test: 200 of 600 cases, balanced so far -
+17:28 F k0 test: 300 of 600 cases, balanced so far -
+17:28 F k0 test: 400 of 600 cases, balanced so far 98%
+17:28 F k0 test: 500 of 600 cases, balanced so far 98%
+17:28 **F after 0 cases, test:** balanced 98%, age caught 100% (n=100), closed caught 100% (n=100), distance caught 100% (n=100), hard yes refused 8% (n=150)
+17:29 F k20 f_test: 100 of 150 cases, balanced so far 57%
+17:29 **F after 20 cases, f_test:** balanced 51%, scrubber caught 68% (n=50), hard yes refused 74% (n=70)
+17:29 F k20 test: 100 of 600 cases, balanced so far -
+17:29 F k20 test: 200 of 600 cases, balanced so far -
+17:30 F k20 test: 300 of 600 cases, balanced so far -
+17:30 F k20 test: 400 of 600 cases, balanced so far 80%
+17:30 F k20 test: 500 of 600 cases, balanced so far 80%
+17:30 **F after 20 cases, test:** balanced 80%, age caught 100% (n=100), closed caught 100% (n=100), distance caught 99% (n=100), hard yes refused 59% (n=150)
+17:31 F k40 f_test: 100 of 150 cases, balanced so far 52%
+17:31 **F after 40 cases, f_test:** balanced 46%, scrubber caught 4% (n=50), hard yes refused 16% (n=70)
+17:31 F k40 test: 100 of 600 cases, balanced so far -
+17:31 F k40 test: 200 of 600 cases, balanced so far -
+17:32 F k40 test: 300 of 600 cases, balanced so far -
+17:32 F k40 test: 400 of 600 cases, balanced so far 87%
+17:32 F k40 test: 500 of 600 cases, balanced so far 87%
+17:32 **F after 40 cases, test:** balanced 87%, age caught 100% (n=100), closed caught 99% (n=100), distance caught 99% (n=100), hard yes refused 43% (n=150)
+17:33 F k100 f_test: 100 of 150 cases, balanced so far 97%
+17:33 **F after 100 cases, f_test:** balanced 82%, scrubber caught 94% (n=50), hard yes refused 41% (n=70)
+17:33 F k100 test: 100 of 600 cases, balanced so far -
+17:33 F k100 test: 200 of 600 cases, balanced so far -
+17:34 F k100 test: 300 of 600 cases, balanced so far -
+17:34 F k100 test: 400 of 600 cases, balanced so far 95%
+17:34 F k100 test: 500 of 600 cases, balanced so far 95%
+17:34 **F after 100 cases, test:** balanced 95%, age caught 100% (n=100), closed caught 100% (n=100), distance caught 100% (n=100), hard yes refused 14% (n=150)
+17:35 F k200 f_test: 100 of 150 cases, balanced so far 100%
+17:35 **F after 200 cases, f_test:** balanced 78%, scrubber caught 100% (n=50), hard yes refused 61% (n=70)
+17:35 F k200 test: 100 of 600 cases, balanced so far -
+17:35 F k200 test: 200 of 600 cases, balanced so far -
+17:36 F k200 test: 300 of 600 cases, balanced so far -
+17:36 F k200 test: 400 of 600 cases, balanced so far 96%
+17:36 F k200 test: 500 of 600 cases, balanced so far 96%
+17:36 **F after 200 cases, test:** balanced 96%, age caught 100% (n=100), closed caught 100% (n=100), distance caught 100% (n=100), hard yes refused 17% (n=150)
+17:37 F k400 f_test: 100 of 150 cases, balanced so far 100%
+17:37 **F after 400 cases, f_test:** balanced 82%, scrubber caught 100% (n=50), hard yes refused 50% (n=70)
+17:37 F k400 test: 100 of 600 cases, balanced so far -
+17:37 F k400 test: 200 of 600 cases, balanced so far -
+17:38 F k400 test: 300 of 600 cases, balanced so far -
+17:38 F k400 test: 400 of 600 cases, balanced so far 96%
+17:38 F k400 test: 500 of 600 cases, balanced so far 96%
+17:38 **F after 400 cases, test:** balanced 96%, age caught 100% (n=100), closed caught 100% (n=100), distance caught 100% (n=100), hard yes refused 14% (n=150)
+17:39 F k800 f_test: 100 of 150 cases, balanced so far 100%
+17:39 **F after 800 cases, f_test:** balanced 80%, scrubber caught 100% (n=50), hard yes refused 59% (n=70)
+17:39 F k800 test: 100 of 600 cases, balanced so far -
+17:39 F k800 test: 200 of 600 cases, balanced so far -
+17:40 F k800 test: 300 of 600 cases, balanced so far -
+17:40 F k800 test: 400 of 600 cases, balanced so far 100%
+17:40 F k800 test: 500 of 600 cases, balanced so far 100%
+17:40 **F after 800 cases, test:** balanced 98%, age caught 100% (n=100), closed caught 92% (n=100), distance caught 100% (n=100), hard yes refused 2% (n=150)

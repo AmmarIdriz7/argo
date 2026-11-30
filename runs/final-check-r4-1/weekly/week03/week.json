@@ -1,0 +1,18 @@
+{
+ "week": 3,
+ "examples": 952,
+ "seconds": 188.3,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/final-check-r4-1/weekly/week03/adapter",
+ "new": 446,
+ "replay": 506,
+ "cards": [
+  "customer:anatolia steel",
+  "house"
+ ],
+ "repeats": {
+  "customer:anatolia steel": 2,
+  "house": 1
+ },
+ "dropped_long": 0,
+ "ask_seconds": 50.4
+}

@@ -1,0 +1,3 @@
+# house card: House rules
+2026-04-14 | history | REQ-00099 | House rule: we do not ballast more than 4,500 nm.
+2026-11-23 | guess | REQ-01964 | House rule: we do not ballast more than 2,600 nm.

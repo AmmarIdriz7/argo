@@ -1,0 +1,11 @@
+23:14 A10-replay, adapter after week 0, next week's emails: done in 5 s. Week 1: delta 7/9, safe broken 1/34, corrections 3/30 (age_limit 6/6, ballast_habit 1/1, closed_port 0/2)
+23:14 A10-replay, adapter after week 1, next week's emails: done in 6 s. Week 2: delta 7/7, safe broken 0/32, corrections 0/30 (closed_port 7/7)
+23:14 A10-replay, adapter after week 2, next week's emails: done in 6 s. Week 3: delta 3/9, safe broken 0/31, corrections 6/33 (age_limit 0/2, closed_port 2/2, parana_scrubber 1/5)
+23:14 A10-replay, adapter after week 3, next week's emails: done in 11 s. Week 4: delta 16/23, safe broken 0/26, corrections 7/47 (age_limit 1/4, ballast_habit 2/2, blocked_customer 0/4, closed_port 6/6, parana_scrubber 7/7)
+23:14 A10-replay, adapter after week 4, next week's emails: done in 6 s. Week 5: delta 7/10, safe broken 0/23, corrections 3/28 (age_limit 1/1, ballast_habit 1/1, blocked_customer 0/2, closed_port 2/3, parana_scrubber 3/3)
+23:15 A10-replay, adapter after week 5, next week's emails: done in 8 s. Week 6: delta 6/6, safe broken 4/30, corrections 4/30 (age_limit 2/2, ballast_habit 2/2, blocked_customer 2/2)
+23:15 A10-replay, adapter after week 6, next week's emails: done in 9 s. Week 7: delta 14/14, safe broken 0/29, corrections 0/33 (age_limit 2/2, ballast_habit 2/2, blocked_customer 6/6, parana_scrubber 4/4)
+23:15 A10-replay, adapter after week 7, next week's emails: done in 7 s. Week 8: delta 13/13, safe broken 1/26, corrections 1/37 (age_limit 3/3, ballast_habit 1/1, parana_scrubber 9/9)
+23:16 A10-replay, adapter after week 8, all emails: done in 59 s. delta 81/91, safe broken 6/231, corrections 16/268 (age_limit 13/20, ballast_habit 9/9, blocked_customer 14/14, closed_port 17/20, parana_scrubber 28/28)
+23:17 A10-replay, adapter after week 8, old emails' test: done in 80 s. Balanced 96.8%
+23:17 **A10-replay, the look world's 8 weeks, each week answered by last week's adapter:** delta 73/91, safe broken 6/231, corrections 24/268 (age_limit 15/20, ballast_habit 9/9, blocked_customer 8/14, closed_port 17/20, parana_scrubber 24/28)

@@ -1,0 +1,18 @@
+{
+ "run_id": "final-smoke-r8",
+ "finished": "2026-11-30T11:56:29+00:00",
+ "seconds": 11.5,
+ "quick_top1": {
+  "dev": {
+   "n": 15,
+   "right": 15,
+   "pct": 100.0
+  },
+  "grid@smoke": {
+   "n": 6,
+   "right": 4,
+   "pct": 66.7
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

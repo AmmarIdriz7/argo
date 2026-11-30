@@ -1,0 +1,14 @@
+{
+ "adapter": "<repo>/runs/stream-watch/D1-replay/week02/work/adapter",
+ "iters": 92,
+ "seconds": 24.6,
+ "exit": 0,
+ "train": 92,
+ "valid": 0,
+ "labels": {
+  "no, age": 6,
+  "no, closed": 33,
+  "no, distance": 10,
+  "yes": 43
+ }
+}

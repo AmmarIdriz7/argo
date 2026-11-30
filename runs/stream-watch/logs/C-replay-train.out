@@ -1,0 +1,18 @@
+19:28 C-replay: starts. Protocol corrections, 20 desk(s), cap 100 per reason and week, replay 1 per new case, seed 0.
+19:30 C-replay: week 1 answered by the adapter after week 0: 67 corrections in 551 asked emails. {'refused an allowed ship': 9, 'took a refused ship: age': 5, 'took a refused ship: closed': 49, 'took a refused ship: other': 4}
+19:31 C-replay: week 1 trained, 212 new + 212 replay cases in 1.8 min. New so far per answer: {'closed': 100, 'distance': 6, 'yes': 106}
+19:33 C-replay: week 2 answered by the adapter after week 1: 85 corrections in 537 asked emails. {'refused an allowed ship': 4, 'took a refused ship: age': 9, 'took a refused ship: closed': 23, 'took a refused ship: distance': 11, 'took a refused ship: other': 2, 'took a refused ship: scrubber': 36}
+19:36 C-replay: week 2 trained, 322 new + 322 replay cases in 2.7 min. New so far per answer: {'age': 3, 'closed': 186, 'distance': 25, 'scrubber': 53, 'yes': 267}
+19:38 C-replay: week 3 answered by the adapter after week 2: 39 corrections in 667 asked emails. {'refused an allowed ship': 29, 'took a refused ship: age': 1, 'took a refused ship: other': 2, 'took a refused ship: scrubber': 7}
+19:39 C-replay: week 3 trained, 70 new + 70 replay cases in 0.6 min. New so far per answer: {'age': 4, 'closed': 196, 'distance': 36, 'scrubber': 66, 'yes': 302}
+19:41 C-replay: week 4 answered by the adapter after week 3: 105 corrections in 650 asked emails. {'took a refused ship: age': 3, 'took a refused ship: blocked': 31, 'took a refused ship: closed': 3, 'took a refused ship: distance': 21, 'took a refused ship: other': 1, 'took a refused ship: scrubber': 46}
+19:45 C-replay: week 4 trained, 554 new + 554 replay cases in 4.8 min. New so far per answer: {'age': 8, 'blocked': 100, 'closed': 219, 'distance': 99, 'scrubber': 153, 'yes': 579}
+19:48 C-replay: week 5 answered by the adapter after week 4: 72 corrections in 660 asked emails. {'took a refused ship: age': 2, 'took a refused ship: blocked': 28, 'took a refused ship: closed': 29, 'took a refused ship: other': 9, 'took a refused ship: scrubber': 4}
+19:51 C-replay: week 5 trained, 426 new + 426 replay cases in 3.6 min. New so far per answer: {'age': 10, 'blocked': 200, 'closed': 319, 'distance': 100, 'scrubber': 163, 'yes': 792}
+19:54 C-replay: week 6 answered by the adapter after week 5: 91 corrections in 661 asked emails. {'refused an allowed ship': 68, 'took a refused ship: other': 12, 'took a refused ship: scrubber': 11}
+19:56 C-replay: week 6 trained, 164 new + 164 replay cases in 1.4 min. New so far per answer: {'age': 10, 'blocked': 200, 'closed': 319, 'distance': 140, 'scrubber': 205, 'yes': 874}
+19:58 C-replay: week 7 answered by the adapter after week 6: 70 corrections in 654 asked emails. {'took a refused ship: age': 5, 'took a refused ship: blocked': 52, 'took a refused ship: other': 13}
+19:59 C-replay: week 7 trained, 204 new + 204 replay cases in 1.8 min. New so far per answer: {'age': 12, 'blocked': 300, 'closed': 319, 'distance': 140, 'scrubber': 205, 'yes': 976}
+20:02 C-replay: week 8 answered by the adapter after week 7: 76 corrections in 695 asked emails. {'refused an allowed ship': 59, 'took a refused ship: age': 5, 'took a refused ship: other': 12}
+20:04 C-replay: week 8 trained, 138 new + 138 replay cases in 1.2 min. New so far per answer: {'age': 25, 'blocked': 312, 'closed': 319, 'distance': 156, 'scrubber': 233, 'yes': 1045}
+20:04 C-replay: all 8 weeks trained, 4,180 steps in 18 min

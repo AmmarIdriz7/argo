@@ -1,0 +1,12 @@
+{
+ "adapter": "runs/final-night/company10-norep-yesno/week04/work/adapter",
+ "iters": 465,
+ "seconds": 91.8,
+ "exit": 0,
+ "train": 465,
+ "valid": 0,
+ "labels": {
+  "no": 245,
+  "yes": 220
+ }
+}

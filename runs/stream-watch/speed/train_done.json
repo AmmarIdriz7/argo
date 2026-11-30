@@ -1,0 +1,36 @@
+{
+ "run": "speed",
+ "variant": "W",
+ "cases": 150,
+ "iters": 150,
+ "lr": 2e-05,
+ "seconds": 41.2,
+ "sec_per_step": 0.2538,
+ "kept": [],
+ "final": "runs/stream-watch/speed/ckpt/final",
+ "resume": null,
+ "k": null,
+ "by_target": {
+  "age": 25,
+  "closed": 25,
+  "distance": 25,
+  "yes": 75
+ },
+ "losses": [
+  [
+   50,
+   1.224
+  ],
+  [
+   100,
+   0.183
+  ],
+  [
+   150,
+   0.187
+  ]
+ ],
+ "dev_lines": [],
+ "total_seconds": 41.2,
+ "finished": "2026-11-30T00:37:20Z"
+}

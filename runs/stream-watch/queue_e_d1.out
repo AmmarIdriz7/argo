@@ -1,0 +1,11 @@
+17:54 D1-replay-bc-train: start
+18:01 D1-replay-bc-train: done in 7 min
+18:01 D1-replay-bc-eval-quick: start
+18:52 D1-replay-bc-eval-quick: done in 51 min
+18:52 report updated: results/stream-watch/REPORT.md
+18:52 D1-norep-bc-train: start
+18:58 D1-norep-bc-train: done in 5 min
+18:58 D1-norep-bc-eval-quick: start
+19:25 D1-norep-bc-eval-quick: done in 27 min
+19:25 report updated: results/stream-watch/REPORT.md
+19:25 **extra D1 (bias correction) end.**

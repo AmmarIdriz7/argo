@@ -1,0 +1,11 @@
+[guard] sw-D1-norep-bc-train waits for the running model job to end
+18:56 D1-norep-bc: starts. Protocol all, 1 desk(s), cap 100000 per reason and week, replay 0 per new case, seed 0, Adam with bias correction.
+18:56 D1-norep-bc: week 1 trained, 24 new + 0 replay cases in 0.1 min. New so far per answer: {'age': 4, 'closed': 7, 'distance': 1, 'yes': 12}
+18:56 D1-norep-bc: week 2 trained, 46 new + 0 replay cases in 0.2 min. New so far per answer: {'age': 4, 'closed': 30, 'distance': 1, 'yes': 35}
+18:56 D1-norep-bc: week 3 trained, 48 new + 0 replay cases in 0.2 min. New so far per answer: {'age': 4, 'closed': 44, 'distance': 5, 'scrubber': 7, 'yes': 58}
+18:57 D1-norep-bc: week 4 trained, 110 new + 0 replay cases in 0.5 min. New so far per answer: {'age': 5, 'blocked': 28, 'closed': 82, 'distance': 7, 'scrubber': 17, 'yes': 89}
+18:57 D1-norep-bc: week 5 trained, 61 new + 0 replay cases in 0.3 min. New so far per answer: {'age': 7, 'blocked': 42, 'closed': 98, 'distance': 8, 'scrubber': 20, 'yes': 114}
+18:57 D1-norep-bc: week 6 trained, 40 new + 0 replay cases in 0.2 min. New so far per answer: {'age': 11, 'blocked': 54, 'closed': 98, 'distance': 12, 'scrubber': 20, 'yes': 134}
+18:57 D1-norep-bc: week 7 trained, 75 new + 0 replay cases in 0.3 min. New so far per answer: {'age': 14, 'blocked': 91, 'closed': 98, 'distance': 17, 'scrubber': 24, 'yes': 160}
+18:58 D1-norep-bc: week 8 trained, 60 new + 0 replay cases in 0.3 min. New so far per answer: {'age': 17, 'blocked': 91, 'closed': 98, 'distance': 27, 'scrubber': 41, 'yes': 190}
+18:58 D1-norep-bc: all 8 weeks trained, 464 steps in 2 min

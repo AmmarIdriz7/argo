@@ -1,0 +1,36 @@
+{
+ "run": "D1-norep",
+ "week": 2,
+ "protocol": "all",
+ "from": "<repo>/runs/stream-watch/D1-norep/week01/adapter",
+ "new": {
+  "n": 46,
+  "by_target": {
+   "closed": 23,
+   "yes": 23
+  },
+  "by_group": {
+   "closed": 23,
+   "deltafert_before": 1,
+   "iskenderun_open": 1,
+   "old_other": 1,
+   "plain": 15,
+   "scrubber_other": 5
+  }
+ },
+ "replay": {
+  "n": 0,
+  "by_target": {},
+  "by_group": {}
+ },
+ "cases": 46,
+ "seen_new_by_target": {
+  "age": 4,
+  "closed": 30,
+  "distance": 1,
+  "yes": 35
+ },
+ "iters": 46,
+ "seconds": 13.0,
+ "finished": "2026-11-30T01:52:15Z"
+}

@@ -1,0 +1,15 @@
+{
+ "adapter": "<repo>/runs/stream-watch/F/k400/work/adapter",
+ "iters": 800,
+ "seconds": 207.6,
+ "exit": 0,
+ "train": 800,
+ "valid": 0,
+ "labels": {
+  "no, age": 65,
+  "no, closed": 73,
+  "no, distance": 67,
+  "no, scrubber": 200,
+  "yes": 395
+ }
+}

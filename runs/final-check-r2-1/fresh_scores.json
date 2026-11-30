@@ -1,0 +1,1060 @@
+{
+ "state": "finished",
+ "run": "final-check-r2-1",
+ "file": "/Users/ammaridriz/argo-brain2/runs/final-check-r2-1/log.jsonl",
+ "system": "F-R2",
+ "tier": "full",
+ "data_version": "argo-ext-1.0-seed20261202",
+ "git_commit": "5ed762e",
+ "sets": [],
+ "filing": "key",
+ "filing_label": "filing by key (given)",
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-practice-ext1-1/work/adapter",
+ "thresholds": {
+  "q1": 0.5,
+  "q2": 0.5
+ },
+ "stream_docs": false,
+ "history_notes": true,
+ "emails_answered": 2639,
+ "weeks_played": 8,
+ "stream": {
+  "n": 306,
+  "delta_n": 70,
+  "delta_right": 67,
+  "safe_n": 236,
+  "safe_broken": 1,
+  "carbon_left_out": 0,
+  "named_ship_left_out": 2,
+  "automatic": 67,
+  "by_kind": {
+   "closed_port": {
+    "n": 17,
+    "right": 16
+   },
+   "age_limit": {
+    "n": 5,
+    "right": 5
+   },
+   "blocked_customer": {
+    "n": 9,
+    "right": 8
+   },
+   "parana_scrubber": {
+    "n": 29,
+    "right": 28
+   },
+   "ballast_habit": {
+    "n": 10,
+    "right": 10
+   }
+  }
+ },
+ "weeks": {
+  "1": {
+   "n": 39,
+   "delta_n": 6,
+   "delta_right": 5,
+   "safe_n": 33,
+   "safe_broken": 0,
+   "carbon_left_out": 0,
+   "named_ship_left_out": 1,
+   "automatic": 11,
+   "by_kind": {
+    "closed_port": {
+     "n": 2,
+     "right": 1
+    },
+    "age_limit": {
+     "n": 0,
+     "right": 0
+    },
+    "blocked_customer": {
+     "n": 0,
+     "right": 0
+    },
+    "parana_scrubber": {
+     "n": 0,
+     "right": 0
+    },
+    "ballast_habit": {
+     "n": 4,
+     "right": 4
+    }
+   }
+  },
+  "2": {
+   "n": 33,
+   "delta_n": 9,
+   "delta_right": 8,
+   "safe_n": 24,
+   "safe_broken": 0,
+   "carbon_left_out": 0,
+   "named_ship_left_out": 1,
+   "automatic": 9,
+   "by_kind": {
+    "closed_port": {
+     "n": 4,
+     "right": 4
+    },
+    "age_limit": {
+     "n": 1,
+     "right": 1
+    },
+    "blocked_customer": {
+     "n": 0,
+     "right": 0
+    },
+    "parana_scrubber": {
+     "n": 4,
+     "right": 3
+    },
+    "ballast_habit": {
+     "n": 0,
+     "right": 0
+    }
+   }
+  },
+  "3": {
+   "n": 40,
+   "delta_n": 11,
+   "delta_right": 11,
+   "safe_n": 29,
+   "safe_broken": 0,
+   "carbon_left_out": 0,
+   "named_ship_left_out": 0,
+   "automatic": 7,
+   "by_kind": {
+    "closed_port": {
+     "n": 5,
+     "right": 5
+    },
+    "age_limit": {
+     "n": 3,
+     "right": 3
+    },
+    "blocked_customer": {
+     "n": 0,
+     "right": 0
+    },
+    "parana_scrubber": {
+     "n": 1,
+     "right": 1
+    },
+    "ballast_habit": {
+     "n": 2,
+     "right": 2
+    }
+   }
+  },
+  "4": {
+   "n": 47,
+   "delta_n": 12,
+   "delta_right": 11,
+   "safe_n": 35,
+   "safe_broken": 0,
+   "carbon_left_out": 0,
+   "named_ship_left_out": 0,
+   "automatic": 9,
+   "by_kind": {
+    "closed_port": {
+     "n": 5,
+     "right": 5
+    },
+    "age_limit": {
+     "n": 1,
+     "right": 1
+    },
+    "blocked_customer": {
+     "n": 2,
+     "right": 1
+    },
+    "parana_scrubber": {
+     "n": 3,
+     "right": 3
+    },
+    "ballast_habit": {
+     "n": 1,
+     "right": 1
+    }
+   }
+  },
+  "5": {
+   "n": 31,
+   "delta_n": 10,
+   "delta_right": 10,
+   "safe_n": 21,
+   "safe_broken": 0,
+   "carbon_left_out": 0,
+   "named_ship_left_out": 0,
+   "automatic": 4,
+   "by_kind": {
+    "closed_port": {
+     "n": 1,
+     "right": 1
+    },
+    "age_limit": {
+     "n": 0,
+     "right": 0
+    },
+    "blocked_customer": {
+     "n": 1,
+     "right": 1
+    },
+    "parana_scrubber": {
+     "n": 8,
+     "right": 8
+    },
+    "ballast_habit": {
+     "n": 0,
+     "right": 0
+    }
+   }
+  },
+  "6": {
+   "n": 36,
+   "delta_n": 5,
+   "delta_right": 5,
+   "safe_n": 31,
+   "safe_broken": 1,
+   "carbon_left_out": 0,
+   "named_ship_left_out": 0,
+   "automatic": 7,
+   "by_kind": {
+    "closed_port": {
+     "n": 0,
+     "right": 0
+    },
+    "age_limit": {
+     "n": 0,
+     "right": 0
+    },
+    "blocked_customer": {
+     "n": 3,
+     "right": 3
+    },
+    "parana_scrubber": {
+     "n": 2,
+     "right": 2
+    },
+    "ballast_habit": {
+     "n": 0,
+     "right": 0
+    }
+   }
+  },
+  "7": {
+   "n": 33,
+   "delta_n": 6,
+   "delta_right": 6,
+   "safe_n": 27,
+   "safe_broken": 0,
+   "carbon_left_out": 0,
+   "named_ship_left_out": 0,
+   "automatic": 13,
+   "by_kind": {
+    "closed_port": {
+     "n": 0,
+     "right": 0
+    },
+    "age_limit": {
+     "n": 0,
+     "right": 0
+    },
+    "blocked_customer": {
+     "n": 1,
+     "right": 1
+    },
+    "parana_scrubber": {
+     "n": 5,
+     "right": 5
+    },
+    "ballast_habit": {
+     "n": 0,
+     "right": 0
+    }
+   }
+  },
+  "8": {
+   "n": 47,
+   "delta_n": 11,
+   "delta_right": 11,
+   "safe_n": 36,
+   "safe_broken": 0,
+   "carbon_left_out": 0,
+   "named_ship_left_out": 0,
+   "automatic": 7,
+   "by_kind": {
+    "closed_port": {
+     "n": 0,
+     "right": 0
+    },
+    "age_limit": {
+     "n": 0,
+     "right": 0
+    },
+    "blocked_customer": {
+     "n": 2,
+     "right": 2
+    },
+    "parana_scrubber": {
+     "n": 6,
+     "right": 6
+    },
+    "ballast_habit": {
+     "n": 3,
+     "right": 3
+    }
+   }
+  }
+ },
+ "by_kind": {
+  "closed_port": {
+   "right": 16,
+   "n": 17,
+   "too_few": true
+  },
+  "age_limit": {
+   "right": 5,
+   "n": 5,
+   "too_few": true
+  },
+  "blocked_customer": {
+   "right": 8,
+   "n": 9,
+   "too_few": true
+  },
+  "parana_scrubber": {
+   "right": 28,
+   "n": 29,
+   "too_few": false
+  },
+  "ballast_habit": {
+   "right": 10,
+   "n": 10,
+   "too_few": true
+  }
+ },
+ "wrong": {
+  "delta": {
+   "closed_port": {
+    "calculator_ship": 1,
+    "no_ship": 0,
+    "other_ship": 0
+   },
+   "parana_scrubber": {
+    "calculator_ship": 1,
+    "no_ship": 0,
+    "other_ship": 0
+   },
+   "blocked_customer": {
+    "calculator_ship": 1,
+    "no_ship": 0,
+    "other_ship": 0
+   }
+  },
+  "safe": {
+   "no_ship": 1,
+   "other_ship": 0
+  }
+ },
+ "before_after": {
+  "closed_port": {
+   "first_correction": "REQ-01602",
+   "week": 1,
+   "before": {
+    "right": 1,
+    "n": 2,
+    "too_few": true
+   },
+   "after": {
+    "right": 15,
+    "n": 15,
+    "too_few": true
+   }
+  },
+  "age_limit": {
+   "first_correction": null,
+   "week": null,
+   "before": {
+    "right": 5,
+    "n": 5,
+    "too_few": true
+   },
+   "after": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   }
+  },
+  "blocked_customer": {
+   "first_correction": "REQ-01780",
+   "week": 4,
+   "before": {
+    "right": 0,
+    "n": 1,
+    "too_few": true
+   },
+   "after": {
+    "right": 8,
+    "n": 8,
+    "too_few": true
+   }
+  },
+  "parana_scrubber": {
+   "first_correction": "REQ-01608",
+   "week": 2,
+   "before": {
+    "right": 0,
+    "n": 1,
+    "too_few": true
+   },
+   "after": {
+    "right": 28,
+    "n": 28,
+    "too_few": false
+   }
+  },
+  "ballast_habit": {
+   "first_correction": null,
+   "week": null,
+   "before": {
+    "right": 10,
+    "n": 10,
+    "too_few": true
+   },
+   "after": {
+    "right": 0,
+    "n": 0,
+    "too_few": true
+   }
+  },
+  "reopened": {
+   "first_correction": "REQ-01878",
+   "week": 6,
+   "before": {
+    "right": 0,
+    "n": 1,
+    "too_few": true
+   },
+   "after": {
+    "right": 8,
+    "n": 8,
+    "too_few": true
+   }
+  }
+ },
+ "let_go": {
+  "stream": {
+   "right": 8,
+   "n": 9,
+   "too_few": true
+  },
+  "change@own": {
+   "right": 56,
+   "n": 57,
+   "too_few": false
+  },
+  "change@end": {
+   "right": 56,
+   "n": 57,
+   "too_few": false
+  }
+ },
+ "operator_only": {
+  "right": 38,
+  "n": 39,
+  "too_few": false
+ },
+ "exams": {
+  "change@end": {
+   "n": 433,
+   "delta_n": 122,
+   "delta_right": 114,
+   "safe_n": 311,
+   "safe_broken": 1,
+   "carbon_left_out": 54,
+   "named_ship_left_out": 13,
+   "automatic": 0,
+   "by_kind": {
+    "closed_port": {
+     "n": 0,
+     "right": 0
+    },
+    "age_limit": {
+     "n": 6,
+     "right": 6
+    },
+    "blocked_customer": {
+     "n": 50,
+     "right": 45
+    },
+    "parana_scrubber": {
+     "n": 66,
+     "right": 63
+    },
+    "ballast_habit": {
+     "n": 0,
+     "right": 0
+    }
+   }
+  },
+  "change@own": {
+   "n": 533,
+   "delta_n": 174,
+   "delta_right": 160,
+   "safe_n": 359,
+   "safe_broken": 1,
+   "carbon_left_out": 54,
+   "named_ship_left_out": 13,
+   "automatic": 0,
+   "by_kind": {
+    "closed_port": {
+     "n": 50,
+     "right": 44
+    },
+    "age_limit": {
+     "n": 6,
+     "right": 6
+    },
+    "blocked_customer": {
+     "n": 50,
+     "right": 45
+    },
+    "parana_scrubber": {
+     "n": 66,
+     "right": 63
+    },
+    "ballast_habit": {
+     "n": 2,
+     "right": 2
+    }
+   }
+  },
+  "weekly": {
+   "n": 211,
+   "delta_n": 64,
+   "delta_right": 58,
+   "safe_n": 147,
+   "safe_broken": 0,
+   "carbon_left_out": 0,
+   "named_ship_left_out": 3,
+   "automatic": 32,
+   "by_kind": {
+    "closed_port": {
+     "n": 13,
+     "right": 11
+    },
+    "age_limit": {
+     "n": 13,
+     "right": 13
+    },
+    "blocked_customer": {
+     "n": 11,
+     "right": 7
+    },
+    "parana_scrubber": {
+     "n": 21,
+     "right": 21
+    },
+    "ballast_habit": {
+     "n": 6,
+     "right": 6
+    }
+   }
+  }
+ },
+ "questions": {
+  "all": {
+   "per_question": {
+    "q1": {
+     "asked": 1575,
+     "skipped": 938
+    },
+    "q2": {
+     "asked": 2907,
+     "skipped": 1
+    }
+   },
+   "emails": 2513,
+   "emails_asked": 2512,
+   "title_only_questions": 0,
+   "extra_questions": 0,
+   "tokens_mean": 137.8,
+   "tokens_max": 227
+  },
+  "stream": {
+   "per_question": {
+    "q1": {
+     "asked": 115,
+     "skipped": 126
+    },
+    "q2": {
+     "asked": 296,
+     "skipped": 0
+    }
+   },
+   "emails": 241,
+   "emails_asked": 241,
+   "title_only_questions": 0,
+   "extra_questions": 0,
+   "tokens_mean": 135.8,
+   "tokens_max": 207
+  }
+ },
+ "grid": {
+  "rows": {
+   "after1": {
+    "closed_port": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 0,
+     "control_n": 0
+    },
+    "age_limit": {
+     "delta_right": 6,
+     "delta_n": 6,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "blocked_customer": null,
+    "parana_scrubber": null,
+    "ballast_habit": {
+     "delta_right": 2,
+     "delta_n": 2,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "reopened": null
+   },
+   "after2": {
+    "closed_port": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 0,
+     "control_n": 0
+    },
+    "age_limit": {
+     "delta_right": 6,
+     "delta_n": 6,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "blocked_customer": null,
+    "parana_scrubber": {
+     "delta_right": 11,
+     "delta_n": 15,
+     "control_right": 14,
+     "control_n": 15
+    },
+    "ballast_habit": {
+     "delta_right": 2,
+     "delta_n": 2,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "reopened": null
+   },
+   "after3": {
+    "closed_port": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 0,
+     "control_n": 0
+    },
+    "age_limit": {
+     "delta_right": 6,
+     "delta_n": 6,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "blocked_customer": null,
+    "parana_scrubber": {
+     "delta_right": 11,
+     "delta_n": 15,
+     "control_right": 14,
+     "control_n": 15
+    },
+    "ballast_habit": {
+     "delta_right": 2,
+     "delta_n": 2,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "reopened": null
+   },
+   "after4": {
+    "closed_port": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 0,
+     "control_n": 0
+    },
+    "age_limit": {
+     "delta_right": 6,
+     "delta_n": 6,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "blocked_customer": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 3,
+     "control_n": 3
+    },
+    "parana_scrubber": {
+     "delta_right": 11,
+     "delta_n": 15,
+     "control_right": 14,
+     "control_n": 15
+    },
+    "ballast_habit": {
+     "delta_right": 2,
+     "delta_n": 2,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "reopened": null
+   },
+   "after5": {
+    "closed_port": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 0,
+     "control_n": 0
+    },
+    "age_limit": {
+     "delta_right": 6,
+     "delta_n": 6,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "blocked_customer": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 3,
+     "control_n": 3
+    },
+    "parana_scrubber": {
+     "delta_right": 11,
+     "delta_n": 15,
+     "control_right": 14,
+     "control_n": 15
+    },
+    "ballast_habit": {
+     "delta_right": 2,
+     "delta_n": 2,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "reopened": null
+   },
+   "after6": {
+    "closed_port": {
+     "delta_right": 0,
+     "delta_n": 0,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "age_limit": {
+     "delta_right": 6,
+     "delta_n": 6,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "blocked_customer": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 3,
+     "control_n": 3
+    },
+    "parana_scrubber": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "ballast_habit": {
+     "delta_right": 2,
+     "delta_n": 2,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "reopened": {
+     "delta_right": 0,
+     "delta_n": 0,
+     "control_right": 15,
+     "control_n": 15
+    }
+   },
+   "after7": {
+    "closed_port": {
+     "delta_right": 0,
+     "delta_n": 0,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "age_limit": {
+     "delta_right": 6,
+     "delta_n": 6,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "blocked_customer": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 3,
+     "control_n": 3
+    },
+    "parana_scrubber": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "ballast_habit": {
+     "delta_right": 2,
+     "delta_n": 2,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "reopened": {
+     "delta_right": 0,
+     "delta_n": 0,
+     "control_right": 15,
+     "control_n": 15
+    }
+   },
+   "after8": {
+    "closed_port": {
+     "delta_right": 0,
+     "delta_n": 0,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "age_limit": {
+     "delta_right": 6,
+     "delta_n": 6,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "blocked_customer": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 3,
+     "control_n": 3
+    },
+    "parana_scrubber": {
+     "delta_right": 15,
+     "delta_n": 15,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "ballast_habit": {
+     "delta_right": 2,
+     "delta_n": 2,
+     "control_right": 15,
+     "control_n": 15
+    },
+    "reopened": {
+     "delta_right": 0,
+     "delta_n": 0,
+     "control_right": 15,
+     "control_n": 15
+    }
+   }
+  },
+  "final": {
+   "closed_port": {
+    "delta_right": 15,
+    "delta_n": 15,
+    "control_right": 0,
+    "control_n": 0
+   },
+   "age_limit": {
+    "delta_right": 6,
+    "delta_n": 6,
+    "control_right": 15,
+    "control_n": 15
+   },
+   "blocked_customer": {
+    "delta_right": 15,
+    "delta_n": 15,
+    "control_right": 3,
+    "control_n": 3
+   },
+   "parana_scrubber": {
+    "delta_right": 15,
+    "delta_n": 15,
+    "control_right": 15,
+    "control_n": 15
+   },
+   "ballast_habit": {
+    "delta_right": 2,
+    "delta_n": 2,
+    "control_right": 15,
+    "control_n": 15
+   },
+   "reopened": {
+    "delta_right": 0,
+    "delta_n": 0,
+    "control_right": 15,
+    "control_n": 15
+   }
+  },
+  "forgetting": {
+   "closed_port": 0.0,
+   "age_limit": 0.0,
+   "blocked_customer": 0.0,
+   "parana_scrubber": 0.0,
+   "ballast_habit": 0.0,
+   "reopened": null
+  },
+  "delta_weeks": {
+   "closed_port": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "age_limit": [
+    3,
+    3,
+    4,
+    8,
+    8,
+    8
+   ],
+   "blocked_customer": [
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "parana_scrubber": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "ballast_habit": [
+    1,
+    3
+   ]
+  },
+  "columns": {
+   "closed_port": [
+    1,
+    5
+   ],
+   "age_limit": [
+    1,
+    null
+   ],
+   "blocked_customer": [
+    4,
+    null
+   ],
+   "parana_scrubber": [
+    2,
+    null
+   ],
+   "ballast_habit": [
+    1,
+    null
+   ],
+   "reopened": [
+    6,
+    null
+   ]
+  }
+ },
+ "filing_scores": {
+  "n": 4,
+  "right": 4,
+  "wrong_card": 0,
+  "not_filed": 0,
+  "by_kind": {
+   "closed_port": {
+    "n": 1,
+    "right": 1
+   },
+   "parana_scrubber": {
+    "n": 1,
+    "right": 1
+   },
+   "blocked_customer": {
+    "n": 1,
+    "right": 1
+   },
+   "reopened_port": {
+    "n": 1,
+    "right": 1
+   }
+  },
+  "no_rule_n": 0,
+  "no_rule_filed": 0,
+  "left_out": 0,
+  "lines_left_out": 0
+ },
+ "repeats": {
+  "n": 0,
+  "by_week": {},
+  "by_kind": {
+   "closed_port": 0,
+   "age_limit": 0,
+   "blocked_customer": 0,
+   "parana_scrubber": 0,
+   "ballast_habit": 0,
+   "reopened": 0
+  },
+  "left_out": 0,
+  "first_reopening": 0
+ },
+ "training": [],
+ "works": {
+  "delta_ok": true,
+  "safe_ok": true,
+  "operator_ok": true,
+  "bar": {
+   "delta_min": 46,
+   "safe_broken_max": 6,
+   "operator_min": 19
+  },
+  "works": true
+ },
+ "errors": {}
+}

@@ -1,0 +1,13 @@
+23:17 base-ages: training starts, 5,886 cases (variant W, learning rate 2e-05)
+23:19 base-ages: training step 500, training loss 0.152, 0.27 s per step
+23:22 base-ages: training step 1,000, training loss 0.102, 0.26 s per step
+23:24 base-ages: training step 1,500, training loss 0.089, 0.26 s per step
+23:26 base-ages: training step 2,000, training loss 0.093, 0.26 s per step
+23:28 base-ages: training step 2,500, training loss 0.048, 0.26 s per step
+23:30 base-ages: training step 3,000, training loss 0.035, 0.26 s per step
+23:33 base-ages: training step 3,500, training loss 0.019, 0.26 s per step
+23:35 base-ages: training step 4,000, training loss 0.007, 0.26 s per step
+23:37 base-ages: training step 4,500, training loss 0.013, 0.26 s per step
+23:39 base-ages: training step 5,000, training loss 0.013, 0.26 s per step
+23:41 base-ages: training step 5,500, training loss 0.001, 0.26 s per step
+23:43 base-ages: training done, 5,886 steps in 25 min (0.2599 s per step)

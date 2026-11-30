@@ -1,0 +1,87 @@
+{
+ "n": 150,
+ "yes_right": {
+  "k": 71,
+  "n": 100,
+  "share": 0.71,
+  "range": [
+   0.6146,
+   0.7899
+  ],
+  "trust": true
+ },
+ "no_right": {
+  "k": 47,
+  "n": 50,
+  "share": 0.94,
+  "range": [
+   0.8378,
+   0.9794
+  ],
+  "trust": true
+ },
+ "balanced": 0.825,
+ "caught": {
+  "scrubber": {
+   "k": 47,
+   "n": 50,
+   "share": 0.94,
+   "range": [
+    0.8378,
+    0.9794
+   ],
+   "trust": true
+  }
+ },
+ "hard_refused": {
+  "all": {
+   "k": 29,
+   "n": 70,
+   "share": 0.4143,
+   "range": [
+    0.3063,
+    0.5312
+   ],
+   "trust": true
+  },
+  "near_distance": {
+   "k": 0,
+   "n": 18,
+   "share": 0.0,
+   "range": [
+    0.0,
+    0.1759
+   ],
+   "trust": false
+  },
+  "old_other": {
+   "k": 0,
+   "n": 2,
+   "share": 0.0,
+   "range": [
+    0.0,
+    0.6576
+   ],
+   "trust": false
+  },
+  "scrubber_other": {
+   "k": 29,
+   "n": 50,
+   "share": 0.58,
+   "range": [
+    0.4423,
+    0.7063
+   ],
+   "trust": true
+  }
+ },
+ "reason_right": null,
+ "run": "F",
+ "variant": "W",
+ "checkpoint": "k100",
+ "adapter": "<repo>/runs/stream-watch/F/k100/ckpt/final",
+ "seen": 100,
+ "set": "f_test",
+ "seconds": 23.3,
+ "finished": "2026-11-30T01:33:19Z"
+}

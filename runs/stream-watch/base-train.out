@@ -1,0 +1,26 @@
+16:39 base: training starts, 5,886 cases (variant W, learning rate 2e-05)
+16:39 base: dev loss line: 1    val 16.134    4.21s
+16:41 base: dev loss line: 500    val 0.161    4.23s
+16:41 base: training step 500, training loss 0.155, 0.25 s per step
+16:43 base: dev loss line: 1000    val 0.070    4.47s
+16:43 base: training step 1,000, training loss 0.106, 0.25 s per step
+16:45 base: dev loss line: 1500    val 0.126    4.28s
+16:45 base: training step 1,500, training loss 0.100, 0.25 s per step
+16:48 base: dev loss line: 2000    val 0.055    4.37s
+16:48 base: training step 2,000, training loss 0.089, 0.25 s per step
+16:50 base: dev loss line: 2500    val 0.144    4.12s
+16:50 base: training step 2,500, training loss 0.037, 0.25 s per step
+16:52 base: dev loss line: 3000    val 0.009    4.34s
+16:52 base: training step 3,000, training loss 0.030, 0.25 s per step
+16:55 base: dev loss line: 3500    val 0.009    6.92s
+16:55 base: training step 3,500, training loss 0.013, 0.26 s per step
+16:59 base: dev loss line: 4000    val 0.010    6.64s
+16:59 base: training step 4,000, training loss 0.014, 0.26 s per step
+17:02 base: dev loss line: 4500    val 0.038    4.28s
+17:02 base: training step 4,500, training loss 0.024, 0.26 s per step
+17:04 base: dev loss line: 5000    val 0.018    4.14s
+17:04 base: training step 5,000, training loss 0.010, 0.26 s per step
+17:06 base: dev loss line: 5500    val 0.005    4.18s
+17:06 base: training step 5,500, training loss 0.002, 0.26 s per step
+17:09 base: dev loss line: 5886    val 0.003    4.05s
+17:09 base: training done, 5,886 steps in 30 min (0.2567 s per step)

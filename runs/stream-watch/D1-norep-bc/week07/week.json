@@ -1,0 +1,45 @@
+{
+ "run": "D1-norep-bc",
+ "week": 7,
+ "protocol": "all",
+ "from": "<repo>/runs/stream-watch/D1-norep-bc/week06/adapter",
+ "new": {
+  "n": 75,
+  "by_target": {
+   "age": 3,
+   "blocked": 37,
+   "distance": 5,
+   "scrubber": 4,
+   "yes": 26
+  },
+  "by_group": {
+   "age": 3,
+   "alex_reopened": 2,
+   "anatolia_young": 3,
+   "blocked": 37,
+   "distance": 5,
+   "old_other": 3,
+   "parana_ok": 4,
+   "plain": 11,
+   "scrubber": 4,
+   "scrubber_other": 3
+  }
+ },
+ "replay": {
+  "n": 0,
+  "by_target": {},
+  "by_group": {}
+ },
+ "cases": 75,
+ "seen_new_by_target": {
+  "age": 14,
+  "blocked": 91,
+  "closed": 98,
+  "distance": 17,
+  "scrubber": 24,
+  "yes": 160
+ },
+ "iters": 75,
+ "seconds": 20.5,
+ "finished": "2026-11-30T02:57:53Z"
+}

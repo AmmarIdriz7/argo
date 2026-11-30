@@ -1,0 +1,38 @@
+{
+ "system": "F-R8",
+ "switches": {
+  "corrections_on_cards": true,
+  "weekly_train": false,
+  "replay": false,
+  "hand_notes": false,
+  "solution": 1
+ },
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-practice-ext1-1/work/adapter",
+ "adapter_sha256": "9d7074c00700db53f2d1b857494d848c83072bc6a30ffb7be77db773d083a4c9",
+ "adapter_from": "chosen",
+ "thresholds": {
+  "q1": 0.5,
+  "q2": 0.5
+ },
+ "thresholds_from": "chosen",
+ "filing": "key",
+ "history_notes": true,
+ "stream_docs": false,
+ "train_ended": true,
+ "chosen": {
+  "adapter": "/Users/ammaridriz/argo-brain2/runs/fresh-practice-ext1-1/work/adapter",
+  "thresholds": {
+   "q1": 0.5,
+   "q2": 0.5
+  },
+  "practice_run": "fresh-practice-ext1-1",
+  "gate_b_run": "fresh-gateb-ext1-1",
+  "gate_c_run": "fresh-gatec-ext1-1",
+  "round": 1,
+  "mode": "full",
+  "why": "passed gate C in round 1",
+  "thresholds_from": "gate B round 1",
+  "at": "2026-11-29T13:37:03+00:00"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "adapter": "<repo>/runs/stream-watch/C-norep/week05/work/adapter",
+ "iters": 58,
+ "seconds": 16.2,
+ "exit": 0,
+ "train": 58,
+ "valid": 0,
+ "labels": {
+  "no, closed": 12,
+  "no, distance": 14,
+  "no, scrubber": 3,
+  "yes": 29
+ }
+}

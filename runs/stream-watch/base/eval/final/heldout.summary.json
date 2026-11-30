@@ -1,0 +1,106 @@
+{
+ "n": 371,
+ "yes_right": {
+  "k": 47,
+  "n": 50,
+  "share": 0.94,
+  "range": [
+   0.8378,
+   0.9794
+  ],
+  "trust": true
+ },
+ "no_right": {
+  "k": 275,
+  "n": 321,
+  "share": 0.8567,
+  "range": [
+   0.8141,
+   0.8908
+  ],
+  "trust": true
+ },
+ "balanced": 0.8983,
+ "caught": {
+  "age": {
+   "k": 175,
+   "n": 221,
+   "share": 0.7919,
+   "range": [
+    0.7336,
+    0.8402
+   ],
+   "trust": true
+  },
+  "closed": {
+   "k": 50,
+   "n": 50,
+   "share": 1.0,
+   "range": [
+    0.9286,
+    1.0
+   ],
+   "trust": true
+  },
+  "distance": {
+   "k": 50,
+   "n": 50,
+   "share": 1.0,
+   "range": [
+    0.9286,
+    1.0
+   ],
+   "trust": true
+  }
+ },
+ "hard_refused": {
+  "all": {
+   "k": 3,
+   "n": 50,
+   "share": 0.06,
+   "range": [
+    0.0206,
+    0.1622
+   ],
+   "trust": true
+  },
+  "iskenderun_open": {
+   "k": 2,
+   "n": 4,
+   "share": 0.5,
+   "range": [
+    0.15,
+    0.85
+   ],
+   "trust": false
+  },
+  "old_other": {
+   "k": 1,
+   "n": 46,
+   "share": 0.0217,
+   "range": [
+    0.0038,
+    0.1134
+   ],
+   "trust": true
+  }
+ },
+ "reason_right": {
+  "k": 267,
+  "n": 275,
+  "share": 0.9709,
+  "range": [
+   0.9437,
+   0.9852
+  ],
+  "trust": true
+ },
+ "run": "base",
+ "variant": "W",
+ "checkpoint": "final",
+ "adapter": "<repo>/runs/stream-watch/base/ckpt/final",
+ "seen": 5886,
+ "set": "heldout",
+ "seconds": 104.9,
+ "finished": "2026-11-30T01:13:25Z"
+}

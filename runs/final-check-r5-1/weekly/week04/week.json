@@ -1,0 +1,17 @@
+{
+ "week": 4,
+ "examples": 273,
+ "seconds": 59.0,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/final-check-r5-1/weekly/week04/adapter",
+ "new": 273,
+ "replay": 0,
+ "cards": [
+  "customer:anatolia steel",
+  "customer:delta fert"
+ ],
+ "repeats": {
+  "customer:anatolia steel": 1
+ },
+ "dropped_long": 0,
+ "ask_seconds": 28.9
+}

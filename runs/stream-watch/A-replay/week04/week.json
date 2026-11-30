@@ -1,0 +1,67 @@
+{
+ "run": "A-replay",
+ "week": 4,
+ "protocol": "all",
+ "from": "<repo>/runs/stream-watch/A-replay/week03/adapter",
+ "new": {
+  "n": 904,
+  "by_target": {
+   "age": 52,
+   "blocked": 100,
+   "closed": 100,
+   "distance": 100,
+   "scrubber": 100,
+   "yes": 452
+  },
+  "by_group": {
+   "age": 52,
+   "anatolia_young": 36,
+   "blocked": 100,
+   "closed": 100,
+   "distance": 100,
+   "iskenderun_open": 15,
+   "near_distance": 5,
+   "old_other": 2,
+   "parana_ok": 139,
+   "plain": 148,
+   "scrubber": 100,
+   "scrubber_other": 107
+  }
+ },
+ "replay": {
+  "n": 904,
+  "by_target": {
+   "age": 113,
+   "closed": 133,
+   "distance": 146,
+   "scrubber": 26,
+   "yes": 486
+  },
+  "by_group": {
+   "age": 113,
+   "anatolia_young": 18,
+   "closed": 133,
+   "deltafert_before": 21,
+   "distance": 146,
+   "iskenderun_open": 28,
+   "near_distance": 24,
+   "old_other": 38,
+   "parana_ok": 20,
+   "plain": 181,
+   "scrubber": 26,
+   "scrubber_other": 156
+  }
+ },
+ "cases": 1808,
+ "seen_new_by_target": {
+  "age": 155,
+  "blocked": 100,
+  "closed": 400,
+  "distance": 400,
+  "scrubber": 300,
+  "yes": 1355
+ },
+ "iters": 1808,
+ "seconds": 457.5,
+ "finished": "2026-11-30T02:24:14Z"
+}

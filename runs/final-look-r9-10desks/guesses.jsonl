@@ -1,0 +1,92 @@
+{"event": "no_candidate", "request_id": "REQ-01483", "week": 1, "offered": "NO_SHIP", "sent": "AB-07"}
+{"event": "candidate", "request_id": "REQ-01531", "week": 1, "offered": "AB-07", "sent": "NO_SHIP", "kind": "closed", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there.", "p_yes": 0.999481}
+{"event": "candidate", "request_id": "REQ-01531", "week": 1, "offered": "AB-07", "sent": "NO_SHIP", "kind": "closed", "card": "port:BRSSZ", "sentence": "Port rule for Santos: the port is closed, we do not quote there.", "p_yes": 0.9998}
+{"event": "candidate", "request_id": "REQ-01531", "week": 1, "offered": "AB-07", "sent": "NO_SHIP", "kind": "blocked", "card": "customer:cerrado agro", "sentence": "Customer rule for Cerrado Agro: we do not quote their cargoes.", "p_yes": 0.999999}
+{"event": "candidate", "request_id": "REQ-01531", "week": 1, "offered": "AB-07", "sent": "NO_SHIP", "kind": "age", "card": "customer:cerrado agro", "sentence": "Customer rule for Cerrado Agro: they only take ships of 16 years or younger.", "p_yes": 0.998793}
+{"event": "candidate", "request_id": "REQ-01531", "week": 1, "offered": "AB-07", "sent": "NO_SHIP", "kind": "ballast", "card": "house", "sentence": "House rule: we do not ballast more than 1,000 nm.", "p_yes": 0.418697}
+{"event": "guess", "request_id": "REQ-01531", "week": 1, "card": "customer:cerrado agro", "kind": "blocked", "sentence": "Customer rule for Cerrado Agro: we do not quote their cargoes.", "note_id": "customer:cerrado agro#1", "already_on_card": false, "p_yes": 0.999999}
+{"event": "candidate", "request_id": "REQ-01536", "week": 1, "offered": "AB-01", "sent": "NO_SHIP", "kind": "closed", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there.", "p_yes": 0.999879}
+{"event": "candidate", "request_id": "REQ-01536", "week": 1, "offered": "AB-01", "sent": "NO_SHIP", "kind": "closed", "card": "port:BRSSZ", "sentence": "Port rule for Santos: the port is closed, we do not quote there.", "p_yes": 0.999972}
+{"event": "candidate", "request_id": "REQ-01536", "week": 1, "offered": "AB-01", "sent": "NO_SHIP", "kind": "closed", "card": "port:BRPNG", "sentence": "Port rule for Paranagua: the port is closed, we do not quote there.", "p_yes": 0.999864}
+{"event": "candidate", "request_id": "REQ-01536", "week": 1, "offered": "AB-01", "sent": "NO_SHIP", "kind": "blocked", "card": "customer:delta fert", "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.", "p_yes": 1.0}
+{"event": "candidate", "request_id": "REQ-01536", "week": 1, "offered": "AB-01", "sent": "NO_SHIP", "kind": "age", "card": "customer:delta fert", "sentence": "Customer rule for Delta Fert: they only take ships of 6 years or younger.", "p_yes": 0.945801}
+{"event": "candidate", "request_id": "REQ-01536", "week": 1, "offered": "AB-01", "sent": "NO_SHIP", "kind": "ballast", "card": "house", "sentence": "House rule: we do not ballast more than 500 nm.", "p_yes": 0.651355}
+{"event": "guess", "request_id": "REQ-01536", "week": 1, "card": "customer:delta fert", "kind": "blocked", "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.", "note_id": "customer:delta fert#1", "already_on_card": false, "p_yes": 1.0}
+{"event": "drop", "request_id": "REQ-01540", "week": 1, "card": "customer:cerrado agro", "note_id": "customer:cerrado agro#1", "sentence": "Customer rule for Cerrado Agro: we do not quote their cargoes.", "reopening": true}
+{"event": "drop", "request_id": "REQ-01554", "week": 2, "card": "customer:delta fert", "note_id": "customer:delta fert#1", "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.", "reopening": true}
+{"event": "candidate", "request_id": "REQ-01616", "week": 3, "offered": "LQ-04", "sent": "LQ-05", "kind": "scrubber", "card": "customer:parana grains", "sentence": "Customer rule for Parana Grains: they do not accept ships with a scrubber.", "p_yes": 1.0}
+{"event": "candidate", "request_id": "REQ-01616", "week": 3, "offered": "LQ-04", "sent": "LQ-05", "kind": "age", "card": "customer:parana grains", "sentence": "Customer rule for Parana Grains: they only take ships of 15 years or younger.", "p_yes": 0.998793}
+{"event": "guess", "request_id": "REQ-01616", "week": 3, "card": "customer:parana grains", "kind": "scrubber", "sentence": "Customer rule for Parana Grains: they do not accept ships with a scrubber.", "note_id": "customer:parana grains#1", "already_on_card": false, "p_yes": 1.0}
+{"event": "confirm", "request_id": "REQ-01630", "week": 3, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01634", "week": 3, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01644", "week": 3, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01650", "week": 3, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01668", "week": 3, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01677", "week": 4, "note_ids": ["customer:parana grains#1"]}
+{"event": "candidate", "request_id": "REQ-01685", "week": 4, "offered": "AB-10", "sent": "NO_SHIP", "kind": "closed", "card": "port:MAJFL", "sentence": "Port rule for Jorf Lasfar: the port is closed, we do not quote there.", "p_yes": 0.999893}
+{"event": "candidate", "request_id": "REQ-01685", "week": 4, "offered": "AB-10", "sent": "NO_SHIP", "kind": "closed", "card": "port:BRSSZ", "sentence": "Port rule for Santos: the port is closed, we do not quote there.", "p_yes": 0.999987}
+{"event": "candidate", "request_id": "REQ-01685", "week": 4, "offered": "AB-10", "sent": "NO_SHIP", "kind": "blocked", "card": "customer:delta fert", "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.", "p_yes": 1.0}
+{"event": "candidate", "request_id": "REQ-01685", "week": 4, "offered": "AB-10", "sent": "NO_SHIP", "kind": "age", "card": "customer:delta fert", "sentence": "Customer rule for Delta Fert: they only take ships of 6 years or younger.", "p_yes": 0.992988}
+{"event": "candidate", "request_id": "REQ-01685", "week": 4, "offered": "AB-10", "sent": "NO_SHIP", "kind": "ballast", "card": "house", "sentence": "House rule: we do not ballast more than 900 nm.", "p_yes": 0.803174}
+{"event": "guess", "request_id": "REQ-01685", "week": 4, "card": "customer:delta fert", "kind": "blocked", "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.", "note_id": "customer:delta fert#2", "already_on_card": false, "p_yes": 1.0}
+{"event": "confirm", "request_id": "REQ-01687", "week": 4, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01689", "week": 4, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01695", "week": 4, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01696", "week": 4, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01706", "week": 4, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01708", "week": 4, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01712", "week": 4, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01714", "week": 4, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01720", "week": 4, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01734", "week": 4, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01739", "week": 4, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01744", "week": 5, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01749", "week": 5, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01757", "week": 5, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01775", "week": 5, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01781", "week": 5, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01786", "week": 5, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01795", "week": 5, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01798", "week": 5, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01809", "week": 6, "note_ids": ["customer:delta fert#2"]}
+{"event": "no_candidate", "request_id": "REQ-01811", "week": 6, "offered": "NO_SHIP", "sent": "LQ-04"}
+{"event": "no_candidate", "request_id": "REQ-01818", "week": 6, "offered": "NO_SHIP", "sent": "LQ-04"}
+{"event": "confirm", "request_id": "REQ-01820", "week": 6, "note_ids": ["customer:parana grains#1"]}
+{"event": "no_candidate", "request_id": "REQ-01823", "week": 6, "offered": "NO_SHIP", "sent": "LQ-04"}
+{"event": "confirm", "request_id": "REQ-01828", "week": 6, "note_ids": ["customer:delta fert#2"]}
+{"event": "no_candidate", "request_id": "REQ-01859", "week": 6, "offered": "NO_SHIP", "sent": "AB-06"}
+{"event": "confirm", "request_id": "REQ-01860", "week": 6, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01866", "week": 7, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01871", "week": 7, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01872", "week": 7, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01873", "week": 7, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01884", "week": 7, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01885", "week": 7, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01891", "week": 7, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01897", "week": 7, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01904", "week": 7, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01907", "week": 7, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01913", "week": 7, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01914", "week": 7, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01921", "week": 7, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01928", "week": 8, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01933", "week": 8, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01940", "week": 8, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01949", "week": 8, "note_ids": ["customer:parana grains#1"]}
+{"event": "confirm", "request_id": "REQ-01962", "week": 8, "note_ids": ["customer:parana grains#1"]}
+{"event": "candidate", "request_id": "REQ-01964", "week": 8, "offered": "AB-04", "sent": "AB-09", "kind": "ballast", "card": "house", "sentence": "House rule: we do not ballast more than 2,600 nm.", "p_yes": 0.855851}
+{"event": "guess", "request_id": "REQ-01964", "week": 8, "card": "house", "kind": "ballast", "sentence": "House rule: we do not ballast more than 2,600 nm.", "note_id": "house#2", "already_on_card": false, "p_yes": 0.855851}
+{"event": "confirm", "request_id": "REQ-01965", "week": 8, "note_ids": ["customer:parana grains#1", "house#2"]}
+{"event": "confirm", "request_id": "REQ-01966", "week": 8, "note_ids": ["house#2"]}
+{"event": "confirm", "request_id": "REQ-01967", "week": 8, "note_ids": ["house#2"]}
+{"event": "confirm", "request_id": "REQ-01969", "week": 8, "note_ids": ["house#2"]}
+{"event": "confirm", "request_id": "REQ-01971", "week": 8, "note_ids": ["house#2"]}
+{"event": "confirm", "request_id": "REQ-01973", "week": 8, "note_ids": ["customer:parana grains#1", "house#2"]}
+{"event": "confirm", "request_id": "REQ-01976", "week": 8, "note_ids": ["customer:parana grains#1", "house#2"]}
+{"event": "confirm", "request_id": "REQ-01979", "week": 8, "note_ids": ["house#2"]}
+{"event": "confirm", "request_id": "REQ-01980", "week": 8, "note_ids": ["house#2"]}
+{"event": "confirm", "request_id": "REQ-01983", "week": 8, "note_ids": ["customer:parana grains#1", "house#2"]}
+{"event": "confirm", "request_id": "REQ-01984", "week": 8, "note_ids": ["house#2"]}
+{"event": "confirm", "request_id": "REQ-01986", "week": 8, "note_ids": ["customer:parana grains#1", "house#2"]}
+{"event": "confirm", "request_id": "REQ-01988", "week": 8, "note_ids": ["house#2"]}
+{"event": "confirm", "request_id": "REQ-01992", "week": 8, "note_ids": ["house#2"]}

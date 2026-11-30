@@ -1,0 +1,44 @@
+{
+ "run": "base-yesno",
+ "variant": "yesno",
+ "cases": 5886,
+ "iters": 5886,
+ "lr": 2e-05,
+ "seconds": 1172.0,
+ "sec_per_step": 0.1976,
+ "kept": [],
+ "final": "runs/final-night/company-base-yesno/ckpt/final",
+ "resume": null,
+ "k": null,
+ "by_target": {
+  "age": 981,
+  "closed": 981,
+  "distance": 981,
+  "yes": 2943
+ },
+ "losses": [
+  [
+   5700,
+   0.012
+  ],
+  [
+   5750,
+   0.003
+  ],
+  [
+   5800,
+   0.021
+  ],
+  [
+   5850,
+   0.003
+  ],
+  [
+   5886,
+   0.028
+  ]
+ ],
+ "dev_lines": [],
+ "total_seconds": 1172.0,
+ "finished": "2026-11-30T10:34:24Z"
+}

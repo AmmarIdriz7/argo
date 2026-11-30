@@ -1,0 +1,112 @@
+- 00:42 base-yesno: training starts, 5,886 cases (variant yesno, learning rate 2e-05)
+- 02:10 **part 1 start** (branch final/night-30nov, commit 56f1622)
+- 02:14 pre-flight: ok
+- 02:14 base-yesno: start
+- 02:14 base-yesno: training starts, 5,886 cases (variant yesno, learning rate 2e-05)
+- 02:16 base-yesno: training step 500, training loss 0.124, 0.20 s per step
+- 02:18 base-yesno: training step 1,000, training loss 0.100, 0.20 s per step
+- 02:19 base-yesno: training step 1,500, training loss 0.057, 0.20 s per step
+- 02:21 base-yesno: training step 2,000, training loss 0.080, 0.20 s per step
+- 02:23 base-yesno: training step 2,500, training loss 0.092, 0.20 s per step
+- 02:24 base-yesno: training step 3,000, training loss 0.056, 0.20 s per step
+- 02:26 base-yesno: training step 3,500, training loss 0.040, 0.20 s per step
+- 02:28 base-yesno: training step 4,000, training loss 0.025, 0.20 s per step
+- 02:29 base-yesno: training step 4,500, training loss 0.012, 0.20 s per step
+- 02:31 base-yesno: training step 5,000, training loss 0.031, 0.20 s per step
+- 02:33 base-yesno: training step 5,500, training loss 0.014, 0.20 s per step
+- 02:34 base-yesno: training done, 5,886 steps in 20 min (0.1976 s per step)
+- 02:34 base-yesno: done in 19 min
+- 02:34 company-weights: start
+- 02:34 company-norep-yesno: starts. Protocol all, 40 desk(s), cap 100 per reason and week, replay 0 per new case, seed 0.
+- 02:35 company-norep-yesno: week 1 trained, 462 new + 0 replay cases in 1.5 min. New so far per answer: {'age': 31, 'closed': 100, 'distance': 100, 'yes': 231}
+- 02:38 company-norep-yesno: week 2 trained, 656 new + 0 replay cases in 2.2 min. New so far per answer: {'age': 59, 'closed': 200, 'distance': 200, 'scrubber': 100, 'yes': 559}
+- 02:40 company-norep-yesno: week 3 trained, 688 new + 0 replay cases in 2.3 min. New so far per answer: {'age': 103, 'closed': 300, 'distance': 300, 'scrubber': 200, 'yes': 903}
+- 02:43 company-norep-yesno: week 4 trained, 904 new + 0 replay cases in 3.0 min. New so far per answer: {'age': 155, 'blocked': 100, 'closed': 400, 'distance': 400, 'scrubber': 300, 'yes': 1355}
+- 02:46 company-norep-yesno: week 5 trained, 882 new + 0 replay cases in 2.9 min. New so far per answer: {'age': 196, 'blocked': 200, 'closed': 500, 'distance': 500, 'scrubber': 400, 'yes': 1796}
+- 02:48 company-norep-yesno: week 6 trained, 668 new + 0 replay cases in 2.2 min. New so far per answer: {'age': 230, 'blocked': 300, 'closed': 500, 'distance': 600, 'scrubber': 500, 'yes': 2130}
+- 02:50 company-norep-yesno: week 7 trained, 730 new + 0 replay cases in 2.4 min. New so far per answer: {'age': 295, 'blocked': 400, 'closed': 500, 'distance': 700, 'scrubber': 600, 'yes': 2495}
+- 02:53 company-norep-yesno: week 8 trained, 736 new + 0 replay cases in 2.4 min. New so far per answer: {'age': 363, 'blocked': 500, 'closed': 500, 'distance': 800, 'scrubber': 700, 'yes': 2863}
+- 02:53 company-norep-yesno: all 8 weeks trained, 5,726 steps in 19 min
+- 02:53 company-weights: done in 18 min
+- 02:53 r7-look: start
+- 02:53 company-norep-yesno, adapter after week 0, next week's emails: done in 4 s. Week 1: delta 7/9, safe broken 1/34, corrections 3/30 (age_limit 6/6, ballast_habit 1/1, closed_port 0/2)
+- 02:53 company-norep-yesno, adapter after week 1, next week's emails: done in 5 s. Week 2: delta 7/7, safe broken 0/32, corrections 0/30 (closed_port 7/7)
+- 02:53 company-norep-yesno, adapter after week 2, next week's emails: done in 5 s. Week 3: delta 7/9, safe broken 0/31, corrections 2/33 (age_limit 0/2, closed_port 2/2, parana_scrubber 5/5)
+- 02:53 company-norep-yesno, adapter after week 3, next week's emails: done in 9 s. Week 4: delta 15/23, safe broken 0/26, corrections 8/47 (age_limit 1/4, ballast_habit 1/2, blocked_customer 0/4, closed_port 6/6, parana_scrubber 7/7)
+- 02:53 company-norep-yesno, adapter after week 4, next week's emails: done in 6 s. Week 5: delta 10/10, safe broken 1/23, corrections 1/28 (age_limit 1/1, ballast_habit 1/1, blocked_customer 2/2, closed_port 3/3, parana_scrubber 3/3)
+- 02:53 company-norep-yesno, adapter after week 5, next week's emails: done in 7 s. Week 6: delta 5/6, safe broken 4/30, corrections 5/30 (age_limit 1/2, ballast_habit 2/2, blocked_customer 2/2)
+- 02:53 company-norep-yesno, adapter after week 6, next week's emails: done in 7 s. Week 7: delta 14/14, safe broken 0/29, corrections 0/33 (age_limit 2/2, ballast_habit 2/2, blocked_customer 6/6, parana_scrubber 4/4)
+- 02:54 company-norep-yesno, adapter after week 7, next week's emails: done in 6 s. Week 8: delta 13/13, safe broken 0/26, corrections 0/37 (age_limit 3/3, ballast_habit 1/1, parana_scrubber 9/9)
+- 02:54 company-norep-yesno, adapter after week 8, all emails: done in 45 s. delta 63/91, safe broken 5/231, corrections 33/268 (age_limit 10/20, ballast_habit 8/9, blocked_customer 14/14, closed_port 3/20, parana_scrubber 28/28)
+- 02:55 company-norep-yesno, adapter after week 8, old emails' test: done in 62 s. Balanced 78.2%
+- 02:55 **company-norep-yesno, the look world's 8 weeks, each week answered by last week's adapter:** delta 78/91, safe broken 6/231, corrections 19/268 (age_limit 14/20, ballast_habit 8/9, blocked_customer 10/14, closed_port 18/20, parana_scrubber 28/28)
+- 02:55 r7-look: done in 2 min
+- gate R: hard right 78 of 91, safe broken 6 of 231, corrections 19 of 268: PASSED
+- 02:55 check-R1: start
+- 03:03 check-R1: done in 7 min
+- 03:03 check-R2: start
+- 03:12 check-R2: done in 9 min
+- 03:12 check-R3: start
+- 03:33 check-R3: done in 21 min
+- 03:33 check-R5: start
+- 03:46 check-R5: done in 12 min
+- 03:46 check-R6: start
+- 03:56 check-R6: done in 9 min
+- 03:56 **part 1 end**
+- 03:56 **part 2 start** (commit 5ed762e)
+- 03:56 smoke-R8: start
+- 03:56 smoke-R8: done in 0 min
+- 03:56 smoke R8: 53 company questions, 18 different P(yes)
+- 03:56 look-R8: start
+- 04:35 look-R8: done in 38 min
+- 04:35 look-R9: start
+- 05:20 look-R9: done in 45 min
+- score: final-look-r8-1: finished, delta 88/91, safe broken 6/231
+- score: final-look-r9-1: finished, delta 86/91, safe broken 9/231
+- 05:20 gate S: R8 hard right 88, safe broken 6; R9 counted 322: **passed**
+- 05:20 check-R7: start
+- 05:20 company-norep-yesno, adapter after week 0, next week's emails: done in 4 s. Week 1: delta 4/6, safe broken 1/33, corrections 3/28 (ballast_habit 3/4, closed_port 1/2)
+- 05:21 company-norep-yesno, adapter after week 1, next week's emails: done in 4 s. Week 2: delta 4/9, safe broken 0/24, corrections 5/24 (age_limit 0/1, closed_port 4/4, parana_scrubber 0/4)
+- 05:21 company-norep-yesno, adapter after week 2, next week's emails: done in 5 s. Week 3: delta 10/11, safe broken 1/29, corrections 2/33 (age_limit 3/3, ballast_habit 1/2, closed_port 5/5, parana_scrubber 1/1)
+- 05:21 company-norep-yesno, adapter after week 3, next week's emails: done in 6 s. Week 4: delta 10/12, safe broken 0/35, corrections 2/38 (age_limit 1/1, ballast_habit 1/1, blocked_customer 0/2, closed_port 5/5, parana_scrubber 3/3)
+- 05:21 company-norep-yesno, adapter after week 4, next week's emails: done in 4 s. Week 5: delta 10/10, safe broken 0/21, corrections 0/27 (blocked_customer 1/1, closed_port 1/1, parana_scrubber 8/8)
+- 05:21 company-norep-yesno, adapter after week 5, next week's emails: done in 6 s. Week 6: delta 5/5, safe broken 2/31, corrections 2/29 (blocked_customer 3/3, parana_scrubber 2/2)
+- 05:21 company-norep-yesno, adapter after week 6, next week's emails: done in 4 s. Week 7: delta 3/6, safe broken 1/27, corrections 4/20 (blocked_customer 1/1, parana_scrubber 2/5)
+- 05:21 company-norep-yesno, adapter after week 7, next week's emails: done in 7 s. Week 8: delta 10/11, safe broken 0/36, corrections 1/40 (ballast_habit 3/3, blocked_customer 2/2, parana_scrubber 5/6)
+- 05:21 **company-norep-yesno, the look world's 8 weeks, each week answered by last week's adapter:** delta 56/70, safe broken 5/236, corrections 19/239 (age_limit 4/5, ballast_habit 8/10, blocked_customer 7/9, closed_port 16/17, parana_scrubber 21/29)
+- 05:21 check-R7: done in 0 min
+- 05:21 check-R8: start
+- 05:58 check-R8: done in 37 min
+- 05:58 check-R9: start
+- 06:42 check-R9: done in 44 min
+- score: final-check-r1-1: finished, delta 16/70, safe broken 0/236
+- score: final-check-r2-1: finished, delta 67/70, safe broken 1/236
+- score: final-check-r3-1: finished, delta 54/70, safe broken 7/236
+- score: final-check-r5-1: finished, delta 37/70, safe broken 37/236
+- score: final-check-r6-1: finished, delta 63/70, safe broken 5/236
+- score: final-check-r8-1: finished, delta 65/70, safe broken 5/236
+- score: final-check-r9-1: finished, delta 63/70, safe broken 8/236
+- 06:42 check-R4: start
+- 07:01 check-R4: done in 19 min
+- score: final-check-r4-1: finished, delta 64/70, safe broken 2/236
+- 07:01 look-R3-seed1: start
+- 07:25 look-R3-seed1: done in 23 min
+- score: final-look-r3-s1: finished, delta 63/91, safe broken 7/231
+- 07:25 company10: start
+- 07:25 company10-norep-yesno: starts. Protocol all, 10 desk(s), cap 100 per reason and week, replay 0 per new case, seed 0.
+- 07:25 company10-norep-yesno: week 1 trained, 202 new + 0 replay cases in 0.7 min. New so far per answer: {'age': 7, 'closed': 67, 'distance': 27, 'yes': 101}
+- 07:26 company10-norep-yesno: week 2 trained, 296 new + 0 replay cases in 1.0 min. New so far per answer: {'age': 9, 'closed': 167, 'distance': 41, 'scrubber': 32, 'yes': 249}
+- 07:27 company10-norep-yesno: week 3 trained, 342 new + 0 replay cases in 1.1 min. New so far per answer: {'age': 16, 'closed': 267, 'distance': 75, 'scrubber': 62, 'yes': 420}
+- 07:29 company10-norep-yesno: week 4 trained, 465 new + 0 replay cases in 1.5 min. New so far per answer: {'age': 28, 'blocked': 68, 'closed': 367, 'distance': 116, 'scrubber': 86, 'yes': 640}
+- 07:30 company10-norep-yesno: week 5 trained, 521 new + 0 replay cases in 1.7 min. New so far per answer: {'age': 36, 'blocked': 168, 'closed': 467, 'distance': 190, 'scrubber': 133, 'yes': 832}
+- 07:32 company10-norep-yesno: week 6 trained, 540 new + 0 replay cases in 1.7 min. New so far per answer: {'age': 39, 'blocked': 268, 'closed': 467, 'distance': 290, 'scrubber': 223, 'yes': 1079}
+- 07:34 company10-norep-yesno: week 7 trained, 573 new + 0 replay cases in 1.9 min. New so far per answer: {'age': 54, 'blocked': 368, 'closed': 467, 'distance': 390, 'scrubber': 323, 'yes': 1337}
+- 07:36 company10-norep-yesno: week 8 trained, 546 new + 0 replay cases in 1.8 min. New so far per answer: {'age': 69, 'blocked': 468, 'closed': 467, 'distance': 486, 'scrubber': 423, 'yes': 1572}
+- 07:36 company10-norep-yesno: all 8 weeks trained, 3,485 steps in 11 min
+- 07:36 company10: done in 11 min
+- 07:36 look-R9-10desks: start
+- 08:22 look-R9-10desks: done in 46 min
+- score: final-look-r9-10desks: finished, delta 87/91, safe broken 8/231
+- 08:22 company1: not started, past 0815
+- 08:22 company-replay: not started, past 0815
+- 08:22 **part 2 end**

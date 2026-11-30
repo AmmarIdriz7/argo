@@ -1,0 +1,15 @@
+{
+ "adapter": "<repo>/runs/stream-watch/D1-replay-bc/week03/work/adapter",
+ "iters": 96,
+ "seconds": 26.0,
+ "exit": 0,
+ "train": 96,
+ "valid": 0,
+ "labels": {
+  "no, age": 4,
+  "no, closed": 24,
+  "no, distance": 12,
+  "no, scrubber": 7,
+  "yes": 49
+ }
+}

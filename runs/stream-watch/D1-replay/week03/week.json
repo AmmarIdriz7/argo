@@ -1,0 +1,55 @@
+{
+ "run": "D1-replay",
+ "week": 3,
+ "protocol": "all",
+ "from": "<repo>/runs/stream-watch/D1-replay/week02/adapter",
+ "new": {
+  "n": 48,
+  "by_target": {
+   "closed": 14,
+   "distance": 4,
+   "scrubber": 7,
+   "yes": 23
+  },
+  "by_group": {
+   "anatolia_young": 1,
+   "closed": 14,
+   "distance": 4,
+   "iskenderun_open": 2,
+   "parana_ok": 3,
+   "plain": 15,
+   "scrubber": 7,
+   "scrubber_other": 2
+  }
+ },
+ "replay": {
+  "n": 48,
+  "by_target": {
+   "age": 4,
+   "closed": 10,
+   "distance": 8,
+   "yes": 26
+  },
+  "by_group": {
+   "age": 4,
+   "anatolia_young": 1,
+   "closed": 10,
+   "distance": 8,
+   "iskenderun_open": 1,
+   "near_distance": 2,
+   "plain": 11,
+   "scrubber_other": 11
+  }
+ },
+ "cases": 96,
+ "seen_new_by_target": {
+  "age": 4,
+  "closed": 44,
+  "distance": 5,
+  "scrubber": 7,
+  "yes": 58
+ },
+ "iters": 96,
+ "seconds": 25.9,
+ "finished": "2026-11-30T01:45:51Z"
+}

@@ -1,0 +1,19 @@
+{
+ "week": 4,
+ "examples": 790,
+ "seconds": 156.9,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/final-look-r3-s1/weekly/week04/adapter",
+ "new": 316,
+ "replay": 474,
+ "cards": [
+  "customer:delta fert",
+  "customer:parana grains",
+  "port:EGALY"
+ ],
+ "repeats": {
+  "customer:parana grains": 7,
+  "port:EGALY": 1
+ },
+ "dropped_long": 0,
+ "ask_seconds": 29.4
+}

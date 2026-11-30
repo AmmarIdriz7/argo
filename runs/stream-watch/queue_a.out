@@ -1,0 +1,17 @@
+17:09 base-eval: start
+17:13 base-eval: done in 4 min
+17:13 F-train-20: start
+17:13 F-train-20: done in 0 min
+17:13 F-train-40: start
+17:14 F-train-40: done in 0 min
+17:14 F-train-100: start
+17:14 F-train-100: done in 0 min
+17:14 F-train-200: start
+17:16 F-train-200: done in 1 min
+17:16 F-train-400: start
+17:20 F-train-400: done in 3 min
+17:20 F-train-800: start
+17:26 F-train-800: done in 6 min
+17:26 F-eval: start
+17:40 F-eval: done in 13 min
+17:40 **part A end.**

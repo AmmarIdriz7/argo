@@ -1,0 +1,15 @@
+{
+ "adapter": "<repo>/runs/stream-watch/F/k20/work/adapter",
+ "iters": 40,
+ "seconds": 11.6,
+ "exit": 0,
+ "train": 40,
+ "valid": 0,
+ "labels": {
+  "no, age": 1,
+  "no, closed": 4,
+  "no, distance": 3,
+  "no, scrubber": 10,
+  "yes": 22
+ }
+}

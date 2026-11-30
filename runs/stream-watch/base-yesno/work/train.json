@@ -1,0 +1,12 @@
+{
+ "adapter": "<repo>/runs/stream-watch/base-yesno/work/adapter",
+ "iters": 5886,
+ "seconds": 1392.7,
+ "exit": 0,
+ "train": 5886,
+ "valid": 0,
+ "labels": {
+  "no": 2943,
+  "yes": 2943
+ }
+}

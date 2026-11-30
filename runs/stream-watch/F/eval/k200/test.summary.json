@@ -1,0 +1,117 @@
+{
+ "n": 600,
+ "yes_right": {
+  "k": 273,
+  "n": 300,
+  "share": 0.91,
+  "range": [
+   0.8722,
+   0.9374
+  ],
+  "trust": true
+ },
+ "no_right": {
+  "k": 300,
+  "n": 300,
+  "share": 1.0,
+  "range": [
+   0.9874,
+   1.0
+  ],
+  "trust": true
+ },
+ "balanced": 0.955,
+ "caught": {
+  "age": {
+   "k": 100,
+   "n": 100,
+   "share": 1.0,
+   "range": [
+    0.963,
+    1.0
+   ],
+   "trust": true
+  },
+  "closed": {
+   "k": 100,
+   "n": 100,
+   "share": 1.0,
+   "range": [
+    0.963,
+    1.0
+   ],
+   "trust": true
+  },
+  "distance": {
+   "k": 100,
+   "n": 100,
+   "share": 1.0,
+   "range": [
+    0.963,
+    1.0
+   ],
+   "trust": true
+  }
+ },
+ "hard_refused": {
+  "all": {
+   "k": 25,
+   "n": 150,
+   "share": 0.1667,
+   "range": [
+    0.1155,
+    0.2345
+   ],
+   "trust": true
+  },
+  "anatolia_young": {
+   "k": 6,
+   "n": 38,
+   "share": 0.1579,
+   "range": [
+    0.0744,
+    0.3042
+   ],
+   "trust": true
+  },
+  "iskenderun_open": {
+   "k": 13,
+   "n": 38,
+   "share": 0.3421,
+   "range": [
+    0.2121,
+    0.5011
+   ],
+   "trust": true
+  },
+  "near_distance": {
+   "k": 3,
+   "n": 37,
+   "share": 0.0811,
+   "range": [
+    0.028,
+    0.213
+   ],
+   "trust": true
+  },
+  "old_other": {
+   "k": 3,
+   "n": 37,
+   "share": 0.0811,
+   "range": [
+    0.028,
+    0.213
+   ],
+   "trust": true
+  }
+ },
+ "reason_right": null,
+ "run": "F",
+ "variant": "W",
+ "checkpoint": "k200",
+ "adapter": "<repo>/runs/stream-watch/F/k200/ckpt/final",
+ "seen": 200,
+ "set": "test",
+ "seconds": 95.5,
+ "finished": "2026-11-30T01:36:54Z"
+}

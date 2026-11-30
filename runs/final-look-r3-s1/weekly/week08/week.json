@@ -1,0 +1,16 @@
+{
+ "week": 8,
+ "examples": 535,
+ "seconds": 110.7,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/final-look-r3-s1/weekly/week08/adapter",
+ "new": 214,
+ "replay": 321,
+ "cards": [
+  "customer:anatolia steel"
+ ],
+ "repeats": {
+  "customer:anatolia steel": 2
+ },
+ "dropped_long": 0,
+ "ask_seconds": 23.7
+}

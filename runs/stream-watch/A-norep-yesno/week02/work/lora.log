@@ -1,0 +1,33 @@
+<repo>/.venv/bin/python <repo>/scripts/mlx_lora.py --model mlx-community/Qwen2.5-3B-Instruct-4bit --train --data <repo>/runs/stream-watch/A-norep-yesno/week02/work/data --fine-tune-type lora --mask-prompt --batch-size 1 --num-layers 8 --iters 656 --learning-rate 2e-05 --max-seq-length 1024 --grad-checkpoint --adapter-path <repo>/runs/stream-watch/A-norep-yesno/week02/work/adapter --seed 2 --steps-per-report 50 --steps-per-eval 656 --val-batches 25 --save-every 657 -c <repo>/runs/stream-watch/A-norep-yesno/week02/work/lora_config.yaml --resume-adapter-file <repo>/runs/stream-watch/A-norep-yesno/week01/adapter/adapters.safetensors
+[mlx_lora] limits {'memory_limit_gb': 7.0, 'wired_limit_gb': 6.0, 'cache_limit_gb': 1.0, 'wired_pinned_in': ['mlx_lm.utils', 'mlx_lm.generate', 'mlx_lm.tuner.trainer']}
+Loading configuration file <repo>/runs/stream-watch/A-norep-yesno/week02/work/lora_config.yaml
+Loading pretrained model
+Loading datasets
+Warning: Validation set not found or empty. Training will proceed without validation.
+Training
+Loading fine-tuned weights from <repo>/runs/stream-watch/A-norep-yesno/week01/adapter/adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen2.5-3B-Instruct-4bit[0m                                                            [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 8 layers · rank 8[0m                                                                          [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1m<repo>/runs/stream-watch/A-norep-yesno/week02/work/data[0m        [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 2.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 656[0m                                                                                           [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m1,024[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.108% (3.326M/3085.939M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m  50[0m    [1;32m0.139 ▼[0m    [1m   25[0m    [38;5;244m  0.3k[0m
+  [38;5;244m 100[0m    [1;32m0.108 ▼[0m    [1m   26[0m    [38;5;244m  0.6k[0m
+  [38;5;244m 150[0m    [1;32m0.096 ▼[0m    [1m   26[0m    [38;5;244m  0.9k[0m
+  [38;5;244m 200[0m    [1;32m0.065 ▼[0m    [1m   26[0m    [38;5;244m  1.2k[0m
+  [38;5;244m 250[0m    [1;33m0.073 ▲[0m    [1m   26[0m    [38;5;244m  1.5k[0m
+  [38;5;244m 300[0m    [1;32m0.070 ▼[0m    [1m   26[0m    [38;5;244m  1.8k[0m
+  [38;5;244m 350[0m    [1;32m0.056 ▼[0m    [1m   26[0m    [38;5;244m  2.1k[0m
+  [38;5;244m 400[0m    [1;32m0.031 ▼[0m    [1m   26[0m    [38;5;244m  2.4k[0m
+  [38;5;244m 450[0m    [1;32m0.022 ▼[0m    [1m   26[0m    [38;5;244m  2.7k[0m
+  [38;5;244m 500[0m    [1;33m0.036 ▲[0m    [1m   25[0m    [38;5;244m  3.0k[0m
+  [38;5;244m 550[0m    [1;32m0.027 ▼[0m    [1m   25[0m    [38;5;244m  3.3k[0m
+  [38;5;244m 600[0m    [1;33m0.044 ▲[0m    [1m   26[0m    [38;5;244m  3.6k[0m
+  [38;5;244m 650[0m    [1;32m0.018 ▼[0m    [1m   26[0m    [38;5;244m  3.9k[0m
+  [38;5;244m 656[0m    [1;32m0.004 ▼[0m    [1m   28[0m    [38;5;244m  3.9k[0m
+[1;34mtrain[0m [34m██████████████████████████████[0m [1;34m100%[0m [38;5;244m·[0m [1;34m  656[0m[38;5;244m/656[0m

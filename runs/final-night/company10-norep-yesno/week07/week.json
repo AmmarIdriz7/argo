@@ -1,0 +1,47 @@
+{
+ "run": "company10-norep-yesno",
+ "week": 7,
+ "protocol": "all",
+ "from": "runs/final-night/company10-norep-yesno/week06/adapter",
+ "new": {
+  "n": 573,
+  "by_target": {
+   "age": 15,
+   "blocked": 100,
+   "distance": 100,
+   "scrubber": 100,
+   "yes": 258
+  },
+  "by_group": {
+   "age": 15,
+   "alex_reopened": 24,
+   "anatolia_young": 12,
+   "blocked": 100,
+   "distance": 100,
+   "iskenderun_open": 7,
+   "near_distance": 2,
+   "old_other": 6,
+   "parana_ok": 38,
+   "plain": 99,
+   "scrubber": 100,
+   "scrubber_other": 70
+  }
+ },
+ "replay": {
+  "n": 0,
+  "by_target": {},
+  "by_group": {}
+ },
+ "cases": 573,
+ "seen_new_by_target": {
+  "age": 54,
+  "blocked": 368,
+  "closed": 467,
+  "distance": 390,
+  "scrubber": 323,
+  "yes": 1337
+ },
+ "iters": 573,
+ "seconds": 113.5,
+ "finished": "2026-11-30T15:34:37Z"
+}

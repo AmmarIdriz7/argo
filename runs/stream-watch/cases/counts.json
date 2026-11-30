@@ -1,0 +1,582 @@
+{
+ "made": "2026-11-30T00:46:42Z",
+ "train_worlds": [
+  30001,
+  30002,
+  30003,
+  30004,
+  30005,
+  30006,
+  30007,
+  30008,
+  30009,
+  30010,
+  30011,
+  30012,
+  30013,
+  30014,
+  30015,
+  30016,
+  30017,
+  30018,
+  30019,
+  30020,
+  30021,
+  30022,
+  30023,
+  30024,
+  30025,
+  30026,
+  30027,
+  30028,
+  30029,
+  30030,
+  30031,
+  30032,
+  30033,
+  30034,
+  30035,
+  30036,
+  30037,
+  30038,
+  30039,
+  30040
+ ],
+ "test_worlds": [
+  30101,
+  30102,
+  30103,
+  30104,
+  30105,
+  30106,
+  30107,
+  30108,
+  30109,
+  30110
+ ],
+ "held_out_ships": [
+  "Alster Bay",
+  "Wilhelmsburg"
+ ],
+ "files": {
+  "pool": {
+   "n": 18018,
+   "by_target": {
+    "age": 363,
+    "blocked": 2986,
+    "closed": 3776,
+    "distance": 1790,
+    "scrubber": 1706,
+    "yes": 7397
+   },
+   "by_group": {
+    "age": 363,
+    "alex_reopened": 199,
+    "anatolia_young": 398,
+    "blocked": 2986,
+    "closed": 3776,
+    "deltafert_before": 106,
+    "distance": 1790,
+    "iskenderun_open": 375,
+    "near_distance": 155,
+    "old_other": 223,
+    "parana_ok": 979,
+    "plain": 2716,
+    "scrubber": 1706,
+    "scrubber_other": 2246
+   },
+   "per_week": {
+    "1": {
+     "age": 31,
+     "anatolia_young": 20,
+     "closed": 261,
+     "deltafert_before": 40,
+     "distance": 128,
+     "iskenderun_open": 51,
+     "near_distance": 48,
+     "old_other": 74,
+     "plain": 313,
+     "scrubber_other": 222
+    },
+    "2": {
+     "age": 28,
+     "anatolia_young": 20,
+     "closed": 455,
+     "deltafert_before": 35,
+     "distance": 125,
+     "iskenderun_open": 36,
+     "near_distance": 35,
+     "old_other": 33,
+     "parana_ok": 99,
+     "plain": 213,
+     "scrubber": 118,
+     "scrubber_other": 201
+    },
+    "3": {
+     "age": 44,
+     "anatolia_young": 67,
+     "closed": 1005,
+     "deltafert_before": 31,
+     "distance": 174,
+     "iskenderun_open": 39,
+     "near_distance": 11,
+     "old_other": 19,
+     "parana_ok": 147,
+     "plain": 365,
+     "scrubber": 145,
+     "scrubber_other": 280
+    },
+    "4": {
+     "age": 52,
+     "anatolia_young": 89,
+     "blocked": 395,
+     "closed": 1008,
+     "distance": 161,
+     "iskenderun_open": 51,
+     "near_distance": 10,
+     "old_other": 6,
+     "parana_ok": 139,
+     "plain": 398,
+     "scrubber": 195,
+     "scrubber_other": 270
+    },
+    "5": {
+     "age": 41,
+     "anatolia_young": 62,
+     "blocked": 600,
+     "closed": 1047,
+     "distance": 208,
+     "iskenderun_open": 62,
+     "near_distance": 6,
+     "old_other": 20,
+     "parana_ok": 104,
+     "plain": 337,
+     "scrubber": 229,
+     "scrubber_other": 254
+    },
+    "6": {
+     "age": 34,
+     "alex_reopened": 68,
+     "anatolia_young": 51,
+     "blocked": 626,
+     "distance": 392,
+     "iskenderun_open": 50,
+     "near_distance": 16,
+     "old_other": 27,
+     "parana_ok": 178,
+     "plain": 376,
+     "scrubber": 318,
+     "scrubber_other": 324
+    },
+    "7": {
+     "age": 65,
+     "alex_reopened": 66,
+     "anatolia_young": 44,
+     "blocked": 677,
+     "distance": 311,
+     "iskenderun_open": 39,
+     "near_distance": 18,
+     "old_other": 25,
+     "parana_ok": 154,
+     "plain": 353,
+     "scrubber": 306,
+     "scrubber_other": 366
+    },
+    "8": {
+     "age": 68,
+     "alex_reopened": 65,
+     "anatolia_young": 45,
+     "blocked": 688,
+     "distance": 291,
+     "iskenderun_open": 47,
+     "near_distance": 11,
+     "old_other": 19,
+     "parana_ok": 158,
+     "plain": 361,
+     "scrubber": 395,
+     "scrubber_other": 329
+    }
+   }
+  },
+  "stream_test": {
+   "n": 825,
+   "by_target": {
+    "age": 60,
+    "blocked": 80,
+    "closed": 80,
+    "distance": 60,
+    "scrubber": 80,
+    "yes": 465
+   },
+   "by_group": {
+    "age": 60,
+    "alex_reopened": 60,
+    "anatolia_young": 40,
+    "blocked": 80,
+    "closed": 80,
+    "deltafert_before": 25,
+    "distance": 60,
+    "iskenderun_open": 30,
+    "near_distance": 40,
+    "old_other": 40,
+    "parana_ok": 80,
+    "plain": 100,
+    "scrubber": 80,
+    "scrubber_other": 50
+   },
+   "per_week": {
+    "1": {
+     "age": 9,
+     "anatolia_young": 6,
+     "closed": 16,
+     "deltafert_before": 10,
+     "distance": 8,
+     "iskenderun_open": 4,
+     "near_distance": 15,
+     "old_other": 7,
+     "plain": 13,
+     "scrubber_other": 7
+    },
+    "2": {
+     "age": 3,
+     "anatolia_young": 4,
+     "closed": 16,
+     "deltafert_before": 6,
+     "distance": 8,
+     "iskenderun_open": 4,
+     "near_distance": 8,
+     "old_other": 7,
+     "parana_ok": 12,
+     "plain": 13,
+     "scrubber": 12,
+     "scrubber_other": 7
+    },
+    "3": {
+     "age": 9,
+     "anatolia_young": 5,
+     "closed": 16,
+     "deltafert_before": 9,
+     "distance": 8,
+     "iskenderun_open": 4,
+     "near_distance": 2,
+     "old_other": 2,
+     "parana_ok": 12,
+     "plain": 13,
+     "scrubber": 12,
+     "scrubber_other": 6
+    },
+    "4": {
+     "age": 5,
+     "anatolia_young": 5,
+     "blocked": 16,
+     "closed": 16,
+     "distance": 8,
+     "iskenderun_open": 4,
+     "near_distance": 4,
+     "old_other": 6,
+     "parana_ok": 12,
+     "plain": 13,
+     "scrubber": 12,
+     "scrubber_other": 6
+    },
+    "5": {
+     "age": 9,
+     "anatolia_young": 5,
+     "blocked": 16,
+     "closed": 16,
+     "distance": 7,
+     "iskenderun_open": 4,
+     "near_distance": 1,
+     "old_other": 6,
+     "parana_ok": 11,
+     "plain": 12,
+     "scrubber": 11,
+     "scrubber_other": 6
+    },
+    "6": {
+     "age": 9,
+     "alex_reopened": 20,
+     "anatolia_young": 5,
+     "blocked": 16,
+     "distance": 7,
+     "iskenderun_open": 4,
+     "near_distance": 2,
+     "old_other": 5,
+     "parana_ok": 11,
+     "plain": 12,
+     "scrubber": 11,
+     "scrubber_other": 6
+    },
+    "7": {
+     "age": 8,
+     "alex_reopened": 20,
+     "anatolia_young": 5,
+     "blocked": 16,
+     "distance": 7,
+     "iskenderun_open": 3,
+     "near_distance": 6,
+     "old_other": 4,
+     "parana_ok": 11,
+     "plain": 12,
+     "scrubber": 11,
+     "scrubber_other": 6
+    },
+    "8": {
+     "age": 8,
+     "alex_reopened": 20,
+     "anatolia_young": 5,
+     "blocked": 16,
+     "distance": 7,
+     "iskenderun_open": 3,
+     "near_distance": 2,
+     "old_other": 3,
+     "parana_ok": 11,
+     "plain": 12,
+     "scrubber": 11,
+     "scrubber_other": 6
+    }
+   }
+  },
+  "look_cases": {
+   "n": 486,
+   "by_target": {
+    "age": 17,
+    "blocked": 91,
+    "closed": 98,
+    "distance": 27,
+    "scrubber": 41,
+    "yes": 212
+   },
+   "by_group": {
+    "age": 17,
+    "alex_reopened": 4,
+    "anatolia_young": 14,
+    "blocked": 91,
+    "closed": 98,
+    "deltafert_before": 1,
+    "distance": 27,
+    "iskenderun_open": 10,
+    "near_distance": 3,
+    "old_other": 8,
+    "parana_ok": 20,
+    "plain": 86,
+    "scrubber": 41,
+    "scrubber_other": 66
+   },
+   "per_week": {
+    "1": {
+     "age": 4,
+     "closed": 7,
+     "distance": 1,
+     "old_other": 2,
+     "plain": 6,
+     "scrubber_other": 18
+    },
+    "2": {
+     "closed": 23,
+     "deltafert_before": 1,
+     "iskenderun_open": 1,
+     "old_other": 2,
+     "plain": 16,
+     "scrubber_other": 5
+    },
+    "3": {
+     "anatolia_young": 1,
+     "closed": 14,
+     "distance": 4,
+     "iskenderun_open": 2,
+     "parana_ok": 3,
+     "plain": 15,
+     "scrubber": 7,
+     "scrubber_other": 2
+    },
+    "4": {
+     "age": 1,
+     "anatolia_young": 3,
+     "blocked": 28,
+     "closed": 38,
+     "distance": 2,
+     "iskenderun_open": 3,
+     "parana_ok": 7,
+     "plain": 15,
+     "scrubber": 10,
+     "scrubber_other": 3
+    },
+    "5": {
+     "age": 2,
+     "anatolia_young": 2,
+     "blocked": 14,
+     "closed": 16,
+     "distance": 1,
+     "near_distance": 2,
+     "parana_ok": 5,
+     "plain": 7,
+     "scrubber": 3,
+     "scrubber_other": 9
+    },
+    "6": {
+     "age": 4,
+     "alex_reopened": 1,
+     "anatolia_young": 1,
+     "blocked": 12,
+     "distance": 4,
+     "iskenderun_open": 1,
+     "near_distance": 1,
+     "plain": 6,
+     "scrubber_other": 16
+    },
+    "7": {
+     "age": 3,
+     "alex_reopened": 2,
+     "anatolia_young": 3,
+     "blocked": 37,
+     "distance": 5,
+     "old_other": 3,
+     "parana_ok": 4,
+     "plain": 11,
+     "scrubber": 4,
+     "scrubber_other": 3
+    },
+    "8": {
+     "age": 3,
+     "alex_reopened": 1,
+     "anatolia_young": 4,
+     "distance": 10,
+     "iskenderun_open": 3,
+     "old_other": 1,
+     "parana_ok": 1,
+     "plain": 10,
+     "scrubber": 17,
+     "scrubber_other": 10
+    }
+   }
+  }
+ },
+ "test_pool": {
+  "n": 4326,
+  "by_target": {
+   "age": 87,
+   "blocked": 695,
+   "closed": 855,
+   "distance": 482,
+   "scrubber": 373,
+   "yes": 1834
+  },
+  "by_group": {
+   "age": 87,
+   "alex_reopened": 80,
+   "anatolia_young": 88,
+   "blocked": 695,
+   "closed": 855,
+   "deltafert_before": 25,
+   "distance": 482,
+   "iskenderun_open": 111,
+   "near_distance": 45,
+   "old_other": 77,
+   "parana_ok": 225,
+   "plain": 660,
+   "scrubber": 373,
+   "scrubber_other": 523
+  }
+ },
+ "pool_worlds_per_week_no": {
+  "1": {
+   "age": 31,
+   "closed": 261,
+   "distance": 128
+  },
+  "2": {
+   "age": 28,
+   "closed": 455,
+   "distance": 125,
+   "scrubber": 118
+  },
+  "3": {
+   "age": 44,
+   "closed": 1005,
+   "distance": 174,
+   "scrubber": 145
+  },
+  "4": {
+   "age": 52,
+   "blocked": 395,
+   "closed": 1008,
+   "distance": 161,
+   "scrubber": 195
+  },
+  "5": {
+   "age": 41,
+   "blocked": 600,
+   "closed": 1047,
+   "distance": 208,
+   "scrubber": 229
+  },
+  "6": {
+   "age": 34,
+   "blocked": 626,
+   "distance": 392,
+   "scrubber": 318
+  },
+  "7": {
+   "age": 65,
+   "blocked": 677,
+   "distance": 311,
+   "scrubber": 306
+  },
+  "8": {
+   "age": 68,
+   "blocked": 688,
+   "distance": 291,
+   "scrubber": 395
+  }
+ },
+ "look_mails": {
+  "n": 331,
+  "counted": 322,
+  "automatic_counted": 54,
+  "calculator": {
+   "n": 322,
+   "delta_n": 91,
+   "delta_right": 0,
+   "safe_n": 231,
+   "safe_broken": 0,
+   "asked": 268,
+   "corrections": 91,
+   "by_kind": {
+    "age_limit": {
+     "n": 20,
+     "right": 0
+    },
+    "ballast_habit": {
+     "n": 9,
+     "right": 0
+    },
+    "blocked_customer": {
+     "n": 14,
+     "right": 0
+    },
+    "closed_port": {
+     "n": 20,
+     "right": 0
+    },
+    "parana_scrubber": {
+     "n": 28,
+     "right": 0
+    }
+   },
+   "reopened": {
+    "n": 9,
+    "right": 9
+   }
+  }
+ },
+ "pool_mails": {
+  "n": 3190,
+  "worlds": 10
+ },
+ "skipped": {
+  "no ship could do the job": 2743,
+  "refused without a kept reason: None": 86,
+  "refused without a kept reason: customer_refuses_ship": 28
+ }
+}

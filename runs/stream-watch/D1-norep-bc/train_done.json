@@ -1,0 +1,18 @@
+{
+ "run": "D1-norep-bc",
+ "protocol": "all",
+ "source": "<repo>/runs/stream-watch/cases/look_cases.jsonl",
+ "desks": 1,
+ "cap": 100000,
+ "replay": 0.0,
+ "seed": 0,
+ "lr": 2e-05,
+ "weeks": 8,
+ "base": "<repo>/runs/stream-watch/base/ckpt/final",
+ "bias_correction": true,
+ "warmup": 0,
+ "iters": 464,
+ "train_seconds": 129.2,
+ "total_seconds": 129.3,
+ "finished": "2026-11-30T02:58:09Z"
+}

@@ -1,0 +1,29 @@
+{
+ "run": "F-k20",
+ "variant": "W",
+ "cases": 40,
+ "iters": 40,
+ "lr": 2e-05,
+ "seconds": 11.6,
+ "sec_per_step": NaN,
+ "kept": [],
+ "final": "<repo>/runs/stream-watch/F/k20/ckpt/final",
+ "resume": "<repo>/runs/stream-watch/base/ckpt/final",
+ "k": 20,
+ "by_target": {
+  "age": 1,
+  "closed": 4,
+  "distance": 3,
+  "scrubber": 10,
+  "yes": 22
+ },
+ "losses": [
+  [
+   40,
+   0.325
+  ]
+ ],
+ "dev_lines": [],
+ "total_seconds": 11.7,
+ "finished": "2026-11-30T01:13:38Z"
+}

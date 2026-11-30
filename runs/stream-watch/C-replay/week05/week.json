@@ -1,0 +1,82 @@
+{
+ "run": "C-replay",
+ "week": 5,
+ "protocol": "corrections",
+ "from": "<repo>/runs/stream-watch/C-replay/week04/adapter",
+ "answered": {
+  "emails": 825,
+  "asked": 660,
+  "corrections": 72,
+  "by_miss": {
+   "took a refused ship: age": 2,
+   "took a refused ship: blocked": 28,
+   "took a refused ship: closed": 29,
+   "took a refused ship: other": 9,
+   "took a refused ship: scrubber": 4
+  },
+  "seconds": 148.1
+ },
+ "new": {
+  "n": 426,
+  "by_target": {
+   "age": 2,
+   "blocked": 100,
+   "closed": 100,
+   "distance": 1,
+   "scrubber": 10,
+   "yes": 213
+  },
+  "by_group": {
+   "age": 2,
+   "anatolia_young": 8,
+   "blocked": 100,
+   "closed": 100,
+   "distance": 1,
+   "iskenderun_open": 17,
+   "near_distance": 1,
+   "old_other": 5,
+   "parana_ok": 28,
+   "plain": 87,
+   "scrubber": 10,
+   "scrubber_other": 67
+  }
+ },
+ "replay": {
+  "n": 426,
+  "by_target": {
+   "age": 61,
+   "blocked": 6,
+   "closed": 81,
+   "distance": 65,
+   "scrubber": 5,
+   "yes": 208
+  },
+  "by_group": {
+   "age": 61,
+   "anatolia_young": 3,
+   "blocked": 6,
+   "closed": 81,
+   "deltafert_before": 9,
+   "distance": 65,
+   "iskenderun_open": 10,
+   "near_distance": 23,
+   "old_other": 15,
+   "parana_ok": 6,
+   "plain": 71,
+   "scrubber": 5,
+   "scrubber_other": 71
+  }
+ },
+ "cases": 852,
+ "seen_new_by_target": {
+  "age": 10,
+  "blocked": 200,
+  "closed": 319,
+  "distance": 100,
+  "scrubber": 163,
+  "yes": 792
+ },
+ "iters": 852,
+ "seconds": 217.4,
+ "finished": "2026-11-30T03:51:58Z"
+}

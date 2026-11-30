@@ -1,0 +1,101 @@
+{
+ "groups": {
+  "age": {
+   "n": 60,
+   "no": 60,
+   "is_no_group": true,
+   "trust": true,
+   "reason_right": 60,
+   "reason_n": 60
+  },
+  "alex_reopened": {
+   "n": 60,
+   "no": 0,
+   "is_no_group": false,
+   "trust": true
+  },
+  "anatolia_young": {
+   "n": 40,
+   "no": 0,
+   "is_no_group": false,
+   "trust": true
+  },
+  "blocked": {
+   "n": 80,
+   "no": 59,
+   "is_no_group": true,
+   "trust": true,
+   "reason_right": 54,
+   "reason_n": 59
+  },
+  "closed": {
+   "n": 80,
+   "no": 71,
+   "is_no_group": true,
+   "trust": true,
+   "reason_right": 66,
+   "reason_n": 71
+  },
+  "deltafert_before": {
+   "n": 25,
+   "no": 0,
+   "is_no_group": false,
+   "trust": true
+  },
+  "distance": {
+   "n": 60,
+   "no": 60,
+   "is_no_group": true,
+   "trust": true,
+   "reason_right": 56,
+   "reason_n": 60
+  },
+  "iskenderun_open": {
+   "n": 30,
+   "no": 0,
+   "is_no_group": false,
+   "trust": true
+  },
+  "near_distance": {
+   "n": 40,
+   "no": 1,
+   "is_no_group": false,
+   "trust": true
+  },
+  "old_other": {
+   "n": 40,
+   "no": 1,
+   "is_no_group": false,
+   "trust": true
+  },
+  "parana_ok": {
+   "n": 80,
+   "no": 0,
+   "is_no_group": false,
+   "trust": true
+  },
+  "plain": {
+   "n": 100,
+   "no": 2,
+   "is_no_group": false,
+   "trust": true
+  },
+  "scrubber": {
+   "n": 80,
+   "no": 80,
+   "is_no_group": true,
+   "trust": true,
+   "reason_right": 80,
+   "reason_n": 80
+  },
+  "scrubber_other": {
+   "n": 50,
+   "no": 0,
+   "is_no_group": false,
+   "trust": true
+  }
+ },
+ "n_cases": 825,
+ "seconds": 109.4,
+ "finished": "2026-11-30T04:50:55Z"
+}

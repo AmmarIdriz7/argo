@@ -1,0 +1,16 @@
+{
+ "adapter": "<repo>/runs/stream-watch/C-replay/week08/work/adapter",
+ "iters": 276,
+ "seconds": 71.7,
+ "exit": 0,
+ "train": 276,
+ "valid": 0,
+ "labels": {
+  "no, age": 22,
+  "no, blocked": 17,
+  "no, closed": 30,
+  "no, distance": 32,
+  "no, scrubber": 30,
+  "yes": 145
+ }
+}

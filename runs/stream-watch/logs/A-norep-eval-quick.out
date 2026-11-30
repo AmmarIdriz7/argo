@@ -1,0 +1,12 @@
+[guard] sw-A-norep-eval-quick waits for the running model job to end
+19:25 A-norep, adapter after week 0, next week's emails: done in 5 s. Week 1: delta 7/9, safe broken 1/34, corrections 3/30 (age_limit 6/6, ballast_habit 1/1, closed_port 0/2)
+19:25 A-norep, adapter after week 1, next week's emails: done in 6 s. Week 2: delta 7/7, safe broken 0/32, corrections 0/30 (closed_port 7/7)
+19:26 A-norep, adapter after week 2, next week's emails: done in 6 s. Week 3: delta 8/9, safe broken 0/31, corrections 1/33 (age_limit 1/2, closed_port 2/2, parana_scrubber 5/5)
+19:26 A-norep, adapter after week 3, next week's emails: done in 10 s. Week 4: delta 16/23, safe broken 0/26, corrections 7/47 (age_limit 1/4, ballast_habit 2/2, blocked_customer 0/4, closed_port 6/6, parana_scrubber 7/7)
+19:26 A-norep, adapter after week 4, next week's emails: done in 7 s. Week 5: delta 10/10, safe broken 0/23, corrections 0/28 (age_limit 1/1, ballast_habit 1/1, blocked_customer 2/2, closed_port 3/3, parana_scrubber 3/3)
+19:26 A-norep, adapter after week 5, next week's emails: done in 8 s. Week 6: delta 6/6, safe broken 4/30, corrections 4/30 (age_limit 2/2, ballast_habit 2/2, blocked_customer 2/2)
+19:26 A-norep, adapter after week 6, next week's emails: done in 8 s. Week 7: delta 14/14, safe broken 0/29, corrections 0/33 (age_limit 2/2, ballast_habit 2/2, blocked_customer 6/6, parana_scrubber 4/4)
+19:26 A-norep, adapter after week 7, next week's emails: done in 7 s. Week 8: delta 13/13, safe broken 0/26, corrections 0/37 (age_limit 3/3, ballast_habit 1/1, parana_scrubber 9/9)
+19:27 A-norep, adapter after week 8, all emails: done in 53 s. delta 74/91, safe broken 6/231, corrections 23/268 (age_limit 20/20, ballast_habit 9/9, blocked_customer 14/14, closed_port 3/20, parana_scrubber 28/28)
+19:28 A-norep, adapter after week 8, old emails' test: done in 78 s. Balanced 88.8%
+19:28 **A-norep, the look world's 8 weeks, each week answered by last week's adapter:** delta 81/91, safe broken 5/231, corrections 15/268 (age_limit 16/20, ballast_habit 9/9, blocked_customer 10/14, closed_port 18/20, parana_scrubber 28/28)

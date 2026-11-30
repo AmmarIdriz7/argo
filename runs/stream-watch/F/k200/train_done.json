@@ -1,0 +1,45 @@
+{
+ "run": "F-k200",
+ "variant": "W",
+ "cases": 400,
+ "iters": 400,
+ "lr": 2e-05,
+ "seconds": 103.6,
+ "sec_per_step": 0.2557,
+ "kept": [],
+ "final": "<repo>/runs/stream-watch/F/k200/ckpt/final",
+ "resume": "<repo>/runs/stream-watch/base/ckpt/final",
+ "k": 200,
+ "by_target": {
+  "age": 31,
+  "closed": 29,
+  "distance": 33,
+  "scrubber": 100,
+  "yes": 207
+ },
+ "losses": [
+  [
+   200,
+   0.026
+  ],
+  [
+   250,
+   0.018
+  ],
+  [
+   300,
+   0.021
+  ],
+  [
+   350,
+   0.011
+  ],
+  [
+   400,
+   0.02
+  ]
+ ],
+ "dev_lines": [],
+ "total_seconds": 103.7,
+ "finished": "2026-11-30T01:16:38Z"
+}

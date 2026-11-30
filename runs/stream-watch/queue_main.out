@@ -1,0 +1,50 @@
+17:41 **main queue start.** Commit b6eb029 plus the stream-watch files (not committed).
+17:41 frozen-eval: start
+17:44 frozen-eval: done in 3 min
+17:44 report updated: results/stream-watch/REPORT.md
+17:44 D1-replay-train: start
+17:48 D1-replay-train: done in 4 min
+17:48 D1-replay-eval-quick: start
+17:51 D1-replay-eval-quick: done in 2 min
+17:51 report updated: results/stream-watch/REPORT.md
+17:51 D1-norep-train: start
+17:54 D1-norep-train: done in 2 min
+17:54 D1-norep-eval-quick: start
+17:57 D1-norep-eval-quick: done in 3 min
+17:57 report updated: results/stream-watch/REPORT.md
+17:57 A-replay-train: start
+18:49 A-replay-train: done in 52 min
+18:49 A-replay-eval-quick: start
+18:56 A-replay-eval-quick: done in 6 min
+18:56 report updated: results/stream-watch/REPORT.md
+18:56 A-norep-train: start
+19:22 A-norep-train: done in 26 min
+19:22 A-norep-eval-quick: start
+19:28 A-norep-eval-quick: done in 6 min
+19:28 report updated: results/stream-watch/REPORT.md
+19:28 C runs: 20 desks
+19:28 C-replay-train: start
+20:04 C-replay-train: done in 35 min
+20:04 C-replay-eval-quick: start
+20:07 C-replay-eval-quick: done in 3 min
+20:07 report updated: results/stream-watch/REPORT.md
+20:07 C-norep-train: start
+20:33 C-norep-train: done in 26 min
+20:33 C-norep-eval-quick: start
+20:36 C-norep-eval-quick: done in 3 min
+20:36 report updated: results/stream-watch/REPORT.md
+20:36 A-replay-eval-full: start
+20:52 A-replay-eval-full: done in 15 min
+20:52 report updated: results/stream-watch/REPORT.md
+20:52 A-norep-eval-full: start
+21:08 A-norep-eval-full: done in 16 min
+21:08 report updated: results/stream-watch/REPORT.md
+21:08 C-replay-eval-full: start
+21:17 C-replay-eval-full: done in 8 min
+21:17 report updated: results/stream-watch/REPORT.md
+21:17 C-norep-eval-full: start
+21:26 C-norep-eval-full: done in 8 min
+21:26 report updated: results/stream-watch/REPORT.md
+21:26 report updated: results/stream-watch/REPORT.md
+21:26 report updated: results/stream-watch/REPORT.md
+21:26 **main queue end.**

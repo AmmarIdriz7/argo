@@ -1,0 +1,12 @@
+{
+ "adapter": "<repo>/runs/stream-watch/A-norep-yesno/week05/work/adapter",
+ "iters": 882,
+ "seconds": 205.3,
+ "exit": 0,
+ "train": 882,
+ "valid": 0,
+ "labels": {
+  "no": 441,
+  "yes": 441
+ }
+}

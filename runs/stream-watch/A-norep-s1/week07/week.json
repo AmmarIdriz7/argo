@@ -1,0 +1,47 @@
+{
+ "run": "A-norep-s1",
+ "week": 7,
+ "protocol": "all",
+ "from": "<repo>/runs/stream-watch/A-norep-s1/week06/adapter",
+ "new": {
+  "n": 730,
+  "by_target": {
+   "age": 65,
+   "blocked": 100,
+   "distance": 100,
+   "scrubber": 100,
+   "yes": 365
+  },
+  "by_group": {
+   "age": 65,
+   "alex_reopened": 15,
+   "anatolia_young": 25,
+   "blocked": 100,
+   "distance": 100,
+   "iskenderun_open": 13,
+   "near_distance": 5,
+   "old_other": 4,
+   "parana_ok": 154,
+   "plain": 72,
+   "scrubber": 100,
+   "scrubber_other": 77
+  }
+ },
+ "replay": {
+  "n": 0,
+  "by_target": {},
+  "by_group": {}
+ },
+ "cases": 730,
+ "seen_new_by_target": {
+  "age": 295,
+  "blocked": 400,
+  "closed": 500,
+  "distance": 700,
+  "scrubber": 600,
+  "yes": 2495
+ },
+ "iters": 730,
+ "seconds": 188.0,
+ "finished": "2026-11-30T06:38:12Z"
+}

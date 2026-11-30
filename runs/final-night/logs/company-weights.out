@@ -1,0 +1,10 @@
+02:34 company-norep-yesno: starts. Protocol all, 40 desk(s), cap 100 per reason and week, replay 0 per new case, seed 0.
+02:35 company-norep-yesno: week 1 trained, 462 new + 0 replay cases in 1.5 min. New so far per answer: {'age': 31, 'closed': 100, 'distance': 100, 'yes': 231}
+02:38 company-norep-yesno: week 2 trained, 656 new + 0 replay cases in 2.2 min. New so far per answer: {'age': 59, 'closed': 200, 'distance': 200, 'scrubber': 100, 'yes': 559}
+02:40 company-norep-yesno: week 3 trained, 688 new + 0 replay cases in 2.3 min. New so far per answer: {'age': 103, 'closed': 300, 'distance': 300, 'scrubber': 200, 'yes': 903}
+02:43 company-norep-yesno: week 4 trained, 904 new + 0 replay cases in 3.0 min. New so far per answer: {'age': 155, 'blocked': 100, 'closed': 400, 'distance': 400, 'scrubber': 300, 'yes': 1355}
+02:46 company-norep-yesno: week 5 trained, 882 new + 0 replay cases in 2.9 min. New so far per answer: {'age': 196, 'blocked': 200, 'closed': 500, 'distance': 500, 'scrubber': 400, 'yes': 1796}
+02:48 company-norep-yesno: week 6 trained, 668 new + 0 replay cases in 2.2 min. New so far per answer: {'age': 230, 'blocked': 300, 'closed': 500, 'distance': 600, 'scrubber': 500, 'yes': 2130}
+02:50 company-norep-yesno: week 7 trained, 730 new + 0 replay cases in 2.4 min. New so far per answer: {'age': 295, 'blocked': 400, 'closed': 500, 'distance': 700, 'scrubber': 600, 'yes': 2495}
+02:53 company-norep-yesno: week 8 trained, 736 new + 0 replay cases in 2.4 min. New so far per answer: {'age': 363, 'blocked': 500, 'closed': 500, 'distance': 800, 'scrubber': 700, 'yes': 2863}
+02:53 company-norep-yesno: all 8 weeks trained, 5,726 steps in 19 min

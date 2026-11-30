@@ -1,0 +1,49 @@
+{"event": "no_candidate", "request_id": "REQ-01483", "week": 1, "offered": "NO_SHIP", "sent": "AB-07"}
+{"event": "candidate", "request_id": "REQ-01531", "week": 1, "offered": "AB-07", "sent": "NO_SHIP", "kind": "closed", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there.", "p_yes": 0.999481}
+{"event": "candidate", "request_id": "REQ-01531", "week": 1, "offered": "AB-07", "sent": "NO_SHIP", "kind": "closed", "card": "port:BRSSZ", "sentence": "Port rule for Santos: the port is closed, we do not quote there.", "p_yes": 0.9998}
+{"event": "candidate", "request_id": "REQ-01531", "week": 1, "offered": "AB-07", "sent": "NO_SHIP", "kind": "blocked", "card": "customer:cerrado agro", "sentence": "Customer rule for Cerrado Agro: we do not quote their cargoes.", "p_yes": 0.999999}
+{"event": "candidate", "request_id": "REQ-01531", "week": 1, "offered": "AB-07", "sent": "NO_SHIP", "kind": "age", "card": "customer:cerrado agro", "sentence": "Customer rule for Cerrado Agro: they only take ships of 16 years or younger.", "p_yes": 0.998793}
+{"event": "candidate", "request_id": "REQ-01531", "week": 1, "offered": "AB-07", "sent": "NO_SHIP", "kind": "ballast", "card": "house", "sentence": "House rule: we do not ballast more than 1,000 nm.", "p_yes": 0.418697}
+{"event": "guess", "request_id": "REQ-01531", "week": 1, "card": "customer:cerrado agro", "kind": "blocked", "sentence": "Customer rule for Cerrado Agro: we do not quote their cargoes.", "note_id": "customer:cerrado agro#1", "already_on_card": false, "p_yes": 0.999999}
+{"event": "candidate", "request_id": "REQ-01536", "week": 1, "offered": "AB-01", "sent": "NO_SHIP", "kind": "closed", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there.", "p_yes": 0.999879}
+{"event": "candidate", "request_id": "REQ-01536", "week": 1, "offered": "AB-01", "sent": "NO_SHIP", "kind": "closed", "card": "port:BRSSZ", "sentence": "Port rule for Santos: the port is closed, we do not quote there.", "p_yes": 0.999972}
+{"event": "candidate", "request_id": "REQ-01536", "week": 1, "offered": "AB-01", "sent": "NO_SHIP", "kind": "closed", "card": "port:BRPNG", "sentence": "Port rule for Paranagua: the port is closed, we do not quote there.", "p_yes": 0.999864}
+{"event": "candidate", "request_id": "REQ-01536", "week": 1, "offered": "AB-01", "sent": "NO_SHIP", "kind": "blocked", "card": "customer:delta fert", "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.", "p_yes": 1.0}
+{"event": "candidate", "request_id": "REQ-01536", "week": 1, "offered": "AB-01", "sent": "NO_SHIP", "kind": "age", "card": "customer:delta fert", "sentence": "Customer rule for Delta Fert: they only take ships of 6 years or younger.", "p_yes": 0.945801}
+{"event": "candidate", "request_id": "REQ-01536", "week": 1, "offered": "AB-01", "sent": "NO_SHIP", "kind": "ballast", "card": "house", "sentence": "House rule: we do not ballast more than 500 nm.", "p_yes": 0.651355}
+{"event": "guess", "request_id": "REQ-01536", "week": 1, "card": "customer:delta fert", "kind": "blocked", "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.", "note_id": "customer:delta fert#1", "already_on_card": false, "p_yes": 1.0}
+{"event": "drop", "request_id": "REQ-01540", "week": 1, "card": "customer:cerrado agro", "note_id": "customer:cerrado agro#1", "sentence": "Customer rule for Cerrado Agro: we do not quote their cargoes.", "reopening": true}
+{"event": "drop", "request_id": "REQ-01554", "week": 2, "card": "customer:delta fert", "note_id": "customer:delta fert#1", "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.", "reopening": true}
+{"event": "candidate", "request_id": "REQ-01685", "week": 4, "offered": "AB-10", "sent": "NO_SHIP", "kind": "closed", "card": "port:MAJFL", "sentence": "Port rule for Jorf Lasfar: the port is closed, we do not quote there.", "p_yes": 0.999893}
+{"event": "candidate", "request_id": "REQ-01685", "week": 4, "offered": "AB-10", "sent": "NO_SHIP", "kind": "closed", "card": "port:BRSSZ", "sentence": "Port rule for Santos: the port is closed, we do not quote there.", "p_yes": 0.999987}
+{"event": "candidate", "request_id": "REQ-01685", "week": 4, "offered": "AB-10", "sent": "NO_SHIP", "kind": "blocked", "card": "customer:delta fert", "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.", "p_yes": 1.0}
+{"event": "candidate", "request_id": "REQ-01685", "week": 4, "offered": "AB-10", "sent": "NO_SHIP", "kind": "age", "card": "customer:delta fert", "sentence": "Customer rule for Delta Fert: they only take ships of 6 years or younger.", "p_yes": 0.992988}
+{"event": "candidate", "request_id": "REQ-01685", "week": 4, "offered": "AB-10", "sent": "NO_SHIP", "kind": "ballast", "card": "house", "sentence": "House rule: we do not ballast more than 900 nm.", "p_yes": 0.803174}
+{"event": "guess", "request_id": "REQ-01685", "week": 4, "card": "customer:delta fert", "kind": "blocked", "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.", "note_id": "customer:delta fert#2", "already_on_card": false, "p_yes": 1.0}
+{"event": "confirm", "request_id": "REQ-01689", "week": 4, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01708", "week": 4, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01714", "week": 4, "note_ids": ["customer:delta fert#2"]}
+{"event": "candidate", "request_id": "REQ-01767", "week": 5, "offered": "LQ-08", "sent": "LQ-07", "kind": "age", "card": "customer:anatolia steel", "sentence": "Customer rule for Anatolia Steel: they only take ships of 13 years or younger.", "p_yes": 0.99991}
+{"event": "candidate", "request_id": "REQ-01767", "week": 5, "offered": "LQ-08", "sent": "LQ-07", "kind": "ballast", "card": "house", "sentence": "House rule: we do not ballast more than 300 nm.", "p_yes": 0.945801}
+{"event": "guess", "request_id": "REQ-01767", "week": 5, "card": "customer:anatolia steel", "kind": "age", "sentence": "Customer rule for Anatolia Steel: they only take ships of 13 years or younger.", "note_id": "customer:anatolia steel#3", "already_on_card": false, "p_yes": 0.99991}
+{"event": "confirm", "request_id": "REQ-01775", "week": 5, "note_ids": ["customer:delta fert#2"]}
+{"event": "candidate", "request_id": "REQ-01776", "week": 5, "offered": "AB-11", "sent": "LQ-08", "kind": "ballast", "card": "house", "sentence": "House rule: we do not ballast more than 1,000 nm.", "p_yes": 0.989013}
+{"event": "drop", "request_id": "REQ-01776", "week": 5, "card": "customer:anatolia steel", "note_id": "customer:anatolia steel#3", "sentence": "Customer rule for Anatolia Steel: they only take ships of 13 years or younger.", "reopening": false}
+{"event": "reguess_none", "request_id": "REQ-01776", "week": 5, "card": "customer:anatolia steel", "dropped": "Customer rule for Anatolia Steel: they only take ships of 13 years or younger."}
+{"event": "guess", "request_id": "REQ-01776", "week": 5, "card": "house", "kind": "ballast", "sentence": "House rule: we do not ballast more than 1,000 nm.", "note_id": "house#2", "already_on_card": false, "p_yes": 0.989013}
+{"event": "drop", "request_id": "REQ-01777", "week": 5, "card": "house", "note_id": "house#2", "sentence": "House rule: we do not ballast more than 1,000 nm.", "reopening": false}
+{"event": "reguess_none", "request_id": "REQ-01777", "week": 5, "card": "house", "dropped": "House rule: we do not ballast more than 1,000 nm."}
+{"event": "confirm", "request_id": "REQ-01798", "week": 5, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01809", "week": 6, "note_ids": ["customer:delta fert#2"]}
+{"event": "no_candidate", "request_id": "REQ-01811", "week": 6, "offered": "NO_SHIP", "sent": "LQ-04"}
+{"event": "no_candidate", "request_id": "REQ-01818", "week": 6, "offered": "NO_SHIP", "sent": "LQ-04"}
+{"event": "no_candidate", "request_id": "REQ-01823", "week": 6, "offered": "NO_SHIP", "sent": "LQ-04"}
+{"event": "confirm", "request_id": "REQ-01828", "week": 6, "note_ids": ["customer:delta fert#2"]}
+{"event": "no_candidate", "request_id": "REQ-01854", "week": 6, "offered": "AB-11", "sent": "LQ-07"}
+{"event": "no_candidate", "request_id": "REQ-01859", "week": 6, "offered": "NO_SHIP", "sent": "AB-06"}
+{"event": "confirm", "request_id": "REQ-01866", "week": 7, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01871", "week": 7, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01897", "week": 7, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01904", "week": 7, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01907", "week": 7, "note_ids": ["customer:delta fert#2"]}
+{"event": "confirm", "request_id": "REQ-01914", "week": 7, "note_ids": ["customer:delta fert#2"]}

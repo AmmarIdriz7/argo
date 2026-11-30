@@ -1,0 +1,7 @@
+{"request_id": "REQ-01483", "week": 1, "sentence": "Port rule for Iskenderun: the port has reopened.", "way": "key", "candidates": [], "chosen": "port:TRISK", "p_yes": null, "repeat": false}
+{"request_id": "REQ-01531", "week": 1, "sentence": "Port rule for Alexandria: the port is closed, we do not quote there.", "way": "key", "candidates": [], "chosen": "port:EGALY", "p_yes": null, "repeat": false}
+{"request_id": "REQ-01685", "week": 4, "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.", "way": "key", "candidates": [], "chosen": "customer:delta fert", "p_yes": null, "repeat": false}
+{"request_id": "REQ-01811", "week": 6, "sentence": "Port rule for Alexandria: the port has reopened.", "way": "key", "candidates": [], "chosen": "port:EGALY", "p_yes": null, "repeat": false}
+{"request_id": "REQ-01818", "week": 6, "sentence": "Port rule for Alexandria: the port has reopened.", "way": "key", "candidates": [], "chosen": "port:EGALY", "p_yes": null, "repeat": true}
+{"request_id": "REQ-01823", "week": 6, "sentence": "Port rule for Alexandria: the port has reopened.", "way": "key", "candidates": [], "chosen": "port:EGALY", "p_yes": null, "repeat": true}
+{"request_id": "REQ-01859", "week": 6, "sentence": "Port rule for Alexandria: the port has reopened.", "way": "key", "candidates": [], "chosen": "port:EGALY", "p_yes": null, "repeat": true}

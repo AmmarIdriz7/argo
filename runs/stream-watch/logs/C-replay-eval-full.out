@@ -1,0 +1,6 @@
+21:10 C-replay, adapter after week 2, test-week cases: done in 110 s
+21:12 C-replay, adapter after week 4, test-week cases: done in 110 s
+21:13 C-replay, adapter after week 4, old emails' test: done in 79 s. Balanced 98.2%
+21:15 C-replay, adapter after week 6, test-week cases: done in 108 s
+21:17 C-replay, adapter after week 8, test-week cases: done in 110 s
+21:17 **C-replay, the look world's 8 weeks, each week answered by last week's adapter:** delta 61/91, safe broken 7/231, corrections 37/268 (age_limit 15/20, ballast_habit 8/9, blocked_customer 2/14, closed_port 12/20, parana_scrubber 24/28)

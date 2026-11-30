@@ -1,0 +1,9 @@
+calculator: finished
+final-check-r1-1: finished, delta 16/70, safe broken 0/236
+final-check-r2-1: finished, delta 67/70, safe broken 1/236
+final-check-r3-1: finished, delta 54/70, safe broken 7/236
+final-check-r5-1: finished, delta 37/70, safe broken 37/236
+final-check-r6-1: finished, delta 63/70, safe broken 5/236
+final-check-r8-1: finished, delta 65/70, safe broken 5/236
+final-check-r9-1: finished, delta 63/70, safe broken 8/236
+wrote results/final-night/scores.json

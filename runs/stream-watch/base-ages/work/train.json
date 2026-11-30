@@ -1,0 +1,14 @@
+{
+ "adapter": "<repo>/runs/stream-watch/base-ages/work/adapter",
+ "iters": 5886,
+ "seconds": 1524.8,
+ "exit": 0,
+ "train": 5886,
+ "valid": 0,
+ "labels": {
+  "no, age": 981,
+  "no, closed": 981,
+  "no, distance": 981,
+  "yes": 2943
+ }
+}

@@ -1,0 +1,8 @@
+{"request_id": "REQ-01602", "week": 1, "sentence": "Port rule for Alexandria: the port is closed, we do not quote there.", "way": "key", "candidates": [], "chosen": "port:EGALY", "p_yes": null, "repeat": false}
+{"request_id": "REQ-01608", "week": 2, "sentence": "Customer rule for Parana Grains: they do not accept ships with a scrubber.", "way": "key", "candidates": [], "chosen": "customer:parana grains", "p_yes": null, "repeat": false}
+{"request_id": "REQ-01694", "week": 3, "sentence": "Customer rule for Anatolia Steel: they only take ships of 15 years or younger.", "way": "key", "candidates": [], "chosen": "customer:anatolia steel", "p_yes": null, "repeat": true}
+{"request_id": "REQ-01696", "week": 3, "sentence": "Customer rule for Anatolia Steel: they only take ships of 15 years or younger.", "way": "key", "candidates": [], "chosen": "customer:anatolia steel", "p_yes": null, "repeat": true}
+{"request_id": "REQ-01705", "week": 3, "sentence": "House rule: we do not ballast more than 4,500 nm.", "way": "key", "candidates": [], "chosen": "house", "p_yes": null, "repeat": true}
+{"request_id": "REQ-01780", "week": 4, "sentence": "Customer rule for Delta Fert: we do not quote their cargoes.", "way": "key", "candidates": [], "chosen": "customer:delta fert", "p_yes": null, "repeat": false}
+{"request_id": "REQ-01878", "week": 6, "sentence": "Port rule for Alexandria: the port has reopened.", "way": "key", "candidates": [], "chosen": "port:EGALY", "p_yes": null, "repeat": true}
+{"request_id": "REQ-01886", "week": 6, "sentence": "Port rule for Alexandria: the port has reopened.", "way": "key", "candidates": [], "chosen": "port:EGALY", "p_yes": null, "repeat": true}

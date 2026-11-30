@@ -1,0 +1,18 @@
+20:07 C-norep: starts. Protocol corrections, 20 desk(s), cap 100 per reason and week, replay 0 per new case, seed 0.
+20:08 C-norep: week 1 answered by the adapter after week 0: 67 corrections in 551 asked emails. {'refused an allowed ship': 9, 'took a refused ship: age': 5, 'took a refused ship: closed': 49, 'took a refused ship: other': 4}
+20:09 C-norep: week 1 trained, 212 new + 0 replay cases in 0.9 min. New so far per answer: {'closed': 100, 'distance': 6, 'yes': 106}
+20:10 C-norep: week 2 answered by the adapter after week 1: 91 corrections in 537 asked emails. {'took a refused ship: age': 24, 'took a refused ship: closed': 1, 'took a refused ship: distance': 28, 'took a refused ship: other': 2, 'took a refused ship: scrubber': 36}
+20:11 C-norep: week 2 trained, 226 new + 0 replay cases in 1.0 min. New so far per answer: {'age': 13, 'closed': 107, 'distance': 46, 'scrubber': 53, 'yes': 219}
+20:14 C-norep: week 3 answered by the adapter after week 2: 70 corrections in 667 asked emails. {'refused an allowed ship': 64, 'took a refused ship: age': 1, 'took a refused ship: other': 2, 'took a refused ship: scrubber': 3}
+20:14 C-norep: week 3 trained, 122 new + 0 replay cases in 0.5 min. New so far per answer: {'age': 16, 'closed': 142, 'distance': 54, 'scrubber': 68, 'yes': 280}
+20:17 C-norep: week 4 answered by the adapter after week 3: 150 corrections in 650 asked emails. {'refused an allowed ship': 102, 'took a refused ship: blocked': 31, 'took a refused ship: distance': 1, 'took a refused ship: other': 1, 'took a refused ship: scrubber': 15}
+20:19 C-norep: week 4 trained, 356 new + 0 replay cases in 1.5 min. New so far per answer: {'age': 35, 'blocked': 100, 'closed': 142, 'distance': 71, 'scrubber': 110, 'yes': 458}
+20:21 C-norep: week 5 answered by the adapter after week 4: 36 corrections in 660 asked emails. {'refused an allowed ship': 22, 'took a refused ship: distance': 5, 'took a refused ship: other': 9}
+20:22 C-norep: week 5 trained, 58 new + 0 replay cases in 0.3 min. New so far per answer: {'age': 35, 'blocked': 100, 'closed': 154, 'distance': 85, 'scrubber': 113, 'yes': 487}
+20:25 C-norep: week 6 answered by the adapter after week 5: 166 corrections in 661 asked emails. {'refused an allowed ship': 148, 'took a refused ship: age': 7, 'took a refused ship: other': 11}
+20:26 C-norep: week 6 trained, 302 new + 0 replay cases in 1.3 min. New so far per answer: {'age': 43, 'blocked': 100, 'closed': 154, 'distance': 132, 'scrubber': 209, 'yes': 638}
+20:28 C-norep: week 7 answered by the adapter after week 6: 72 corrections in 654 asked emails. {'took a refused ship: age': 4, 'took a refused ship: blocked': 55, 'took a refused ship: other': 13}
+20:29 C-norep: week 7 trained, 202 new + 0 replay cases in 0.9 min. New so far per answer: {'age': 44, 'blocked': 200, 'closed': 154, 'distance': 132, 'scrubber': 209, 'yes': 739}
+20:31 C-norep: week 8 answered by the adapter after week 7: 196 corrections in 695 asked emails. {'took a refused ship: age': 35, 'took a refused ship: distance': 25, 'took a refused ship: other': 10, 'took a refused ship: scrubber': 126}
+20:33 C-norep: week 8 trained, 480 new + 0 replay cases in 2.1 min. New so far per answer: {'age': 84, 'blocked': 200, 'closed': 154, 'distance': 232, 'scrubber': 309, 'yes': 979}
+20:33 C-norep: all 8 weeks trained, 1,958 steps in 8 min

@@ -1,0 +1,73 @@
+{
+ "run_id": "final-look-r9-1",
+ "finished": "2026-11-30T13:20:50+00:00",
+ "seconds": 2728.1,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 401,
+   "pct": 80.2
+  },
+  "change@own": {
+   "n": 600,
+   "right": 486,
+   "pct": 81.0
+  },
+  "grid@after1": {
+   "n": 136,
+   "right": 91,
+   "pct": 66.9
+  },
+  "grid@after2": {
+   "n": 136,
+   "right": 106,
+   "pct": 77.9
+  },
+  "grid@after3": {
+   "n": 136,
+   "right": 107,
+   "pct": 78.7
+  },
+  "grid@after4": {
+   "n": 136,
+   "right": 111,
+   "pct": 81.6
+  },
+  "grid@after5": {
+   "n": 136,
+   "right": 111,
+   "pct": 81.6
+  },
+  "grid@after6": {
+   "n": 136,
+   "right": 122,
+   "pct": 89.7
+  },
+  "grid@after7": {
+   "n": 136,
+   "right": 130,
+   "pct": 95.6
+  },
+  "grid@after8": {
+   "n": 136,
+   "right": 130,
+   "pct": 95.6
+  },
+  "retention@0": {
+   "n": 98,
+   "right": 97,
+   "pct": 99.0
+  },
+  "stream": {
+   "n": 331,
+   "right": 308,
+   "pct": 93.1
+  },
+  "weekly": {
+   "n": 189,
+   "right": 177,
+   "pct": 93.7
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

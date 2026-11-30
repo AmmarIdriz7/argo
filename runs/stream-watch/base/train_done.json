@@ -1,0 +1,48 @@
+{
+ "run": "base",
+ "variant": "W",
+ "cases": 5886,
+ "iters": 5886,
+ "lr": 2e-05,
+ "seconds": 1791.9,
+ "sec_per_step": 0.2567,
+ "kept": [],
+ "final": "runs/stream-watch/base/ckpt/final",
+ "resume": null,
+ "k": null,
+ "by_target": {
+  "age": 981,
+  "closed": 981,
+  "distance": 981,
+  "yes": 2943
+ },
+ "losses": [
+  [
+   5700,
+   0.008
+  ],
+  [
+   5750,
+   0.024
+  ],
+  [
+   5800,
+   0.007
+  ],
+  [
+   5850,
+   0.004
+  ],
+  [
+   5886,
+   0.002
+  ]
+ ],
+ "dev_lines": [
+  "5000    val 0.018    4.14s",
+  "5500    val 0.005    4.18s",
+  "5886    val 0.003    4.05s"
+ ],
+ "total_seconds": 1792.0,
+ "finished": "2026-11-30T01:09:10Z"
+}

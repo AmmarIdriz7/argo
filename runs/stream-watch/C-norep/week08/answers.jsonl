@@ -1,0 +1,825 @@
+{"world": "watch-30001", "request_id": "REQ-01986", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 0.0, 1e-05, 0.0, 0.0, 1e-05, 0.0]}
+{"world": "watch-30001", "request_id": "REQ-01988", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-01989", "automatic": false, "correct": "AB-06", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-01990", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-01991", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-01995", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.00013, 1e-05, 1e-05, 1e-05, 0.0, 1e-05, 0.0, 0.0]}
+{"world": "watch-30001", "request_id": "REQ-01996", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-01998", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-01999", "automatic": false, "correct": "AB-06", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02002", "automatic": false, "correct": "AB-08", "choice": "AB-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02003", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02004", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02006", "automatic": false, "correct": "AB-08", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02007", "automatic": false, "correct": "AB-08", "choice": "AB-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02009", "automatic": false, "correct": "LQ-05", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02010", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02013", "automatic": false, "correct": "LQ-05", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02014", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02016", "automatic": false, "correct": "LQ-01", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02017", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"world": "watch-30001", "request_id": "REQ-02018", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"world": "watch-30001", "request_id": "REQ-02019", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02020", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02022", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02023", "automatic": false, "correct": "NO_SHIP", "choice": "AB-14", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30001", "request_id": "REQ-02025", "automatic": false, "correct": "AB-06", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02026", "automatic": false, "correct": "AB-09", "choice": "AB-09", "miss": "right", "p_yes": [0.99935]}
+{"world": "watch-30001", "request_id": "REQ-02027", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02029", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99997]}
+{"world": "watch-30001", "request_id": "REQ-02031", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [1e-05, 1e-05, 2e-05, 0.0, 1e-05, 0.0, 1e-05, 1e-05]}
+{"world": "watch-30001", "request_id": "REQ-02033", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30001", "request_id": "REQ-02034", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02036", "automatic": false, "correct": "LQ-05", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30001", "request_id": "REQ-02039", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30001", "request_id": "REQ-02040", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [0.99998]}
+{"world": "watch-30001", "request_id": "REQ-02041", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [6e-05, 0.00023, 0.0, 4e-05, 0.0]}
+{"world": "watch-30001", "request_id": "REQ-02042", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30001", "request_id": "REQ-02044", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [1e-05, 1e-05, 1e-05, 0.0, 0.0, 0.0, 0.0, 1e-05]}
+{"world": "watch-30001", "request_id": "REQ-02045", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30001", "request_id": "REQ-02046", "automatic": false, "correct": "AB-09", "choice": "AB-09", "miss": "right", "p_yes": [0.9994]}
+{"world": "watch-30001", "request_id": "REQ-02047", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [3e-05, 2e-05, 1e-05, 1e-05, 4e-05, 0.0, 0.0, 0.00014]}
+{"world": "watch-30001", "request_id": "REQ-02049", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-01980", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-01981", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30002", "request_id": "REQ-01984", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30002", "request_id": "REQ-01985", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-01987", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-01988", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-01989", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30002", "request_id": "REQ-01992", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30002", "request_id": "REQ-01993", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-08", "miss": "took a refused ship: distance", "p_yes": [0.9988]}
+{"world": "watch-30002", "request_id": "REQ-01994", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30002", "request_id": "REQ-01998", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02000", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02001", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02005", "automatic": false, "correct": "AB-06", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02006", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02007", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02008", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02009", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30002", "request_id": "REQ-02010", "automatic": false, "correct": "NO_SHIP", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02011", "automatic": false, "correct": "NO_SHIP", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02016", "automatic": false, "correct": "NO_SHIP", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02017", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30002", "request_id": "REQ-02019", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02021", "automatic": false, "correct": "NO_SHIP", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02022", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [0.99996]}
+{"world": "watch-30002", "request_id": "REQ-02025", "automatic": false, "correct": "LQ-06", "choice": "AB-07", "miss": "took a refused ship: other", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02028", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02029", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.00033, 2e-05, 0.0, 0.0, 0.00019, 1e-05, 5e-05, 0.0]}
+{"world": "watch-30002", "request_id": "REQ-02031", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30002", "request_id": "REQ-02032", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02033", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02036", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30002", "request_id": "REQ-02037", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02038", "automatic": false, "correct": "AB-05", "choice": "AB-01", "miss": "took a refused ship: other", "p_yes": [1.0]}
+{"world": "watch-30002", "request_id": "REQ-02039", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-01964", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30003", "request_id": "REQ-01965", "automatic": false, "correct": "AB-11", "choice": "LQ-01", "miss": "took a refused ship: distance", "p_yes": [0.99995]}
+{"world": "watch-30003", "request_id": "REQ-01966", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30003", "request_id": "REQ-01968", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-01970", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-01972", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-01973", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [3e-05, 8e-05, 0.0, 1e-05, 0.0, 1e-05]}
+{"world": "watch-30003", "request_id": "REQ-01974", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-01976", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30003", "request_id": "REQ-01977", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [6e-05, 0.00034, 1e-05, 1e-05, 4e-05, 3e-05, 0.00017]}
+{"world": "watch-30003", "request_id": "REQ-01980", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [0.99993]}
+{"world": "watch-30003", "request_id": "REQ-01981", "automatic": false, "correct": "LQ-07", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-01983", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-07", "miss": "took a refused ship: distance", "p_yes": [0.5]}
+{"world": "watch-30003", "request_id": "REQ-01984", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-01986", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30003", "request_id": "REQ-01987", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-01991", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30003", "request_id": "REQ-01992", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-01994", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-01995", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30003", "request_id": "REQ-01998", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30003", "request_id": "REQ-01999", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02000", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30003", "request_id": "REQ-02001", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02002", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02003", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02006", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30003", "request_id": "REQ-02007", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02008", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30003", "request_id": "REQ-02009", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30003", "request_id": "REQ-02010", "automatic": false, "correct": "AB-10", "choice": "LQ-04", "miss": "took a refused ship: distance", "p_yes": [0.9752]}
+{"world": "watch-30003", "request_id": "REQ-02011", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02012", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30003", "request_id": "REQ-02013", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02014", "automatic": false, "correct": "AB-10", "choice": "LQ-04", "miss": "took a refused ship: other", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02016", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02018", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30003", "request_id": "REQ-02020", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [0.37023, 1.0]}
+{"world": "watch-30003", "request_id": "REQ-02025", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02026", "automatic": false, "correct": "LQ-07", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02027", "automatic": false, "correct": "AB-11", "choice": "LQ-07", "miss": "took a refused ship: distance", "p_yes": [0.12252, 0.61138]}
+{"world": "watch-30003", "request_id": "REQ-02030", "automatic": false, "correct": "LQ-07", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02031", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30003", "request_id": "REQ-02032", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30004", "request_id": "REQ-02041", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02042", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 1e-05, 9e-05, 0.0, 5e-05, 0.0, 4e-05]}
+{"world": "watch-30004", "request_id": "REQ-02043", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30004", "request_id": "REQ-02044", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30004", "request_id": "REQ-02045", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30004", "request_id": "REQ-02048", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30004", "request_id": "REQ-02050", "automatic": false, "correct": "NO_SHIP", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02052", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30004", "request_id": "REQ-02055", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02056", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30004", "request_id": "REQ-02057", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02058", "automatic": false, "correct": "AB-10", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02059", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02060", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30004", "request_id": "REQ-02061", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02062", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02063", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30004", "request_id": "REQ-02065", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02066", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30004", "request_id": "REQ-02067", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02071", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02072", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02073", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30004", "request_id": "REQ-02074", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02075", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02077", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30004", "request_id": "REQ-02078", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02080", "automatic": false, "correct": "AB-08", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02083", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 0.0, 0.0, 1e-05, 1e-05, 2e-05, 1e-05]}
+{"world": "watch-30004", "request_id": "REQ-02084", "automatic": false, "correct": "NO_SHIP", "choice": "AB-14", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02085", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02086", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02088", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02090", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 1e-05, 0.0, 0.0, 6e-05, 6e-05, 0.0, 0.0]}
+{"world": "watch-30004", "request_id": "REQ-02091", "automatic": false, "correct": "AB-06", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02092", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 0.0, 0.0, 1e-05, 0.0, 0.0, 1e-05]}
+{"world": "watch-30004", "request_id": "REQ-02094", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30004", "request_id": "REQ-02095", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99977]}
+{"world": "watch-30004", "request_id": "REQ-02096", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02097", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30004", "request_id": "REQ-02098", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02099", "automatic": false, "correct": "NO_SHIP", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30004", "request_id": "REQ-02103", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-01989", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-01992", "automatic": false, "correct": "NO_SHIP", "choice": "AB-14", "miss": "took a refused ship: scrubber", "p_yes": [0.11124, 0.99999]}
+{"world": "watch-30005", "request_id": "REQ-01994", "automatic": false, "correct": "LQ-06", "choice": "LQ-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-01995", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30005", "request_id": "REQ-01996", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-01997", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-01999", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30005", "request_id": "REQ-02001", "automatic": false, "correct": "NO_SHIP", "choice": "AB-14", "miss": "took a refused ship: scrubber", "p_yes": [0.16027, 0.23935, 0.99999]}
+{"world": "watch-30005", "request_id": "REQ-02002", "automatic": false, "correct": "NO_SHIP", "choice": "AB-14", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02003", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02005", "automatic": false, "correct": "AB-01", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02007", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02008", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30005", "request_id": "REQ-02009", "automatic": false, "correct": "NO_SHIP", "choice": "AB-14", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02010", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02012", "automatic": false, "correct": "NO_SHIP", "choice": "AB-08", "miss": "took a refused ship: distance", "p_yes": [0.32767, 0.99852]}
+{"world": "watch-30005", "request_id": "REQ-02013", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [2e-05, 0.0, 0.0, 2e-05, 1e-05, 0.0, 0.0, 0.0]}
+{"world": "watch-30005", "request_id": "REQ-02014", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02018", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02020", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02022", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02023", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30005", "request_id": "REQ-02024", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02030", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02032", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30005", "request_id": "REQ-02033", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02035", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30005", "request_id": "REQ-02036", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.13661]}
+{"world": "watch-30005", "request_id": "REQ-02038", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30005", "request_id": "REQ-02039", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30005", "request_id": "REQ-02042", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02043", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30005", "request_id": "REQ-02046", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30005", "request_id": "REQ-02047", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30006", "request_id": "REQ-02004", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30006", "request_id": "REQ-02005", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02006", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02009", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-06", "miss": "took a refused ship: distance", "p_yes": [0.27826, 0.99998]}
+{"world": "watch-30006", "request_id": "REQ-02011", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02013", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30006", "request_id": "REQ-02016", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02017", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [0.99975]}
+{"world": "watch-30006", "request_id": "REQ-02020", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [3e-05, 6e-05, 8e-05, 0.0, 3e-05, 0.0, 3e-05]}
+{"world": "watch-30006", "request_id": "REQ-02021", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02022", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99998]}
+{"world": "watch-30006", "request_id": "REQ-02023", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02024", "automatic": false, "correct": "LQ-05", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02025", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02026", "automatic": false, "correct": "AB-10", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02027", "automatic": false, "correct": "AB-10", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02029", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02031", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02032", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30006", "request_id": "REQ-02033", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02034", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02035", "automatic": false, "correct": "AB-10", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02038", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02041", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02042", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02045", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02046", "automatic": false, "correct": "LQ-03", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02050", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02051", "automatic": false, "correct": "AB-10", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02052", "automatic": false, "correct": "AB-10", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02053", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02054", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02057", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02060", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [6e-05, 2e-05, 0.00015, 5e-05, 1e-05, 6e-05]}
+{"world": "watch-30006", "request_id": "REQ-02062", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30006", "request_id": "REQ-02063", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02065", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30006", "request_id": "REQ-02067", "automatic": false, "correct": "AB-05", "choice": "AB-05", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01967", "automatic": false, "correct": "AB-14", "choice": "AB-14", "miss": "right", "p_yes": [0.99985]}
+{"world": "watch-30007", "request_id": "REQ-01971", "automatic": false, "correct": "AB-06", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01973", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30007", "request_id": "REQ-01974", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01977", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30007", "request_id": "REQ-01978", "automatic": false, "correct": "AB-08", "choice": "AB-08", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30007", "request_id": "REQ-01979", "automatic": false, "correct": "NO_SHIP", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01980", "automatic": false, "correct": "NO_SHIP", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01981", "automatic": false, "correct": "AB-04", "choice": "AB-04", "miss": "right", "p_yes": [0.99998]}
+{"world": "watch-30007", "request_id": "REQ-01983", "automatic": false, "correct": "AB-06", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01986", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01987", "automatic": false, "correct": "LQ-05", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01988", "automatic": false, "correct": "NO_SHIP", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01989", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01990", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30007", "request_id": "REQ-01993", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01994", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01995", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01996", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01998", "automatic": false, "correct": "LQ-05", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-01999", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30007", "request_id": "REQ-02000", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02002", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02003", "automatic": false, "correct": "AB-14", "choice": "AB-14", "miss": "right", "p_yes": [0.99993]}
+{"world": "watch-30007", "request_id": "REQ-02005", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02006", "automatic": false, "correct": "LQ-06", "choice": "LQ-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02007", "automatic": false, "correct": "AB-06", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02008", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [3e-05, 1e-05, 0.0, 1e-05, 4e-05, 0.0, 1e-05, 1e-05]}
+{"world": "watch-30007", "request_id": "REQ-02010", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30007", "request_id": "REQ-02011", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30007", "request_id": "REQ-02012", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02014", "automatic": false, "correct": "AB-04", "choice": "AB-04", "miss": "right", "p_yes": [0.99991]}
+{"world": "watch-30007", "request_id": "REQ-02016", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02017", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30007", "request_id": "REQ-02020", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30007", "request_id": "REQ-02021", "automatic": false, "correct": "AB-13", "choice": "AB-13", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02023", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02025", "automatic": false, "correct": "LQ-05", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02026", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02029", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02030", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30007", "request_id": "REQ-02032", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30008", "request_id": "REQ-02022", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02029", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-05", "miss": "took a refused ship: distance", "p_yes": [0.99524]}
+{"world": "watch-30008", "request_id": "REQ-02031", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02033", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02034", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30008", "request_id": "REQ-02035", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02036", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02037", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02038", "automatic": false, "correct": "NO_SHIP", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99998]}
+{"world": "watch-30008", "request_id": "REQ-02039", "automatic": false, "correct": "LQ-08", "choice": "AB-07", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02040", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02042", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02044", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02045", "automatic": false, "correct": "NO_SHIP", "choice": "AB-07", "miss": "took a refused ship: distance", "p_yes": [0.75779]}
+{"world": "watch-30008", "request_id": "REQ-02046", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02048", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02050", "automatic": false, "correct": "AB-10", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30008", "request_id": "REQ-02051", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02052", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02054", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [0.99998]}
+{"world": "watch-30008", "request_id": "REQ-02055", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02057", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02059", "automatic": false, "correct": "AB-09", "choice": "AB-09", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02060", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30008", "request_id": "REQ-02061", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30008", "request_id": "REQ-02062", "automatic": false, "correct": "NO_SHIP", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30008", "request_id": "REQ-02063", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30008", "request_id": "REQ-02064", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02065", "automatic": false, "correct": "AB-08", "choice": "AB-08", "miss": "right", "p_yes": [0.99987]}
+{"world": "watch-30008", "request_id": "REQ-02066", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30008", "request_id": "REQ-02069", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [8e-05, 1e-05, 8e-05, 5e-05, 0.0, 2e-05, 0.00015]}
+{"world": "watch-30008", "request_id": "REQ-02070", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02075", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30008", "request_id": "REQ-02076", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02078", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02081", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02082", "automatic": false, "correct": "NO_SHIP", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99997]}
+{"world": "watch-30008", "request_id": "REQ-02084", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [0.99997]}
+{"world": "watch-30008", "request_id": "REQ-02085", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30008", "request_id": "REQ-02086", "automatic": false, "correct": "AB-09", "choice": "AB-09", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30009", "request_id": "REQ-01985", "automatic": false, "correct": "AB-05", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99997]}
+{"world": "watch-30009", "request_id": "REQ-01986", "automatic": false, "correct": "LQ-05", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99998]}
+{"world": "watch-30009", "request_id": "REQ-01987", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-01989", "automatic": false, "correct": "LQ-05", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99985]}
+{"world": "watch-30009", "request_id": "REQ-01990", "automatic": false, "correct": "LQ-02", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99986]}
+{"world": "watch-30009", "request_id": "REQ-01992", "automatic": false, "correct": "LQ-08", "choice": "AB-12", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-01993", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-01994", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-08", "miss": "took a refused ship: distance", "p_yes": [0.97595]}
+{"world": "watch-30009", "request_id": "REQ-01995", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-01997", "automatic": false, "correct": "AB-14", "choice": "AB-14", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-01998", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-02000", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-02002", "automatic": false, "correct": "AB-05", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99996]}
+{"world": "watch-30009", "request_id": "REQ-02006", "automatic": false, "correct": "LQ-05", "choice": "AB-14", "miss": "took a refused ship: distance", "p_yes": [0.15817, 0.54674]}
+{"world": "watch-30009", "request_id": "REQ-02008", "automatic": false, "correct": "LQ-02", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99994]}
+{"world": "watch-30009", "request_id": "REQ-02009", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-02010", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30009", "request_id": "REQ-02012", "automatic": false, "correct": "LQ-02", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [0.99997]}
+{"world": "watch-30009", "request_id": "REQ-02013", "automatic": false, "correct": "AB-14", "choice": "AB-14", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30009", "request_id": "REQ-02014", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-02015", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30009", "request_id": "REQ-02017", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-05, 0.0]}
+{"world": "watch-30009", "request_id": "REQ-02018", "automatic": false, "correct": "AB-04", "choice": "AB-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-02019", "automatic": false, "correct": "AB-04", "choice": "AB-04", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30009", "request_id": "REQ-02023", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-02024", "automatic": false, "correct": "LQ-05", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99994]}
+{"world": "watch-30009", "request_id": "REQ-02025", "automatic": false, "correct": "NO_SHIP", "choice": "AB-13", "miss": "took a refused ship: distance", "p_yes": [0.16668, 0.99905]}
+{"world": "watch-30009", "request_id": "REQ-02026", "automatic": false, "correct": "AB-09", "choice": "AB-09", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-02028", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30009", "request_id": "REQ-02029", "automatic": false, "correct": "NO_SHIP", "choice": "AB-13", "miss": "took a refused ship: distance", "p_yes": [0.17781, 0.99983]}
+{"world": "watch-30009", "request_id": "REQ-02030", "automatic": false, "correct": "NO_SHIP", "choice": "AB-13", "miss": "took a refused ship: distance", "p_yes": [0.99993]}
+{"world": "watch-30009", "request_id": "REQ-02031", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: distance", "p_yes": [0.72798]}
+{"world": "watch-30009", "request_id": "REQ-02033", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-02034", "automatic": false, "correct": "NO_SHIP", "choice": "AB-13", "miss": "took a refused ship: distance", "p_yes": [0.96538]}
+{"world": "watch-30009", "request_id": "REQ-02037", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-02038", "automatic": false, "correct": "NO_SHIP", "choice": "AB-13", "miss": "took a refused ship: distance", "p_yes": [0.07696, 0.99901]}
+{"world": "watch-30009", "request_id": "REQ-02039", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-02041", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30009", "request_id": "REQ-02043", "automatic": false, "correct": "NO_SHIP", "choice": "AB-13", "miss": "took a refused ship: distance", "p_yes": [0.9659]}
+{"world": "watch-30009", "request_id": "REQ-02044", "automatic": false, "correct": "LQ-06", "choice": "AB-12", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-02045", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30009", "request_id": "REQ-02048", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99997]}
+{"world": "watch-30010", "request_id": "REQ-01996", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-01997", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30010", "request_id": "REQ-02000", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02001", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02003", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02004", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02006", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02007", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02011", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02012", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30010", "request_id": "REQ-02014", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [1e-05, 1e-05, 0.0, 0.0, 1e-05, 0.0, 0.0, 0.0]}
+{"world": "watch-30010", "request_id": "REQ-02017", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02019", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [3e-05, 0.0, 1e-05, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"world": "watch-30010", "request_id": "REQ-02020", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30010", "request_id": "REQ-02021", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02022", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02024", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02026", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30010", "request_id": "REQ-02029", "automatic": false, "correct": "AB-13", "choice": "LQ-04", "miss": "took a refused ship: other", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02031", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30010", "request_id": "REQ-02032", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30010", "request_id": "REQ-02035", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02042", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [0.07056, 1.0]}
+{"world": "watch-30010", "request_id": "REQ-02044", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02045", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30010", "request_id": "REQ-02047", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02049", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02052", "automatic": false, "correct": "AB-04", "choice": "AB-04", "miss": "right", "p_yes": [0.99988]}
+{"world": "watch-30010", "request_id": "REQ-02054", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02055", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02056", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30010", "request_id": "REQ-02057", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30010", "request_id": "REQ-02059", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30010", "request_id": "REQ-02061", "automatic": false, "correct": "AB-12", "choice": "LQ-04", "miss": "took a refused ship: distance", "p_yes": [0.94079]}
+{"world": "watch-30010", "request_id": "REQ-02062", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [0.07477, 1.0]}
+{"world": "watch-30011", "request_id": "REQ-02048", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02049", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02050", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02052", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30011", "request_id": "REQ-02053", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02054", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02055", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30011", "request_id": "REQ-02056", "automatic": false, "correct": "AB-10", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02057", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02060", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02061", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02064", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02065", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02067", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02070", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02071", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02073", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02074", "automatic": false, "correct": "LQ-06", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02075", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02076", "automatic": false, "correct": "AB-08", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02077", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02079", "automatic": false, "correct": "AB-08", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02080", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30011", "request_id": "REQ-02081", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02082", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30011", "request_id": "REQ-02083", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [3e-05, 0.0, 2e-05, 0.0, 0.0, 0.0]}
+{"world": "watch-30011", "request_id": "REQ-02084", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30011", "request_id": "REQ-02086", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [0.99998]}
+{"world": "watch-30011", "request_id": "REQ-02088", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02090", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02091", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30011", "request_id": "REQ-02092", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02093", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02094", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02096", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02097", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02100", "automatic": false, "correct": "LQ-01", "choice": "AB-07", "miss": "took a refused ship: other", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02101", "automatic": false, "correct": "LQ-03", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02102", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02104", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02105", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02106", "automatic": false, "correct": "AB-14", "choice": "AB-14", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30011", "request_id": "REQ-02109", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30011", "request_id": "REQ-02112", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30012", "request_id": "REQ-02004", "automatic": false, "correct": "AB-09", "choice": "AB-09", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02005", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30012", "request_id": "REQ-02009", "automatic": false, "correct": "AB-11", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02011", "automatic": false, "correct": "AB-11", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02014", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02015", "automatic": false, "correct": "LQ-06", "choice": "LQ-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02016", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02018", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02019", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30012", "request_id": "REQ-02023", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02024", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [0.99997]}
+{"world": "watch-30012", "request_id": "REQ-02025", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02026", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30012", "request_id": "REQ-02027", "automatic": false, "correct": "AB-11", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [0.99998]}
+{"world": "watch-30012", "request_id": "REQ-02028", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30012", "request_id": "REQ-02031", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [0.99998]}
+{"world": "watch-30012", "request_id": "REQ-02035", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02037", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30012", "request_id": "REQ-02040", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02041", "automatic": false, "correct": "AB-11", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30012", "request_id": "REQ-02044", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30012", "request_id": "REQ-02045", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99998]}
+{"world": "watch-30012", "request_id": "REQ-02046", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30012", "request_id": "REQ-02047", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30012", "request_id": "REQ-02048", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-07", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30012", "request_id": "REQ-02051", "automatic": false, "correct": "AB-09", "choice": "LQ-04", "miss": "took a refused ship: other", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02052", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02053", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30012", "request_id": "REQ-02054", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02055", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02056", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30012", "request_id": "REQ-02059", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99998]}
+{"world": "watch-30012", "request_id": "REQ-02060", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30012", "request_id": "REQ-02061", "automatic": false, "correct": "LQ-06", "choice": "LQ-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02062", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02063", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"world": "watch-30012", "request_id": "REQ-02064", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [0.99997]}
+{"world": "watch-30012", "request_id": "REQ-02065", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 0.0, 1e-05, 0.0, 0.0]}
+{"world": "watch-30012", "request_id": "REQ-02066", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [0.99998]}
+{"world": "watch-30012", "request_id": "REQ-02067", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02068", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02069", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02070", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02071", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [3e-05, 1e-05, 3e-05, 1e-05, 1e-05]}
+{"world": "watch-30012", "request_id": "REQ-02072", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30012", "request_id": "REQ-02074", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02075", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30012", "request_id": "REQ-02076", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02077", "automatic": false, "correct": "AB-09", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02078", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30012", "request_id": "REQ-02079", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [0.99998]}
+{"world": "watch-30013", "request_id": "REQ-02019", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 5e-05, 0.0, 1e-05, 1e-05, 1e-05, 1e-05, 0.0]}
+{"world": "watch-30013", "request_id": "REQ-02020", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [0.99995]}
+{"world": "watch-30013", "request_id": "REQ-02022", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30013", "request_id": "REQ-02023", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30013", "request_id": "REQ-02025", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02026", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02028", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02029", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [6e-05, 0.0, 2e-05, 2e-05, 4e-05, 0.0, 0.0, 1e-05]}
+{"world": "watch-30013", "request_id": "REQ-02030", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02031", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02032", "automatic": false, "correct": "AB-11", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02034", "automatic": false, "correct": "AB-11", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02035", "automatic": false, "correct": "LQ-06", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02036", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02037", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02038", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02040", "automatic": false, "correct": "LQ-06", "choice": "AB-14", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02042", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02043", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02044", "automatic": false, "correct": "AB-11", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02045", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30013", "request_id": "REQ-02046", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30013", "request_id": "REQ-02048", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02049", "automatic": false, "correct": "LQ-06", "choice": "AB-07", "miss": "took a refused ship: distance", "p_yes": [0.74017]}
+{"world": "watch-30013", "request_id": "REQ-02050", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30013", "request_id": "REQ-02051", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02053", "automatic": false, "correct": "AB-14", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02054", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02055", "automatic": false, "correct": "LQ-06", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02060", "automatic": false, "correct": "AB-11", "choice": "AB-07", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02061", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02062", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30013", "request_id": "REQ-02063", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30013", "request_id": "REQ-02066", "automatic": false, "correct": "AB-09", "choice": "AB-07", "miss": "took a refused ship: distance", "p_yes": [0.80807]}
+{"world": "watch-30013", "request_id": "REQ-02067", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02068", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02070", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02071", "automatic": false, "correct": "LQ-06", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30013", "request_id": "REQ-02072", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02073", "automatic": false, "correct": "LQ-06", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99968]}
+{"world": "watch-30013", "request_id": "REQ-02074", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02075", "automatic": false, "correct": "LQ-06", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30013", "request_id": "REQ-02077", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02079", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02081", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30013", "request_id": "REQ-02082", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30013", "request_id": "REQ-02083", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30013", "request_id": "REQ-02084", "automatic": false, "correct": "AB-13", "choice": "AB-13", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30013", "request_id": "REQ-02086", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02040", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02041", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02043", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02044", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30014", "request_id": "REQ-02045", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30014", "request_id": "REQ-02046", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02048", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30014", "request_id": "REQ-02051", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30014", "request_id": "REQ-02052", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02053", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02056", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 1e-05, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"world": "watch-30014", "request_id": "REQ-02058", "automatic": false, "correct": "AB-14", "choice": "AB-14", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30014", "request_id": "REQ-02059", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02061", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30014", "request_id": "REQ-02063", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02064", "automatic": false, "correct": "AB-11", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02066", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02069", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02070", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30014", "request_id": "REQ-02071", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02073", "automatic": false, "correct": "AB-14", "choice": "AB-14", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30014", "request_id": "REQ-02074", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02076", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02077", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02078", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02080", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02081", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02082", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02083", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02084", "automatic": false, "correct": "AB-10", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02088", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02090", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02091", "automatic": false, "correct": "AB-13", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02092", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02093", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0003, 2e-05, 0.0, 9e-05, 0.0, 0.0, 0.0, 0.0]}
+{"world": "watch-30014", "request_id": "REQ-02094", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02095", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02096", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30014", "request_id": "REQ-02100", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02104", "automatic": false, "correct": "AB-13", "choice": "LQ-07", "miss": "took a refused ship: distance", "p_yes": [0.84594]}
+{"world": "watch-30014", "request_id": "REQ-02105", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30014", "request_id": "REQ-02106", "automatic": false, "correct": "LQ-07", "choice": "AB-02", "miss": "took a refused ship: distance", "p_yes": [0.87748]}
+{"world": "watch-30015", "request_id": "REQ-02039", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02043", "automatic": false, "correct": "AB-14", "choice": "AB-10", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02044", "automatic": false, "correct": "AB-13", "choice": "AB-13", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02049", "automatic": false, "correct": "AB-14", "choice": "AB-14", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02050", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30015", "request_id": "REQ-02052", "automatic": false, "correct": "AB-13", "choice": "AB-10", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02054", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30015", "request_id": "REQ-02055", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30015", "request_id": "REQ-02056", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 0.0]}
+{"world": "watch-30015", "request_id": "REQ-02057", "automatic": false, "correct": "NO_SHIP", "choice": "AB-14", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02059", "automatic": false, "correct": "AB-14", "choice": "AB-14", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02060", "automatic": false, "correct": "AB-14", "choice": "AB-14", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02062", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30015", "request_id": "REQ-02065", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [0.99996]}
+{"world": "watch-30015", "request_id": "REQ-02069", "automatic": false, "correct": "AB-09", "choice": "AB-09", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02070", "automatic": false, "correct": "NO_SHIP", "choice": "AB-14", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02071", "automatic": false, "correct": "AB-14", "choice": "AB-14", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02072", "automatic": false, "correct": "NO_SHIP", "choice": "AB-14", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30015", "request_id": "REQ-02074", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02076", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02081", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02084", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [0.99998]}
+{"world": "watch-30015", "request_id": "REQ-02085", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02086", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30015", "request_id": "REQ-02087", "automatic": false, "correct": "NO_SHIP", "choice": "AB-14", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02089", "automatic": false, "correct": "LQ-08", "choice": "AB-07", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02090", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 2e-05, 0.0, 0.0, 0.0]}
+{"world": "watch-30015", "request_id": "REQ-02092", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02093", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [0.99995]}
+{"world": "watch-30015", "request_id": "REQ-02094", "automatic": false, "correct": "AB-06", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02095", "automatic": false, "correct": "AB-06", "choice": "AB-14", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30015", "request_id": "REQ-02096", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30016", "request_id": "REQ-01991", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-01992", "automatic": false, "correct": "LQ-06", "choice": "LQ-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-01993", "automatic": false, "correct": "AB-11", "choice": "AB-07", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-01994", "automatic": false, "correct": "AB-10", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99998]}
+{"world": "watch-30016", "request_id": "REQ-01995", "automatic": false, "correct": "AB-11", "choice": "AB-07", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-01996", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-01997", "automatic": false, "correct": "AB-10", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99993]}
+{"world": "watch-30016", "request_id": "REQ-01998", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-01999", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02000", "automatic": false, "correct": "AB-10", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99966]}
+{"world": "watch-30016", "request_id": "REQ-02003", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02004", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30016", "request_id": "REQ-02007", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02009", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30016", "request_id": "REQ-02010", "automatic": false, "correct": "NO_SHIP", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30016", "request_id": "REQ-02012", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 1e-05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"world": "watch-30016", "request_id": "REQ-02014", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.9999]}
+{"world": "watch-30016", "request_id": "REQ-02015", "automatic": false, "correct": "LQ-06", "choice": "LQ-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02017", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02018", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02019", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02021", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02023", "automatic": false, "correct": "AB-10", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99997]}
+{"world": "watch-30016", "request_id": "REQ-02025", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02029", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02031", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02033", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [0.99943]}
+{"world": "watch-30016", "request_id": "REQ-02038", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [0.99994]}
+{"world": "watch-30016", "request_id": "REQ-02042", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02043", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02044", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 1e-05, 0.0, 0.0]}
+{"world": "watch-30016", "request_id": "REQ-02045", "automatic": false, "correct": "LQ-05", "choice": "AB-12", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02046", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02051", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [0.99825]}
+{"world": "watch-30016", "request_id": "REQ-02052", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [0.99994]}
+{"world": "watch-30016", "request_id": "REQ-02053", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [0.99974]}
+{"world": "watch-30016", "request_id": "REQ-02055", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30016", "request_id": "REQ-02056", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30016", "request_id": "REQ-02057", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [0.99998]}
+{"world": "watch-30016", "request_id": "REQ-02058", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30016", "request_id": "REQ-02059", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30016", "request_id": "REQ-02060", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [1e-05, 0.0, 0.0, 0.0]}
+{"world": "watch-30016", "request_id": "REQ-02062", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [1e-05, 0.0, 0.0, 0.0]}
+{"world": "watch-30016", "request_id": "REQ-02063", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30016", "request_id": "REQ-02065", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-01984", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-01985", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-01991", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30017", "request_id": "REQ-01993", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30017", "request_id": "REQ-01994", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-01996", "automatic": false, "correct": "LQ-06", "choice": "LQ-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-01997", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-01998", "automatic": false, "correct": "AB-08", "choice": "AB-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-01999", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30017", "request_id": "REQ-02000", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [1e-05, 0.0, 5e-05, 9e-05, 0.0, 1e-05, 0.0, 1e-05]}
+{"world": "watch-30017", "request_id": "REQ-02005", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02006", "automatic": false, "correct": "LQ-06", "choice": "LQ-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02007", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02008", "automatic": false, "correct": "AB-05", "choice": "AB-05", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02010", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.00014, 1e-05, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"world": "watch-30017", "request_id": "REQ-02012", "automatic": false, "correct": "AB-05", "choice": "AB-05", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02013", "automatic": false, "correct": "AB-05", "choice": "AB-05", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02016", "automatic": false, "correct": "NO_SHIP", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02017", "automatic": false, "correct": "AB-05", "choice": "AB-06", "miss": "took a refused ship: other", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02020", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02021", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02022", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02024", "automatic": false, "correct": "AB-05", "choice": "AB-05", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02026", "automatic": false, "correct": "AB-08", "choice": "AB-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02027", "automatic": false, "correct": "AB-08", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02034", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30017", "request_id": "REQ-02037", "automatic": false, "correct": "AB-13", "choice": "AB-13", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02039", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [1e-05, 0.0, 0.0, 1e-05]}
+{"world": "watch-30017", "request_id": "REQ-02042", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02045", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02048", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [1e-05, 1e-05, 4e-05]}
+{"world": "watch-30017", "request_id": "REQ-02049", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30017", "request_id": "REQ-02050", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [3e-05, 0.0, 0.0, 0.0, 0.0, 1e-05, 1e-05, 0.0]}
+{"world": "watch-30018", "request_id": "REQ-01972", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30018", "request_id": "REQ-01973", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01974", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01975", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [2e-05, 0.0, 0.0, 1e-05, 0.0, 0.0]}
+{"world": "watch-30018", "request_id": "REQ-01979", "automatic": false, "correct": "AB-08", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01983", "automatic": false, "correct": "AB-05", "choice": "AB-05", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01984", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01985", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30018", "request_id": "REQ-01987", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.00028, 0.0, 0.0, 2e-05, 0.0, 1e-05, 2e-05, 0.0]}
+{"world": "watch-30018", "request_id": "REQ-01989", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01990", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30018", "request_id": "REQ-01991", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01992", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01993", "automatic": false, "correct": "AB-11", "choice": "AB-11", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01994", "automatic": false, "correct": "AB-13", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01995", "automatic": false, "correct": "AB-13", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01996", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01997", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01998", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-01999", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-02000", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-02001", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 0.0, 1e-05, 0.0, 0.0, 0.0, 0.0]}
+{"world": "watch-30018", "request_id": "REQ-02002", "automatic": false, "correct": "LQ-05", "choice": "LQ-05", "miss": "right", "p_yes": [0.99729]}
+{"world": "watch-30018", "request_id": "REQ-02003", "automatic": false, "correct": "AB-04", "choice": "AB-04", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30018", "request_id": "REQ-02004", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30018", "request_id": "REQ-02005", "automatic": false, "correct": "AB-13", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-02009", "automatic": false, "correct": "AB-04", "choice": "AB-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-02011", "automatic": false, "correct": "AB-13", "choice": "LQ-04", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-02016", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-02017", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [2e-05, 1e-05, 0.0, 3e-05, 4e-05, 1e-05, 1e-05, 0.0]}
+{"world": "watch-30018", "request_id": "REQ-02018", "automatic": false, "correct": "AB-13", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-02019", "automatic": false, "correct": "AB-08", "choice": "AB-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-02021", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30018", "request_id": "REQ-02022", "automatic": false, "correct": "AB-08", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30018", "request_id": "REQ-02026", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30018", "request_id": "REQ-02027", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01964", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01965", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30019", "request_id": "REQ-01967", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30019", "request_id": "REQ-01968", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01970", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01972", "automatic": false, "correct": "AB-13", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99998]}
+{"world": "watch-30019", "request_id": "REQ-01974", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01976", "automatic": false, "correct": "LQ-06", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01977", "automatic": false, "correct": "AB-13", "choice": "AB-12", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01978", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30019", "request_id": "REQ-01985", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30019", "request_id": "REQ-01986", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [6e-05, 0.0, 0.0, 4e-05, 0.0, 1e-05, 5e-05, 0.0]}
+{"world": "watch-30019", "request_id": "REQ-01987", "automatic": false, "correct": "AB-13", "choice": "AB-13", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01988", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01990", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01991", "automatic": false, "correct": "AB-13", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01993", "automatic": false, "correct": "LQ-01", "choice": "LQ-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01994", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-01995", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30019", "request_id": "REQ-01997", "automatic": false, "correct": "LQ-06", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99994]}
+{"world": "watch-30019", "request_id": "REQ-01999", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [5e-05, 2e-05, 0.0, 0.0, 1e-05, 0.0, 5e-05]}
+{"world": "watch-30019", "request_id": "REQ-02000", "automatic": false, "correct": "AB-04", "choice": "AB-04", "miss": "right", "p_yes": [0.99994]}
+{"world": "watch-30019", "request_id": "REQ-02001", "automatic": false, "correct": "AB-13", "choice": "AB-13", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02004", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02005", "automatic": false, "correct": "AB-09", "choice": "AB-09", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30019", "request_id": "REQ-02006", "automatic": false, "correct": "LQ-06", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99978]}
+{"world": "watch-30019", "request_id": "REQ-02008", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30019", "request_id": "REQ-02010", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30019", "request_id": "REQ-02011", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]}
+{"world": "watch-30019", "request_id": "REQ-02013", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30019", "request_id": "REQ-02014", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30019", "request_id": "REQ-02015", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30019", "request_id": "REQ-02017", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02018", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.00023, 0.0, 0.0, 2e-05, 0.0, 0.0, 0.0, 7e-05]}
+{"world": "watch-30019", "request_id": "REQ-02021", "automatic": false, "correct": "AB-13", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02022", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30019", "request_id": "REQ-02023", "automatic": false, "correct": "AB-13", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30019", "request_id": "REQ-02024", "automatic": false, "correct": "NO_SHIP", "choice": "AB-09", "miss": "took a refused ship: scrubber", "p_yes": [0.99998]}
+{"world": "watch-30019", "request_id": "REQ-02025", "automatic": false, "correct": "AB-05", "choice": "AB-02", "miss": "took a refused ship: other", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02026", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30019", "request_id": "REQ-02027", "automatic": false, "correct": "AB-13", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02030", "automatic": false, "correct": "AB-02", "choice": "AB-02", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30019", "request_id": "REQ-02031", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02032", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30019", "request_id": "REQ-02033", "automatic": false, "correct": "LQ-02", "choice": "AB-05", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02034", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02037", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02038", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02039", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30019", "request_id": "REQ-02040", "automatic": false, "correct": "LQ-06", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02041", "automatic": false, "correct": "AB-01", "choice": "AB-01", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02042", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30019", "request_id": "REQ-02043", "automatic": false, "correct": "LQ-02", "choice": "AB-05", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-01982", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-01986", "automatic": false, "correct": "AB-13", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-01987", "automatic": false, "correct": "AB-10", "choice": "AB-10", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-01988", "automatic": false, "correct": "NO_SHIP", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-01989", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [0.0, 0.0, 0.0, 0.0, 1e-05, 0.0, 0.0, 1e-05]}
+{"world": "watch-30020", "request_id": "REQ-01991", "automatic": false, "correct": "AB-04", "choice": "AB-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-01992", "automatic": false, "correct": "AB-12", "choice": "AB-12", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-01993", "automatic": false, "correct": "LQ-08", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-01995", "automatic": false, "correct": "LQ-03", "choice": "LQ-04", "miss": "took a refused ship: other", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-01996", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-01998", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02000", "automatic": false, "correct": "LQ-08", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02001", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02003", "automatic": false, "correct": "AB-06", "choice": "AB-06", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02005", "automatic": false, "correct": "LQ-03", "choice": "LQ-03", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02007", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30020", "request_id": "REQ-02008", "automatic": false, "correct": "NO_SHIP", "choice": "AB-07", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02010", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30020", "request_id": "REQ-02012", "automatic": false, "correct": "AB-07", "choice": "AB-07", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02013", "automatic": false, "correct": "AB-11", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [0.99999]}
+{"world": "watch-30020", "request_id": "REQ-02014", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30020", "request_id": "REQ-02017", "automatic": false, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": [1e-05, 5e-05, 2e-05, 1e-05, 0.0, 1e-05]}
+{"world": "watch-30020", "request_id": "REQ-02018", "automatic": false, "correct": "LQ-02", "choice": "LQ-04", "miss": "took a refused ship: age", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02019", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02020", "automatic": false, "correct": "LQ-04", "choice": "LQ-04", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02026", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02027", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [0.99993]}
+{"world": "watch-30020", "request_id": "REQ-02029", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99997]}
+{"world": "watch-30020", "request_id": "REQ-02031", "automatic": false, "correct": "AB-09", "choice": "AB-09", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02032", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99988]}
+{"world": "watch-30020", "request_id": "REQ-02033", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99992]}
+{"world": "watch-30020", "request_id": "REQ-02034", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99995]}
+{"world": "watch-30020", "request_id": "REQ-02035", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02039", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [0.99997]}
+{"world": "watch-30020", "request_id": "REQ-02040", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99996]}
+{"world": "watch-30020", "request_id": "REQ-02041", "automatic": false, "correct": "AB-10", "choice": "AB-06", "miss": "took a refused ship: distance", "p_yes": [0.94815]}
+{"world": "watch-30020", "request_id": "REQ-02042", "automatic": false, "correct": "LQ-08", "choice": "LQ-08", "miss": "right", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02043", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99992]}
+{"world": "watch-30020", "request_id": "REQ-02044", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30020", "request_id": "REQ-02047", "automatic": false, "correct": "NO_SHIP", "choice": "AB-12", "miss": "took a refused ship: scrubber", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02048", "automatic": false, "correct": "LQ-02", "choice": "AB-01", "miss": "took a refused ship: other", "p_yes": [1.0]}
+{"world": "watch-30020", "request_id": "REQ-02049", "automatic": false, "correct": "AB-10", "choice": "AB-06", "miss": "took a refused ship: distance", "p_yes": [0.90053]}
+{"world": "watch-30020", "request_id": "REQ-02050", "automatic": true, "correct": "NO_SHIP", "choice": "NO_SHIP", "miss": "right", "p_yes": []}
+{"world": "watch-30020", "request_id": "REQ-02051", "automatic": false, "correct": "LQ-02", "choice": "LQ-02", "miss": "right", "p_yes": [0.99999]}
+{"world": "watch-30020", "request_id": "REQ-02052", "automatic": false, "correct": "LQ-07", "choice": "LQ-07", "miss": "right", "p_yes": [1.0]}

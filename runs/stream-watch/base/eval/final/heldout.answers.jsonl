@@ -1,0 +1,371 @@
+{"case_id": "watch-30101:REQ-00059:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "age", "reason_probs": [0.0005, 0.9995, 0.0]}
+{"case_id": "watch-30101:REQ-00073:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "age", "reason_probs": [0.0003, 0.9997, 0.0]}
+{"case_id": "watch-30101:REQ-00139:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.37388, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30101:REQ-00140:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.24509, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30101:REQ-00153:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.35577, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30101:REQ-00171:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.20947, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30101:REQ-00172:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.32424, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30101:REQ-00181:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.35936, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30101:REQ-00547:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00027, "reason": "closed", "reason_probs": [0.0006, 0.1224, 0.8769]}
+{"case_id": "watch-30101:REQ-00554:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00128, "reason": "age", "reason_probs": [0.0034, 0.9965, 0.0001]}
+{"case_id": "watch-30101:REQ-00572:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 7e-05, "reason": "age", "reason_probs": [0.0, 0.9999, 0.0001]}
+{"case_id": "watch-30101:REQ-00575:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00128, "reason": "age", "reason_probs": [0.0024, 0.9975, 0.0001]}
+{"case_id": "watch-30101:REQ-00806:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00012, "reason": "closed", "reason_probs": [0.0007, 0.4033, 0.596]}
+{"case_id": "watch-30101:REQ-01153:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.81048, "reason": null, "reason_probs": null}
+{"case_id": "watch-30101:REQ-01154:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.83114, "reason": null, "reason_probs": null}
+{"case_id": "watch-30101:REQ-01168:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.94815, "reason": null, "reason_probs": null}
+{"case_id": "watch-30101:REQ-01183:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.87579, "reason": null, "reason_probs": null}
+{"case_id": "watch-30101:REQ-01218:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.66192, "reason": null, "reason_probs": null}
+{"case_id": "watch-30101:REQ-01278:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.03905, "reason": "age", "reason_probs": [0.0012, 0.8623, 0.1364]}
+{"case_id": "watch-30101:REQ-01506:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00042, "reason": "age", "reason_probs": [0.0007, 0.9804, 0.0188]}
+{"case_id": "watch-30102:REQ-00004:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.14034, "reason": "age", "reason_probs": [0.0, 1.0, 0.0]}
+{"case_id": "watch-30102:REQ-00014:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.13846, "reason": "age", "reason_probs": [0.0, 1.0, 0.0]}
+{"case_id": "watch-30102:REQ-00017:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.15203, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30102:REQ-00048:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.25091, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30102:REQ-00089:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.13478, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30102:REQ-00122:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.14034, "reason": "age", "reason_probs": [0.0006, 0.9994, 0.0]}
+{"case_id": "watch-30102:REQ-00175:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.17781, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30102:REQ-00208:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.28777, "reason": "age", "reason_probs": [0.001, 0.999, 0.0]}
+{"case_id": "watch-30102:REQ-00221:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.47268, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30102:REQ-00379:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 7e-05, "reason": "age", "reason_probs": [0.0005, 0.9989, 0.0007]}
+{"case_id": "watch-30102:REQ-00406:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.14034, "reason": "age", "reason_probs": [0.0018, 0.9969, 0.0013]}
+{"case_id": "watch-30102:REQ-00416:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.39981, "reason": "age", "reason_probs": [0.0003, 0.9997, 0.0]}
+{"case_id": "watch-30102:REQ-00416:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 4e-05, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30102:REQ-00425:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0001, "reason": "age", "reason_probs": [0.0006, 0.9987, 0.0007]}
+{"case_id": "watch-30102:REQ-00452:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.68595, "reason": null, "reason_probs": null}
+{"case_id": "watch-30102:REQ-00452:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0001, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30102:REQ-00453:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00014, "reason": "age", "reason_probs": [0.0006, 0.9986, 0.0008]}
+{"case_id": "watch-30102:REQ-00462:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 4e-05, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30102:REQ-00485:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0001, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30102:REQ-00522:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00016, "reason": "age", "reason_probs": [0.0001, 0.9991, 0.0009]}
+{"case_id": "watch-30102:REQ-00545:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 3e-05, "reason": "age", "reason_probs": [0.0, 0.9999, 0.0001]}
+{"case_id": "watch-30102:REQ-00547:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 4e-05, "reason": "age", "reason_probs": [0.0001, 0.9993, 0.0006]}
+{"case_id": "watch-30102:REQ-00558:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 5e-05, "reason": "closed", "reason_probs": [0.0003, 0.154, 0.8457]}
+{"case_id": "watch-30102:REQ-00561:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "age", "reason_probs": [0.0, 0.9998, 0.0002]}
+{"case_id": "watch-30102:REQ-00578:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 7e-05, "reason": "age", "reason_probs": [0.0004, 0.5811, 0.4185]}
+{"case_id": "watch-30102:REQ-00616:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00084, "reason": "age", "reason_probs": [0.0002, 0.9997, 0.0001]}
+{"case_id": "watch-30102:REQ-00618:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00026, "reason": "age", "reason_probs": [0.0001, 0.9996, 0.0003]}
+{"case_id": "watch-30102:REQ-00727:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.33112, "reason": "age", "reason_probs": [0.0002, 0.9988, 0.001]}
+{"case_id": "watch-30102:REQ-00776:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 5e-05, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0001]}
+{"case_id": "watch-30102:REQ-00815:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00018, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30102:REQ-00822:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00011, "reason": "age", "reason_probs": [0.0, 0.9999, 0.0]}
+{"case_id": "watch-30102:REQ-00835:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00011, "reason": "age", "reason_probs": [0.0011, 0.573, 0.4258]}
+{"case_id": "watch-30102:REQ-00841:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00011, "reason": "age", "reason_probs": [0.0, 0.9999, 0.0]}
+{"case_id": "watch-30102:REQ-00862:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00013, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30102:REQ-00869:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 7e-05, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30102:REQ-01280:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00218, "reason": "age", "reason_probs": [0.001, 0.9984, 0.0006]}
+{"case_id": "watch-30102:REQ-01353:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.55061, "reason": null, "reason_probs": null}
+{"case_id": "watch-30102:REQ-01361:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.45714, "reason": "age", "reason_probs": [0.0008, 0.9991, 0.0]}
+{"case_id": "watch-30102:REQ-01361:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 9e-05, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30102:REQ-01397:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.29098, "reason": "age", "reason_probs": [0.0005, 0.9995, 0.0]}
+{"case_id": "watch-30102:REQ-01412:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.02557, "reason": "age", "reason_probs": [0.0033, 0.9166, 0.0801]}
+{"case_id": "watch-30102:REQ-01444:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.71859, "reason": null, "reason_probs": null}
+{"case_id": "watch-30102:REQ-01460:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.29747, "reason": "age", "reason_probs": [0.0005, 0.9994, 0.0]}
+{"case_id": "watch-30102:REQ-01462:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.81523, "reason": null, "reason_probs": null}
+{"case_id": "watch-30102:REQ-01465:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.44167, "reason": "age", "reason_probs": [0.0011, 0.9989, 0.0]}
+{"case_id": "watch-30102:REQ-01467:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.26894, "reason": "age", "reason_probs": [0.0005, 0.9995, 0.0]}
+{"case_id": "watch-30102:REQ-01475:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.05582, "reason": "age", "reason_probs": [0.0048, 0.8227, 0.1725]}
+{"case_id": "watch-30102:REQ-01504:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.64064, "reason": null, "reason_probs": null}
+{"case_id": "watch-30102:REQ-01524:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.46102, "reason": "age", "reason_probs": [0.0019, 0.9981, 0.0]}
+{"case_id": "watch-30103:REQ-00058:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.27513, "reason": "age", "reason_probs": [0.0013, 0.9949, 0.0038]}
+{"case_id": "watch-30103:REQ-00108:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "age", "reason_probs": [0.0, 1.0, 0.0]}
+{"case_id": "watch-30103:REQ-00149:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "age", "reason_probs": [0.0, 1.0, 0.0]}
+{"case_id": "watch-30103:REQ-00173:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "age", "reason_probs": [0.0, 1.0, 0.0]}
+{"case_id": "watch-30103:REQ-00180:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30103:REQ-00183:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 3e-05, "reason": "age", "reason_probs": [0.0012, 0.9988, 0.0]}
+{"case_id": "watch-30103:REQ-00190:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30103:REQ-00216:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 3e-05, "reason": "age", "reason_probs": [0.0016, 0.9984, 0.0]}
+{"case_id": "watch-30103:REQ-00219:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 6e-05, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30103:REQ-00239:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 2e-05, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30103:REQ-00724:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 6e-05, "reason": "age", "reason_probs": [0.0, 0.9997, 0.0003]}
+{"case_id": "watch-30103:REQ-00725:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 7e-05, "reason": "age", "reason_probs": [0.0, 0.9999, 0.0]}
+{"case_id": "watch-30103:REQ-00971:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00013, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30104:REQ-00140:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30104:REQ-00149:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "age", "reason_probs": [0.0005, 0.9995, 0.0]}
+{"case_id": "watch-30104:REQ-00150:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "age", "reason_probs": [0.0005, 0.9995, 0.0]}
+{"case_id": "watch-30104:REQ-00189:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.43015, "reason": "age", "reason_probs": [0.0012, 0.9988, 0.0]}
+{"case_id": "watch-30104:REQ-00438:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00012, "reason": "age", "reason_probs": [0.0015, 0.9985, 0.0]}
+{"case_id": "watch-30104:REQ-00461:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 5e-05, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30104:REQ-00523:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 5e-05, "reason": "age", "reason_probs": [0.0, 0.9999, 0.0001]}
+{"case_id": "watch-30104:REQ-00746:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.02096, "reason": "age", "reason_probs": [0.0001, 0.9977, 0.0023]}
+{"case_id": "watch-30104:REQ-01127:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00146, "reason": "age", "reason_probs": [0.0132, 0.9868, 0.0]}
+{"case_id": "watch-30104:REQ-01127:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.98678, "reason": null, "reason_probs": null}
+{"case_id": "watch-30104:REQ-01135:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00137, "reason": "age", "reason_probs": [0.0147, 0.9853, 0.0]}
+{"case_id": "watch-30104:REQ-01135:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.93721, "reason": null, "reason_probs": null}
+{"case_id": "watch-30104:REQ-01224:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00312, "reason": "age", "reason_probs": [0.0453, 0.9535, 0.0012]}
+{"case_id": "watch-30104:REQ-01244:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00091, "reason": "age", "reason_probs": [0.0004, 0.9996, 0.0]}
+{"case_id": "watch-30104:REQ-01302:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00027, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30104:REQ-01320:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 7e-05, "reason": "age", "reason_probs": [0.0, 1.0, 0.0]}
+{"case_id": "watch-30104:REQ-01325:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 6e-05, "reason": "age", "reason_probs": [0.0, 1.0, 0.0]}
+{"case_id": "watch-30104:REQ-01354:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00026, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30104:REQ-01384:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00028, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30105:REQ-00032:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30105:REQ-00172:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.34158, "reason": "age", "reason_probs": [0.1561, 0.8439, 0.0]}
+{"case_id": "watch-30105:REQ-00188:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.25683, "reason": "age", "reason_probs": [0.039, 0.961, 0.0]}
+{"case_id": "watch-30105:REQ-00200:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "age", "reason_probs": [0.0, 1.0, 0.0]}
+{"case_id": "watch-30105:REQ-00201:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.48828, "reason": "age", "reason_probs": [0.0006, 0.9994, 0.0]}
+{"case_id": "watch-30105:REQ-00221:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "age", "reason_probs": [0.0007, 0.9993, 0.0]}
+{"case_id": "watch-30105:REQ-00222:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.13117, "reason": "age", "reason_probs": [0.0012, 0.9981, 0.0008]}
+{"case_id": "watch-30105:REQ-00232:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30105:REQ-00520:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.79053, "reason": null, "reason_probs": null}
+{"case_id": "watch-30105:REQ-00525:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.67233, "reason": null, "reason_probs": null}
+{"case_id": "watch-30105:REQ-00527:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.02442, "reason": "closed", "reason_probs": [0.0026, 0.0704, 0.927]}
+{"case_id": "watch-30105:REQ-00558:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00426, "reason": "closed", "reason_probs": [0.0003, 0.0421, 0.9576]}
+{"case_id": "watch-30105:REQ-00827:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.38122, "reason": "age", "reason_probs": [0.0005, 0.9995, 0.0]}
+{"case_id": "watch-30105:REQ-00834:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.34865, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30105:REQ-00872:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.39234, "reason": "age", "reason_probs": [0.0003, 0.9995, 0.0002]}
+{"case_id": "watch-30105:REQ-00916:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.46102, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30105:REQ-01451:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.03789, "reason": "age", "reason_probs": [0.0023, 0.8998, 0.0979]}
+{"case_id": "watch-30105:REQ-01461:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.45326, "reason": "age", "reason_probs": [0.0008, 0.9992, 0.0]}
+{"case_id": "watch-30105:REQ-01462:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.38122, "reason": "age", "reason_probs": [0.0003, 0.9997, 0.0]}
+{"case_id": "watch-30105:REQ-01470:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.49219, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30105:REQ-01499:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.04743, "reason": "age", "reason_probs": [0.0017, 0.9495, 0.0488]}
+{"case_id": "watch-30105:REQ-01519:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.76065, "reason": null, "reason_probs": null}
+{"case_id": "watch-30105:REQ-01528:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.65489, "reason": null, "reason_probs": null}
+{"case_id": "watch-30105:REQ-01537:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.35936, "reason": "age", "reason_probs": [0.0003, 0.9997, 0.0]}
+{"case_id": "watch-30105:REQ-01539:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.77184, "reason": null, "reason_probs": null}
+{"case_id": "watch-30105:REQ-01551:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.69596, "reason": null, "reason_probs": null}
+{"case_id": "watch-30105:REQ-01554:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.77184, "reason": null, "reason_probs": null}
+{"case_id": "watch-30106:REQ-00089:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.27202, "reason": "age", "reason_probs": [0.0003, 0.9997, 0.0]}
+{"case_id": "watch-30106:REQ-00125:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.18477, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30106:REQ-00206:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "age", "reason_probs": [0.0079, 0.9921, 0.0]}
+{"case_id": "watch-30106:REQ-00248:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "age", "reason_probs": [0.0132, 0.9868, 0.0]}
+{"case_id": "watch-30106:REQ-00314:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00054, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30106:REQ-00336:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00016, "reason": "age", "reason_probs": [0.0004, 0.9996, 0.0]}
+{"case_id": "watch-30106:REQ-00338:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00011, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30106:REQ-00364:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0001, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30106:REQ-00774:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00015, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30106:REQ-00817:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00097, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0001]}
+{"case_id": "watch-30106:REQ-01155:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00072, "reason": "age", "reason_probs": [0.0018, 0.9982, 0.0]}
+{"case_id": "watch-30106:REQ-01172:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00067, "reason": "age", "reason_probs": [0.0003, 0.9997, 0.0]}
+{"case_id": "watch-30106:REQ-01181:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00049, "reason": "age", "reason_probs": [0.001, 0.9984, 0.0005]}
+{"case_id": "watch-30106:REQ-01447:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.31405, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30106:REQ-01465:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.34511, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30107:REQ-00009:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.14805, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30107:REQ-00215:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "age", "reason_probs": [0.0054, 0.9946, 0.0]}
+{"case_id": "watch-30107:REQ-00235:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "age", "reason_probs": [0.0014, 0.9986, 0.0]}
+{"case_id": "watch-30107:REQ-00304:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00011, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30107:REQ-00342:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00015, "reason": "age", "reason_probs": [0.0006, 0.9994, 0.0]}
+{"case_id": "watch-30107:REQ-00354:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0002, "reason": "age", "reason_probs": [0.0103, 0.9897, 0.0]}
+{"case_id": "watch-30107:REQ-00378:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 4e-05, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30107:REQ-00594:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 5e-05, "reason": "age", "reason_probs": [0.0, 1.0, 0.0]}
+{"case_id": "watch-30107:REQ-00594:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.09535, "reason": "age", "reason_probs": [0.0, 0.9996, 0.0004]}
+{"case_id": "watch-30107:REQ-00609:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.1192, "reason": "age", "reason_probs": [0.0001, 0.9995, 0.0005]}
+{"case_id": "watch-30107:REQ-00671:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00058, "reason": "age", "reason_probs": [0.0, 0.9999, 0.0]}
+{"case_id": "watch-30107:REQ-00671:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.36297, "reason": "age", "reason_probs": [0.0003, 0.9994, 0.0003]}
+{"case_id": "watch-30107:REQ-00680:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.12592, "reason": "age", "reason_probs": [0.0, 0.9995, 0.0005]}
+{"case_id": "watch-30107:REQ-00687:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.12592, "reason": "age", "reason_probs": [0.0, 0.9995, 0.0005]}
+{"case_id": "watch-30107:REQ-00928:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.66192, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-00937:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.60393, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-00951:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.81287, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-00961:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.92192, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-00972:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.82894, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-00981:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00029, "reason": "age", "reason_probs": [0.0004, 0.9996, 0.0]}
+{"case_id": "watch-30107:REQ-00982:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00019, "reason": "age", "reason_probs": [0.0012, 0.9885, 0.0103]}
+{"case_id": "watch-30107:REQ-00987:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00033, "reason": "age", "reason_probs": [0.0001, 0.9999, 0.0]}
+{"case_id": "watch-30107:REQ-00993:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00042, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30107:REQ-00998:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.33459, "reason": "age", "reason_probs": [0.0144, 0.9493, 0.0362]}
+{"case_id": "watch-30107:REQ-01023:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00047, "reason": "age", "reason_probs": [0.0002, 0.9998, 0.0]}
+{"case_id": "watch-30107:REQ-01036:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00058, "reason": "age", "reason_probs": [0.0011, 0.9962, 0.0027]}
+{"case_id": "watch-30107:REQ-01056:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.55061, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-01247:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.60393, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-01251:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.42632, "reason": "age", "reason_probs": [0.0021, 0.9978, 0.0001]}
+{"case_id": "watch-30107:REQ-01253:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.74317, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-01259:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.51952, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-01267:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.80069, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-01268:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.52342, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-01277:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.76065, "reason": null, "reason_probs": null}
+{"case_id": "watch-30108:REQ-00419:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.63341, "reason": null, "reason_probs": null}
+{"case_id": "watch-30108:REQ-00448:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.17781, "reason": "age", "reason_probs": [0.0013, 0.9974, 0.0012]}
+{"case_id": "watch-30108:REQ-00656:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.36659, "reason": "age", "reason_probs": [0.0002, 0.9992, 0.0006]}
+{"case_id": "watch-30108:REQ-00750:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.52342, "reason": null, "reason_probs": null}
+{"case_id": "watch-30108:REQ-01295:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.70902, "reason": null, "reason_probs": null}
+{"case_id": "watch-30108:REQ-01300:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.02033, "reason": "age", "reason_probs": [0.0016, 0.9384, 0.06]}
+{"case_id": "watch-30108:REQ-01312:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.54674, "reason": null, "reason_probs": null}
+{"case_id": "watch-30108:REQ-01315:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.04024, "reason": "age", "reason_probs": [0.0017, 0.9204, 0.0779]}
+{"case_id": "watch-30108:REQ-01322:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.05033, "reason": "age", "reason_probs": [0.0014, 0.892, 0.1065]}
+{"case_id": "watch-30108:REQ-01327:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.08632, "reason": "age", "reason_probs": [0.0038, 0.9077, 0.0885]}
+{"case_id": "watch-30108:REQ-01332:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.08632, "reason": "age", "reason_probs": [0.0038, 0.9077, 0.0885]}
+{"case_id": "watch-30109:REQ-00847:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.59267, "reason": null, "reason_probs": null}
+{"case_id": "watch-30109:REQ-00919:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.74614, "reason": null, "reason_probs": null}
+{"case_id": "watch-30109:REQ-00945:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00858, "reason": "age", "reason_probs": [0.0013, 0.654, 0.3446]}
+{"case_id": "watch-30109:REQ-00954:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.62612, "reason": null, "reason_probs": null}
+{"case_id": "watch-30109:REQ-01396:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00031, "reason": "age", "reason_probs": [0.0036, 0.9963, 0.0]}
+{"case_id": "watch-30109:REQ-01414:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00025, "reason": "age", "reason_probs": [0.0036, 0.9964, 0.0]}
+{"case_id": "watch-30109:REQ-01416:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00026, "reason": "age", "reason_probs": [0.0004, 0.9996, 0.0]}
+{"case_id": "watch-30109:REQ-01467:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00056, "reason": "age", "reason_probs": [0.0016, 0.9983, 0.0]}
+{"case_id": "watch-30109:REQ-01490:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00039, "reason": "age", "reason_probs": [0.0024, 0.9976, 0.0]}
+{"case_id": "watch-30109:REQ-01493:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00033, "reason": "age", "reason_probs": [0.0637, 0.9363, 0.0]}
+{"case_id": "watch-30109:REQ-01499:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00021, "reason": "age", "reason_probs": [0.0084, 0.9915, 0.0]}
+{"case_id": "watch-30109:REQ-01539:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00022, "reason": "age", "reason_probs": [0.018, 0.982, 0.0]}
+{"case_id": "watch-30110:REQ-00396:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00021, "reason": "age", "reason_probs": [0.0033, 0.9967, 0.0]}
+{"case_id": "watch-30110:REQ-00428:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0004, "reason": "age", "reason_probs": [0.006, 0.994, 0.0]}
+{"case_id": "watch-30110:REQ-00433:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.0001, "reason": "age", "reason_probs": [0.0004, 0.9996, 0.0]}
+{"case_id": "watch-30110:REQ-00442:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00054, "reason": "age", "reason_probs": [0.0038, 0.9944, 0.0019]}
+{"case_id": "watch-30110:REQ-00464:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00023, "reason": "age", "reason_probs": [0.0056, 0.9944, 0.0]}
+{"case_id": "watch-30110:REQ-00516:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00016, "reason": "age", "reason_probs": [0.0012, 0.9988, 0.0]}
+{"case_id": "watch-30110:REQ-00555:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00065, "reason": "closed", "reason_probs": [0.0014, 0.1439, 0.8546]}
+{"case_id": "watch-30110:REQ-00558:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00042, "reason": "age", "reason_probs": [0.0008, 0.9991, 0.0001]}
+{"case_id": "watch-30110:REQ-00816:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00023, "reason": "age", "reason_probs": [0.0, 1.0, 0.0]}
+{"case_id": "watch-30110:REQ-00865:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00016, "reason": "age", "reason_probs": [0.0008, 0.9992, 0.0]}
+{"case_id": "watch-30110:REQ-00883:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.54674, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-00892:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.01224, "reason": "closed", "reason_probs": [0.0017, 0.4294, 0.5689]}
+{"case_id": "watch-30110:REQ-01185:AB-03", "target": "age", "hard": "", "ship": "Alster Bay", "p_yes": 0.00033, "reason": "age", "reason_probs": [0.0004, 0.9996, 0.0]}
+{"case_id": "watch-30110:REQ-01301:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.63341, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-01428:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.81523, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-01455:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.74614, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-01456:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.66192, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-01477:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.52342, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-01504:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.84797, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-01543:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.55447, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-01546:AB-10", "target": "age", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.24799, "reason": "age", "reason_probs": [0.0009, 0.9991, 0.0]}
+{"case_id": "watch-30109:REQ-01330:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30104:REQ-01220:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30110:REQ-00526:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30106:REQ-00731:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.4951, 0.4951, 0.0098]}
+{"case_id": "watch-30110:REQ-00641:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.978, 0.0041, 0.0179]}
+{"case_id": "watch-30109:REQ-01529:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30110:REQ-00523:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9888, 0.0, 0.0112]}
+{"case_id": "watch-30109:REQ-01450:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9991, 0.0009, 0.0]}
+{"case_id": "watch-30109:REQ-00852:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9998, 0.0, 0.0002]}
+{"case_id": "watch-30101:REQ-01248:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30108:REQ-00689:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9991, 0.0, 0.0009]}
+{"case_id": "watch-30110:REQ-00612:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9927, 0.0, 0.0072]}
+{"case_id": "watch-30104:REQ-01195:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30109:REQ-01379:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.8228, 0.1752, 0.0021]}
+{"case_id": "watch-30101:REQ-01360:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9993, 0.0006, 0.0002]}
+{"case_id": "watch-30104:REQ-00083:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30103:REQ-00082:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30106:REQ-00762:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9996, 0.0, 0.0004]}
+{"case_id": "watch-30108:REQ-01151:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30104:REQ-01163:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30106:REQ-00764:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30109:REQ-00890:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9999, 0.0, 0.0001]}
+{"case_id": "watch-30103:REQ-00045:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30109:REQ-00924:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9999, 0.0, 0.0001]}
+{"case_id": "watch-30101:REQ-01194:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30110:REQ-00512:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30104:REQ-00731:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9997, 0.0, 0.0003]}
+{"case_id": "watch-30107:REQ-00238:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.979, 0.0182, 0.0028]}
+{"case_id": "watch-30105:REQ-01368:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30104:REQ-00676:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9852, 0.0, 0.0147]}
+{"case_id": "watch-30110:REQ-00568:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9998, 0.0, 0.0002]}
+{"case_id": "watch-30106:REQ-00784:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9997, 0.0, 0.0003]}
+{"case_id": "watch-30104:REQ-00609:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9916, 0.0001, 0.0083]}
+{"case_id": "watch-30110:REQ-00561:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "distance", "reason_probs": [0.9979, 0.0008, 0.0012]}
+{"case_id": "watch-30110:REQ-00645:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9762, 0.0105, 0.0133]}
+{"case_id": "watch-30102:REQ-01213:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 3e-05, "reason": "distance", "reason_probs": [0.9808, 0.0038, 0.0154]}
+{"case_id": "watch-30103:REQ-01106:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30109:REQ-01327:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30108:REQ-00431:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30103:REQ-00630:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9958, 0.0, 0.0041]}
+{"case_id": "watch-30103:REQ-00667:AB-03", "target": "distance", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9984, 0.0004, 0.0012]}
+{"case_id": "watch-30101:REQ-00874:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9999, 0.0, 0.0001]}
+{"case_id": "watch-30101:REQ-01180:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30104:REQ-00727:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9905, 0.0001, 0.0094]}
+{"case_id": "watch-30110:REQ-00594:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9638, 0.0, 0.0362]}
+{"case_id": "watch-30104:REQ-00632:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9967, 0.0, 0.0033]}
+{"case_id": "watch-30104:REQ-00636:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9964, 0.0, 0.0035]}
+{"case_id": "watch-30105:REQ-01375:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30106:REQ-00164:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [1.0, 0.0, 0.0]}
+{"case_id": "watch-30104:REQ-00716:AB-10", "target": "distance", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.9979, 0.0, 0.0021]}
+{"case_id": "watch-30109:REQ-00809:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0061, 0.0, 0.9939]}
+{"case_id": "watch-30106:REQ-00770:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.044, 0.0, 0.956]}
+{"case_id": "watch-30106:REQ-00746:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0272, 0.0, 0.9728]}
+{"case_id": "watch-30106:REQ-00754:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0244, 0.0, 0.9756]}
+{"case_id": "watch-30108:REQ-00672:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "closed", "reason_probs": [0.0009, 0.0, 0.9991]}
+{"case_id": "watch-30107:REQ-00664:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0001, "reason": "closed", "reason_probs": [0.0001, 0.0001, 0.9998]}
+{"case_id": "watch-30102:REQ-00768:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.00735, "reason": "closed", "reason_probs": [0.0004, 0.0006, 0.999]}
+{"case_id": "watch-30108:REQ-00643:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00017, "reason": "closed", "reason_probs": [0.0001, 0.0001, 0.9998]}
+{"case_id": "watch-30108:REQ-00697:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00407, "reason": "closed", "reason_probs": [0.0001, 0.0006, 0.9993]}
+{"case_id": "watch-30106:REQ-00700:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00794, "reason": "closed", "reason_probs": [0.0005, 0.0003, 0.9992]}
+{"case_id": "watch-30106:REQ-00665:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.01033, "reason": "closed", "reason_probs": [0.0007, 0.0015, 0.9977]}
+{"case_id": "watch-30105:REQ-00768:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00031, "reason": "closed", "reason_probs": [0.0001, 0.0, 0.9999]}
+{"case_id": "watch-30103:REQ-00664:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0272, 0.0002, 0.9727]}
+{"case_id": "watch-30108:REQ-00731:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00037, "reason": "closed", "reason_probs": [0.0001, 0.0346, 0.9653]}
+{"case_id": "watch-30106:REQ-00665:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00885, "reason": "closed", "reason_probs": [0.0005, 0.0003, 0.9991]}
+{"case_id": "watch-30108:REQ-00697:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0289, 0.0, 0.9711]}
+{"case_id": "watch-30109:REQ-00799:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0008, 0.0, 0.9992]}
+{"case_id": "watch-30107:REQ-00664:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.00048, "reason": "closed", "reason_probs": [0.0002, 0.0002, 0.9996]}
+{"case_id": "watch-30102:REQ-00689:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00184, "reason": "closed", "reason_probs": [0.0002, 0.0213, 0.9785]}
+{"case_id": "watch-30108:REQ-00701:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00079, "reason": "closed", "reason_probs": [0.0001, 0.0503, 0.9496]}
+{"case_id": "watch-30108:REQ-00596:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0316, 0.0001, 0.9683]}
+{"case_id": "watch-30108:REQ-00614:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00018, "reason": "closed", "reason_probs": [0.0001, 0.0001, 0.9998]}
+{"case_id": "watch-30108:REQ-00704:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00012, "reason": "closed", "reason_probs": [0.0001, 0.0001, 0.9998]}
+{"case_id": "watch-30108:REQ-00712:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00011, "reason": "closed", "reason_probs": [0.0, 0.0001, 0.9999]}
+{"case_id": "watch-30108:REQ-00703:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "closed", "reason_probs": [0.0012, 0.0, 0.9988]}
+{"case_id": "watch-30106:REQ-00746:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0362, 0.0, 0.9638]}
+{"case_id": "watch-30110:REQ-00687:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0006, 0.0, 0.9994]}
+{"case_id": "watch-30107:REQ-00591:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00012, "reason": "closed", "reason_probs": [0.0001, 0.0001, 0.9998]}
+{"case_id": "watch-30108:REQ-00612:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00023, "reason": "closed", "reason_probs": [0.0001, 0.0001, 0.9998]}
+{"case_id": "watch-30106:REQ-00700:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.00913, "reason": "closed", "reason_probs": [0.0007, 0.0015, 0.9978]}
+{"case_id": "watch-30105:REQ-00689:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00039, "reason": "closed", "reason_probs": [0.0001, 0.0, 0.9999]}
+{"case_id": "watch-30108:REQ-00754:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00225, "reason": "closed", "reason_probs": [0.0007, 0.2017, 0.7976]}
+{"case_id": "watch-30107:REQ-00716:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00426, "reason": "closed", "reason_probs": [0.0005, 0.0004, 0.9991]}
+{"case_id": "watch-30108:REQ-00754:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0001, "reason": "closed", "reason_probs": [0.0008, 0.3413, 0.6579]}
+{"case_id": "watch-30102:REQ-00782:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 9e-05, "reason": "closed", "reason_probs": [0.0005, 0.3006, 0.6989]}
+{"case_id": "watch-30108:REQ-00729:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.00018, "reason": "closed", "reason_probs": [0.0001, 0.0003, 0.9996]}
+{"case_id": "watch-30102:REQ-00743:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 3e-05, "reason": "closed", "reason_probs": [0.0002, 0.1009, 0.8989]}
+{"case_id": "watch-30108:REQ-00672:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00012, "reason": "closed", "reason_probs": [0.0001, 0.0001, 0.9998]}
+{"case_id": "watch-30109:REQ-00835:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "distance", "reason_probs": [0.7249, 0.0, 0.2751]}
+{"case_id": "watch-30108:REQ-00701:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0226, 0.0001, 0.9773]}
+{"case_id": "watch-30110:REQ-00679:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0194, 0.0, 0.9805]}
+{"case_id": "watch-30110:REQ-00668:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0169, 0.0001, 0.983]}
+{"case_id": "watch-30106:REQ-00754:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0341, 0.0, 0.9659]}
+{"case_id": "watch-30108:REQ-00729:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00017, "reason": "closed", "reason_probs": [0.0, 0.0001, 0.9999]}
+{"case_id": "watch-30107:REQ-00651:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0005, "reason": "closed", "reason_probs": [0.0001, 0.0001, 0.9997]}
+{"case_id": "watch-30108:REQ-00699:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 1e-05, "reason": "closed", "reason_probs": [0.0013, 0.0, 0.9987]}
+{"case_id": "watch-30105:REQ-00744:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00029, "reason": "closed", "reason_probs": [0.0001, 0.0, 0.9999]}
+{"case_id": "watch-30107:REQ-00651:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 8e-05, "reason": "closed", "reason_probs": [0.0001, 0.0001, 0.9999]}
+{"case_id": "watch-30107:REQ-00662:AB-10", "target": "closed", "hard": "", "ship": "Wilhelmsburg", "p_yes": 0.00013, "reason": "closed", "reason_probs": [0.0001, 0.0001, 0.9998]}
+{"case_id": "watch-30103:REQ-00674:AB-03", "target": "closed", "hard": "", "ship": "Alster Bay", "p_yes": 0.0, "reason": "closed", "reason_probs": [0.0566, 0.0003, 0.9431]}
+{"case_id": "watch-30104:REQ-00470:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99998, "reason": null, "reason_probs": null}
+{"case_id": "watch-30102:REQ-01302:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99996, "reason": null, "reason_probs": null}
+{"case_id": "watch-30105:REQ-00046:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99927, "reason": null, "reason_probs": null}
+{"case_id": "watch-30108:REQ-00776:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99977, "reason": null, "reason_probs": null}
+{"case_id": "watch-30106:REQ-01467:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99956, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-00748:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99998, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-00287:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99993, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-00840:AB-03", "target": "yes", "hard": "iskenderun_open", "ship": "Alster Bay", "p_yes": 0.15003, "reason": "closed", "reason_probs": [0.0033, 0.001, 0.9957]}
+{"case_id": "watch-30105:REQ-00204:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99999, "reason": null, "reason_probs": null}
+{"case_id": "watch-30108:REQ-01066:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99999, "reason": null, "reason_probs": null}
+{"case_id": "watch-30102:REQ-00875:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99998, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-00529:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99998, "reason": null, "reason_probs": null}
+{"case_id": "watch-30105:REQ-00918:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99993, "reason": null, "reason_probs": null}
+{"case_id": "watch-30101:REQ-01460:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99997, "reason": null, "reason_probs": null}
+{"case_id": "watch-30108:REQ-00096:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99928, "reason": null, "reason_probs": null}
+{"case_id": "watch-30102:REQ-00605:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99778, "reason": null, "reason_probs": null}
+{"case_id": "watch-30104:REQ-00738:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 1.0, "reason": null, "reason_probs": null}
+{"case_id": "watch-30106:REQ-01431:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99995, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-00749:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99997, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-00401:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99995, "reason": null, "reason_probs": null}
+{"case_id": "watch-30103:REQ-00242:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99997, "reason": null, "reason_probs": null}
+{"case_id": "watch-30106:REQ-01419:AB-10", "target": "yes", "hard": "iskenderun_open", "ship": "Wilhelmsburg", "p_yes": 0.87748, "reason": null, "reason_probs": null}
+{"case_id": "watch-30105:REQ-00764:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99923, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-01377:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99997, "reason": null, "reason_probs": null}
+{"case_id": "watch-30102:REQ-00608:AB-03", "target": "yes", "hard": "iskenderun_open", "ship": "Alster Bay", "p_yes": 0.00042, "reason": "closed", "reason_probs": [0.0001, 0.0004, 0.9995]}
+{"case_id": "watch-30106:REQ-00230:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 1.0, "reason": null, "reason_probs": null}
+{"case_id": "watch-30106:REQ-00302:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 1.0, "reason": null, "reason_probs": null}
+{"case_id": "watch-30106:REQ-00038:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99994, "reason": null, "reason_probs": null}
+{"case_id": "watch-30104:REQ-00118:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 1.0, "reason": null, "reason_probs": null}
+{"case_id": "watch-30102:REQ-00479:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99997, "reason": null, "reason_probs": null}
+{"case_id": "watch-30103:REQ-00247:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99999, "reason": null, "reason_probs": null}
+{"case_id": "watch-30106:REQ-00174:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 1.0, "reason": null, "reason_probs": null}
+{"case_id": "watch-30109:REQ-00180:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99989, "reason": null, "reason_probs": null}
+{"case_id": "watch-30103:REQ-00892:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99926, "reason": null, "reason_probs": null}
+{"case_id": "watch-30102:REQ-00068:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.00407, "reason": "distance", "reason_probs": [0.9998, 0.0002, 0.0]}
+{"case_id": "watch-30102:REQ-00489:AB-03", "target": "yes", "hard": "iskenderun_open", "ship": "Alster Bay", "p_yes": 0.97404, "reason": null, "reason_probs": null}
+{"case_id": "watch-30110:REQ-00881:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99999, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-01021:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99574, "reason": null, "reason_probs": null}
+{"case_id": "watch-30101:REQ-01281:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99948, "reason": null, "reason_probs": null}
+{"case_id": "watch-30104:REQ-01420:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99863, "reason": null, "reason_probs": null}
+{"case_id": "watch-30106:REQ-01464:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99995, "reason": null, "reason_probs": null}
+{"case_id": "watch-30105:REQ-00199:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99998, "reason": null, "reason_probs": null}
+{"case_id": "watch-30108:REQ-00739:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99757, "reason": null, "reason_probs": null}
+{"case_id": "watch-30107:REQ-01231:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99985, "reason": null, "reason_probs": null}
+{"case_id": "watch-30103:REQ-00226:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99997, "reason": null, "reason_probs": null}
+{"case_id": "watch-30102:REQ-00212:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 1.0, "reason": null, "reason_probs": null}
+{"case_id": "watch-30101:REQ-01289:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99938, "reason": null, "reason_probs": null}
+{"case_id": "watch-30109:REQ-01502:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.90329, "reason": null, "reason_probs": null}
+{"case_id": "watch-30106:REQ-01062:AB-10", "target": "yes", "hard": "old_other", "ship": "Wilhelmsburg", "p_yes": 0.99997, "reason": null, "reason_probs": null}
+{"case_id": "watch-30104:REQ-00621:AB-03", "target": "yes", "hard": "old_other", "ship": "Alster Bay", "p_yes": 0.99999, "reason": null, "reason_probs": null}

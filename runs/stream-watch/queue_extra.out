@@ -1,0 +1,24 @@
+21:26 **extra queue start.**
+21:26 base-yesno-train: start
+21:49 base-yesno-train: done in 23 min
+21:49 frozen-yesno-eval: start
+21:51 frozen-yesno-eval: done in 1 min
+21:51 report updated: results/stream-watch/REPORT.md
+21:51 A-norep-yesno-train: start
+22:13 A-norep-yesno-train: done in 22 min
+22:13 A-norep-yesno-eval-quick: start
+22:16 A-norep-yesno-eval-quick: done in 3 min
+22:16 report updated: results/stream-watch/REPORT.md
+22:16 A-norep-s1-train: start
+22:41 A-norep-s1-train: done in 24 min
+22:41 A-norep-s1-eval-quick: start
+22:44 A-norep-s1-eval-quick: done in 3 min
+22:44 report updated: results/stream-watch/REPORT.md
+22:44 A10-replay-train: start
+23:14 A10-replay-train: done in 29 min
+23:14 A10-replay-eval-quick: start
+23:17 A10-replay-eval-quick: done in 3 min
+23:17 report updated: results/stream-watch/REPORT.md
+23:17 ages-train: start
+23:43 ages-train: done in 25 min
+23:43 ages-probe: start

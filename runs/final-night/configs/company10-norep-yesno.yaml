@@ -1,0 +1,4 @@
+extends: ../../../configs/fresh_look.yaml
+fresh:
+  company:
+    dir: runs/final-night/company10-norep-yesno
