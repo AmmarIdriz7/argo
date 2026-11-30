@@ -1,5 +1,5 @@
 {
- "at": "2026-11-30T22:51:42+00:00",
+ "at": "2026-11-30T22:51:45+00:00",
  "runs_root": "/Users/ammaridriz/argo-brain2/runs",
  "too_few_below": 20,
  "dry": false,
@@ -518,9 +518,9 @@
   }
  },
  "runs": {
-  "final-exam-r4-1": {
+  "final-exam-r8-1": {
    "state": "did not run",
-   "why": "no config.json or no answered email in final-exam-r4-1/log.jsonl"
+   "why": "no config.json or no answered email in final-exam-r8-1/log.jsonl"
   }
  },
  "left_out": []

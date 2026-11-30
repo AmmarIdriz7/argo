@@ -19,3 +19,4 @@
 - 14:51 **R5: not started, battery below 20%**. Start the script again on the charger to go on.
 - 14:51 **R7: not started, battery below 20%**. Start the script again on the charger to go on.
 - 14:51 **R4: not started, battery below 20%**. Start the script again on the charger to go on.
+- 14:51 **R8: not started, battery below 20%**. Start the script again on the charger to go on.
