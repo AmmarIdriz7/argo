@@ -1,0 +1,30 @@
+{
+ "run_id": "final-exam-r1-1",
+ "system": "F-R1",
+ "tier": "full",
+ "git_commit": "0e7dddb",
+ "config_hash": "8b86bd43eac6",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/fresh-practice-ext1-1/work/adapter",
+ "data_version": "argo-ext-1.0-seed20261203",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention",
+  "change"
+ ],
+ "started": "2026-11-30T22:20:02+00:00",
+ "finished": "2026-11-30T22:28:08+00:00",
+ "config_merged_hash": "acd6db85d0f1",
+ "sets": [],
+ "sets_new_keys": [],
+ "rules_out": true,
+ "grid": {
+  "per_kind": 15,
+  "reopened": true
+ },
+ "data_dir": "data/worlds/ext-seed3",
+ "sim_dir": "sim-ext",
+ "no_feedback": [
+  "REQ-01843"
+ ]
+}

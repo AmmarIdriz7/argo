@@ -1,1 +1,2 @@
 - 14:09 pushed: start, the pre-flight passed
+- 14:20 pushed: R2 on the exam world

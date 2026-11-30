@@ -10,3 +10,6 @@
 - 14:09 R2: start
 - 14:19 R2: done in 10 min
 - score: final-exam-r2-1: finished, delta 81/84, safe broken 1/209
+- 14:20 R1: start
+- 14:28 R1: done in 8 min
+- score: final-exam-r1-1: finished, delta 29/84, safe broken 0/209

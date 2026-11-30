@@ -1,6 +1,6 @@
 # The exam world: results
 
-Made 30 Nov 2026, 14:19 by `scripts/exam_summary.py`. Plan with the guesses, committed before the exam world was
+Made 30 Nov 2026, 14:28 by `scripts/exam_summary.py`. Plan with the guesses, committed before the exam world was
 opened: `docs/plans/exam-30nov.md`. Log of every step: `runs/exam-night/PROGRESS.md`. Every opening of the
 exam world: `runs/exam_opens.log`. All data synthetic. One run per system. The systems are the ones of the
 check world, unchanged; nothing was tuned on the exam world.
@@ -10,7 +10,7 @@ operator had to name another ship. Check world numbers: `results/final-night/SUM
 
 | System | Exam world (ext-seed3): right | Corr. | Check world (ext-seed2): right | Corr. |
 |---|---|---|---|---|
-| R1 day 0, no learning | did not run |  | 252/306 = 82.4% (hard 16/70, safe broken 0/236) | 54 |
+| R1 day 0, no learning | 238/293 = 81.2% (hard 29/84, safe broken 0/209) | 55 | 252/306 = 82.4% (hard 16/70, safe broken 0/236) | 54 |
 | R2 stated notes | 289/293 = 98.6% (hard 81/84, safe broken 1/209) | 4 | 302/306 = 98.7% (hard 67/70, safe broken 1/236) | 4 |
 | R3 weights on corrections, replay | did not run |  | 283/306 = 92.5% (hard 54/70, safe broken 7/236) | 23 |
 | R4 stated notes + R3's weights | did not run |  | 298/306 = 97.4% (hard 64/70, safe broken 2/236) | 8 |
@@ -25,4 +25,4 @@ operator had to name another ship. Check world numbers: `results/final-night/SUM
 - G3. R5 has the fewest right. **cannot check: R5 did not run**
 - G4. R7 needs fewer corrections than R3. **cannot check: R7, R3 did not run**
 - G5. R8 needs more corrections than R2. **cannot check: R8 did not run**
-- G6. R3 and R7 each have more right than R1. **cannot check: R1, R3, R7 did not run**
+- G6. R3 and R7 each have more right than R1. **cannot check: R3, R7 did not run**
