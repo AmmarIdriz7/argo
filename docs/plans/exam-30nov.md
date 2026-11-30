@@ -66,7 +66,7 @@ Where to look from a phone: the branch `final/exam-30nov` on GitHub,
 
 The laptop must be plugged in, with the lid open. Close Chrome and other big apps (the pre-flight needs 5 GB free).
 
-    cd ~/argo-brain2
+    cd ~/argo-brain2 && mkdir -p runs/exam-night
     caffeinate -dimsu scripts/exam_run.sh > runs/exam-night/queue.out 2>&1 &
 
 `caffeinate` keeps the Mac awake while the script runs. If the script stops in the middle, the same command goes on

@@ -2,7 +2,7 @@
 # The exam (docs/plans/exam-30nov.md): every final system once on the sealed exam world ext-seed3, unattended.
 # Commits and pushes after every step, so the team sees each result on GitHub without anyone at the laptop.
 #
-#   caffeinate -dimsu scripts/exam_run.sh > runs/exam-night/queue.out 2>&1 &
+#   mkdir -p runs/exam-night && caffeinate -dimsu scripts/exam_run.sh > runs/exam-night/queue.out 2>&1 &
 #
 #   0. checks: not on main; the plan with its guesses is committed; pre-flight (tried up to 6 times, 10 min apart)
 #   1. the exam world's emails for R7 (scripts/final_mails.py --final, no model)
