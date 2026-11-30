@@ -1,0 +1,5 @@
+# The final night: R8 and R9 on the check world ext-seed2. Everything as fresh_check.yaml, plus the company weights.
+extends: fresh_check.yaml
+fresh:
+  company:
+    dir: runs/final-night/company-norep-yesno

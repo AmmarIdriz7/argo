@@ -1,0 +1,6 @@
+# The final night (~/argo/PLAN_FINAL_NIGHT.md): R8 and R9 on the look world. Everything as fresh_look.yaml, plus the
+# company weights (argo.fresh.company): trained in part 1 of the night by scripts/final_night.sh.
+extends: fresh_look.yaml
+fresh:
+  company:
+    dir: runs/final-night/company-norep-yesno

@@ -85,8 +85,11 @@ PRESETS: dict[str, Switches] = {
     "F-GIVEN": Switches(False, False, False, True),
     "F-S2": Switches(False, False, False, True, solution=2),
     "F-R6": Switches(True, False, False, False),  # learn() is GuessSystem.learn (argo.fresh.guess)
+    "F-R8": Switches(True, False, False, False),  # R2 plus the company weights (argo.fresh.company)
+    "F-R9": Switches(True, False, False, False),  # R6 plus the company weights
 }
-GUESS_SYSTEMS = ("F-R6",)
+GUESS_SYSTEMS = ("F-R6", "F-R9")
+COMPANY_SYSTEMS = ("F-R8", "F-R9")  # need fresh.company.dir
 FRESH_SYSTEMS = tuple(PRESETS)
 
 
@@ -137,6 +140,7 @@ class FreshConfig:
     stream_docs: bool = True  # fresh.cards.stream_docs: False = documents and news of the test weeks are not filed
     grid_reopened: bool = False  # fresh.grid.reopened: the harness adds a grid column (eval side only, never read here)
     guess_keep: int = 1  # fresh.guess.keep: F-R6 keeps this many guessed notes per correction
+    company_dir: str | None = None  # fresh.company.dir: the company-weights run (F-R8, F-R9)
 
 
 def _path(value) -> str | None:
@@ -234,6 +238,7 @@ def fresh_config(cfg: dict) -> FreshConfig:
         stream_docs=bool(cards.get("stream_docs", True)),
         grid_reopened=bool((f.get("grid") or {}).get("reopened", False)),
         guess_keep=int((f.get("guess") or {}).get("keep", 1)),
+        company_dir=_path((f.get("company") or {}).get("dir")),
     )
 
 
@@ -317,6 +322,8 @@ class FreshSystem:
         self._hand_notes: list = []  # the hand notes that are filed, kept to file them again for new names
         self._filed: set[str] = set()  # ids of the documents and news that were filed (written to filed.json)
         self._loaded_events: list[dict] = []  # one "add" or "mark" per note or mark that from_json loaded
+        self.company = None  # argo.fresh.company.CompanyWeights in F-R8 and F-R9 (set by make_fresh_system)
+        self.weeks_done = 0  # the last week whose end_week ran
 
     # ------------------------------------------------------------------ model and files
 
@@ -533,16 +540,37 @@ class FreshSystem:
                     self._question(request, view, "q2", self.cards.q2_cards(request, quote), th.q2, quote, extra=True)
             return [NO_SHIP, *table]
         chosen = None
-        for quote in request.table:
+        company = self._company_p(request) if self.company is not None else None
+        for i, quote in enumerate(request.table):
             if chosen is not None and not self.fc.ask_all_ships:
                 break
             cards = self.cards.q2_cards(request, quote)
             ans = self._question(request, view, "q2", cards, th.q2, quote, extra=chosen is not None)
+            if ans == "yes" and company is not None and company[i] < self.company.threshold:
+                ans = "no"  # R8, R9: a ship is offered only if the card model and the company weights say yes
             if ans == "yes" and chosen is None:
                 chosen = quote.vessel_id
         if chosen is None:
             return [NO_SHIP, *table]
         return [chosen, *(v for v in table if v != chosen), NO_SHIP]
+
+    def _company_p(self, request: Request) -> list[float]:
+        """P(yes) of the company weights for every ship of the table (R8, R9). The company adapter is swapped into
+        the loaded model, and the card adapter back after. One log line per ship (q "company")."""
+        from argo.fresh.company import company_prompt, swap_adapter
+
+        model = self.ensure_model()
+        week = self.company.week_for(request.received_at.date(), self.weeks_done)
+        swap_adapter(model, self.company.adapter(week))
+        try:
+            out = [p_yes(model, company_prompt(request, quote)) for quote in request.table]
+        finally:
+            if self.adapter:
+                swap_adapter(model, str(repo_path(self.adapter)))
+        for quote, p in zip(request.table, out, strict=True):
+            self._write_question(request, "company", [], p, answer(p, self.company.threshold), quote.vessel_id,
+                                 company_week=week)  # fmt: skip
+        return out
 
     def decide(self, request: Request) -> Decision:
         """Answer one email. Changes no card, no mark, no frame and no weight (exam emails come here too)."""
@@ -615,6 +643,7 @@ class FreshSystem:
             if not event.get("error") and event["adapter"] != self.adapter:
                 self.adapter = event["adapter"]
                 self.close_model()  # the next question loads the new adapter
+        self.weeks_done = max(self.weeks_done, week)
         self._write_cards(week)
         self.week_frames = []
         self.week_records = []
@@ -655,5 +684,14 @@ def make_fresh_system(name: str, cfg: dict, model: str | None = None, score_mode
     if name in GUESS_SYSTEMS:
         from argo.fresh.guess import GuessSystem
 
-        return GuessSystem(name, switches, fc, score_model=score_model, trainer=trainer)
-    return FreshSystem(name, switches, fc, score_model=score_model, trainer=trainer)
+        system: FreshSystem = GuessSystem(name, switches, fc, score_model=score_model, trainer=trainer)
+    else:
+        system = FreshSystem(name, switches, fc, score_model=score_model, trainer=trainer)
+    if name in COMPANY_SYSTEMS:
+        if not fc.company_dir:
+            raise ValueError(f"{name} needs fresh.company.dir (the company-weights run)")
+        from argo.fresh.company import CompanyWeights
+
+        system.company = CompanyWeights(repo_path(fc.company_dir))
+        system.model_desc += f" + company weights {fc.company_dir}"
+    return system

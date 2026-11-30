@@ -95,7 +95,7 @@ def lines(run_dir: Path, name: str = "questions.jsonl") -> list[dict]:
 
 
 def test_presets_and_names():
-    assert FRESH_SYSTEMS == ("F-R1", "F-R2", "F-R3", "F-R4", "F-R5", "F-GIVEN", "F-S2", "F-R6")
+    assert FRESH_SYSTEMS == ("F-R1", "F-R2", "F-R3", "F-R4", "F-R5", "F-GIVEN", "F-S2", "F-R6", "F-R8", "F-R9")
     assert PRESETS["F-R4"].corrections_on_cards and PRESETS["F-R4"].weekly_train and PRESETS["F-R4"].replay
     assert PRESETS["F-R5"].weekly_train and not PRESETS["F-R5"].replay and not PRESETS["F-R5"].corrections_on_cards
     assert PRESETS["F-S2"].solution == 2 and PRESETS["F-GIVEN"].hand_notes
@@ -670,7 +670,7 @@ def test_make_fresh_system_names_and_model():
     s = make_fresh_system("F-R1", cfg(), model="other-model", score_model=FakeScoreModel())
     assert s.fc.model == "other-model" and s.model_desc == "other-model+base" and s.name == "F-R1"
     with pytest.raises(ValueError, match="unknown fresh system"):
-        make_fresh_system("F-R9", cfg())
+        make_fresh_system("F-R99", cfg())
 
 
 # ---------------------------------------------------------------- two weeks through the real harness

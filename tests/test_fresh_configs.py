@@ -249,7 +249,7 @@ def test_wrongnote_is_noteout_plus_one_false_note():
 
 
 def test_the_fresh_names_are_in_the_registry_and_the_code_solution_is_not():
-    assert systems.FRESH_NAMES == ("F-R1", "F-R2", "F-R3", "F-R4", "F-R5", "F-GIVEN", "F-S2", "F-R6")
+    assert systems.FRESH_NAMES == ("F-R1", "F-R2", "F-R3", "F-R4", "F-R5", "F-GIVEN", "F-S2", "F-R6", "F-R8", "F-R9")
     assert set(systems.FRESH_NAMES) <= set(systems.SYSTEMS)
     assert not set(REMOVED_NAMES) & set(systems.SYSTEMS)
     assert len(set(systems.SYSTEMS)) == len(systems.SYSTEMS)
