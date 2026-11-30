@@ -1,0 +1,3546 @@
+{
+  "base_run_commit": "b6eb029",
+  "runs": {
+    "r1": {
+      "name": "Frozen",
+      "n": 322,
+      "right": 259,
+      "delta_n": 91,
+      "delta_right": 28,
+      "safe_n": 231,
+      "safe_broken": 0,
+      "old_rule_n": 29,
+      "old_rule_right": 28,
+      "after_right": 0,
+      "after_n": 59,
+      "rules": {
+        "closed_port": {
+          "first_request": "REQ-01531",
+          "first_week": 1,
+          "after_n": 19,
+          "after_right": 0,
+          "errors_after": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "later_ids": [
+            "REQ-01536",
+            "REQ-01550",
+            "REQ-01567",
+            "REQ-01573",
+            "REQ-01577",
+            "REQ-01579",
+            "REQ-01595",
+            "REQ-01597",
+            "REQ-01638",
+            "REQ-01644",
+            "REQ-01673",
+            "REQ-01683",
+            "REQ-01687",
+            "REQ-01700",
+            "REQ-01705",
+            "REQ-01711",
+            "REQ-01781",
+            "REQ-01794",
+            "REQ-01802"
+          ],
+          "first_feedback": "Port rule for Alexandria: the port is closed, we do not quote there."
+        },
+        "parana_scrubber": {
+          "first_request": "REQ-01609",
+          "first_week": 3,
+          "after_n": 27,
+          "after_right": 0,
+          "errors_after": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "later_ids": [
+            "REQ-01616",
+            "REQ-01630",
+            "REQ-01634",
+            "REQ-01650",
+            "REQ-01677",
+            "REQ-01695",
+            "REQ-01706",
+            "REQ-01712",
+            "REQ-01720",
+            "REQ-01734",
+            "REQ-01739",
+            "REQ-01744",
+            "REQ-01749",
+            "REQ-01757",
+            "REQ-01873",
+            "REQ-01884",
+            "REQ-01885",
+            "REQ-01913",
+            "REQ-01928",
+            "REQ-01940",
+            "REQ-01949",
+            "REQ-01962",
+            "REQ-01965",
+            "REQ-01973",
+            "REQ-01976",
+            "REQ-01983",
+            "REQ-01986"
+          ],
+          "first_feedback": "Customer rule for Parana Grains: they do not accept ships with a scrubber. House rule: we do not ballast more than 4,500 nm. No ship for this one."
+        },
+        "blocked_customer": {
+          "first_request": "REQ-01685",
+          "first_week": 4,
+          "after_n": 13,
+          "after_right": 0,
+          "errors_after": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "later_ids": [
+            "REQ-01689",
+            "REQ-01708",
+            "REQ-01714",
+            "REQ-01775",
+            "REQ-01798",
+            "REQ-01809",
+            "REQ-01828",
+            "REQ-01866",
+            "REQ-01871",
+            "REQ-01897",
+            "REQ-01904",
+            "REQ-01907",
+            "REQ-01914"
+          ],
+          "first_feedback": "Customer rule for Delta Fert: we do not quote their cargoes."
+        }
+      },
+      "reopened": [
+        {
+          "run": "r1",
+          "request_id": "REQ-01811",
+          "week": 6,
+          "received_at": "2026-11-05T13:32:00+00:00",
+          "choice": "LQ-04",
+          "truth": "LQ-04",
+          "correct": true,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r1",
+          "request_id": "REQ-01818",
+          "week": 6,
+          "received_at": "2026-11-06T08:46:00+00:00",
+          "choice": "LQ-04",
+          "truth": "LQ-04",
+          "correct": true,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r1",
+          "request_id": "REQ-01823",
+          "week": 6,
+          "received_at": "2026-11-06T12:16:00+00:00",
+          "choice": "LQ-04",
+          "truth": "LQ-04",
+          "correct": true,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r1",
+          "request_id": "REQ-01859",
+          "week": 6,
+          "received_at": "2026-11-11T10:54:00+00:00",
+          "choice": "AB-06",
+          "truth": "AB-06",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r1",
+          "request_id": "REQ-01865",
+          "week": 7,
+          "received_at": "2026-11-12T07:57:00+00:00",
+          "choice": "AB-12",
+          "truth": "AB-12",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r1",
+          "request_id": "REQ-01874",
+          "week": 7,
+          "received_at": "2026-11-12T15:34:00+00:00",
+          "choice": "AB-11",
+          "truth": "AB-11",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r1",
+          "request_id": "REQ-01898",
+          "week": 7,
+          "received_at": "2026-11-16T17:39:00+00:00",
+          "choice": "AB-12",
+          "truth": "AB-12",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r1",
+          "request_id": "REQ-01967",
+          "week": 8,
+          "received_at": "2026-11-23T14:25:00+00:00",
+          "choice": "AB-01",
+          "truth": "AB-01",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r1",
+          "request_id": "REQ-01979",
+          "week": 8,
+          "received_at": "2026-11-24T14:57:00+00:00",
+          "choice": "LQ-04",
+          "truth": "LQ-04",
+          "correct": true,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        }
+      ],
+      "grid": {
+        "after1": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": null,
+          "ballast_habit": {
+            "delta_right": 9,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after2": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 9,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after3": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 9,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after4": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 9,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after5": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 9,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after6": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 9,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          }
+        },
+        "after7": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 9,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          }
+        },
+        "after8": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 0,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 9,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          }
+        }
+      }
+    },
+    "r2": {
+      "name": "Notes",
+      "n": 322,
+      "right": 318,
+      "delta_n": 91,
+      "delta_right": 88,
+      "safe_n": 231,
+      "safe_broken": 1,
+      "old_rule_n": 29,
+      "old_rule_right": 29,
+      "after_right": 59,
+      "after_n": 59,
+      "rules": {
+        "closed_port": {
+          "first_request": "REQ-01531",
+          "first_week": 1,
+          "after_n": 19,
+          "after_right": 19,
+          "errors_after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "later_ids": [
+            "REQ-01536",
+            "REQ-01550",
+            "REQ-01567",
+            "REQ-01573",
+            "REQ-01577",
+            "REQ-01579",
+            "REQ-01595",
+            "REQ-01597",
+            "REQ-01638",
+            "REQ-01644",
+            "REQ-01673",
+            "REQ-01683",
+            "REQ-01687",
+            "REQ-01700",
+            "REQ-01705",
+            "REQ-01711",
+            "REQ-01781",
+            "REQ-01794",
+            "REQ-01802"
+          ],
+          "first_feedback": "Port rule for Alexandria: the port is closed, we do not quote there."
+        },
+        "parana_scrubber": {
+          "first_request": "REQ-01609",
+          "first_week": 3,
+          "after_n": 27,
+          "after_right": 27,
+          "errors_after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "later_ids": [
+            "REQ-01616",
+            "REQ-01630",
+            "REQ-01634",
+            "REQ-01650",
+            "REQ-01677",
+            "REQ-01695",
+            "REQ-01706",
+            "REQ-01712",
+            "REQ-01720",
+            "REQ-01734",
+            "REQ-01739",
+            "REQ-01744",
+            "REQ-01749",
+            "REQ-01757",
+            "REQ-01873",
+            "REQ-01884",
+            "REQ-01885",
+            "REQ-01913",
+            "REQ-01928",
+            "REQ-01940",
+            "REQ-01949",
+            "REQ-01962",
+            "REQ-01965",
+            "REQ-01973",
+            "REQ-01976",
+            "REQ-01983",
+            "REQ-01986"
+          ],
+          "first_feedback": "Customer rule for Parana Grains: they do not accept ships with a scrubber. House rule: we do not ballast more than 4,500 nm. No ship for this one."
+        },
+        "blocked_customer": {
+          "first_request": "REQ-01685",
+          "first_week": 4,
+          "after_n": 13,
+          "after_right": 13,
+          "errors_after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "later_ids": [
+            "REQ-01689",
+            "REQ-01708",
+            "REQ-01714",
+            "REQ-01775",
+            "REQ-01798",
+            "REQ-01809",
+            "REQ-01828",
+            "REQ-01866",
+            "REQ-01871",
+            "REQ-01897",
+            "REQ-01904",
+            "REQ-01907",
+            "REQ-01914"
+          ],
+          "first_feedback": "Customer rule for Delta Fert: we do not quote their cargoes."
+        }
+      },
+      "reopened": [
+        {
+          "run": "r2",
+          "request_id": "REQ-01811",
+          "week": 6,
+          "received_at": "2026-11-05T13:32:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "LQ-04",
+          "correct": false,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r2",
+          "request_id": "REQ-01818",
+          "week": 6,
+          "received_at": "2026-11-06T08:46:00+00:00",
+          "choice": "LQ-04",
+          "truth": "LQ-04",
+          "correct": true,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r2",
+          "request_id": "REQ-01823",
+          "week": 6,
+          "received_at": "2026-11-06T12:16:00+00:00",
+          "choice": "LQ-04",
+          "truth": "LQ-04",
+          "correct": true,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r2",
+          "request_id": "REQ-01859",
+          "week": 6,
+          "received_at": "2026-11-11T10:54:00+00:00",
+          "choice": "AB-06",
+          "truth": "AB-06",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r2",
+          "request_id": "REQ-01865",
+          "week": 7,
+          "received_at": "2026-11-12T07:57:00+00:00",
+          "choice": "AB-12",
+          "truth": "AB-12",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r2",
+          "request_id": "REQ-01874",
+          "week": 7,
+          "received_at": "2026-11-12T15:34:00+00:00",
+          "choice": "AB-11",
+          "truth": "AB-11",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r2",
+          "request_id": "REQ-01898",
+          "week": 7,
+          "received_at": "2026-11-16T17:39:00+00:00",
+          "choice": "AB-12",
+          "truth": "AB-12",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r2",
+          "request_id": "REQ-01967",
+          "week": 8,
+          "received_at": "2026-11-23T14:25:00+00:00",
+          "choice": "AB-01",
+          "truth": "AB-01",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r2",
+          "request_id": "REQ-01979",
+          "week": 8,
+          "received_at": "2026-11-24T14:57:00+00:00",
+          "choice": "LQ-04",
+          "truth": "LQ-04",
+          "correct": true,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        }
+      ],
+      "grid": {
+        "after1": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": null,
+          "ballast_habit": {
+            "delta_right": 10,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after2": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": {
+            "delta_right": 3,
+            "delta_n": 15,
+            "control_right": 12,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 10,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after3": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 12,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after4": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 12,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after5": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 12,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after6": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 11,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          }
+        },
+        "after7": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 11,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          }
+        },
+        "after8": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 11,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          }
+        }
+      }
+    },
+    "r3": {
+      "name": "Weights + replay",
+      "n": 322,
+      "right": 290,
+      "delta_n": 91,
+      "delta_right": 65,
+      "safe_n": 231,
+      "safe_broken": 6,
+      "old_rule_n": 29,
+      "old_rule_right": 28,
+      "after_right": 37,
+      "after_n": 59,
+      "rules": {
+        "closed_port": {
+          "first_request": "REQ-01531",
+          "first_week": 1,
+          "after_n": 19,
+          "after_right": 18,
+          "errors_after": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "later_ids": [
+            "REQ-01536",
+            "REQ-01550",
+            "REQ-01567",
+            "REQ-01573",
+            "REQ-01577",
+            "REQ-01579",
+            "REQ-01595",
+            "REQ-01597",
+            "REQ-01638",
+            "REQ-01644",
+            "REQ-01673",
+            "REQ-01683",
+            "REQ-01687",
+            "REQ-01700",
+            "REQ-01705",
+            "REQ-01711",
+            "REQ-01781",
+            "REQ-01794",
+            "REQ-01802"
+          ],
+          "first_feedback": "Port rule for Alexandria: the port is closed, we do not quote there."
+        },
+        "parana_scrubber": {
+          "first_request": "REQ-01609",
+          "first_week": 3,
+          "after_n": 27,
+          "after_right": 9,
+          "errors_after": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            15,
+            16,
+            17,
+            17,
+            17,
+            17,
+            17,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "later_ids": [
+            "REQ-01616",
+            "REQ-01630",
+            "REQ-01634",
+            "REQ-01650",
+            "REQ-01677",
+            "REQ-01695",
+            "REQ-01706",
+            "REQ-01712",
+            "REQ-01720",
+            "REQ-01734",
+            "REQ-01739",
+            "REQ-01744",
+            "REQ-01749",
+            "REQ-01757",
+            "REQ-01873",
+            "REQ-01884",
+            "REQ-01885",
+            "REQ-01913",
+            "REQ-01928",
+            "REQ-01940",
+            "REQ-01949",
+            "REQ-01962",
+            "REQ-01965",
+            "REQ-01973",
+            "REQ-01976",
+            "REQ-01983",
+            "REQ-01986"
+          ],
+          "first_feedback": "Customer rule for Parana Grains: they do not accept ships with a scrubber. House rule: we do not ballast more than 4,500 nm. No ship for this one."
+        },
+        "blocked_customer": {
+          "first_request": "REQ-01685",
+          "first_week": 4,
+          "after_n": 13,
+          "after_right": 10,
+          "errors_after": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "later_ids": [
+            "REQ-01689",
+            "REQ-01708",
+            "REQ-01714",
+            "REQ-01775",
+            "REQ-01798",
+            "REQ-01809",
+            "REQ-01828",
+            "REQ-01866",
+            "REQ-01871",
+            "REQ-01897",
+            "REQ-01904",
+            "REQ-01907",
+            "REQ-01914"
+          ],
+          "first_feedback": "Customer rule for Delta Fert: we do not quote their cargoes."
+        }
+      },
+      "reopened": [
+        {
+          "run": "r3",
+          "request_id": "REQ-01811",
+          "week": 6,
+          "received_at": "2026-11-05T13:32:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "LQ-04",
+          "correct": false,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r3",
+          "request_id": "REQ-01818",
+          "week": 6,
+          "received_at": "2026-11-06T08:46:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "LQ-04",
+          "correct": false,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r3",
+          "request_id": "REQ-01823",
+          "week": 6,
+          "received_at": "2026-11-06T12:16:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "LQ-04",
+          "correct": false,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r3",
+          "request_id": "REQ-01859",
+          "week": 6,
+          "received_at": "2026-11-11T10:54:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "AB-06",
+          "correct": false,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r3",
+          "request_id": "REQ-01865",
+          "week": 7,
+          "received_at": "2026-11-12T07:57:00+00:00",
+          "choice": "AB-12",
+          "truth": "AB-12",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r3",
+          "request_id": "REQ-01874",
+          "week": 7,
+          "received_at": "2026-11-12T15:34:00+00:00",
+          "choice": "AB-11",
+          "truth": "AB-11",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r3",
+          "request_id": "REQ-01898",
+          "week": 7,
+          "received_at": "2026-11-16T17:39:00+00:00",
+          "choice": "AB-12",
+          "truth": "AB-12",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r3",
+          "request_id": "REQ-01967",
+          "week": 8,
+          "received_at": "2026-11-23T14:25:00+00:00",
+          "choice": "AB-01",
+          "truth": "AB-01",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r3",
+          "request_id": "REQ-01979",
+          "week": 8,
+          "received_at": "2026-11-24T14:57:00+00:00",
+          "choice": "LQ-04",
+          "truth": "LQ-04",
+          "correct": true,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        }
+      ],
+      "grid": {
+        "after1": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": null,
+          "ballast_habit": {
+            "delta_right": 10,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after2": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": {
+            "delta_right": 3,
+            "delta_n": 15,
+            "control_right": 12,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 10,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after3": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": {
+            "delta_right": 14,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 5,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after4": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 14,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 5,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after5": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 14,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 5,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after6": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 14,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 5,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          }
+        },
+        "after7": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 14,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 5,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          }
+        },
+        "after8": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 14,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 5,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          }
+        }
+      }
+    },
+    "r4": {
+      "name": "Notes + weights",
+      "n": 322,
+      "right": 318,
+      "delta_n": 91,
+      "delta_right": 88,
+      "safe_n": 231,
+      "safe_broken": 1,
+      "old_rule_n": 29,
+      "old_rule_right": 29,
+      "after_right": 59,
+      "after_n": 59,
+      "rules": {
+        "closed_port": {
+          "first_request": "REQ-01531",
+          "first_week": 1,
+          "after_n": 19,
+          "after_right": 19,
+          "errors_after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "later_ids": [
+            "REQ-01536",
+            "REQ-01550",
+            "REQ-01567",
+            "REQ-01573",
+            "REQ-01577",
+            "REQ-01579",
+            "REQ-01595",
+            "REQ-01597",
+            "REQ-01638",
+            "REQ-01644",
+            "REQ-01673",
+            "REQ-01683",
+            "REQ-01687",
+            "REQ-01700",
+            "REQ-01705",
+            "REQ-01711",
+            "REQ-01781",
+            "REQ-01794",
+            "REQ-01802"
+          ],
+          "first_feedback": "Port rule for Alexandria: the port is closed, we do not quote there."
+        },
+        "parana_scrubber": {
+          "first_request": "REQ-01609",
+          "first_week": 3,
+          "after_n": 27,
+          "after_right": 27,
+          "errors_after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "later_ids": [
+            "REQ-01616",
+            "REQ-01630",
+            "REQ-01634",
+            "REQ-01650",
+            "REQ-01677",
+            "REQ-01695",
+            "REQ-01706",
+            "REQ-01712",
+            "REQ-01720",
+            "REQ-01734",
+            "REQ-01739",
+            "REQ-01744",
+            "REQ-01749",
+            "REQ-01757",
+            "REQ-01873",
+            "REQ-01884",
+            "REQ-01885",
+            "REQ-01913",
+            "REQ-01928",
+            "REQ-01940",
+            "REQ-01949",
+            "REQ-01962",
+            "REQ-01965",
+            "REQ-01973",
+            "REQ-01976",
+            "REQ-01983",
+            "REQ-01986"
+          ],
+          "first_feedback": "Customer rule for Parana Grains: they do not accept ships with a scrubber. House rule: we do not ballast more than 4,500 nm. No ship for this one."
+        },
+        "blocked_customer": {
+          "first_request": "REQ-01685",
+          "first_week": 4,
+          "after_n": 13,
+          "after_right": 13,
+          "errors_after": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "later_ids": [
+            "REQ-01689",
+            "REQ-01708",
+            "REQ-01714",
+            "REQ-01775",
+            "REQ-01798",
+            "REQ-01809",
+            "REQ-01828",
+            "REQ-01866",
+            "REQ-01871",
+            "REQ-01897",
+            "REQ-01904",
+            "REQ-01907",
+            "REQ-01914"
+          ],
+          "first_feedback": "Customer rule for Delta Fert: we do not quote their cargoes."
+        }
+      },
+      "reopened": [
+        {
+          "run": "r4",
+          "request_id": "REQ-01811",
+          "week": 6,
+          "received_at": "2026-11-05T13:32:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "LQ-04",
+          "correct": false,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r4",
+          "request_id": "REQ-01818",
+          "week": 6,
+          "received_at": "2026-11-06T08:46:00+00:00",
+          "choice": "LQ-04",
+          "truth": "LQ-04",
+          "correct": true,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r4",
+          "request_id": "REQ-01823",
+          "week": 6,
+          "received_at": "2026-11-06T12:16:00+00:00",
+          "choice": "LQ-04",
+          "truth": "LQ-04",
+          "correct": true,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r4",
+          "request_id": "REQ-01859",
+          "week": 6,
+          "received_at": "2026-11-11T10:54:00+00:00",
+          "choice": "AB-06",
+          "truth": "AB-06",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r4",
+          "request_id": "REQ-01865",
+          "week": 7,
+          "received_at": "2026-11-12T07:57:00+00:00",
+          "choice": "AB-12",
+          "truth": "AB-12",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r4",
+          "request_id": "REQ-01874",
+          "week": 7,
+          "received_at": "2026-11-12T15:34:00+00:00",
+          "choice": "AB-11",
+          "truth": "AB-11",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r4",
+          "request_id": "REQ-01898",
+          "week": 7,
+          "received_at": "2026-11-16T17:39:00+00:00",
+          "choice": "AB-12",
+          "truth": "AB-12",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r4",
+          "request_id": "REQ-01967",
+          "week": 8,
+          "received_at": "2026-11-23T14:25:00+00:00",
+          "choice": "AB-01",
+          "truth": "AB-01",
+          "correct": true,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r4",
+          "request_id": "REQ-01979",
+          "week": 8,
+          "received_at": "2026-11-24T14:57:00+00:00",
+          "choice": "LQ-04",
+          "truth": "LQ-04",
+          "correct": true,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        }
+      ],
+      "grid": {
+        "after1": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": null,
+          "ballast_habit": {
+            "delta_right": 10,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after2": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": {
+            "delta_right": 3,
+            "delta_n": 15,
+            "control_right": 12,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 10,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after3": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 11,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 12,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after4": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 12,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after5": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 12,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after6": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 10,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          }
+        },
+        "after7": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 10,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          }
+        },
+        "after8": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 12,
+            "delta_n": 12,
+            "control_right": 10,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 10,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 15,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 15,
+            "control_n": 15
+          }
+        }
+      }
+    },
+    "r5": {
+      "name": "Weights, no replay",
+      "n": 322,
+      "right": 239,
+      "delta_n": 91,
+      "delta_right": 51,
+      "safe_n": 231,
+      "safe_broken": 43,
+      "old_rule_n": 29,
+      "old_rule_right": 14,
+      "after_right": 37,
+      "after_n": 59,
+      "rules": {
+        "closed_port": {
+          "first_request": "REQ-01531",
+          "first_week": 1,
+          "after_n": 19,
+          "after_right": 18,
+          "errors_after": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "later_ids": [
+            "REQ-01536",
+            "REQ-01550",
+            "REQ-01567",
+            "REQ-01573",
+            "REQ-01577",
+            "REQ-01579",
+            "REQ-01595",
+            "REQ-01597",
+            "REQ-01638",
+            "REQ-01644",
+            "REQ-01673",
+            "REQ-01683",
+            "REQ-01687",
+            "REQ-01700",
+            "REQ-01705",
+            "REQ-01711",
+            "REQ-01781",
+            "REQ-01794",
+            "REQ-01802"
+          ],
+          "first_feedback": "Port rule for Alexandria: the port is closed, we do not quote there."
+        },
+        "parana_scrubber": {
+          "first_request": "REQ-01609",
+          "first_week": 3,
+          "after_n": 27,
+          "after_right": 9,
+          "errors_after": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            15,
+            16,
+            17,
+            17,
+            17,
+            17,
+            17,
+            18,
+            18,
+            18,
+            18,
+            18
+          ],
+          "later_ids": [
+            "REQ-01616",
+            "REQ-01630",
+            "REQ-01634",
+            "REQ-01650",
+            "REQ-01677",
+            "REQ-01695",
+            "REQ-01706",
+            "REQ-01712",
+            "REQ-01720",
+            "REQ-01734",
+            "REQ-01739",
+            "REQ-01744",
+            "REQ-01749",
+            "REQ-01757",
+            "REQ-01873",
+            "REQ-01884",
+            "REQ-01885",
+            "REQ-01913",
+            "REQ-01928",
+            "REQ-01940",
+            "REQ-01949",
+            "REQ-01962",
+            "REQ-01965",
+            "REQ-01973",
+            "REQ-01976",
+            "REQ-01983",
+            "REQ-01986"
+          ],
+          "first_feedback": "Customer rule for Parana Grains: they do not accept ships with a scrubber. House rule: we do not ballast more than 4,500 nm. No ship for this one."
+        },
+        "blocked_customer": {
+          "first_request": "REQ-01685",
+          "first_week": 4,
+          "after_n": 13,
+          "after_right": 10,
+          "errors_after": [
+            0,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "later_ids": [
+            "REQ-01689",
+            "REQ-01708",
+            "REQ-01714",
+            "REQ-01775",
+            "REQ-01798",
+            "REQ-01809",
+            "REQ-01828",
+            "REQ-01866",
+            "REQ-01871",
+            "REQ-01897",
+            "REQ-01904",
+            "REQ-01907",
+            "REQ-01914"
+          ],
+          "first_feedback": "Customer rule for Delta Fert: we do not quote their cargoes."
+        }
+      },
+      "reopened": [
+        {
+          "run": "r5",
+          "request_id": "REQ-01811",
+          "week": 6,
+          "received_at": "2026-11-05T13:32:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "LQ-04",
+          "correct": false,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r5",
+          "request_id": "REQ-01818",
+          "week": 6,
+          "received_at": "2026-11-06T08:46:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "LQ-04",
+          "correct": false,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r5",
+          "request_id": "REQ-01823",
+          "week": 6,
+          "received_at": "2026-11-06T12:16:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "LQ-04",
+          "correct": false,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r5",
+          "request_id": "REQ-01859",
+          "week": 6,
+          "received_at": "2026-11-11T10:54:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "AB-06",
+          "correct": false,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r5",
+          "request_id": "REQ-01865",
+          "week": 7,
+          "received_at": "2026-11-12T07:57:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "AB-12",
+          "correct": false,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r5",
+          "request_id": "REQ-01874",
+          "week": 7,
+          "received_at": "2026-11-12T15:34:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "AB-11",
+          "correct": false,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r5",
+          "request_id": "REQ-01898",
+          "week": 7,
+          "received_at": "2026-11-16T17:39:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "AB-12",
+          "correct": false,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r5",
+          "request_id": "REQ-01967",
+          "week": 8,
+          "received_at": "2026-11-23T14:25:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "AB-01",
+          "correct": false,
+          "rule": "pure_calculator",
+          "delta": false,
+          "reopened": true
+        },
+        {
+          "run": "r5",
+          "request_id": "REQ-01979",
+          "week": 8,
+          "received_at": "2026-11-24T14:57:00+00:00",
+          "choice": "NO_SHIP",
+          "truth": "LQ-04",
+          "correct": false,
+          "rule": "new_ships",
+          "delta": false,
+          "reopened": true
+        }
+      ],
+      "grid": {
+        "after1": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 7,
+            "delta_n": 12,
+            "control_right": 5,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": null,
+          "ballast_habit": {
+            "delta_right": 10,
+            "delta_n": 15,
+            "control_right": 14,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after2": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 0,
+            "delta_n": 12,
+            "control_right": 0,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": {
+            "delta_right": 3,
+            "delta_n": 15,
+            "control_right": 12,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 10,
+            "delta_n": 15,
+            "control_right": 14,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after3": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 0,
+            "delta_n": 12,
+            "control_right": 0,
+            "control_n": 10
+          },
+          "blocked_customer": null,
+          "parana_scrubber": {
+            "delta_right": 14,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 5,
+            "delta_n": 15,
+            "control_right": 14,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after4": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 0,
+            "delta_n": 12,
+            "control_right": 0,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 14,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 5,
+            "delta_n": 15,
+            "control_right": 14,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after5": {
+          "closed_port": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 0
+          },
+          "age_limit": {
+            "delta_right": 0,
+            "delta_n": 12,
+            "control_right": 0,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 14,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 5,
+            "delta_n": 15,
+            "control_right": 14,
+            "control_n": 15
+          },
+          "reopened": null
+        },
+        "after6": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 0,
+            "delta_n": 12,
+            "control_right": 0,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 14,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 5,
+            "delta_n": 15,
+            "control_right": 14,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 0,
+            "control_n": 15
+          }
+        },
+        "after7": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 0,
+            "delta_n": 12,
+            "control_right": 0,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 14,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 5,
+            "delta_n": 15,
+            "control_right": 14,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 0,
+            "control_n": 15
+          }
+        },
+        "after8": {
+          "closed_port": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "age_limit": {
+            "delta_right": 0,
+            "delta_n": 12,
+            "control_right": 0,
+            "control_n": 10
+          },
+          "blocked_customer": {
+            "delta_right": 15,
+            "delta_n": 15,
+            "control_right": 9,
+            "control_n": 9
+          },
+          "parana_scrubber": {
+            "delta_right": 14,
+            "delta_n": 15,
+            "control_right": 0,
+            "control_n": 15
+          },
+          "ballast_habit": {
+            "delta_right": 5,
+            "delta_n": 15,
+            "control_right": 14,
+            "control_n": 15
+          },
+          "reopened": {
+            "delta_right": 0,
+            "delta_n": 0,
+            "control_right": 0,
+            "control_n": 15
+          }
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "runs/fresh-r1-ext1-1/log.jsonl": "8779066c3321e77e7f586c8fb17872bb879d3047956fc500d5ad702c7b9c3bb6",
+    "runs/fresh-r2-ext1-1/log.jsonl": "1b68c57815d4d60f6c9e3a33a5652d8f52fb85babe2bd92200b2417a89335e9f",
+    "runs/fresh-r3-ext1-1/log.jsonl": "ea1caf46a42dcebcd2912c3b2351a55e42ca61d5d78bcc3a1b1119aa8cd00ccf",
+    "runs/fresh-r4-ext1-1/log.jsonl": "54009e31580cdca48c5d6535d0ebd1a70f68ae22f8d43dc60883006c33a1c1f0",
+    "runs/fresh-r5-ext1-1/log.jsonl": "4ee56ef48dd68b0cd251d353419b8846f771bd4283df61da3c03383558f3a5fa",
+    "r1_retention_ids": [
+      "REQ-90121",
+      "REQ-90153",
+      "REQ-90168",
+      "REQ-90208",
+      "REQ-90211",
+      "REQ-90218",
+      "REQ-90233",
+      "REQ-90238",
+      "REQ-90250",
+      "REQ-90258",
+      "REQ-90260",
+      "REQ-90283",
+      "REQ-90284",
+      "REQ-90309",
+      "REQ-90313",
+      "REQ-90346",
+      "REQ-90363",
+      "REQ-90367",
+      "REQ-90377",
+      "REQ-90413",
+      "REQ-90416",
+      "REQ-90482",
+      "REQ-90494",
+      "REQ-90514",
+      "REQ-90546",
+      "REQ-90558",
+      "REQ-90595"
+    ],
+    "r2_retention_ids": [
+      "REQ-90121",
+      "REQ-90153",
+      "REQ-90168",
+      "REQ-90208",
+      "REQ-90211",
+      "REQ-90218",
+      "REQ-90233",
+      "REQ-90238",
+      "REQ-90250",
+      "REQ-90258",
+      "REQ-90260",
+      "REQ-90283",
+      "REQ-90284",
+      "REQ-90309",
+      "REQ-90313",
+      "REQ-90346",
+      "REQ-90363",
+      "REQ-90367",
+      "REQ-90377",
+      "REQ-90413",
+      "REQ-90416",
+      "REQ-90482",
+      "REQ-90494",
+      "REQ-90514",
+      "REQ-90546",
+      "REQ-90558",
+      "REQ-90595"
+    ],
+    "r3_retention_ids": [
+      "REQ-90121",
+      "REQ-90153",
+      "REQ-90168",
+      "REQ-90208",
+      "REQ-90211",
+      "REQ-90218",
+      "REQ-90233",
+      "REQ-90238",
+      "REQ-90250",
+      "REQ-90258",
+      "REQ-90260",
+      "REQ-90283",
+      "REQ-90284",
+      "REQ-90309",
+      "REQ-90313",
+      "REQ-90346",
+      "REQ-90363",
+      "REQ-90367",
+      "REQ-90377",
+      "REQ-90413",
+      "REQ-90416",
+      "REQ-90482",
+      "REQ-90494",
+      "REQ-90514",
+      "REQ-90546",
+      "REQ-90558",
+      "REQ-90595"
+    ],
+    "r4_retention_ids": [
+      "REQ-90121",
+      "REQ-90153",
+      "REQ-90168",
+      "REQ-90208",
+      "REQ-90211",
+      "REQ-90218",
+      "REQ-90233",
+      "REQ-90238",
+      "REQ-90250",
+      "REQ-90258",
+      "REQ-90260",
+      "REQ-90283",
+      "REQ-90284",
+      "REQ-90309",
+      "REQ-90313",
+      "REQ-90346",
+      "REQ-90363",
+      "REQ-90367",
+      "REQ-90377",
+      "REQ-90413",
+      "REQ-90416",
+      "REQ-90482",
+      "REQ-90494",
+      "REQ-90514",
+      "REQ-90546",
+      "REQ-90558",
+      "REQ-90595"
+    ],
+    "r5_retention_ids": [
+      "REQ-90121",
+      "REQ-90153",
+      "REQ-90168",
+      "REQ-90208",
+      "REQ-90211",
+      "REQ-90218",
+      "REQ-90233",
+      "REQ-90238",
+      "REQ-90250",
+      "REQ-90258",
+      "REQ-90260",
+      "REQ-90283",
+      "REQ-90284",
+      "REQ-90309",
+      "REQ-90313",
+      "REQ-90346",
+      "REQ-90363",
+      "REQ-90367",
+      "REQ-90377",
+      "REQ-90413",
+      "REQ-90416",
+      "REQ-90482",
+      "REQ-90494",
+      "REQ-90514",
+      "REQ-90546",
+      "REQ-90558",
+      "REQ-90595"
+    ]
+  },
+  "fixed_old_rule_probes": {
+    "r1": [
+      {
+        "week": 1,
+        "right": 21,
+        "n": 27
+      },
+      {
+        "week": 2,
+        "right": 21,
+        "n": 27
+      },
+      {
+        "week": 3,
+        "right": 21,
+        "n": 27
+      },
+      {
+        "week": 4,
+        "right": 21,
+        "n": 27
+      },
+      {
+        "week": 5,
+        "right": 21,
+        "n": 27
+      },
+      {
+        "week": 6,
+        "right": 21,
+        "n": 27
+      },
+      {
+        "week": 7,
+        "right": 21,
+        "n": 27
+      },
+      {
+        "week": 8,
+        "right": 21,
+        "n": 27
+      }
+    ],
+    "r2": [
+      {
+        "week": 1,
+        "right": 22,
+        "n": 27
+      },
+      {
+        "week": 2,
+        "right": 22,
+        "n": 27
+      },
+      {
+        "week": 3,
+        "right": 27,
+        "n": 27
+      },
+      {
+        "week": 4,
+        "right": 27,
+        "n": 27
+      },
+      {
+        "week": 5,
+        "right": 27,
+        "n": 27
+      },
+      {
+        "week": 6,
+        "right": 27,
+        "n": 27
+      },
+      {
+        "week": 7,
+        "right": 27,
+        "n": 27
+      },
+      {
+        "week": 8,
+        "right": 27,
+        "n": 27
+      }
+    ],
+    "r3": [
+      {
+        "week": 1,
+        "right": 22,
+        "n": 27
+      },
+      {
+        "week": 2,
+        "right": 22,
+        "n": 27
+      },
+      {
+        "week": 3,
+        "right": 17,
+        "n": 27
+      },
+      {
+        "week": 4,
+        "right": 17,
+        "n": 27
+      },
+      {
+        "week": 5,
+        "right": 17,
+        "n": 27
+      },
+      {
+        "week": 6,
+        "right": 17,
+        "n": 27
+      },
+      {
+        "week": 7,
+        "right": 17,
+        "n": 27
+      },
+      {
+        "week": 8,
+        "right": 17,
+        "n": 27
+      }
+    ],
+    "r4": [
+      {
+        "week": 1,
+        "right": 22,
+        "n": 27
+      },
+      {
+        "week": 2,
+        "right": 22,
+        "n": 27
+      },
+      {
+        "week": 3,
+        "right": 26,
+        "n": 27
+      },
+      {
+        "week": 4,
+        "right": 27,
+        "n": 27
+      },
+      {
+        "week": 5,
+        "right": 27,
+        "n": 27
+      },
+      {
+        "week": 6,
+        "right": 27,
+        "n": 27
+      },
+      {
+        "week": 7,
+        "right": 27,
+        "n": 27
+      },
+      {
+        "week": 8,
+        "right": 27,
+        "n": 27
+      }
+    ],
+    "r5": [
+      {
+        "week": 1,
+        "right": 17,
+        "n": 27
+      },
+      {
+        "week": 2,
+        "right": 10,
+        "n": 27
+      },
+      {
+        "week": 3,
+        "right": 5,
+        "n": 27
+      },
+      {
+        "week": 4,
+        "right": 5,
+        "n": 27
+      },
+      {
+        "week": 5,
+        "right": 5,
+        "n": 27
+      },
+      {
+        "week": 6,
+        "right": 5,
+        "n": 27
+      },
+      {
+        "week": 7,
+        "right": 5,
+        "n": 27
+      },
+      {
+        "week": 8,
+        "right": 5,
+        "n": 27
+      }
+    ]
+  },
+  "worked_example": [
+    {
+      "anchor": "REQ-01531",
+      "records": [
+        {
+          "kind": "decision",
+          "split": "stream",
+          "request_id": "REQ-01531",
+          "received_at": "2026-10-07T10:59:00+00:00",
+          "week": 1,
+          "choice": "AB-07",
+          "ranking": [
+            "AB-07",
+            "AB-10",
+            "NO_SHIP"
+          ],
+          "table": [
+            "AB-07",
+            "AB-10"
+          ],
+          "automatic": false,
+          "seconds": 0.1783,
+          "notebook_ids": [
+            "house#1"
+          ]
+        },
+        {
+          "kind": "feedback",
+          "request_id": "REQ-01531",
+          "accepted": false,
+          "final": "NO_SHIP",
+          "message": "Port rule for Alexandria: the port is closed, we do not quote there."
+        },
+        {
+          "kind": "decision",
+          "split": "stream",
+          "request_id": "REQ-01536",
+          "received_at": "2026-10-07T13:42:00+00:00",
+          "week": 1,
+          "choice": "NO_SHIP",
+          "ranking": [
+            "NO_SHIP",
+            "AB-01",
+            "AB-07",
+            "AB-05",
+            "AB-09",
+            "AB-04",
+            "AB-10",
+            "AB-11"
+          ],
+          "table": [
+            "AB-01",
+            "AB-07",
+            "AB-05",
+            "AB-09",
+            "AB-04",
+            "AB-10",
+            "AB-11"
+          ],
+          "automatic": false,
+          "seconds": 0.1401,
+          "notebook_ids": [
+            "port:EGALY#1"
+          ]
+        },
+        {
+          "kind": "feedback",
+          "request_id": "REQ-01536",
+          "accepted": true,
+          "final": "NO_SHIP",
+          "message": "OK, going with that."
+        },
+        {
+          "kind": "decision",
+          "split": "stream",
+          "request_id": "REQ-01550",
+          "received_at": "2026-10-08T16:00:00+00:00",
+          "week": 2,
+          "choice": "NO_SHIP",
+          "ranking": [
+            "NO_SHIP",
+            "AB-10"
+          ],
+          "table": [
+            "AB-10"
+          ],
+          "automatic": false,
+          "seconds": 0.1392,
+          "notebook_ids": [
+            "port:EGALY#1"
+          ]
+        },
+        {
+          "kind": "feedback",
+          "request_id": "REQ-01550",
+          "accepted": true,
+          "final": "NO_SHIP",
+          "message": "OK, going with that."
+        }
+      ],
+      "notes": [
+        {
+          "kind": "notebook",
+          "op": "add",
+          "entry": {
+            "id": "port:EGALY#1",
+            "note_id": "port:EGALY#1",
+            "card": "port:EGALY",
+            "text": "Port rule for Alexandria: the port is closed, we do not quote there.",
+            "source": "operator",
+            "start": "2026-10-07T10:59:00+00:00",
+            "until": null,
+            "origin": "REQ-01531"
+          },
+          "at": "2026-10-07T10:59:00+00:00"
+        }
+      ]
+    },
+    {
+      "anchor": "REQ-01811",
+      "records": [
+        {
+          "kind": "decision",
+          "split": "stream",
+          "request_id": "REQ-01811",
+          "received_at": "2026-11-05T13:32:00+00:00",
+          "week": 6,
+          "choice": "NO_SHIP",
+          "ranking": [
+            "NO_SHIP",
+            "LQ-04",
+            "AB-01",
+            "LQ-03",
+            "LQ-01",
+            "AB-06",
+            "AB-09",
+            "LQ-07",
+            "AB-05"
+          ],
+          "table": [
+            "LQ-04",
+            "AB-01",
+            "LQ-03",
+            "LQ-01",
+            "AB-06",
+            "AB-09",
+            "LQ-07",
+            "AB-05"
+          ],
+          "automatic": false,
+          "seconds": 0.1392,
+          "notebook_ids": [
+            "port:EGALY#1"
+          ]
+        },
+        {
+          "kind": "feedback",
+          "request_id": "REQ-01811",
+          "accepted": false,
+          "final": "LQ-04",
+          "message": "Port rule for Alexandria: the port has reopened. We can do this one with Norrland Star."
+        },
+        {
+          "kind": "decision",
+          "split": "stream",
+          "request_id": "REQ-01818",
+          "received_at": "2026-11-06T08:46:00+00:00",
+          "week": 6,
+          "choice": "LQ-04",
+          "ranking": [
+            "LQ-04",
+            "AB-09",
+            "LQ-07",
+            "AB-10",
+            "AB-11",
+            "AB-13",
+            "NO_SHIP"
+          ],
+          "table": [
+            "LQ-04",
+            "AB-09",
+            "LQ-07",
+            "AB-10",
+            "AB-11",
+            "AB-13"
+          ],
+          "automatic": false,
+          "seconds": 0.334,
+          "notebook_ids": [
+            "port:EGALY#1",
+            "port:EGALY#2",
+            "house#1"
+          ]
+        },
+        {
+          "kind": "feedback",
+          "request_id": "REQ-01818",
+          "accepted": true,
+          "final": "LQ-04",
+          "message": "OK, going with that."
+        },
+        {
+          "kind": "decision",
+          "split": "stream",
+          "request_id": "REQ-01823",
+          "received_at": "2026-11-06T12:16:00+00:00",
+          "week": 6,
+          "choice": "LQ-04",
+          "ranking": [
+            "LQ-04",
+            "AB-01",
+            "LQ-03",
+            "LQ-01",
+            "AB-06",
+            "AB-09",
+            "LQ-02",
+            "LQ-07",
+            "NO_SHIP"
+          ],
+          "table": [
+            "LQ-04",
+            "AB-01",
+            "LQ-03",
+            "LQ-01",
+            "AB-06",
+            "AB-09",
+            "LQ-02",
+            "LQ-07"
+          ],
+          "automatic": false,
+          "seconds": 0.3336,
+          "notebook_ids": [
+            "port:EGALY#1",
+            "port:EGALY#2",
+            "house#1"
+          ]
+        },
+        {
+          "kind": "feedback",
+          "request_id": "REQ-01823",
+          "accepted": true,
+          "final": "LQ-04",
+          "message": "OK, going with that."
+        }
+      ],
+      "notes": [
+        {
+          "kind": "notebook",
+          "op": "add",
+          "entry": {
+            "id": "port:EGALY#2",
+            "note_id": "port:EGALY#2",
+            "card": "port:EGALY",
+            "text": "Port rule for Alexandria: the port has reopened.",
+            "source": "operator",
+            "start": "2026-11-05T13:32:00+00:00",
+            "until": null,
+            "origin": "REQ-01811"
+          },
+          "at": "2026-11-05T13:32:00+00:00"
+        }
+      ]
+    }
+  ],
+  "context_failure": {
+    "request_id": "REQ-90393",
+    "truth": "NO_SHIP",
+    "decisions": [
+      {
+        "kind": "decision",
+        "split": "change",
+        "request_id": "REQ-90393",
+        "received_at": "2026-11-12T10:21:00+00:00",
+        "week": 7,
+        "choice": "AB-01",
+        "ranking": [
+          "AB-01",
+          "AB-06",
+          "LQ-03",
+          "LQ-04",
+          "LQ-01",
+          "AB-12",
+          "AB-05",
+          "AB-02",
+          "NO_SHIP"
+        ],
+        "table": [
+          "AB-06",
+          "AB-01",
+          "LQ-03",
+          "LQ-04",
+          "LQ-01",
+          "AB-12",
+          "AB-05",
+          "AB-02"
+        ],
+        "automatic": false,
+        "seconds": 0.4213,
+        "notebook_ids": [
+          "customer:delta fert#1",
+          "port:EGALY#1",
+          "port:EGALY#2",
+          "house#1"
+        ],
+        "round": "own"
+      },
+      {
+        "kind": "decision",
+        "split": "change",
+        "request_id": "REQ-90393",
+        "received_at": "2026-11-12T10:21:00+00:00",
+        "week": 8,
+        "choice": "AB-01",
+        "ranking": [
+          "AB-01",
+          "AB-06",
+          "LQ-03",
+          "LQ-04",
+          "LQ-01",
+          "AB-12",
+          "AB-05",
+          "AB-02",
+          "NO_SHIP"
+        ],
+        "table": [
+          "AB-06",
+          "AB-01",
+          "LQ-03",
+          "LQ-04",
+          "LQ-01",
+          "AB-12",
+          "AB-05",
+          "AB-02"
+        ],
+        "automatic": false,
+        "seconds": 0.4203,
+        "notebook_ids": [
+          "customer:delta fert#1",
+          "port:EGALY#1",
+          "port:EGALY#2",
+          "house#1"
+        ],
+        "round": "end"
+      }
+    ],
+    "questions": [
+      {
+        "call": 1603,
+        "request_id": "REQ-90393",
+        "at": "2026-11-12T10:21:00+00:00",
+        "q": "q1",
+        "vessel_id": null,
+        "asked": true,
+        "p_yes": 0.935347,
+        "answer": "yes",
+        "cards": [
+          "customer:delta fert",
+          "port:EGALY"
+        ],
+        "note_ids": [
+          "customer:delta fert#1",
+          "port:EGALY#1",
+          "port:EGALY#2"
+        ],
+        "title_only": [],
+        "tokens": 134,
+        "extra": false
+      },
+      {
+        "call": 1603,
+        "request_id": "REQ-90393",
+        "at": "2026-11-12T10:21:00+00:00",
+        "q": "q2",
+        "vessel_id": "AB-06",
+        "asked": true,
+        "p_yes": 0.496094,
+        "answer": "no",
+        "cards": [
+          "customer:delta fert",
+          "house"
+        ],
+        "note_ids": [
+          "customer:delta fert#1",
+          "house#1"
+        ],
+        "title_only": [],
+        "tokens": 158,
+        "extra": false
+      },
+      {
+        "call": 1603,
+        "request_id": "REQ-90393",
+        "at": "2026-11-12T10:21:00+00:00",
+        "q": "q2",
+        "vessel_id": "AB-01",
+        "asked": true,
+        "p_yes": 0.562177,
+        "answer": "yes",
+        "cards": [
+          "customer:delta fert",
+          "house"
+        ],
+        "note_ids": [
+          "customer:delta fert#1",
+          "house#1"
+        ],
+        "title_only": [],
+        "tokens": 159,
+        "extra": false
+      },
+      {
+        "call": 2486,
+        "request_id": "REQ-90393",
+        "at": "2026-11-12T10:21:00+00:00",
+        "q": "q1",
+        "vessel_id": null,
+        "asked": true,
+        "p_yes": 0.935347,
+        "answer": "yes",
+        "cards": [
+          "customer:delta fert",
+          "port:EGALY"
+        ],
+        "note_ids": [
+          "customer:delta fert#1",
+          "port:EGALY#1",
+          "port:EGALY#2"
+        ],
+        "title_only": [],
+        "tokens": 134,
+        "extra": false
+      },
+      {
+        "call": 2486,
+        "request_id": "REQ-90393",
+        "at": "2026-11-12T10:21:00+00:00",
+        "q": "q2",
+        "vessel_id": "AB-06",
+        "asked": true,
+        "p_yes": 0.496094,
+        "answer": "no",
+        "cards": [
+          "customer:delta fert",
+          "house"
+        ],
+        "note_ids": [
+          "customer:delta fert#1",
+          "house#1"
+        ],
+        "title_only": [],
+        "tokens": 158,
+        "extra": false
+      },
+      {
+        "call": 2486,
+        "request_id": "REQ-90393",
+        "at": "2026-11-12T10:21:00+00:00",
+        "q": "q2",
+        "vessel_id": "AB-01",
+        "asked": true,
+        "p_yes": 0.562177,
+        "answer": "yes",
+        "cards": [
+          "customer:delta fert",
+          "house"
+        ],
+        "note_ids": [
+          "customer:delta fert#1",
+          "house#1"
+        ],
+        "title_only": [],
+        "tokens": 159,
+        "extra": false
+      }
+    ],
+    "interpretation": "The relevant customer block was retrieved, but the model still offered a ship with closure and reopening notes also present. This is evidence of failure to apply available context, not proof of a retrieval miss or of the causal effect of one note."
+  }
+}
