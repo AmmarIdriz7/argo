@@ -1,6 +1,6 @@
-FAIL power: not on the charger: Now drawing from 'Battery Power'
-PASS disk: 79.2 GB free, need 20
-PASS memory: 5.7 GB free, need 5
+PASS power: on battery, 56% (allowed from 40%)
+PASS disk: 79.6 GB free, need 20
+PASS memory: 5.8 GB free, need 5
 PASS model: mlx-community/Qwen2.5-3B-Instruct-4bit: files are in the cache (4f83f8f1)
 PASS imports: mlx.core and mlx_lm import
 PASS lock: /Users/ammaridriz/argo/runs/night/model.lock is free
@@ -8,4 +8,4 @@ PASS no-model-process: no other model job is running
 PASS look-world: ext-1 version argo-ext-1.0: the stream has 331 emails
 PASS exam-world: ext-seed3 is untouched
 PASS folders: can write: /Users/ammaridriz/argo-brain2/results/fresh, /Users/ammaridriz/argo-brain2/runs, runs/exam-night
-PASS tests: 1175 passed in 280.07s (0:04:40)
+PASS tests: 1176 passed in 282.14s (0:04:42)
