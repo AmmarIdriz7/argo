@@ -30,3 +30,14 @@
 - 16:02 R5: start
 - 16:16 R5: done in 13 min
 - score: final-exam-r5-1: finished, delta 50/84, safe broken 38/209
+- 16:16 R7: start
+- 16:16 company-norep-yesno, adapter after week 0, next week's emails: done in 3 s. Week 1: delta 5/8, safe broken 1/31, corrections 4/23 (ballast_habit 5/6, closed_port 0/2)
+- 16:16 company-norep-yesno, adapter after week 1, next week's emails: done in 2 s. Week 2: delta 1/2, safe broken 0/30, corrections 1/14 (closed_port 1/1, parana_scrubber 0/1)
+- 16:16 company-norep-yesno, adapter after week 2, next week's emails: done in 6 s. Week 3: delta 17/17, safe broken 0/20, corrections 0/32 (age_limit 5/5, ballast_habit 5/5, closed_port 2/2, parana_scrubber 5/5)
+- 16:16 company-norep-yesno, adapter after week 3, next week's emails: done in 9 s. Week 4: delta 16/17, safe broken 1/18, corrections 2/26 (age_limit 1/1, ballast_habit 1/1, blocked_customer 0/1, closed_port 11/11, parana_scrubber 3/3)
+- 16:16 company-norep-yesno, adapter after week 4, next week's emails: done in 7 s. Week 5: delta 10/13, safe broken 1/24, corrections 4/31 (age_limit 0/3, blocked_customer 1/1, closed_port 3/3, parana_scrubber 6/6)
+- 16:17 company-norep-yesno, adapter after week 5, next week's emails: done in 10 s. Week 6: delta 12/13, safe broken 4/26, corrections 5/36 (ballast_habit 3/3, blocked_customer 3/3, parana_scrubber 6/7)
+- 16:17 company-norep-yesno, adapter after week 6, next week's emails: done in 5 s. Week 7: delta 7/7, safe broken 0/25, corrections 0/26 (age_limit 1/1, ballast_habit 1/1, parana_scrubber 5/5)
+- 16:17 company-norep-yesno, adapter after week 7, next week's emails: done in 6 s. Week 8: delta 6/7, safe broken 0/35, corrections 1/33 (ballast_habit 1/2, blocked_customer 1/1, parana_scrubber 4/4)
+- 16:17 **company-norep-yesno, the look world's 8 weeks, each week answered by last week's adapter:** delta 74/84, safe broken 7/209, corrections 17/221 (age_limit 7/10, ballast_habit 16/18, blocked_customer 5/6, closed_port 17/19, parana_scrubber 29/31)
+- 16:17 R7: done in 0 min
