@@ -154,3 +154,13 @@
 {"time": "2026-11-30T18:28:17", "event": "end", "name": "abl-B-ext1", "reason": null, "exit": 0, "peak_gb": 3.72}
 {"time": "2026-11-30T18:28:19", "event": "start", "name": "abl-A-exam", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R2", "--tier", "full", "--run-id", "ablation-r2file-exam-1", "--config", "configs/ablation_filing_exam.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
 {"time": "2026-11-30T18:39:58", "event": "end", "name": "abl-A-exam", "reason": null, "exit": 0, "peak_gb": 3.45}
+{"time": "2026-11-30T18:57:59", "event": "start", "name": "dry-r5c", "cmd": [".venv/bin/python", "scripts/run.py", "--system", "F-R5", "--tier", "full", "--run-id", "dry-r5c-ext1-1", "--config", "configs/ablation_r5c_look.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T18:58:01", "event": "end", "name": "dry-r5c", "reason": null, "exit": 0, "peak_gb": 0.0}
+{"time": "2026-11-30T19:00:54", "event": "start", "name": "r5c-R5c-ext1", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R5", "--tier", "full", "--run-id", "ablation-r5c-ext1-1", "--config", "configs/ablation_r5c_look.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T19:12:32", "event": "end", "name": "r5c-R5c-ext1", "reason": null, "exit": 0, "peak_gb": 3.69}
+{"time": "2026-11-30T19:12:33", "event": "start", "name": "r5c-R3c-ext1", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R3", "--tier", "full", "--run-id", "ablation-r3c-ext1-1", "--config", "configs/ablation_r3c_look.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T19:25:17", "event": "end", "name": "r5c-R3c-ext1", "reason": null, "exit": 0, "peak_gb": 3.72}
+{"time": "2026-11-30T19:25:18", "event": "start", "name": "r5c-R5c-exam", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R5", "--tier", "full", "--run-id", "ablation-r5c-exam-1", "--config", "configs/ablation_r5c_exam.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T19:40:12", "event": "end", "name": "r5c-R5c-exam", "reason": null, "exit": 0, "peak_gb": 3.71}
+{"time": "2026-11-30T19:40:14", "event": "start", "name": "r5c-R3c-exam", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R3", "--tier", "full", "--run-id", "ablation-r3c-exam-1", "--config", "configs/ablation_r3c_exam.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T19:54:36", "event": "end", "name": "r5c-R3c-exam", "reason": null, "exit": 0, "peak_gb": 3.76}
