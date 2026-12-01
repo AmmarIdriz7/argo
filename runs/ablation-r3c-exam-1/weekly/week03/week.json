@@ -1,0 +1,20 @@
+{
+ "week": 3,
+ "examples": 66,
+ "seconds": 20.7,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/ablation-r3c-exam-1/weekly/week03/adapter",
+ "new": 33,
+ "replay": 33,
+ "cards": [
+  "customer:anatolia steel",
+  "house",
+  "port:EGALY"
+ ],
+ "repeats": {
+  "customer:anatolia steel": 5,
+  "house": 1,
+  "port:EGALY": 1
+ },
+ "dropped_long": 0,
+ "ask_seconds": 0.0
+}

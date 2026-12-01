@@ -1,0 +1,25 @@
+{"week": 2, "request_id": "REQ-01550", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there."}
+{"week": 2, "request_id": "REQ-01567", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there."}
+{"week": 2, "request_id": "REQ-01573", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there."}
+{"week": 2, "request_id": "REQ-01577", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there."}
+{"week": 2, "request_id": "REQ-01579", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there."}
+{"week": 2, "request_id": "REQ-01595", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there."}
+{"week": 2, "request_id": "REQ-01597", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there."}
+{"week": 3, "request_id": "REQ-01609", "card": "house", "sentence": "House rule: we do not ballast more than 4,500 nm."}
+{"week": 3, "request_id": "REQ-01650", "card": "house", "sentence": "House rule: we do not ballast more than 4,500 nm."}
+{"week": 5, "request_id": "REQ-01744", "card": "customer:parana grains", "sentence": "Customer rule for Parana Grains: they do not accept ships with a scrubber."}
+{"week": 5, "request_id": "REQ-01749", "card": "customer:parana grains", "sentence": "Customer rule for Parana Grains: they do not accept ships with a scrubber."}
+{"week": 5, "request_id": "REQ-01757", "card": "customer:parana grains", "sentence": "Customer rule for Parana Grains: they do not accept ships with a scrubber."}
+{"week": 5, "request_id": "REQ-01775", "card": "customer:delta fert", "sentence": "Customer rule for Delta Fert: we do not quote their cargoes."}
+{"week": 5, "request_id": "REQ-01781", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there."}
+{"week": 5, "request_id": "REQ-01794", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there."}
+{"week": 5, "request_id": "REQ-01798", "card": "customer:delta fert", "sentence": "Customer rule for Delta Fert: we do not quote their cargoes."}
+{"week": 5, "request_id": "REQ-01802", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port is closed, we do not quote there."}
+{"week": 6, "request_id": "REQ-01811", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port has reopened."}
+{"week": 6, "request_id": "REQ-01818", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port has reopened."}
+{"week": 6, "request_id": "REQ-01820", "card": "house", "sentence": "House rule: we do not ballast more than 4,500 nm."}
+{"week": 6, "request_id": "REQ-01823", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port has reopened."}
+{"week": 6, "request_id": "REQ-01859", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port has reopened."}
+{"week": 7, "request_id": "REQ-01875", "card": "customer:anatolia steel", "sentence": "Customer rule for Anatolia Steel: they only take ships of 15 years or younger."}
+{"week": 8, "request_id": "REQ-01967", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port has reopened."}
+{"week": 8, "request_id": "REQ-01979", "card": "port:EGALY", "sentence": "Port rule for Alexandria: the port has reopened."}

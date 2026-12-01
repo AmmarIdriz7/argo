@@ -1,0 +1,14 @@
+{
+ "week": 4,
+ "examples": 16,
+ "seconds": 6.7,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/ablation-r5c-exam-1/weekly/week04/adapter",
+ "new": 16,
+ "replay": 0,
+ "cards": [
+  "customer:delta fert"
+ ],
+ "repeats": {},
+ "dropped_long": 0,
+ "ask_seconds": 0.0
+}

@@ -1,0 +1,83 @@
+{
+ "run_id": "ablation-r3c-exam-1",
+ "finished": "2026-12-01T03:54:35+00:00",
+ "seconds": 861.6,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 368,
+   "pct": 73.6
+  },
+  "change@own": {
+   "n": 600,
+   "right": 390,
+   "pct": 65.0
+  },
+  "grid@after1": {
+   "n": 132,
+   "right": 64,
+   "pct": 48.5
+  },
+  "grid@after2": {
+   "n": 132,
+   "right": 51,
+   "pct": 38.6
+  },
+  "grid@after3": {
+   "n": 132,
+   "right": 69,
+   "pct": 52.3
+  },
+  "grid@after4": {
+   "n": 132,
+   "right": 78,
+   "pct": 59.1
+  },
+  "grid@after5": {
+   "n": 132,
+   "right": 80,
+   "pct": 60.6
+  },
+  "grid@after6": {
+   "n": 132,
+   "right": 75,
+   "pct": 56.8
+  },
+  "grid@after7": {
+   "n": 132,
+   "right": 98,
+   "pct": 74.2
+  },
+  "grid@after8": {
+   "n": 132,
+   "right": 109,
+   "pct": 82.6
+  },
+  "retention@0": {
+   "n": 84,
+   "right": 84,
+   "pct": 100.0
+  },
+  "retention@4": {
+   "n": 84,
+   "right": 84,
+   "pct": 100.0
+  },
+  "retention@8": {
+   "n": 84,
+   "right": 84,
+   "pct": 100.0
+  },
+  "stream": {
+   "n": 294,
+   "right": 242,
+   "pct": 82.3
+  },
+  "weekly": {
+   "n": 200,
+   "right": 164,
+   "pct": 82.0
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

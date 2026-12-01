@@ -1,0 +1,83 @@
+{
+ "run_id": "ablation-r5c-ext1-1",
+ "finished": "2026-12-01T03:12:31+00:00",
+ "seconds": 697.1,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 385,
+   "pct": 77.0
+  },
+  "change@own": {
+   "n": 600,
+   "right": 416,
+   "pct": 69.3
+  },
+  "grid@after1": {
+   "n": 136,
+   "right": 85,
+   "pct": 62.5
+  },
+  "grid@after2": {
+   "n": 136,
+   "right": 91,
+   "pct": 66.9
+  },
+  "grid@after3": {
+   "n": 136,
+   "right": 85,
+   "pct": 62.5
+  },
+  "grid@after4": {
+   "n": 136,
+   "right": 95,
+   "pct": 69.9
+  },
+  "grid@after5": {
+   "n": 136,
+   "right": 76,
+   "pct": 55.9
+  },
+  "grid@after6": {
+   "n": 136,
+   "right": 95,
+   "pct": 69.9
+  },
+  "grid@after7": {
+   "n": 136,
+   "right": 96,
+   "pct": 70.6
+  },
+  "grid@after8": {
+   "n": 136,
+   "right": 104,
+   "pct": 76.5
+  },
+  "retention@0": {
+   "n": 98,
+   "right": 98,
+   "pct": 100.0
+  },
+  "retention@4": {
+   "n": 98,
+   "right": 98,
+   "pct": 100.0
+  },
+  "retention@8": {
+   "n": 98,
+   "right": 91,
+   "pct": 92.9
+  },
+  "stream": {
+   "n": 331,
+   "right": 275,
+   "pct": 83.1
+  },
+  "weekly": {
+   "n": 189,
+   "right": 161,
+   "pct": 85.2
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

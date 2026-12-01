@@ -1,0 +1,12 @@
+{
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/ablation-r5c-exam-1/weekly/week01/adapter",
+ "iters": 25,
+ "seconds": 8.6,
+ "exit": 0,
+ "train": 25,
+ "valid": 0,
+ "labels": {
+  "no": 3,
+  "yes": 22
+ }
+}

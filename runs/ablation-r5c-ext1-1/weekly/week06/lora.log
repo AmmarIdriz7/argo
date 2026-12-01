@@ -1,0 +1,20 @@
+/Users/ammaridriz/argo/.venv/bin/python /Users/ammaridriz/argo-brain2/scripts/mlx_lora.py --model mlx-community/Qwen2.5-3B-Instruct-4bit --train --data /Users/ammaridriz/argo-brain2/runs/ablation-r5c-ext1-1/weekly/week06/data --fine-tune-type lora --mask-prompt --batch-size 1 --num-layers 8 --iters 47 --learning-rate 2e-05 --max-seq-length 1024 --grad-checkpoint --adapter-path /Users/ammaridriz/argo-brain2/runs/ablation-r5c-ext1-1/weekly/week06/adapter --seed 0 --steps-per-report 50 --steps-per-eval 47 --val-batches 25 --save-every 48 -c /Users/ammaridriz/argo-brain2/runs/ablation-r5c-ext1-1/weekly/week06/lora_config.yaml --resume-adapter-file /Users/ammaridriz/argo-brain2/runs/ablation-r5c-ext1-1/weekly/week05/adapter/adapters.safetensors
+[mlx_lora] limits {'memory_limit_gb': 7.0, 'wired_limit_gb': 6.0, 'cache_limit_gb': 1.0, 'wired_pinned_in': ['mlx_lm.utils', 'mlx_lm.generate', 'mlx_lm.tuner.trainer']}
+Loading configuration file /Users/ammaridriz/argo-brain2/runs/ablation-r5c-ext1-1/weekly/week06/lora_config.yaml
+Loading pretrained model
+Loading datasets
+Warning: Validation set not found or empty. Training will proceed without validation.
+Training
+Loading fine-tuned weights from /Users/ammaridriz/argo-brain2/runs/ablation-r5c-ext1-1/weekly/week05/adapter/adapters.safetensors
+[34m╭─[0m[34m [0m[1;35mmlx_lm.lora[0m[34m [0m[34m───────────────────────────────────────────────────────────────────────────────────────────────────────[0m[34m─╮[0m
+[34m│[0m    [39mmodel        [0m   [1mmlx-community/Qwen2.5-3B-Instruct-4bit[0m                                                            [34m│[0m
+[34m│[0m    [39mtype         [0m   [1mlora · 8 layers · rank 8[0m                                                                          [34m│[0m
+[34m│[0m    [39mdataset      [0m   [1m/Users/ammaridriz/argo-brain2/runs/ablation-r5c-ext1-1/weekly/week06/data[0m                         [34m│[0m
+[34m│[0m    [39moptimizer    [0m   [1madam · lr 2.0e-05[0m                                                                                 [34m│[0m
+[34m│[0m    [39mbatch · iters[0m   [1m1 · 47[0m                                                                                            [34m│[0m
+[34m│[0m    [39mmax seq      [0m   [1m1,024[0m                                                                                             [34m│[0m
+[34m╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+Trainable parameters: 0.108% (3.326M/3085.939M)
+  [1miter   train_loss     tok/s     tokens[0m
+  [38;5;244m  47[0m    [1;32m0.272 ▼[0m    [1m   31[0m    [38;5;244m  0.3k[0m
+[1;34mtrain[0m [34m██████████████████████████████[0m [1;34m100%[0m [38;5;244m·[0m [1;34m   47[0m[38;5;244m/47[0m

@@ -1,0 +1,12 @@
+{
+ "week": 8,
+ "examples": 45,
+ "seconds": 11.0,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/ablation-r5c-ext1-1/weekly/week08/adapter",
+ "new": 45,
+ "replay": 0,
+ "cards": [],
+ "repeats": {},
+ "dropped_long": 0,
+ "ask_seconds": 0.0
+}

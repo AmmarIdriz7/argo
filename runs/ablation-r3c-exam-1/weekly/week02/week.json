@@ -1,0 +1,17 @@
+{
+ "week": 2,
+ "examples": 40,
+ "seconds": 12.8,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/ablation-r3c-exam-1/weekly/week02/adapter",
+ "new": 20,
+ "replay": 20,
+ "cards": [
+  "customer:parana grains",
+  "port:EGALY"
+ ],
+ "repeats": {
+  "port:EGALY": 1
+ },
+ "dropped_long": 0,
+ "ask_seconds": 0.0
+}

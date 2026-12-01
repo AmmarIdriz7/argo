@@ -1,0 +1,14 @@
+- 19:00 **r5c start** (commit d9c610c)
+- 19:00 R5c-ext1: start (F-R5, configs/ablation_r5c_look.yaml)
+- 19:12 R5c-ext1: done in 11 min
+- score: ablation-r5c-ext1-1: finished, delta 46/91, safe broken 2/231
+- 19:12 R3c-ext1: start (F-R3, configs/ablation_r3c_look.yaml)
+- 19:25 R3c-ext1: done in 12 min
+- score: ablation-r3c-ext1-1: finished, delta 49/91, safe broken 12/231
+- 19:25 R5c-exam: start (F-R5, configs/ablation_r5c_exam.yaml)
+- 19:40 R5c-exam: done in 14 min
+- score: ablation-r5c-exam-1: finished, delta 28/84, safe broken 12/209
+- 19:40 R3c-exam: start (F-R3, configs/ablation_r3c_exam.yaml)
+- 19:54 R3c-exam: done in 14 min
+- score: ablation-r3c-exam-1: finished, delta 40/84, safe broken 7/209
+- 19:54 **r5c end**. Table: results/ablations/R5C.md

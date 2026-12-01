@@ -1,0 +1,16 @@
+{
+ "week": 7,
+ "examples": 36,
+ "seconds": 11.8,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/ablation-r5c-exam-1/weekly/week07/adapter",
+ "new": 36,
+ "replay": 0,
+ "cards": [
+  "port:EGALY"
+ ],
+ "repeats": {
+  "port:EGALY": 4
+ },
+ "dropped_long": 0,
+ "ask_seconds": 0.0
+}

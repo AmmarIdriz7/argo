@@ -23,3 +23,9 @@
 2026-12-01T02:28:19+00:00	argo-ext-1.0-seed20261203	scripts/run.py --final --system F-R2 --tier full --run-id ablation-r2file-exam-1 --config configs/ablation_filing_exam.yaml
 2026-12-01T02:39:56+00:00	argo-ext-1.0-seed20261203	scripts/run.py --final --system F-R2 --tier full --run-id ablation-r2file-exam-1 --config configs/ablation_filing_exam.yaml
 2026-12-01T02:39:58+00:00	argo-ext-1.0-seed20261203	scripts/fresh_scores.py --final --runs ablation-r2file-exam-1
+2026-12-01T03:25:18+00:00	argo-ext-1.0-seed20261203	scripts/run.py --final --system F-R5 --tier full --run-id ablation-r5c-exam-1 --config configs/ablation_r5c_exam.yaml
+2026-12-01T03:40:11+00:00	argo-ext-1.0-seed20261203	scripts/run.py --final --system F-R5 --tier full --run-id ablation-r5c-exam-1 --config configs/ablation_r5c_exam.yaml
+2026-12-01T03:40:13+00:00	argo-ext-1.0-seed20261203	scripts/fresh_scores.py --final --runs ablation-r5c-exam-1
+2026-12-01T03:40:14+00:00	argo-ext-1.0-seed20261203	scripts/run.py --final --system F-R3 --tier full --run-id ablation-r3c-exam-1 --config configs/ablation_r3c_exam.yaml
+2026-12-01T03:54:35+00:00	argo-ext-1.0-seed20261203	scripts/run.py --final --system F-R3 --tier full --run-id ablation-r3c-exam-1 --config configs/ablation_r3c_exam.yaml
+2026-12-01T03:54:36+00:00	argo-ext-1.0-seed20261203	scripts/fresh_scores.py --final --runs ablation-r3c-exam-1

@@ -1,0 +1,22 @@
+{
+ "week": 3,
+ "examples": 44,
+ "seconds": 14.5,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/ablation-r5c-exam-1/weekly/week03/adapter",
+ "new": 44,
+ "replay": 0,
+ "cards": [
+  "customer:anatolia steel",
+  "customer:parana grains",
+  "house",
+  "port:EGALY"
+ ],
+ "repeats": {
+  "customer:anatolia steel": 5,
+  "house": 6,
+  "customer:parana grains": 5,
+  "port:EGALY": 2
+ },
+ "dropped_long": 0,
+ "ask_seconds": 0.0
+}
