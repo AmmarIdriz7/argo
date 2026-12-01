@@ -108,6 +108,8 @@ class WeeklyConfig:
     weak_boost: float = 2.0  # 1.0 turns the repeat-mistake boost off
     practice_file: str | None = None  # set by fresh_config from chosen.json "practice_run"
     train_ended: bool = False  # True: port cards and cards with a known end are trained too (argo.fresh.weekly)
+    real_only: bool = False  # True (R5c, docs/plans/r5c-30nov.md): train on the week's real decisions only, no
+    #   open-book cases, every week with a decision (argo.fresh.weekly.train_week)
 
 
 @dataclass(frozen=True)

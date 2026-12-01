@@ -279,8 +279,14 @@ def open_book_cases(week: int, cards: Sequence[str], book: CardBook, frames: Seq
 
 
 def real_cases(week: int, records: Sequence[WeekRecord], book: CardBook, cards: Sequence[str],
-               at: datetime | None = None, side: Side | None = None, ended: bool = False) -> list[Case]:  # fmt: skip
+               at: datetime | None = None, side: Side | None = None, ended: bool = False,
+               all_decisions: bool = False) -> list[Case]:  # fmt: skip
     """The cases the operator confirmed or corrected this week.
+
+    With `all_decisions` (R5c, config key fresh.weekly.real_only) also: question 1 "yes" for an accepted ship,
+    and question 2 "no" for every ship the system turned down before its answer (it asks the ships in the
+    calculator's order and offers the first "yes"), when the operator's ship comes after it too. Only the
+    operator's reply decides these labels.
 
       accepted                        -> question 2 "yes" for the chosen ship;
       corrected, a rule sentence was
@@ -340,9 +346,14 @@ def real_cases(week: int, records: Sequence[WeekRecord], book: CardBook, cards: 
         right, proposed = record.feedback.correct, record.proposed
         card = next((c for c in filed if c in hide), filed[0] if filed else "")
         port = any(kind_of(c) == "port" for c in filed)  # only with `ended`: else a port card has a known end
+        if all_decisions:
+            for vessel in turned_down(record):
+                add(record, vessel, "no", "")
         if record.feedback.accepted:
             if right != NO_SHIP:
                 add(record, right, "yes", "")
+                if all_decisions:
+                    add(record, None, "yes", "")
         else:
             if filed and right == NO_SHIP and any(kind_of(c) in ("customer", "port") for c in filed):
                 add(record, None, "no", card, stated=port)
@@ -353,6 +364,16 @@ def real_cases(week: int, records: Sequence[WeekRecord], book: CardBook, cards: 
             if right != NO_SHIP:
                 add(record, right, "yes", card if filed else "")
     return list(out.values())
+
+
+def turned_down(record: WeekRecord) -> list[str]:
+    """The ships the system said "no" to and the operator's ship also comes after: the ships before both the
+    system's answer and the operator's ship, in the calculator's order. None when the system answered no ship
+    (then it is not known which question said no)."""
+    order = [q.vessel_id for q in record.request.table]
+    if record.proposed not in order or record.feedback.correct not in order:
+        return []
+    return order[: min(order.index(record.proposed), order.index(record.feedback.correct))]
 
 
 def settle(real: Sequence[Case], opened: Sequence[Case], early: Collection[str] = (),
@@ -457,9 +478,10 @@ def train_week(week: int, system: FreshSystem, run_dir: Path | None, wc: WeeklyC
         cards = trained_cards(system, book, week_end, ended=wc.train_ended)
         cases: list[Case] = []
         if cards or system.week_records:
-            cases = real_cases(week, system.week_records, book, cards, at=week_end, side=side, ended=wc.train_ended)
+            cases = real_cases(week, system.week_records, book, cards, at=week_end, side=side, ended=wc.train_ended,
+                               all_decisions=wc.real_only)  # fmt: skip
             opened: list[Case] = []
-            if cards:
+            if cards and not wc.real_only:
                 opened = open_book_cases(week, cards, book, system.week_frames, system.history_by_customer,
                                          system.ensure_model(), wc, system.repeat_cards, rng, at=week_end,
                                          side=side)  # fmt: skip
@@ -473,7 +495,7 @@ def train_week(week: int, system: FreshSystem, run_dir: Path | None, wc: WeeklyC
         book._display = titles
     write_cases(work / "cases.jsonl", cases)
     mixed: list[Case] = []
-    if system.switches.replay and cases and cards:
+    if system.switches.replay and cases and (cards or wc.real_only):
         practice = Path(wc.practice_file) if wc.practice_file else None
         q1 = [c.answer for c in cases if c.question == "q1"]  # more "no" than "yes": replay "yes" on purpose
         mixed = replay_cases(Path(run_dir), week, round(wc.replay_per_new * len(cases)), practice,
@@ -481,7 +503,7 @@ def train_week(week: int, system: FreshSystem, run_dir: Path | None, wc: WeeklyC
                              q1_yes=q1.count("no") - q1.count("yes"))  # fmt: skip
     event |= {"new": len(cases), "replay": len(mixed), "dropped_long": dropped_long,
               "ask_seconds": round(time.time() - t0, 1)}  # fmt: skip
-    if not cases or not cards:  # an empty week, or no trained card: the trainer is not started
+    if not cases or not (cards or wc.real_only):  # an empty week, or no trained card: the trainer is not started
         if cases:
             event |= {"skipped": "no trained card"}
         _write_event(work, event)

@@ -1004,3 +1004,61 @@ def test_a_closed_card_keeps_its_document_notes_and_loses_only_the_operator_note
     assert model.prompts == [cases["W01-customer-anatolia-steel-REQ-1-q1"].prompt, case.prompt]
     view = s.cards.view(ANATOLIA, req.received_at)
     assert weekly.closed_view(view).notes == view.notes and weekly.closed_view(view).marked
+
+
+# ---------------------------------------------------------------- R5c: the week's real decisions only
+
+
+def test_r5c_real_cases_have_yes_and_no_from_accepted_and_corrected_decisions():
+    s = make("F-R5")
+    week_one(s)  # REQ-1 and REQ-2: Parana, answered AB-01, corrected to AB-02 with the scrubber rule
+    accepted = two_ships("REQ-3", "Anatolia Steel", at=WEEK1 + timedelta(days=4))
+    s.begin_day(Day(date=MONDAY + timedelta(days=4), week=1, news=[], documents=[], requests=[accepted], probes=[]))
+    assert email(s, accepted) is True  # the age rule turns AB-01 (built 2005) down, AB-02 is offered and accepted
+    book, end = s.week_book(), weekly.week_end_of(s)
+    old = by_id(weekly.real_cases(1, s.week_records, book, [PARANA], at=end))
+    new = by_id(weekly.real_cases(1, s.week_records, book, [PARANA], at=end, all_decisions=True))
+    added = sorted(set(new) - set(old))
+    # the accepted email adds question 1 "yes" and question 2 "no" for the ship turned down before AB-02
+    assert added == ["W01-real-REQ-3-q1", "W01-real-REQ-3-q2-AB-01"]
+    assert new["W01-real-REQ-3-q1"].answer == "yes" and new["W01-real-REQ-3-q2-AB-01"].answer == "no"
+    # from the corrected emails: "no" for the ship offered, "yes" for the operator's ship
+    assert new["W01-real-REQ-1-q2-AB-01"].answer == "no" and new["W01-real-REQ-1-q2-AB-02"].answer == "yes"
+    answers = {c.answer for c in new.values()}
+    assert answers == {"yes", "no"}
+
+
+def test_turned_down_only_where_the_operators_ship_comes_after():
+    table = [quote("AB-01", "A"), quote("AB-02", "B", label="B"), quote("AB-03", "C", label="C")]
+    req = request("REQ-9", table=table)
+
+    def rec(proposed, right, ok):
+        return WeekRecord(req, feedback("", "REQ-9", accepted=ok, correct=right), proposed, ())
+
+    assert weekly.turned_down(rec("AB-03", "AB-03", True)) == ["AB-01", "AB-02"]
+    assert weekly.turned_down(rec("AB-03", "AB-02", False)) == ["AB-01"]  # AB-02 was turned down, but is right
+    assert weekly.turned_down(rec("AB-01", "AB-03", False)) == []  # nothing was turned down
+    assert weekly.turned_down(rec(NO_SHIP, "AB-02", False)) == []  # not known which question said no
+
+
+def test_r5c_trains_a_week_with_only_accepted_answers(tmp_path):
+    spy = Spy()
+    s = make("F-R5", tmp_path, trainer=spy, real_only=True, replay_per_new=0, practice_per_new=0)
+    req = two_ships("REQ-3", "Anatolia Steel", at=WEEK1 + timedelta(days=1))
+    s.begin_day(Day(date=MONDAY, week=1, news=[], documents=[], requests=[req], probes=[]))
+    assert email(s, req) is True
+    s.end_week(1)
+    assert len(spy.calls) == 1  # R5 would skip this week: no card changed
+    trained = {(c.question, c.answer) for c in week_cases(s)}
+    assert trained == {("q1", "yes"), ("q2", "no"), ("q2", "yes")}
+    assert all(c.shape == "real" for c in week_cases(s))  # no open-book case
+
+
+def test_r5_without_the_switch_is_unchanged(tmp_path):
+    spy = Spy()
+    s = make("F-R5", tmp_path, trainer=spy)
+    req = two_ships("REQ-3", "Anatolia Steel", at=WEEK1 + timedelta(days=1))
+    s.begin_day(Day(date=MONDAY, week=1, news=[], documents=[], requests=[req], probes=[]))
+    assert email(s, req) is True
+    s.end_week(1)
+    assert spy.calls == []  # only an accepted answer: no training, as before

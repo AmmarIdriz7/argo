@@ -1,0 +1,18 @@
+{
+ "week": 8,
+ "examples": 64,
+ "seconds": 0.0,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/dry-r5c-ext1-1/weekly/week08/adapter",
+ "new": 64,
+ "replay": 0,
+ "cards": [
+  "customer:parana grains",
+  "house"
+ ],
+ "repeats": {
+  "customer:parana grains": 10,
+  "house": 6
+ },
+ "dropped_long": 0,
+ "ask_seconds": 0.0
+}

@@ -1,0 +1,16 @@
+{
+ "week": 6,
+ "examples": 45,
+ "seconds": 0.0,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/dry-r5c-ext1-1/weekly/week06/adapter",
+ "new": 45,
+ "replay": 0,
+ "cards": [
+  "customer:delta fert"
+ ],
+ "repeats": {
+  "customer:delta fert": 2
+ },
+ "dropped_long": 0,
+ "ask_seconds": 0.0
+}

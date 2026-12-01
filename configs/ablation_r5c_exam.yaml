@@ -1,0 +1,9 @@
+# R5c (docs/plans/r5c-30nov.md), system F-R5: weights on the week's real decisions only (accepted and corrected,
+# labels from the operator's replies), no open-book cases, no old cases, no practice cases, every week trained.
+# Everything else as final_exam.yaml.
+extends: final_exam.yaml
+fresh:
+  weekly:
+    real_only: true
+    replay_per_new: 0
+    practice_per_new: 0

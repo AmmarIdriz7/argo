@@ -1,0 +1,20 @@
+{
+ "week": 5,
+ "examples": 41,
+ "seconds": 0.0,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/dry-r5c-ext1-1/weekly/week05/adapter",
+ "new": 41,
+ "replay": 0,
+ "cards": [
+  "customer:delta fert",
+  "customer:parana grains",
+  "port:EGALY"
+ ],
+ "repeats": {
+  "customer:parana grains": 3,
+  "customer:delta fert": 2,
+  "port:EGALY": 3
+ },
+ "dropped_long": 0,
+ "ask_seconds": 0.0
+}

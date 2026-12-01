@@ -1,0 +1,83 @@
+{
+ "run_id": "dry-r5c-ext1-1",
+ "finished": "2026-12-01T02:58:00+00:00",
+ "seconds": 1.8,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 336,
+   "pct": 67.2
+  },
+  "change@own": {
+   "n": 600,
+   "right": 380,
+   "pct": 63.3
+  },
+  "grid@after1": {
+   "n": 136,
+   "right": 85,
+   "pct": 62.5
+  },
+  "grid@after2": {
+   "n": 136,
+   "right": 85,
+   "pct": 62.5
+  },
+  "grid@after3": {
+   "n": 136,
+   "right": 85,
+   "pct": 62.5
+  },
+  "grid@after4": {
+   "n": 136,
+   "right": 85,
+   "pct": 62.5
+  },
+  "grid@after5": {
+   "n": 136,
+   "right": 85,
+   "pct": 62.5
+  },
+  "grid@after6": {
+   "n": 136,
+   "right": 85,
+   "pct": 62.5
+  },
+  "grid@after7": {
+   "n": 136,
+   "right": 85,
+   "pct": 62.5
+  },
+  "grid@after8": {
+   "n": 136,
+   "right": 85,
+   "pct": 62.5
+  },
+  "retention@0": {
+   "n": 98,
+   "right": 98,
+   "pct": 100.0
+  },
+  "retention@4": {
+   "n": 98,
+   "right": 98,
+   "pct": 100.0
+  },
+  "retention@8": {
+   "n": 98,
+   "right": 98,
+   "pct": 100.0
+  },
+  "stream": {
+   "n": 331,
+   "right": 259,
+   "pct": 78.2
+  },
+  "weekly": {
+   "n": 189,
+   "right": 149,
+   "pct": 78.8
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

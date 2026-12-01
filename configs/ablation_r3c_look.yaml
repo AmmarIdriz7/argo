@@ -1,0 +1,9 @@
+# R3c (docs/plans/r5c-30nov.md), system F-R3: the same training set as R5c, plus replay of the earlier weeks' real
+# cases (1 per new case, "yes first" on question 1), no practice cases. R3c against R5c isolates the old cases.
+# Everything else as fresh_look.yaml.
+extends: fresh_look.yaml
+fresh:
+  weekly:
+    real_only: true
+    replay_per_new: 1.0
+    practice_per_new: 0
