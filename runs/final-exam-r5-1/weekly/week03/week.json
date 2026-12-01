@@ -1,0 +1,14 @@
+{
+ "week": 3,
+ "examples": 118,
+ "seconds": 30.3,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/final-exam-r5-1/weekly/week03/adapter",
+ "new": 118,
+ "replay": 0,
+ "cards": [
+  "port:TRISK"
+ ],
+ "repeats": {},
+ "dropped_long": 0,
+ "ask_seconds": 12.3
+}

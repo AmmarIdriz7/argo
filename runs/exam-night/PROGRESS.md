@@ -27,3 +27,6 @@
 - score: final-exam-r2-1: finished, delta 81/84, safe broken 1/209
 - score: final-exam-r1-1: finished, delta 29/84, safe broken 0/209
 - score: final-exam-r3-1: finished, delta 65/84, safe broken 8/209
+- 16:02 R5: start
+- 16:16 R5: done in 13 min
+- score: final-exam-r5-1: finished, delta 50/84, safe broken 38/209

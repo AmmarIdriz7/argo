@@ -1,6 +1,6 @@
 # The exam world: results
 
-Made 30 Nov 2026, 16:02 by `scripts/exam_summary.py`. Plan with the guesses, committed before the exam world was
+Made 30 Nov 2026, 16:16 by `scripts/exam_summary.py`. Plan with the guesses, committed before the exam world was
 opened: `docs/plans/exam-30nov.md`. Log of every step: `runs/exam-night/PROGRESS.md`. Every opening of the
 exam world: `runs/exam_opens.log`. All data synthetic. One run per system. The systems are the ones of the
 check world, unchanged; nothing was tuned on the exam world.
@@ -14,7 +14,7 @@ operator had to name another ship. Check world numbers: `results/final-night/SUM
 | R2 stated notes | 289/293 = 98.6% (hard 81/84, safe broken 1/209) | 4 | 302/306 = 98.7% (hard 67/70, safe broken 1/236) | 4 |
 | R3 weights on corrections, replay | 266/293 = 90.8% (hard 65/84, safe broken 8/209) | 27 | 283/306 = 92.5% (hard 54/70, safe broken 7/236) | 23 |
 | R4 stated notes + R3's weights | did not run |  | 298/306 = 97.4% (hard 64/70, safe broken 2/236) | 8 |
-| R5 weights on corrections, no replay | did not run |  | 236/306 = 77.1% (hard 37/70, safe broken 37/236) | 70 |
+| R5 weights on corrections, no replay | 221/293 = 75.4% (hard 50/84, safe broken 38/209) | 72 | 236/306 = 77.1% (hard 37/70, safe broken 37/236) | 70 |
 | R7 company weights (40 desks, decisions only) | did not run |  | 287/306 = 93.8% (hard 56/70, safe broken 5/236) | 19 |
 | R8 stated notes + company weights | did not run |  | 296/306 = 96.7% (hard 65/70, safe broken 5/236) | 10 |
 
@@ -22,7 +22,7 @@ operator had to name another ship. Check world numbers: `results/final-night/SUM
 
 - G1. R2 has the most right of all systems (ties count as held). **held**
 - G2. R2 gets at least 96.0% right. **held**
-- G3. R5 has the fewest right. **cannot check: R5 did not run**
+- G3. R5 has the fewest right. **held**
 - G4. R7 needs fewer corrections than R3. **cannot check: R7 did not run**
 - G5. R8 needs more corrections than R2. **cannot check: R8 did not run**
 - G6. R3 and R7 each have more right than R1. **cannot check: R7 did not run**

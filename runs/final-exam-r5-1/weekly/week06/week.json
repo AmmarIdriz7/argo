@@ -1,0 +1,16 @@
+{
+ "week": 6,
+ "examples": 109,
+ "seconds": 26.2,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/final-exam-r5-1/weekly/week06/adapter",
+ "new": 109,
+ "replay": 0,
+ "cards": [
+  "port:EGALY"
+ ],
+ "repeats": {
+  "port:EGALY": 4
+ },
+ "dropped_long": 0,
+ "ask_seconds": 11.1
+}
