@@ -148,3 +148,9 @@
 {"time": "2026-11-30T16:41:19", "event": "end", "name": "exam-R4", "reason": null, "exit": 0, "peak_gb": 3.69}
 {"time": "2026-11-30T16:41:24", "event": "start", "name": "exam-R8", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R8", "--tier", "full", "--run-id", "final-exam-r8-1", "--config", "configs/final_company_exam.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
 {"time": "2026-11-30T17:29:32", "event": "end", "name": "exam-R8", "reason": null, "exit": 0, "peak_gb": 3.7}
+{"time": "2026-11-30T17:46:29", "event": "start", "name": "abl-A-ext1", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R2", "--tier", "full", "--run-id", "ablation-r2file-ext1-1", "--config", "configs/fresh_filing.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T17:56:23", "event": "end", "name": "abl-A-ext1", "reason": null, "exit": 0, "peak_gb": 3.43}
+{"time": "2026-11-30T17:56:24", "event": "start", "name": "abl-B-ext1", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R3", "--tier", "full", "--run-id", "ablation-r5b-ext1-1", "--config", "configs/ablation_r5b.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T18:28:17", "event": "end", "name": "abl-B-ext1", "reason": null, "exit": 0, "peak_gb": 3.72}
+{"time": "2026-11-30T18:28:19", "event": "start", "name": "abl-A-exam", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R2", "--tier", "full", "--run-id", "ablation-r2file-exam-1", "--config", "configs/ablation_filing_exam.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T18:39:58", "event": "end", "name": "abl-A-exam", "reason": null, "exit": 0, "peak_gb": 3.45}

@@ -33,6 +33,12 @@ OLD_KINDS = ("age_limit", "ballast_habit")  # the old rules (results/fresh/ANALY
 CARD_OF_KIND = {"closed_port": "port", "reopened_port": "port", "parana_scrubber": "customer",
                 "blocked_customer": "customer", "age_limit": "customer", "ballast_habit": "house"}  # fmt: skip
 QUESTION_1 = "May we take this request?"
+VERDICTS = [
+    "- Run A, R2 with plain words and filing by the model: **RUN**.",
+    "- Run B, R5b: **RUN WITH CHANGES**. Run with system F-R3, `replay_per_new: 0`, `practice_per_new: 1.5`, because",
+    "  F-R5 never mixes practice cases in (`weekly.py`, `train_week`). It tests old cases against practice cases",
+    "  with question 1 balanced; it cannot split class balance from practicing the reading skill.",
+]
 
 
 def jsonl(path: Path) -> list[dict]:
@@ -190,8 +196,12 @@ def render(repo: Path, made: str) -> tuple[str, dict]:
         rid = dict((x[0], x[2]) for x in LOOK)[n]
         t = trained_q1(repo / "runs" / rid)
         lines.append(f"| {n} | " + " | ".join(f"{t[w][0]} / {t[w][1]}" if w in t else "-" for w in range(1, 9)) + " |")
+    lines += ["", "## Verdicts of step -1 (before the runs)", "", *VERDICTS]
     lines += ["", "## The guesses, checked", ""]
     lines += [f"- {g} **{v}**" for g, v in guesses(look)]
+    reading = repo / "results" / "ablations" / "READING.md"  # written by hand after the numbers came in
+    if reading.exists():
+        lines += ["", reading.read_text().rstrip()]
     return "\n".join(lines) + "\n", {"look": look, "exam": exam}
 
 
