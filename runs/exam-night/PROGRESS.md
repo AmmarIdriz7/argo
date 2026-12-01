@@ -47,3 +47,4 @@
 - 16:41 R8: start
 - 17:29 R8: done in 48 min
 - score: final-exam-r8-1: finished, delta 79/84, safe broken 7/209
+- 17:29 **exam end**. Table: results/exam/SUMMARY.md
