@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T00:41:20+00:00",
+ "at": "2026-12-01T01:29:32+00:00",
  "runs_root": "/Users/ammaridriz/argo-brain2/runs",
  "too_few_below": 20,
  "dry": false,
@@ -518,14 +518,14 @@
   }
  },
  "runs": {
-  "final-exam-r4-1": {
+  "final-exam-r8-1": {
    "state": "finished",
-   "run": "final-exam-r4-1",
-   "file": "/Users/ammaridriz/argo-brain2/runs/final-exam-r4-1/log.jsonl",
-   "system": "F-R4",
+   "run": "final-exam-r8-1",
+   "file": "/Users/ammaridriz/argo-brain2/runs/final-exam-r8-1/log.jsonl",
+   "system": "F-R8",
    "tier": "full",
    "data_version": "argo-ext-1.0-seed20261203",
-   "git_commit": "364052c",
+   "git_commit": "6f5c0a0",
    "sets": [],
    "filing": "key",
    "filing_label": "filing by key (given)",
@@ -536,14 +536,14 @@
    },
    "stream_docs": false,
    "history_notes": true,
-   "emails_answered": 2902,
+   "emails_answered": 2734,
    "weeks_played": 8,
    "stream": {
     "n": 293,
     "delta_n": 84,
-    "delta_right": 73,
+    "delta_right": 79,
     "safe_n": 209,
-    "safe_broken": 1,
+    "safe_broken": 7,
     "carbon_left_out": 1,
     "named_ship_left_out": 0,
     "automatic": 72,
@@ -558,15 +558,15 @@
      },
      "blocked_customer": {
       "n": 6,
-      "right": 3
+      "right": 5
      },
      "parana_scrubber": {
       "n": 31,
-      "right": 24
+      "right": 29
      },
      "ballast_habit": {
       "n": 18,
-      "right": 18
+      "right": 17
      }
     }
    },
@@ -574,9 +574,9 @@
     "1": {
      "n": 39,
      "delta_n": 8,
-     "delta_right": 7,
+     "delta_right": 6,
      "safe_n": 31,
-     "safe_broken": 0,
+     "safe_broken": 1,
      "carbon_left_out": 0,
      "named_ship_left_out": 0,
      "automatic": 16,
@@ -599,7 +599,7 @@
       },
       "ballast_habit": {
        "n": 6,
-       "right": 6
+       "right": 5
       }
      }
     },
@@ -638,7 +638,7 @@
     "3": {
      "n": 37,
      "delta_n": 17,
-     "delta_right": 13,
+     "delta_right": 17,
      "safe_n": 20,
      "safe_broken": 0,
      "carbon_left_out": 0,
@@ -659,7 +659,7 @@
       },
       "parana_scrubber": {
        "n": 5,
-       "right": 1
+       "right": 5
       },
       "ballast_habit": {
        "n": 5,
@@ -670,9 +670,9 @@
     "4": {
      "n": 35,
      "delta_n": 17,
-     "delta_right": 15,
+     "delta_right": 16,
      "safe_n": 18,
-     "safe_broken": 0,
+     "safe_broken": 1,
      "carbon_left_out": 0,
      "named_ship_left_out": 0,
      "automatic": 9,
@@ -691,7 +691,7 @@
       },
       "parana_scrubber": {
        "n": 3,
-       "right": 2
+       "right": 3
       },
       "ballast_habit": {
        "n": 1,
@@ -702,9 +702,9 @@
     "5": {
      "n": 37,
      "delta_n": 13,
-     "delta_right": 12,
+     "delta_right": 13,
      "safe_n": 24,
-     "safe_broken": 0,
+     "safe_broken": 1,
      "carbon_left_out": 1,
      "named_ship_left_out": 0,
      "automatic": 6,
@@ -723,7 +723,7 @@
       },
       "parana_scrubber": {
        "n": 6,
-       "right": 5
+       "right": 6
       },
       "ballast_habit": {
        "n": 0,
@@ -734,9 +734,9 @@
     "6": {
      "n": 39,
      "delta_n": 13,
-     "delta_right": 11,
+     "delta_right": 12,
      "safe_n": 26,
-     "safe_broken": 1,
+     "safe_broken": 4,
      "carbon_left_out": 0,
      "named_ship_left_out": 0,
      "automatic": 3,
@@ -751,11 +751,11 @@
       },
       "blocked_customer": {
        "n": 3,
-       "right": 1
+       "right": 3
       },
       "parana_scrubber": {
        "n": 7,
-       "right": 7
+       "right": 6
       },
       "ballast_habit": {
        "n": 3,
@@ -840,42 +840,47 @@
      "too_few": true
     },
     "blocked_customer": {
-     "right": 3,
+     "right": 5,
      "n": 6,
      "too_few": true
     },
     "parana_scrubber": {
-     "right": 24,
+     "right": 29,
      "n": 31,
      "too_few": false
     },
     "ballast_habit": {
-     "right": 18,
+     "right": 17,
      "n": 18,
      "too_few": true
     }
    },
    "wrong": {
     "delta": {
+     "ballast_habit": {
+      "calculator_ship": 0,
+      "no_ship": 1,
+      "other_ship": 0
+     },
      "closed_port": {
       "calculator_ship": 1,
       "no_ship": 0,
       "other_ship": 0
      },
      "parana_scrubber": {
-      "calculator_ship": 2,
-      "no_ship": 5,
+      "calculator_ship": 1,
+      "no_ship": 1,
       "other_ship": 0
      },
      "blocked_customer": {
-      "calculator_ship": 3,
+      "calculator_ship": 1,
       "no_ship": 0,
       "other_ship": 0
      }
     },
     "safe": {
-     "no_ship": 1,
-     "other_ship": 0
+     "no_ship": 3,
+     "other_ship": 4
     }
    },
    "before_after": {
@@ -916,7 +921,7 @@
       "too_few": true
      },
      "after": {
-      "right": 3,
+      "right": 5,
       "n": 5,
       "too_few": true
      }
@@ -930,22 +935,22 @@
       "too_few": true
      },
      "after": {
-      "right": 24,
+      "right": 29,
       "n": 30,
       "too_few": false
      }
     },
     "ballast_habit": {
-     "first_correction": null,
-     "week": null,
+     "first_correction": "REQ-01561",
+     "week": 1,
      "before": {
-      "right": 18,
-      "n": 18,
+      "right": 0,
+      "n": 1,
       "too_few": true
      },
      "after": {
-      "right": 0,
-      "n": 0,
+      "right": 17,
+      "n": 17,
       "too_few": true
      }
     },
@@ -958,7 +963,7 @@
       "too_few": true
      },
      "after": {
-      "right": 6,
+      "right": 4,
       "n": 6,
       "too_few": true
      }
@@ -966,23 +971,23 @@
    },
    "let_go": {
     "stream": {
-     "right": 6,
+     "right": 4,
      "n": 7,
      "too_few": true
     },
     "change@own": {
-     "right": 68,
+     "right": 48,
      "n": 72,
      "too_few": false
     },
     "change@end": {
-     "right": 69,
+     "right": 48,
      "n": 72,
      "too_few": false
     }
    },
    "operator_only": {
-    "right": 42,
+    "right": 46,
     "n": 49,
     "too_few": false
    },
@@ -990,9 +995,9 @@
     "change@end": {
      "n": 445,
      "delta_n": 137,
-     "delta_right": 121,
+     "delta_right": 118,
      "safe_n": 308,
-     "safe_broken": 3,
+     "safe_broken": 27,
      "carbon_left_out": 55,
      "named_ship_left_out": 0,
      "automatic": 0,
@@ -1011,20 +1016,20 @@
       },
       "parana_scrubber": {
        "n": 66,
-       "right": 61
+       "right": 60
       },
       "ballast_habit": {
        "n": 10,
-       "right": 10
+       "right": 8
       }
      }
     },
     "change@own": {
      "n": 545,
      "delta_n": 192,
-     "delta_right": 153,
+     "delta_right": 173,
      "safe_n": 353,
-     "safe_broken": 8,
+     "safe_broken": 28,
      "carbon_left_out": 55,
      "named_ship_left_out": 0,
      "automatic": 0,
@@ -1039,24 +1044,24 @@
       },
       "blocked_customer": {
        "n": 50,
-       "right": 37
+       "right": 39
       },
       "parana_scrubber": {
        "n": 69,
-       "right": 44
+       "right": 63
       },
       "ballast_habit": {
        "n": 12,
-       "right": 11
+       "right": 10
       }
      }
     },
     "weekly": {
      "n": 198,
      "delta_n": 68,
-     "delta_right": 65,
+     "delta_right": 62,
      "safe_n": 130,
-     "safe_broken": 1,
+     "safe_broken": 3,
      "carbon_left_out": 2,
      "named_ship_left_out": 0,
      "automatic": 56,
@@ -1067,7 +1072,7 @@
       },
       "age_limit": {
        "n": 13,
-       "right": 13
+       "right": 10
       },
       "blocked_customer": {
        "n": 5,
@@ -1075,11 +1080,11 @@
       },
       "parana_scrubber": {
        "n": 22,
-       "right": 19
+       "right": 20
       },
       "ballast_habit": {
        "n": 12,
-       "right": 12
+       "right": 11
       }
      }
     }
@@ -1088,19 +1093,23 @@
     "all": {
      "per_question": {
       "q1": {
-       "asked": 1696,
-       "skipped": 1009
+       "asked": 1670,
+       "skipped": 913
+      },
+      "company": {
+       "asked": 13142,
+       "skipped": 0
       },
       "q2": {
-       "asked": 2993,
+       "asked": 3428,
        "skipped": 0
       }
      },
-     "emails": 2705,
-     "emails_asked": 2705,
+     "emails": 2583,
+     "emails_asked": 2583,
      "title_only_questions": 0,
      "extra_questions": 0,
-     "tokens_mean": 136.5,
+     "tokens_mean": 38.7,
      "tokens_max": 207
     },
     "stream": {
@@ -1109,8 +1118,12 @@
        "asked": 123,
        "skipped": 99
       },
+      "company": {
+       "asked": 1128,
+       "skipped": 0
+      },
       "q2": {
-       "asked": 253,
+       "asked": 304,
        "skipped": 0
       }
      },
@@ -1118,7 +1131,7 @@
      "emails_asked": 222,
      "title_only_questions": 0,
      "extra_questions": 0,
-     "tokens_mean": 136.5,
+     "tokens_mean": 38.1,
      "tokens_max": 204
     }
    },
@@ -1132,9 +1145,9 @@
        "control_n": 0
       },
       "age_limit": {
-       "delta_right": 11,
+       "delta_right": 10,
        "delta_n": 11,
-       "control_right": 11,
+       "control_right": 9,
        "control_n": 11
       },
       "blocked_customer": null,
@@ -1162,13 +1175,13 @@
       },
       "blocked_customer": null,
       "parana_scrubber": {
-       "delta_right": 6,
+       "delta_right": 14,
        "delta_n": 15,
-       "control_right": 4,
+       "control_right": 11,
        "control_n": 15
       },
       "ballast_habit": {
-       "delta_right": 4,
+       "delta_right": 7,
        "delta_n": 12,
        "control_right": 15,
        "control_n": 15
@@ -1185,18 +1198,18 @@
       "age_limit": {
        "delta_right": 11,
        "delta_n": 11,
-       "control_right": 11,
+       "control_right": 10,
        "control_n": 11
       },
       "blocked_customer": null,
       "parana_scrubber": {
-       "delta_right": 6,
+       "delta_right": 14,
        "delta_n": 15,
-       "control_right": 4,
+       "control_right": 11,
        "control_n": 15
       },
       "ballast_habit": {
-       "delta_right": 4,
+       "delta_right": 7,
        "delta_n": 12,
        "control_right": 15,
        "control_n": 15
@@ -1213,7 +1226,7 @@
       "age_limit": {
        "delta_right": 11,
        "delta_n": 11,
-       "control_right": 11,
+       "control_right": 7,
        "control_n": 11
       },
       "blocked_customer": {
@@ -1223,7 +1236,7 @@
        "control_n": 8
       },
       "parana_scrubber": {
-       "delta_right": 11,
+       "delta_right": 14,
        "delta_n": 15,
        "control_right": 11,
        "control_n": 15
@@ -1246,7 +1259,7 @@
       "age_limit": {
        "delta_right": 11,
        "delta_n": 11,
-       "control_right": 11,
+       "control_right": 7,
        "control_n": 11
       },
       "blocked_customer": {
@@ -1273,13 +1286,13 @@
       "closed_port": {
        "delta_right": 0,
        "delta_n": 0,
-       "control_right": 15,
+       "control_right": 11,
        "control_n": 15
       },
       "age_limit": {
        "delta_right": 11,
        "delta_n": 11,
-       "control_right": 11,
+       "control_right": 7,
        "control_n": 11
       },
       "blocked_customer": {
@@ -1295,7 +1308,7 @@
        "control_n": 15
       },
       "ballast_habit": {
-       "delta_right": 12,
+       "delta_right": 10,
        "delta_n": 12,
        "control_right": 15,
        "control_n": 15
@@ -1303,7 +1316,7 @@
       "reopened": {
        "delta_right": 0,
        "delta_n": 0,
-       "control_right": 15,
+       "control_right": 11,
        "control_n": 15
       }
      },
@@ -1317,7 +1330,7 @@
       "age_limit": {
        "delta_right": 11,
        "delta_n": 11,
-       "control_right": 11,
+       "control_right": 8,
        "control_n": 11
       },
       "blocked_customer": {
@@ -1333,7 +1346,7 @@
        "control_n": 15
       },
       "ballast_habit": {
-       "delta_right": 12,
+       "delta_right": 10,
        "delta_n": 12,
        "control_right": 15,
        "control_n": 15
@@ -1355,7 +1368,7 @@
       "age_limit": {
        "delta_right": 11,
        "delta_n": 11,
-       "control_right": 11,
+       "control_right": 8,
        "control_n": 11
       },
       "blocked_customer": {
@@ -1371,7 +1384,7 @@
        "control_n": 15
       },
       "ballast_habit": {
-       "delta_right": 12,
+       "delta_right": 10,
        "delta_n": 12,
        "control_right": 15,
        "control_n": 15
@@ -1394,7 +1407,7 @@
      "age_limit": {
       "delta_right": 11,
       "delta_n": 11,
-      "control_right": 11,
+      "control_right": 8,
       "control_n": 11
      },
      "blocked_customer": {
@@ -1410,7 +1423,7 @@
       "control_n": 15
      },
      "ballast_habit": {
-      "delta_right": 12,
+      "delta_right": 10,
       "delta_n": 12,
       "control_right": 15,
       "control_n": 15
@@ -1548,16 +1561,16 @@
       "right": 1
      },
      "parana_scrubber": {
-      "n": 2,
-      "right": 2
-     },
-     "blocked_customer": {
-      "n": 3,
-      "right": 3
-     },
-     "reopened_port": {
       "n": 1,
       "right": 1
+     },
+     "blocked_customer": {
+      "n": 1,
+      "right": 1
+     },
+     "reopened_port": {
+      "n": 4,
+      "right": 4
      }
     },
     "no_rule_n": 0,
@@ -1568,88 +1581,30 @@
    "repeats": {
     "n": 3,
     "by_week": {
-     "5": 1,
-     "6": 2
+     "6": 3
     },
     "by_kind": {
      "closed_port": 0,
      "age_limit": 0,
-     "blocked_customer": 2,
-     "parana_scrubber": 1,
+     "blocked_customer": 0,
+     "parana_scrubber": 0,
      "ballast_habit": 0,
-     "reopened": 0
+     "reopened": 3
     },
     "left_out": 0,
-    "first_reopening": 1
+    "first_reopening": 0
    },
-   "training": [
-    {
-     "week": 1,
-     "examples": 287,
-     "seconds": 74.6,
-     "new": 191,
-     "replay": 96
-    },
-    {
-     "week": 2,
-     "examples": 412,
-     "seconds": 104.6,
-     "new": 165,
-     "replay": 247
-    },
-    {
-     "week": 3,
-     "examples": 0,
-     "seconds": 0,
-     "new": 24,
-     "replay": 0
-    },
-    {
-     "week": 4,
-     "examples": 205,
-     "seconds": 51.8,
-     "new": 82,
-     "replay": 123
-    },
-    {
-     "week": 5,
-     "examples": 580,
-     "seconds": 141.0,
-     "new": 232,
-     "replay": 348
-    },
-    {
-     "week": 6,
-     "examples": 698,
-     "seconds": 162.7,
-     "new": 279,
-     "replay": 419
-    },
-    {
-     "week": 7,
-     "examples": 0,
-     "seconds": 0,
-     "new": 26,
-     "replay": 0
-    },
-    {
-     "week": 8,
-     "examples": 0,
-     "seconds": 0,
-     "new": 31,
-     "replay": 0
-    }
-   ],
+   "training": [],
    "works": {
     "delta_ok": true,
-    "safe_ok": true,
+    "safe_ok": false,
     "operator_ok": true,
     "bar": {
      "delta_min": 46,
      "safe_broken_max": 6,
      "operator_min": 19
     },
-    "works": true
+    "works": false
    },
    "errors": {}
   }

@@ -1,0 +1,30 @@
+{
+ "run_id": "final-exam-r8-1",
+ "system": "F-R8",
+ "tier": "full",
+ "git_commit": "6f5c0a0",
+ "config_hash": "45a41ee088b0",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/fresh-practice-ext1-1/work/adapter + company weights runs/final-night/company-norep-yesno",
+ "data_version": "argo-ext-1.0-seed20261203",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention",
+  "change"
+ ],
+ "started": "2026-12-01T00:41:24+00:00",
+ "finished": "2026-12-01T01:29:30+00:00",
+ "config_merged_hash": "b429969a8bec",
+ "sets": [],
+ "sets_new_keys": [],
+ "rules_out": true,
+ "grid": {
+  "per_kind": 15,
+  "reopened": true
+ },
+ "data_dir": "data/worlds/ext-seed3",
+ "sim_dir": "sim-ext",
+ "no_feedback": [
+  "REQ-01843"
+ ]
+}

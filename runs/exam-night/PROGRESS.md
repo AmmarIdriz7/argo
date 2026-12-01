@@ -44,3 +44,6 @@
 - 16:17 R4: start
 - 16:41 R4: done in 24 min
 - score: final-exam-r4-1: finished, delta 73/84, safe broken 1/209
+- 16:41 R8: start
+- 17:29 R8: done in 48 min
+- score: final-exam-r8-1: finished, delta 79/84, safe broken 7/209
