@@ -134,3 +134,17 @@
 {"time": "2026-11-30T07:36:26", "event": "end", "name": "fn-company10", "reason": null, "exit": 0, "peak_gb": 2.69}
 {"time": "2026-11-30T07:36:26", "event": "start", "name": "fn-look-R9-10desks", "cmd": [".venv/bin/python", "scripts/run.py", "--system", "F-R9", "--tier", "full", "--run-id", "final-look-r9-10desks", "--config", "runs/final-night/configs/company10-norep-yesno.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
 {"time": "2026-11-30T08:22:41", "event": "end", "name": "fn-look-R9-10desks", "reason": null, "exit": 0, "peak_gb": 3.59}
+{"time": "2026-11-30T14:09:48", "event": "start", "name": "exam-R2", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R2", "--tier", "full", "--run-id", "final-exam-r2-1", "--config", "configs/final_exam.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T14:19:58", "event": "end", "name": "exam-R2", "reason": null, "exit": 0, "peak_gb": 3.53}
+{"time": "2026-11-30T14:20:02", "event": "start", "name": "exam-R1", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R1", "--tier", "full", "--run-id", "final-exam-r1-1", "--config", "configs/final_exam.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T14:28:09", "event": "end", "name": "exam-R1", "reason": null, "exit": 0, "peak_gb": 3.51}
+{"time": "2026-11-30T14:28:14", "event": "start", "name": "exam-R3", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R3", "--tier", "full", "--run-id", "final-exam-r3-1", "--config", "configs/final_exam.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T14:51:34", "event": "end", "name": "exam-R3", "reason": null, "exit": 0, "peak_gb": 3.7}
+{"time": "2026-11-30T16:02:55", "event": "start", "name": "exam-R5", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R5", "--tier", "full", "--run-id", "final-exam-r5-1", "--config", "configs/final_exam.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T16:16:25", "event": "end", "name": "exam-R5", "reason": null, "exit": 0, "peak_gb": 3.69}
+{"time": "2026-11-30T16:16:29", "event": "start", "name": "exam-R7", "cmd": [".venv/bin/python", "scripts/sw_eval.py", "--run", "company-norep-yesno", "--dir", "runs/final-night/company-norep-yesno", "--out", "runs/final-night/company-norep-yesno/eval-exam", "--mails", "runs/exam-night/cases/ext-seed3_mails.jsonl", "--all-mails-weeks", "", "--stream-weeks", "", "--history-weeks", "", "--variant", "yesno", "--progress", "runs/exam-night/PROGRESS.md"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T16:17:17", "event": "end", "name": "exam-R7", "reason": null, "exit": 0, "peak_gb": 3.11}
+{"time": "2026-11-30T16:17:19", "event": "start", "name": "exam-R4", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R4", "--tier", "full", "--run-id", "final-exam-r4-1", "--config", "configs/final_exam.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T16:41:19", "event": "end", "name": "exam-R4", "reason": null, "exit": 0, "peak_gb": 3.69}
+{"time": "2026-11-30T16:41:24", "event": "start", "name": "exam-R8", "cmd": [".venv/bin/python", "scripts/run.py", "--final", "--system", "F-R8", "--tier", "full", "--run-id", "final-exam-r8-1", "--config", "configs/final_company_exam.yaml"], "max_gb": 8.0, "min_free_gb": 1.5}
+{"time": "2026-11-30T17:29:32", "event": "end", "name": "exam-R8", "reason": null, "exit": 0, "peak_gb": 3.7}
