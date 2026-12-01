@@ -41,3 +41,6 @@
 - 16:17 company-norep-yesno, adapter after week 7, next week's emails: done in 6 s. Week 8: delta 6/7, safe broken 0/35, corrections 1/33 (ballast_habit 1/2, blocked_customer 1/1, parana_scrubber 4/4)
 - 16:17 **company-norep-yesno, the look world's 8 weeks, each week answered by last week's adapter:** delta 74/84, safe broken 7/209, corrections 17/221 (age_limit 7/10, ballast_habit 16/18, blocked_customer 5/6, closed_port 17/19, parana_scrubber 29/31)
 - 16:17 R7: done in 0 min
+- 16:17 R4: start
+- 16:41 R4: done in 24 min
+- score: final-exam-r4-1: finished, delta 73/84, safe broken 1/209

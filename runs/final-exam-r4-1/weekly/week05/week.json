@@ -1,0 +1,16 @@
+{
+ "week": 5,
+ "examples": 580,
+ "seconds": 141.0,
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/final-exam-r4-1/weekly/week05/adapter",
+ "new": 232,
+ "replay": 348,
+ "cards": [
+  "customer:parana grains"
+ ],
+ "repeats": {
+  "customer:parana grains": 1
+ },
+ "dropped_long": 0,
+ "ask_seconds": 31.4
+}

@@ -1,0 +1,3 @@
+# port card: Alexandria
+# trained since 2026-10-02
+2026-10-02 | operator | REQ-01582 | Port rule for Alexandria: the port is closed, we do not quote there.

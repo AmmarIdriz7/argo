@@ -1,0 +1,83 @@
+{
+ "run_id": "final-exam-r4-1",
+ "finished": "2026-12-01T00:41:18+00:00",
+ "seconds": 1438.4,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 426,
+   "pct": 85.2
+  },
+  "change@own": {
+   "n": 600,
+   "right": 498,
+   "pct": 83.0
+  },
+  "grid@after1": {
+   "n": 132,
+   "right": 81,
+   "pct": 61.4
+  },
+  "grid@after2": {
+   "n": 132,
+   "right": 77,
+   "pct": 58.3
+  },
+  "grid@after3": {
+   "n": 132,
+   "right": 77,
+   "pct": 58.3
+  },
+  "grid@after4": {
+   "n": 132,
+   "right": 104,
+   "pct": 78.8
+  },
+  "grid@after5": {
+   "n": 132,
+   "right": 107,
+   "pct": 81.1
+  },
+  "grid@after6": {
+   "n": 132,
+   "right": 132,
+   "pct": 100.0
+  },
+  "grid@after7": {
+   "n": 132,
+   "right": 132,
+   "pct": 100.0
+  },
+  "grid@after8": {
+   "n": 132,
+   "right": 132,
+   "pct": 100.0
+  },
+  "retention@0": {
+   "n": 84,
+   "right": 84,
+   "pct": 100.0
+  },
+  "retention@4": {
+   "n": 84,
+   "right": 84,
+   "pct": 100.0
+  },
+  "retention@8": {
+   "n": 84,
+   "right": 84,
+   "pct": 100.0
+  },
+  "stream": {
+   "n": 294,
+   "right": 281,
+   "pct": 95.6
+  },
+  "weekly": {
+   "n": 200,
+   "right": 194,
+   "pct": 97.0
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

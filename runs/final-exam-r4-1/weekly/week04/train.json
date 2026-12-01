@@ -1,0 +1,12 @@
+{
+ "adapter": "/Users/ammaridriz/argo-brain2/runs/final-exam-r4-1/weekly/week04/adapter",
+ "iters": 205,
+ "seconds": 51.8,
+ "exit": 0,
+ "train": 205,
+ "valid": 0,
+ "labels": {
+  "no": 92,
+  "yes": 113
+ }
+}

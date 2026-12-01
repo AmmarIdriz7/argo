@@ -1,5 +1,5 @@
 {
- "made": "30 Nov 2026, 16:17",
+ "made": "30 Nov 2026, 16:41",
  "exam": {
   "R1": {
    "right": 238,
@@ -29,7 +29,13 @@
    "corrections": 27
   },
   "R4": {
-   "state": "did not run"
+   "right": 281,
+   "n": 293,
+   "hard_right": 73,
+   "hard_n": 84,
+   "safe_broken": 1,
+   "safe_n": 209,
+   "corrections": 12
   },
   "R5": {
    "right": 221,

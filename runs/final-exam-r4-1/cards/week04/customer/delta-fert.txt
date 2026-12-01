@@ -1,0 +1,3 @@
+# customer card: Delta Fert
+# trained since 2026-10-28
+2026-10-28 | operator | REQ-01804 | Customer rule for Delta Fert: we do not quote their cargoes.
