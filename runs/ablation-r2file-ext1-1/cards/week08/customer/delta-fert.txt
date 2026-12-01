@@ -1,0 +1,2 @@
+# customer card: Delta Fert
+2026-10-22 | operator | REQ-01685 | We do not quote their cargoes.

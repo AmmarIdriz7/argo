@@ -1,0 +1,2 @@
+# customer card: Parana Grains
+2026-10-14 | operator | REQ-01679 | They do not accept ships with a scrubber.

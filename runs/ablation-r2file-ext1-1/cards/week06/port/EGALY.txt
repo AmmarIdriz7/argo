@@ -1,0 +1,3 @@
+# port card: Alexandria
+2026-10-07 | operator | REQ-01536 | Alexandria is closed, we do not quote there.
+2026-11-05 | operator | REQ-01811 | Alexandria has reopened.

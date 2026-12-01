@@ -1,0 +1,73 @@
+{
+ "run_id": "ablation-r2file-exam-1",
+ "finished": "2026-12-01T02:39:56+00:00",
+ "seconds": 697.5,
+ "quick_top1": {
+  "change@end": {
+   "n": 500,
+   "right": 426,
+   "pct": 85.2
+  },
+  "change@own": {
+   "n": 600,
+   "right": 526,
+   "pct": 87.7
+  },
+  "grid@after1": {
+   "n": 132,
+   "right": 81,
+   "pct": 61.4
+  },
+  "grid@after2": {
+   "n": 132,
+   "right": 95,
+   "pct": 72.0
+  },
+  "grid@after3": {
+   "n": 132,
+   "right": 95,
+   "pct": 72.0
+  },
+  "grid@after4": {
+   "n": 132,
+   "right": 107,
+   "pct": 81.1
+  },
+  "grid@after5": {
+   "n": 132,
+   "right": 107,
+   "pct": 81.1
+  },
+  "grid@after6": {
+   "n": 132,
+   "right": 132,
+   "pct": 100.0
+  },
+  "grid@after7": {
+   "n": 132,
+   "right": 132,
+   "pct": 100.0
+  },
+  "grid@after8": {
+   "n": 132,
+   "right": 132,
+   "pct": 100.0
+  },
+  "retention@0": {
+   "n": 84,
+   "right": 77,
+   "pct": 91.7
+  },
+  "stream": {
+   "n": 294,
+   "right": 288,
+   "pct": 98.0
+  },
+  "weekly": {
+   "n": 200,
+   "right": 197,
+   "pct": 98.5
+  }
+ },
+ "scores": "metrics.score_run ok"
+}

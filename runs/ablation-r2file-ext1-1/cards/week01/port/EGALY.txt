@@ -1,0 +1,2 @@
+# port card: Alexandria
+2026-10-07 | operator | REQ-01536 | Alexandria is closed, we do not quote there.

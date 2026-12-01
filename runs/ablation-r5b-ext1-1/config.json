@@ -1,0 +1,38 @@
+{
+ "run_id": "ablation-r5b-ext1-1",
+ "system": "F-R3",
+ "tier": "full",
+ "git_commit": "8c29a42",
+ "config_hash": "fe26e33ac0d7",
+ "model": "mlx-community/Qwen2.5-3B-Instruct-4bit+/Users/ammaridriz/argo-brain2/runs/fresh-practice-ext1-1/work/adapter",
+ "data_version": "argo-ext-1.0",
+ "splits": [
+  "stream",
+  "weekly",
+  "retention",
+  "change"
+ ],
+ "started": "2026-12-01T01:56:24+00:00",
+ "finished": "2026-12-01T02:28:15+00:00",
+ "config_merged_hash": "2e619a41336f",
+ "sets": [],
+ "sets_new_keys": [],
+ "rules_out": true,
+ "grid": {
+  "per_kind": 15,
+  "reopened": true
+ },
+ "data_dir": "data/worlds/ext-1",
+ "sim_dir": "sim-ext",
+ "no_feedback": [
+  "REQ-01546",
+  "REQ-01558",
+  "REQ-01572",
+  "REQ-01778",
+  "REQ-01801",
+  "REQ-01917",
+  "REQ-01927",
+  "REQ-01960",
+  "REQ-01975"
+ ]
+}

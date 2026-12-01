@@ -1,0 +1,209 @@
+{
+ "count": {
+  "customer:anatolia steel": 1,
+  "customer:delta fert": 1,
+  "customer:parana grains": 1,
+  "house": 1,
+  "port:EGALY": 1,
+  "port:NGAPP": 1,
+  "port:NLRTM": 1,
+  "port:TRISK": 2
+ },
+ "display": {
+  "customer:anatolia steel": "Anatolia Steel",
+  "customer:delta fert": "Delta Fert",
+  "customer:parana grains": "Parana Grains",
+  "port:EGALY": "Alexandria",
+  "port:NGAPP": "Apapa",
+  "port:NLRTM": "Rotterdam",
+  "port:TRISK": "Iskenderun"
+ },
+ "marks": {},
+ "notes": [
+  {
+   "card": "customer:anatolia steel",
+   "note_id": "customer:anatolia steel#1",
+   "origin": "handbook",
+   "source": "handbook",
+   "start": "2026-03-31T00:00:00+00:00",
+   "text": "Customer rule: Anatolia Steel only accepts ships of 15 years or younger (build year counts).",
+   "until": null
+  },
+  {
+   "card": "port:NGAPP",
+   "note_id": "port:NGAPP#1",
+   "origin": "NEWS-0001",
+   "source": "news",
+   "start": "2026-04-01T12:00:00+00:00",
+   "text": "West Africa congestion eases at Apapa.",
+   "until": null
+  },
+  {
+   "card": "port:NLRTM",
+   "note_id": "port:NLRTM#1",
+   "origin": "NEWS-0005",
+   "source": "news",
+   "start": "2026-04-08T17:00:00+00:00",
+   "text": "Bunker prices broadly stable in Rotterdam and Gibraltar.",
+   "until": null
+  },
+  {
+   "card": "port:TRISK",
+   "note_id": "port:TRISK#1",
+   "origin": "NEWS-0031",
+   "source": "news",
+   "start": "2026-06-15T00:00:00+00:00",
+   "text": "Iskenderun port operations suspended after earthquake damage to berths.",
+   "until": null
+  },
+  {
+   "card": "port:TRISK",
+   "note_id": "port:TRISK#2",
+   "origin": "NEWS-0040",
+   "source": "news",
+   "start": "2026-07-06T00:00:00+00:00",
+   "text": "Iskenderun resumes cargo operations at all bulk berths.",
+   "until": null
+  },
+  {
+   "card": "house",
+   "note_id": "house#1",
+   "origin": "REQ-01561",
+   "source": "operator",
+   "start": "2026-10-01T09:07:00+00:00",
+   "text": "We do not ballast more than 4,500 nm.",
+   "until": null
+  },
+  {
+   "card": "port:EGALY",
+   "note_id": "port:EGALY#1",
+   "origin": "REQ-01582",
+   "source": "operator",
+   "start": "2026-10-02T17:50:00+00:00",
+   "text": "Alexandria is closed, we do not quote there.",
+   "until": null
+  },
+  {
+   "card": "customer:parana grains",
+   "note_id": "customer:parana grains#1",
+   "origin": "REQ-01679",
+   "source": "operator",
+   "start": "2026-10-14T13:02:00+00:00",
+   "text": "They do not accept ships with a scrubber.",
+   "until": null
+  },
+  {
+   "card": "customer:delta fert",
+   "note_id": "customer:delta fert#1",
+   "origin": "REQ-01804",
+   "source": "operator",
+   "start": "2026-10-28T08:06:00+00:00",
+   "text": "We do not quote their cargoes.",
+   "until": null
+  }
+ ],
+ "unfiled": [
+  {
+   "origin": "handbook",
+   "source": "handbook",
+   "start": "2026-03-31T00:00:00+00:00",
+   "text": "Argo Bulk chartering handbook v1"
+  },
+  {
+   "origin": "handbook",
+   "source": "handbook",
+   "start": "2026-03-31T00:00:00+00:00",
+   "text": "How we choose a ship."
+  },
+  {
+   "origin": "handbook",
+   "source": "handbook",
+   "start": "2026-03-31T00:00:00+00:00",
+   "text": "Only quote ships that can reach the load port before the cancelling date and can lift the minimum quantity."
+  },
+  {
+   "origin": "handbook",
+   "source": "handbook",
+   "start": "2026-03-31T00:00:00+00:00",
+   "text": "If charterers state a freight, rank the remaining ships by result after hire (net freight less voyage costs, net hire and CVE)."
+  },
+  {
+   "origin": "handbook",
+   "source": "handbook",
+   "start": "2026-03-31T00:00:00+00:00",
+   "text": "If charterers ask owners to offer, rank by break-even freight including hire, lowest first."
+  },
+  {
+   "origin": "handbook",
+   "source": "handbook",
+   "start": "2026-03-31T00:00:00+00:00",
+   "text": "Do not quote cargoes to or from a port listed as closed in the news feed."
+  },
+  {
+   "origin": "handbook",
+   "source": "handbook",
+   "start": "2026-03-31T00:00:00+00:00",
+   "text": "If no ship qualifies, decline politely."
+  },
+  {
+   "origin": "handbook",
+   "source": "handbook",
+   "start": "2026-03-31T00:00:00+00:00",
+   "text": "Desk lexicon v1"
+  },
+  {
+   "origin": "handbook",
+   "source": "handbook",
+   "start": "2026-03-31T00:00:00+00:00",
+   "text": "Names the desk uses for our ships, plus port aliases."
+  },
+  {
+   "origin": "NEWS-0002",
+   "source": "news",
+   "start": "2026-04-02T12:00:00+00:00",
+   "text": "IMO MEPC discusses carbon intensity rules."
+  },
+  {
+   "origin": "NEWS-0003",
+   "source": "news",
+   "start": "2026-04-03T10:00:00+00:00",
+   "text": "Brazilian soybean exports ahead of last year."
+  },
+  {
+   "origin": "NEWS-0004",
+   "source": "news",
+   "start": "2026-04-07T13:00:00+00:00",
+   "text": "Turkish steel mills slow scrap purchases."
+  },
+  {
+   "origin": "NEWS-0008",
+   "source": "news",
+   "start": "2026-04-17T14:00:00+00:00",
+   "text": "Ultramax fronthaul fixtures from ECSA improve."
+  },
+  {
+   "origin": "NEWS-0015",
+   "source": "news",
+   "start": "2026-05-06T07:00:00+00:00",
+   "text": "Supramax Atlantic sentiment softer as grain season eases."
+  },
+  {
+   "origin": "NEWS-0017",
+   "source": "news",
+   "start": "2026-05-11T07:00:00+00:00",
+   "text": "Black Sea wheat shipments pick up."
+  },
+  {
+   "origin": "NEWS-0022",
+   "source": "news",
+   "start": "2026-05-23T06:00:00+00:00",
+   "text": "Handysize rates firm in the Continent on steady scrap demand."
+  },
+  {
+   "origin": "NEWS-0031",
+   "source": "news",
+   "start": "2026-06-15T00:00:00+00:00",
+   "text": "No cargo operations until further notice."
+  }
+ ]
+}

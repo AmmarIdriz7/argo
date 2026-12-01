@@ -1,0 +1,11 @@
+- 17:46 **ablations start** (commit 8c29a42)
+- 17:46 A-ext1: start (F-R2, configs/fresh_filing.yaml)
+- 17:56 A-ext1: done in 9 min
+- score: ablation-r2file-ext1-1: finished, delta 85/91, safe broken 15/231
+- 17:56 B-ext1: start (F-R3, configs/ablation_r5b.yaml)
+- 18:28 B-ext1: done in 31 min
+- score: ablation-r5b-ext1-1: finished, delta 72/91, safe broken 8/231
+- 18:28 A-exam: start (F-R2, configs/ablation_filing_exam.yaml)
+- 18:39 A-exam: done in 11 min
+- score: ablation-r2file-exam-1: finished, delta 80/84, safe broken 1/209
+- 18:39 **ablations end**. Table: results/ablations/SUMMARY.md

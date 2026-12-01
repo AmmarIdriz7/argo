@@ -1,0 +1,2 @@
+# customer card: Cerrado Agro
+2026-10-07 | operator | REQ-01531 | Alexandria is closed, we do not quote there.

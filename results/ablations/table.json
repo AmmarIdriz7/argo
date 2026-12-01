@@ -1,0 +1,310 @@
+{
+ "look": {
+  "R2": {
+   "right": 318,
+   "n": 322,
+   "hard_right": 88,
+   "hard_n": 91,
+   "safe_broken": 1,
+   "safe_n": 231,
+   "corrections": 4,
+   "old_right": 29,
+   "old_n": 29,
+   "filing": {
+    "n": 5,
+    "right": 5,
+    "wrong_card": 0,
+    "not_filed": 0,
+    "by_kind": {
+     "closed_port": {
+      "n": 1,
+      "right": 1
+     },
+     "parana_scrubber": {
+      "n": 1,
+      "right": 1
+     },
+     "ballast_habit": {
+      "n": 1,
+      "right": 1
+     },
+     "blocked_customer": {
+      "n": 1,
+      "right": 1
+     },
+     "reopened_port": {
+      "n": 1,
+      "right": 1
+     }
+    },
+    "no_rule_n": 0,
+    "no_rule_filed": 0,
+    "left_out": 0,
+    "lines_left_out": 0
+   },
+   "state": "finished"
+  },
+  "R2-file": {
+   "right": 301,
+   "n": 322,
+   "hard_right": 85,
+   "hard_n": 91,
+   "safe_broken": 15,
+   "safe_n": 231,
+   "corrections": 21,
+   "old_right": 27,
+   "old_n": 29,
+   "filing": {
+    "n": 7,
+    "right": 6,
+    "wrong_card": 1,
+    "not_filed": 0,
+    "by_kind": {
+     "ballast_habit": {
+      "n": 2,
+      "right": 2
+     },
+     "closed_port": {
+      "n": 2,
+      "right": 1
+     },
+     "parana_scrubber": {
+      "n": 1,
+      "right": 1
+     },
+     "blocked_customer": {
+      "n": 1,
+      "right": 1
+     },
+     "reopened_port": {
+      "n": 1,
+      "right": 1
+     }
+    },
+    "no_rule_n": 0,
+    "no_rule_filed": 0,
+    "left_out": 0,
+    "lines_left_out": 0
+   },
+   "state": "finished"
+  },
+  "R3": {
+   "right": 290,
+   "n": 322,
+   "hard_right": 65,
+   "hard_n": 91,
+   "safe_broken": 6,
+   "safe_n": 231,
+   "corrections": 32,
+   "old_right": 28,
+   "old_n": 29,
+   "filing": {
+    "n": 17,
+    "right": 17,
+    "wrong_card": 0,
+    "not_filed": 0,
+    "by_kind": {
+     "closed_port": {
+      "n": 2,
+      "right": 2
+     },
+     "parana_scrubber": {
+      "n": 5,
+      "right": 5
+     },
+     "ballast_habit": {
+      "n": 2,
+      "right": 2
+     },
+     "blocked_customer": {
+      "n": 4,
+      "right": 4
+     },
+     "reopened_port": {
+      "n": 4,
+      "right": 4
+     }
+    },
+    "no_rule_n": 0,
+    "no_rule_filed": 0,
+    "left_out": 0,
+    "lines_left_out": 0
+   },
+   "state": "finished"
+  },
+  "R5": {
+   "right": 239,
+   "n": 322,
+   "hard_right": 51,
+   "hard_n": 91,
+   "safe_broken": 43,
+   "safe_n": 231,
+   "corrections": 83,
+   "old_right": 14,
+   "old_n": 29,
+   "filing": {
+    "n": 40,
+    "right": 40,
+    "wrong_card": 0,
+    "not_filed": 0,
+    "by_kind": {
+     "closed_port": {
+      "n": 2,
+      "right": 2
+     },
+     "reopened_port": {
+      "n": 27,
+      "right": 27
+     },
+     "parana_scrubber": {
+      "n": 5,
+      "right": 5
+     },
+     "ballast_habit": {
+      "n": 2,
+      "right": 2
+     },
+     "blocked_customer": {
+      "n": 4,
+      "right": 4
+     }
+    },
+    "no_rule_n": 0,
+    "no_rule_filed": 0,
+    "left_out": 0,
+    "lines_left_out": 0
+   },
+   "state": "finished"
+  },
+  "R5b": {
+   "right": 295,
+   "n": 322,
+   "hard_right": 72,
+   "hard_n": 91,
+   "safe_broken": 8,
+   "safe_n": 231,
+   "corrections": 27,
+   "old_right": 29,
+   "old_n": 29,
+   "filing": {
+    "n": 30,
+    "right": 30,
+    "wrong_card": 0,
+    "not_filed": 0,
+    "by_kind": {
+     "closed_port": {
+      "n": 3,
+      "right": 3
+     },
+     "parana_scrubber": {
+      "n": 12,
+      "right": 12
+     },
+     "ballast_habit": {
+      "n": 4,
+      "right": 4
+     },
+     "blocked_customer": {
+      "n": 4,
+      "right": 4
+     },
+     "reopened_port": {
+      "n": 7,
+      "right": 7
+     }
+    },
+    "no_rule_n": 0,
+    "no_rule_filed": 0,
+    "left_out": 0,
+    "lines_left_out": 0
+   },
+   "state": "finished"
+  }
+ },
+ "exam": {
+  "R2": {
+   "right": 289,
+   "n": 293,
+   "hard_right": 81,
+   "hard_n": 84,
+   "safe_broken": 1,
+   "safe_n": 209,
+   "corrections": 4,
+   "old_right": 28,
+   "old_n": 28,
+   "filing": {
+    "n": 4,
+    "right": 4,
+    "wrong_card": 0,
+    "not_filed": 0,
+    "by_kind": {
+     "closed_port": {
+      "n": 1,
+      "right": 1
+     },
+     "parana_scrubber": {
+      "n": 1,
+      "right": 1
+     },
+     "blocked_customer": {
+      "n": 1,
+      "right": 1
+     },
+     "reopened_port": {
+      "n": 1,
+      "right": 1
+     }
+    },
+    "no_rule_n": 0,
+    "no_rule_filed": 0,
+    "left_out": 0,
+    "lines_left_out": 0
+   },
+   "state": "finished"
+  },
+  "R2-file": {
+   "right": 288,
+   "n": 293,
+   "hard_right": 80,
+   "hard_n": 84,
+   "safe_broken": 1,
+   "safe_n": 209,
+   "corrections": 5,
+   "old_right": 27,
+   "old_n": 28,
+   "filing": {
+    "n": 5,
+    "right": 5,
+    "wrong_card": 0,
+    "not_filed": 0,
+    "by_kind": {
+     "ballast_habit": {
+      "n": 1,
+      "right": 1
+     },
+     "closed_port": {
+      "n": 1,
+      "right": 1
+     },
+     "parana_scrubber": {
+      "n": 1,
+      "right": 1
+     },
+     "blocked_customer": {
+      "n": 1,
+      "right": 1
+     },
+     "reopened_port": {
+      "n": 1,
+      "right": 1
+     }
+    },
+    "no_rule_n": 0,
+    "no_rule_filed": 0,
+    "left_out": 0,
+    "lines_left_out": 0
+   },
+   "state": "finished"
+  }
+ }
+}
