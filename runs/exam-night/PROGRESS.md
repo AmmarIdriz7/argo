@@ -22,3 +22,5 @@
 - 14:51 **R8: not started, battery below 20%**. Start the script again on the charger to go on.
 - 14:51 **exam end**. Table: results/exam/SUMMARY.md
 - 14:52 waiting for the charger (scripts/exam_resume_on_ac.sh); then R5, R7, R4, R8 run and are pushed one by one. The commits named "R4" and "R8 on the exam world" at 14:51 only hold the log line that they were not started.
+- 16:02 on the charger again: the exam goes on
+- 16:02 **exam start** (branch final/exam-30nov, commit 9b8c931; plan docs/plans/exam-30nov.md committed)
