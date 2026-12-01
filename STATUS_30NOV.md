@@ -8,7 +8,7 @@ For Paul, Anton and Ammar. Short. Every link is on GitHub.
 |---|---|---|
 | Results of the main night, the final night and stream-watch | `fresh/model-first` (now the same as `final/night-30nov`) | [`results/final-night/SUMMARY.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/results/final-night/SUMMARY.md), [`results/TECHNICAL_REPORT.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/results/TECHNICAL_REPORT.md) |
 | Stream-watch, the final version | `fresh/model-first` | [`results/stream-watch/START_HERE.md`](https://github.com/AmmarIdriz7/argo/blob/fresh/model-first/results/stream-watch/START_HERE.md), then `ANALYSIS.md` |
-| The exam (sealed exam world, running now) | `final/exam-30nov` | plan: [`docs/plans/exam-30nov.md`](https://github.com/AmmarIdriz7/argo/blob/final/exam-30nov/docs/plans/exam-30nov.md); table: [`results/exam/SUMMARY.md`](https://github.com/AmmarIdriz7/argo/blob/final/exam-30nov/results/exam/SUMMARY.md); every step: [`runs/exam-night/PROGRESS.md`](https://github.com/AmmarIdriz7/argo/blob/final/exam-30nov/runs/exam-night/PROGRESS.md) |
+| The exam (sealed exam world, done) | `final/exam-30nov` | plan: [`docs/plans/exam-30nov.md`](https://github.com/AmmarIdriz7/argo/blob/final/exam-30nov/docs/plans/exam-30nov.md); table: [`results/exam/SUMMARY.md`](https://github.com/AmmarIdriz7/argo/blob/final/exam-30nov/results/exam/SUMMARY.md); every step: [`runs/exam-night/PROGRESS.md`](https://github.com/AmmarIdriz7/argo/blob/final/exam-30nov/runs/exam-night/PROGRESS.md) |
 | The talk | the live deck on claude.ai (the local `deck-light` copy is older) | |
 
 ## Stream-watch: what is new in the final version
@@ -30,8 +30,21 @@ A "desk" is one simulated world. 40 desks stand for a company with much more mai
 - **For the talk:** "the weights need thousands of cases" is true for the old rules from zero. A new rule needed
   about 100 refused cases. Say "thousands of cases to learn the old rules".
 
-## The exam
+## The exam: done
 
-Every final system once on the exam world `ext-seed3`. Nobody has looked at this world. The guesses were committed
-before it was opened. The script runs alone and pushes after every system, so the table on GitHub fills up
-while it runs (about 2 hours). Systems: R2, R1, R3, R5, R7, R4, R8. Guessed notes (R6, R9) are left out.
+Every final system ran once on the exam world `ext-seed3` (293 counted emails, never seen while building). The
+guesses were committed before it was opened. All six held. Table: `results/exam/SUMMARY.md` on `final/exam-30nov`.
+
+| System | Exam world: right | Corrections | Check world: right |
+|---|---|---|---|
+| R2 stated notes | 289/293 = 98.6% | 4 | 98.7% |
+| R4 stated notes + R3's weights | 281/293 = 95.9% | 12 | 97.4% |
+| R8 stated notes + company weights | 281/293 = 95.9% | 12 | 96.7% |
+| R7 company weights (40 desks, decisions only) | 276/293 = 94.2% | 17 | 93.8% |
+| R3 weights on corrections, replay | 266/293 = 90.8% | 27 | 92.5% |
+| R1 day 0, no learning | 238/293 = 81.2% | 55 | 82.4% |
+| R5 weights on corrections, no replay | 221/293 = 75.4% | 72 | 77.1% |
+
+The order is the same as on the check world: notes first; adding weights next to notes costs a little; weights
+alone beat no learning; without replay the weights are worst. The run stopped once at 14:51 (battery below 20%)
+and went on at 16:02 on the charger; no system ran twice.
