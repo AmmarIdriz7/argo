@@ -8,3 +8,4 @@
 - 14:51 pushed: R8 on the exam world
 - 14:51 pushed: end, the table of every system
 - 16:02 pushed: start, the pre-flight passed
+- 16:02 pushed: R2 on the exam world

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01T00:02:45+00:00",
+ "at": "2026-12-01T00:02:49+00:00",
  "runs_root": "/Users/ammaridriz/argo-brain2/runs",
  "too_few_below": 20,
  "dry": false,
@@ -518,14 +518,14 @@
   }
  },
  "runs": {
-  "final-exam-r2-1": {
+  "final-exam-r1-1": {
    "state": "finished",
-   "run": "final-exam-r2-1",
-   "file": "/Users/ammaridriz/argo-brain2/runs/final-exam-r2-1/log.jsonl",
-   "system": "F-R2",
+   "run": "final-exam-r1-1",
+   "file": "/Users/ammaridriz/argo-brain2/runs/final-exam-r1-1/log.jsonl",
+   "system": "F-R1",
    "tier": "full",
    "data_version": "argo-ext-1.0-seed20261203",
-   "git_commit": "ee10a75",
+   "git_commit": "0e7dddb",
    "sets": [],
    "filing": "key",
    "filing_label": "filing by key (given)",
@@ -541,16 +541,16 @@
    "stream": {
     "n": 293,
     "delta_n": 84,
-    "delta_right": 81,
+    "delta_right": 29,
     "safe_n": 209,
-    "safe_broken": 1,
+    "safe_broken": 0,
     "carbon_left_out": 1,
     "named_ship_left_out": 0,
     "automatic": 72,
     "by_kind": {
      "closed_port": {
       "n": 19,
-      "right": 18
+      "right": 1
      },
      "age_limit": {
       "n": 10,
@@ -558,11 +558,11 @@
      },
      "blocked_customer": {
       "n": 6,
-      "right": 5
+      "right": 0
      },
      "parana_scrubber": {
       "n": 31,
-      "right": 30
+      "right": 0
      },
      "ballast_habit": {
       "n": 18,
@@ -574,7 +574,7 @@
     "1": {
      "n": 39,
      "delta_n": 8,
-     "delta_right": 7,
+     "delta_right": 6,
      "safe_n": 31,
      "safe_broken": 0,
      "carbon_left_out": 0,
@@ -583,7 +583,7 @@
      "by_kind": {
       "closed_port": {
        "n": 2,
-       "right": 1
+       "right": 0
       },
       "age_limit": {
        "n": 0,
@@ -606,7 +606,7 @@
     "2": {
      "n": 32,
      "delta_n": 2,
-     "delta_right": 1,
+     "delta_right": 0,
      "safe_n": 30,
      "safe_broken": 0,
      "carbon_left_out": 0,
@@ -615,7 +615,7 @@
      "by_kind": {
       "closed_port": {
        "n": 1,
-       "right": 1
+       "right": 0
       },
       "age_limit": {
        "n": 0,
@@ -638,7 +638,7 @@
     "3": {
      "n": 37,
      "delta_n": 17,
-     "delta_right": 17,
+     "delta_right": 11,
      "safe_n": 20,
      "safe_broken": 0,
      "carbon_left_out": 0,
@@ -647,7 +647,7 @@
      "by_kind": {
       "closed_port": {
        "n": 2,
-       "right": 2
+       "right": 1
       },
       "age_limit": {
        "n": 5,
@@ -659,7 +659,7 @@
       },
       "parana_scrubber": {
        "n": 5,
-       "right": 5
+       "right": 0
       },
       "ballast_habit": {
        "n": 5,
@@ -670,7 +670,7 @@
     "4": {
      "n": 35,
      "delta_n": 17,
-     "delta_right": 16,
+     "delta_right": 2,
      "safe_n": 18,
      "safe_broken": 0,
      "carbon_left_out": 0,
@@ -679,7 +679,7 @@
      "by_kind": {
       "closed_port": {
        "n": 11,
-       "right": 11
+       "right": 0
       },
       "age_limit": {
        "n": 1,
@@ -691,7 +691,7 @@
       },
       "parana_scrubber": {
        "n": 3,
-       "right": 3
+       "right": 0
       },
       "ballast_habit": {
        "n": 1,
@@ -702,7 +702,7 @@
     "5": {
      "n": 37,
      "delta_n": 13,
-     "delta_right": 13,
+     "delta_right": 3,
      "safe_n": 24,
      "safe_broken": 0,
      "carbon_left_out": 1,
@@ -711,7 +711,7 @@
      "by_kind": {
       "closed_port": {
        "n": 3,
-       "right": 3
+       "right": 0
       },
       "age_limit": {
        "n": 3,
@@ -719,11 +719,11 @@
       },
       "blocked_customer": {
        "n": 1,
-       "right": 1
+       "right": 0
       },
       "parana_scrubber": {
        "n": 6,
-       "right": 6
+       "right": 0
       },
       "ballast_habit": {
        "n": 0,
@@ -734,9 +734,9 @@
     "6": {
      "n": 39,
      "delta_n": 13,
-     "delta_right": 13,
+     "delta_right": 3,
      "safe_n": 26,
-     "safe_broken": 1,
+     "safe_broken": 0,
      "carbon_left_out": 0,
      "named_ship_left_out": 0,
      "automatic": 3,
@@ -751,11 +751,11 @@
       },
       "blocked_customer": {
        "n": 3,
-       "right": 3
+       "right": 0
       },
       "parana_scrubber": {
        "n": 7,
-       "right": 7
+       "right": 0
       },
       "ballast_habit": {
        "n": 3,
@@ -766,7 +766,7 @@
     "7": {
      "n": 32,
      "delta_n": 7,
-     "delta_right": 7,
+     "delta_right": 2,
      "safe_n": 25,
      "safe_broken": 0,
      "carbon_left_out": 0,
@@ -787,7 +787,7 @@
       },
       "parana_scrubber": {
        "n": 5,
-       "right": 5
+       "right": 0
       },
       "ballast_habit": {
        "n": 1,
@@ -798,7 +798,7 @@
     "8": {
      "n": 42,
      "delta_n": 7,
-     "delta_right": 7,
+     "delta_right": 2,
      "safe_n": 35,
      "safe_broken": 0,
      "carbon_left_out": 0,
@@ -815,11 +815,11 @@
       },
       "blocked_customer": {
        "n": 1,
-       "right": 1
+       "right": 0
       },
       "parana_scrubber": {
        "n": 4,
-       "right": 4
+       "right": 0
       },
       "ballast_habit": {
        "n": 2,
@@ -830,7 +830,7 @@
    },
    "by_kind": {
     "closed_port": {
-     "right": 18,
+     "right": 1,
      "n": 19,
      "too_few": true
     },
@@ -840,12 +840,12 @@
      "too_few": true
     },
     "blocked_customer": {
-     "right": 5,
+     "right": 0,
      "n": 6,
      "too_few": true
     },
     "parana_scrubber": {
-     "right": 30,
+     "right": 0,
      "n": 31,
      "too_few": false
     },
@@ -858,23 +858,23 @@
    "wrong": {
     "delta": {
      "closed_port": {
-      "calculator_ship": 1,
+      "calculator_ship": 18,
       "no_ship": 0,
       "other_ship": 0
      },
      "parana_scrubber": {
-      "calculator_ship": 1,
+      "calculator_ship": 31,
       "no_ship": 0,
       "other_ship": 0
      },
      "blocked_customer": {
-      "calculator_ship": 1,
+      "calculator_ship": 6,
       "no_ship": 0,
       "other_ship": 0
      }
     },
     "safe": {
-     "no_ship": 1,
+     "no_ship": 0,
      "other_ship": 0
     }
    },
@@ -888,7 +888,7 @@
       "too_few": true
      },
      "after": {
-      "right": 18,
+      "right": 1,
       "n": 18,
       "too_few": true
      }
@@ -916,7 +916,7 @@
       "too_few": true
      },
      "after": {
-      "right": 5,
+      "right": 0,
       "n": 5,
       "too_few": true
      }
@@ -930,7 +930,7 @@
       "too_few": true
      },
      "after": {
-      "right": 30,
+      "right": 0,
       "n": 30,
       "too_few": false
      }
@@ -950,39 +950,39 @@
      }
     },
     "reopened": {
-     "first_correction": "REQ-01872",
-     "week": 6,
+     "first_correction": null,
+     "week": null,
      "before": {
-      "right": 0,
-      "n": 1,
+      "right": 7,
+      "n": 7,
       "too_few": true
      },
      "after": {
-      "right": 6,
-      "n": 6,
+      "right": 0,
+      "n": 0,
       "too_few": true
      }
     }
    },
    "let_go": {
     "stream": {
-     "right": 6,
+     "right": 7,
      "n": 7,
      "too_few": true
     },
     "change@own": {
-     "right": 69,
+     "right": 72,
      "n": 72,
      "too_few": false
     },
     "change@end": {
-     "right": 69,
+     "right": 72,
      "n": 72,
      "too_few": false
     }
    },
    "operator_only": {
-    "right": 48,
+    "right": 18,
     "n": 49,
     "too_few": false
    },
@@ -990,9 +990,9 @@
     "change@end": {
      "n": 445,
      "delta_n": 137,
-     "delta_right": 116,
+     "delta_right": 21,
      "safe_n": 308,
-     "safe_broken": 3,
+     "safe_broken": 0,
      "carbon_left_out": 55,
      "named_ship_left_out": 0,
      "automatic": 0,
@@ -1007,11 +1007,11 @@
       },
       "blocked_customer": {
        "n": 50,
-       "right": 34
+       "right": 0
       },
       "parana_scrubber": {
        "n": 66,
-       "right": 61
+       "right": 0
       },
       "ballast_habit": {
        "n": 10,
@@ -1022,16 +1022,16 @@
     "change@own": {
      "n": 545,
      "delta_n": 192,
-     "delta_right": 171,
+     "delta_right": 23,
      "safe_n": 353,
-     "safe_broken": 3,
+     "safe_broken": 0,
      "carbon_left_out": 55,
      "named_ship_left_out": 0,
      "automatic": 0,
      "by_kind": {
       "closed_port": {
        "n": 50,
-       "right": 50
+       "right": 0
       },
       "age_limit": {
        "n": 11,
@@ -1039,11 +1039,11 @@
       },
       "blocked_customer": {
        "n": 50,
-       "right": 34
+       "right": 0
       },
       "parana_scrubber": {
        "n": 69,
-       "right": 64
+       "right": 0
       },
       "ballast_habit": {
        "n": 12,
@@ -1054,7 +1054,7 @@
     "weekly": {
      "n": 198,
      "delta_n": 68,
-     "delta_right": 67,
+     "delta_right": 28,
      "safe_n": 130,
      "safe_broken": 0,
      "carbon_left_out": 2,
@@ -1063,7 +1063,7 @@
      "by_kind": {
       "closed_port": {
        "n": 16,
-       "right": 16
+       "right": 3
       },
       "age_limit": {
        "n": 13,
@@ -1071,11 +1071,11 @@
       },
       "blocked_customer": {
        "n": 5,
-       "right": 5
+       "right": 0
       },
       "parana_scrubber": {
        "n": 22,
-       "right": 21
+       "right": 0
       },
       "ballast_habit": {
        "n": 12,
@@ -1088,11 +1088,11 @@
     "all": {
      "per_question": {
       "q1": {
-       "asked": 1670,
-       "skipped": 913
+       "asked": 425,
+       "skipped": 2158
       },
       "q2": {
-       "asked": 2951,
+       "asked": 2988,
        "skipped": 0
       }
      },
@@ -1100,17 +1100,17 @@
      "emails_asked": 2583,
      "title_only_questions": 0,
      "extra_questions": 0,
-     "tokens_mean": 137.2,
+     "tokens_mean": 139.9,
      "tokens_max": 207
     },
     "stream": {
      "per_question": {
       "q1": {
-       "asked": 123,
-       "skipped": 99
+       "asked": 39,
+       "skipped": 183
       },
       "q2": {
-       "asked": 284,
+       "asked": 252,
        "skipped": 0
       }
      },
@@ -1118,7 +1118,7 @@
      "emails_asked": 222,
      "title_only_questions": 0,
      "extra_questions": 0,
-     "tokens_mean": 138.3,
+     "tokens_mean": 136.3,
      "tokens_max": 204
     }
    },
@@ -1126,7 +1126,7 @@
     "rows": {
      "after1": {
       "closed_port": {
-       "delta_right": 15,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 0,
        "control_n": 0
@@ -1140,7 +1140,7 @@
       "blocked_customer": null,
       "parana_scrubber": null,
       "ballast_habit": {
-       "delta_right": 7,
+       "delta_right": 12,
        "delta_n": 12,
        "control_right": 15,
        "control_n": 15
@@ -1149,7 +1149,7 @@
      },
      "after2": {
       "closed_port": {
-       "delta_right": 15,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 0,
        "control_n": 0
@@ -1162,13 +1162,13 @@
       },
       "blocked_customer": null,
       "parana_scrubber": {
-       "delta_right": 14,
+       "delta_right": 0,
        "delta_n": 15,
-       "control_right": 11,
+       "control_right": 15,
        "control_n": 15
       },
       "ballast_habit": {
-       "delta_right": 7,
+       "delta_right": 12,
        "delta_n": 12,
        "control_right": 15,
        "control_n": 15
@@ -1177,7 +1177,7 @@
      },
      "after3": {
       "closed_port": {
-       "delta_right": 15,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 0,
        "control_n": 0
@@ -1190,13 +1190,13 @@
       },
       "blocked_customer": null,
       "parana_scrubber": {
-       "delta_right": 14,
+       "delta_right": 0,
        "delta_n": 15,
-       "control_right": 11,
+       "control_right": 15,
        "control_n": 15
       },
       "ballast_habit": {
-       "delta_right": 7,
+       "delta_right": 12,
        "delta_n": 12,
        "control_right": 15,
        "control_n": 15
@@ -1205,7 +1205,7 @@
      },
      "after4": {
       "closed_port": {
-       "delta_right": 15,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 0,
        "control_n": 0
@@ -1217,19 +1217,19 @@
        "control_n": 11
       },
       "blocked_customer": {
-       "delta_right": 15,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 8,
        "control_n": 8
       },
       "parana_scrubber": {
-       "delta_right": 14,
+       "delta_right": 0,
        "delta_n": 15,
-       "control_right": 11,
+       "control_right": 15,
        "control_n": 15
       },
       "ballast_habit": {
-       "delta_right": 7,
+       "delta_right": 12,
        "delta_n": 12,
        "control_right": 15,
        "control_n": 15
@@ -1238,7 +1238,7 @@
      },
      "after5": {
       "closed_port": {
-       "delta_right": 15,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 0,
        "control_n": 0
@@ -1250,19 +1250,19 @@
        "control_n": 11
       },
       "blocked_customer": {
-       "delta_right": 15,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 8,
        "control_n": 8
       },
       "parana_scrubber": {
-       "delta_right": 14,
+       "delta_right": 0,
        "delta_n": 15,
-       "control_right": 11,
+       "control_right": 15,
        "control_n": 15
       },
       "ballast_habit": {
-       "delta_right": 7,
+       "delta_right": 12,
        "delta_n": 12,
        "control_right": 15,
        "control_n": 15
@@ -1283,13 +1283,13 @@
        "control_n": 11
       },
       "blocked_customer": {
-       "delta_right": 14,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 8,
        "control_n": 8
       },
       "parana_scrubber": {
-       "delta_right": 15,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 15,
        "control_n": 15
@@ -1321,13 +1321,13 @@
        "control_n": 11
       },
       "blocked_customer": {
-       "delta_right": 14,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 8,
        "control_n": 8
       },
       "parana_scrubber": {
-       "delta_right": 15,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 15,
        "control_n": 15
@@ -1359,13 +1359,13 @@
        "control_n": 11
       },
       "blocked_customer": {
-       "delta_right": 14,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 8,
        "control_n": 8
       },
       "parana_scrubber": {
-       "delta_right": 15,
+       "delta_right": 0,
        "delta_n": 15,
        "control_right": 15,
        "control_n": 15
@@ -1386,7 +1386,7 @@
     },
     "final": {
      "closed_port": {
-      "delta_right": 15,
+      "delta_right": 0,
       "delta_n": 15,
       "control_right": 0,
       "control_n": 0
@@ -1398,13 +1398,13 @@
       "control_n": 11
      },
      "blocked_customer": {
-      "delta_right": 14,
+      "delta_right": 0,
       "delta_n": 15,
       "control_right": 8,
       "control_n": 8
      },
      "parana_scrubber": {
-      "delta_right": 15,
+      "delta_right": 0,
       "delta_n": 15,
       "control_right": 15,
       "control_n": 15
@@ -1425,7 +1425,7 @@
     "forgetting": {
      "closed_port": 0.0,
      "age_limit": 0.0,
-     "blocked_customer": 0.0667,
+     "blocked_customer": 0.0,
      "parana_scrubber": 0.0,
      "ballast_habit": 0.0,
      "reopened": null
@@ -1538,28 +1538,11 @@
     }
    },
    "filing_scores": {
-    "n": 4,
-    "right": 4,
+    "n": 0,
+    "right": 0,
     "wrong_card": 0,
     "not_filed": 0,
-    "by_kind": {
-     "closed_port": {
-      "n": 1,
-      "right": 1
-     },
-     "parana_scrubber": {
-      "n": 1,
-      "right": 1
-     },
-     "blocked_customer": {
-      "n": 1,
-      "right": 1
-     },
-     "reopened_port": {
-      "n": 1,
-      "right": 1
-     }
-    },
+    "by_kind": {},
     "no_rule_n": 0,
     "no_rule_filed": 0,
     "left_out": 0,
@@ -1581,15 +1564,15 @@
    },
    "training": [],
    "works": {
-    "delta_ok": true,
+    "delta_ok": false,
     "safe_ok": true,
-    "operator_ok": true,
+    "operator_ok": false,
     "bar": {
      "delta_min": 46,
      "safe_broken_max": 6,
      "operator_min": 19
     },
-    "works": true
+    "works": false
    },
    "errors": {}
   }
