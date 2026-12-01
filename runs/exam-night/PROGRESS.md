@@ -26,3 +26,4 @@
 - 16:02 **exam start** (branch final/exam-30nov, commit 9b8c931; plan docs/plans/exam-30nov.md committed)
 - score: final-exam-r2-1: finished, delta 81/84, safe broken 1/209
 - score: final-exam-r1-1: finished, delta 29/84, safe broken 0/209
+- score: final-exam-r3-1: finished, delta 65/84, safe broken 8/209
