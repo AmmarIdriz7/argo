@@ -1,0 +1,7 @@
+# Ablation A on the exam world (docs/plans/ablations-30nov.md): as final_exam.yaml, but the operator speaks plainly
+# and the model decides the card (the two keys of fresh_filing.yaml).
+extends: final_exam.yaml
+operator:
+  explain: plain
+fresh:
+  filing: model

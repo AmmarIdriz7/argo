@@ -1,0 +1,8 @@
+# Ablation B (docs/plans/ablations-30nov.md): run with system F-R3, no old cases of the run, only practice cases
+# with the "yes first" rule. F-R5 cannot do this: it never mixes practice cases in (weekly.py, train_week).
+# Everything else as fresh_look.yaml.
+extends: fresh_look.yaml
+fresh:
+  weekly:
+    replay_per_new: 0         # fresh_look.yaml: 1.0 (old cases of earlier weeks)
+    practice_per_new: 1.5     # fresh_look.yaml: 0.5 (the same total as R3: 1.0 + 0.5)
