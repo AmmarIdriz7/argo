@@ -1,6 +1,6 @@
 # The exam world: results
 
-Made 30 Nov 2026, 14:51 by `scripts/exam_summary.py`. Plan with the guesses, committed before the exam world was
+Made 30 Nov 2026, 16:02 by `scripts/exam_summary.py`. Plan with the guesses, committed before the exam world was
 opened: `docs/plans/exam-30nov.md`. Log of every step: `runs/exam-night/PROGRESS.md`. Every opening of the
 exam world: `runs/exam_opens.log`. All data synthetic. One run per system. The systems are the ones of the
 check world, unchanged; nothing was tuned on the exam world.
