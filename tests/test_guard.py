@@ -5,6 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 GUARD = ROOT / "scripts" / "guard.py"
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -42,6 +44,7 @@ MLX_GROW = (
 
 def test_guard_sees_gpu_memory(tmp_path):
     """MLX arrays live in GPU memory that RSS does not show. The guard must still kill the job."""
+    pytest.importorskip("mlx.core")
     log = tmp_path / "guard.log"
     cmd = [sys.executable, str(GUARD), "--name", "mlx-grow", "--max-gb", "0.8", "--min-free-gb", "0",
            "--interval", "0.1", "--log", str(log), "--lock", str(tmp_path / "m.lock"), "--", sys.executable, "-c", MLX_GROW]  # fmt: skip

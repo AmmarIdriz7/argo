@@ -1,0 +1,12 @@
+{
+  "answers": {
+    "no": 140,
+    "yes": 140
+  },
+  "cases": 280,
+  "pairs": 140,
+  "pairs_per_shape": 20,
+  "purpose": "untouched wording-transfer check; never train on this file",
+  "seed": 271130,
+  "sha256": "6133765ddd9d684c1cfcfe96b170735b59e1547f5ba34027df8b9d8a96ed6989"
+}

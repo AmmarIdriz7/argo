@@ -1,0 +1,22 @@
+{
+  "answers": {
+    "no": 210,
+    "yes": 210
+  },
+  "cases": 420,
+  "contract": "docs/plans/fresh-build-design.md 1.5 Case JSONL",
+  "no_shapes": {
+    "age_limit": 30,
+    "customer_blocked": 30,
+    "distance_limit": 30,
+    "named_ship": 30,
+    "port_closed": 30,
+    "port_reopened": 30,
+    "scrubber": 30
+  },
+  "pairs": 210,
+  "pairs_per_shape": 30,
+  "seed": 271128,
+  "sha256": "91dec9728adf508009f9a1667d151678d99519dcef4c75626bb4226c6291106d",
+  "source": "fictional rules; no world or exam inputs"
+}

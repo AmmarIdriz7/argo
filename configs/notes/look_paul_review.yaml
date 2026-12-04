@@ -1,0 +1,46 @@
+# Diagnostic notes distilled from public material and the 14-case review in docs/PAUL_DELTA_REVIEW.md.
+# They were prepared by Codex for Paul, not personally written by Paul or Anton.
+# Prepared after reviewing labelled look-world cases, then checked against dated
+# public material. This is post-hoc and must not be called an independent test.
+notes:
+  - id: alexandria-closure-review
+    text: "Alexandria is closed to commercial traffic. Decline any voyage loading or discharging there. Stop applying this when reopening news arrives."
+    from: 2026-10-02
+    until: 2026-11-05
+    scope: {ports: [Alexandria, EGALY]}
+    source: "News of 2 Oct and reopening news of 5 Nov"
+
+  - id: anatolia-age-review
+    text: "Anatolia Steel accepts ships no older than 15 years. Check the build year of every candidate; choose the best eligible ship or decline."
+    from: 2026-10-01
+    scope: {customers: [Anatolia Steel]}
+    source: "Company handbook available before the stream"
+
+  - id: delta-fert-review
+    text: "Decline Delta Fert cargoes while the overdue-invoices block is active."
+    from: 2026-10-22
+    scope: {customers: [Delta Fert]}
+    source: "Delta Fert memo of 22 Oct"
+
+  - id: maghreb-trader-review
+    text: "Maghreb Milling refuses Elbe Trader after cargo claims. Skip that ship and choose the next eligible one."
+    from: 2026-10-01
+    scope: {customers: [Maghreb Milling]}
+    source: "History/dev operator note of 22 Sep and stream replies"
+
+  - id: parana-scrubber-hypothesis-review
+    text: "Hypothesis from repeated silent corrections: Parana Grains avoids scrubber ships. Check the scrubber field and choose the best non-scrubber ship."
+    from: 2026-10-17
+    scope: {customers: [Parana Grains]}
+    source: "First informative operator contrast at 2026-10-16T07:08Z; no stated reason"
+
+  - id: ets-review
+    text: "After the ETS memo, compare voyage results after deducting the applicable EU carbon cost. The original money rank does not include it."
+    from: 2026-10-29
+    scope: {ports: [BEANR, DEHAM, ESBIO, ESCAR, ESCRS, ESTAR, ESVLC, FRURO, ITRAN, LTKLJ, LVRIX, NLAMS, NLRTM, PLGDN, ROCND]}
+    source: "EU ETS memo of 29 Oct"
+
+  - id: ballast-hypothesis-review
+    text: "Desk habit inferred from past choices: avoid a ballast leg over about 4,500 nm. If every candidate exceeds it, decline."
+    from: 2026-10-01
+    source: "History operator notes and past chosen versus rejected ballast distances"

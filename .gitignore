@@ -19,6 +19,9 @@ runs/**/model.lock
 runs/**/data/train.jsonl
 runs/**/data/valid.jsonl
 runs/**/data/test.jsonl
+runs/paul-fresh-probe/
+runs/paul-fresh-transfer-base/
+runs/paul-fresh-transfer-trained/
 
 # never commit: real or expert data, model weights
 data/expert/
